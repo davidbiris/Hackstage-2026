@@ -84,6 +84,8 @@ export const api = {
    *  Creators can approve clips without cleared rights only while test_clips is true. */
   demo: () => call<{ wrapped_released: boolean; test_clips?: boolean }>('GET', '/admin/demo'),
   tonight: (night: number) => orFixture(call<TonightPayload>('GET', `/me/tonight?night=${night}`), (f, u) => f.tonight(u, night)),
+  /** One set answered on its own ("Am fost" / "N-am fost" in Lineup-ul meu); returns the night card. */
+  setAttended: (night: number, slotId: string, confirmed: boolean) => call<TonightPayload>('PUT', `/me/attendance/${night}/${e(slotId)}`, { confirmed }),
   confirmNight: (body: ConfirmBody) => orFixture(call<ConfirmResult>('POST', '/me/attendance/confirm', body), (f, u) => f.confirm(u, body)),
   creatorsContent: (night: number) =>
     orFixture(call<{ items: ContentItem[] }>('GET', `/creators/content?night=${night}`), (f) => f.content(night)).then((r) => r.items),
