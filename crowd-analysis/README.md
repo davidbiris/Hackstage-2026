@@ -34,7 +34,7 @@ folder per clip, `clips/NN_<category>_<MMmSSs>/`:
 | File | Contents |
 |---|---|
 | `clip.mp4` | 1080x1920 H.264, -14 LUFS, with burned-in key-moment captions |
-| `captions.ass` | the key-moment captions: artist shouts word by word (yellow, timed by Whisper), crowd singalongs as a Romanian hype line (white). Only the 0-3 moments Gemini picked, never the whole clip. Absent when the clip has none. |
+| `captions.ass` | the key-moment captions: artist shouts word by word (yellow, timed by Whisper), crowd singalongs as a Romanian hype line (white). Only the 0-3 moments Gemini picked, never the whole clip, and each at least 3 words (`captions.min_words`); swear words masked, slurs dropped. Absent when the clip has none. |
 | `thumbnail.jpg` | frame at the hook point |
 | `caption_ro.txt` | ready-to-paste Romanian social caption + hashtags |
 | `reasoning.md` | why the clip was chosen: what Gemini saw, strongest detector signals, score breakdown |

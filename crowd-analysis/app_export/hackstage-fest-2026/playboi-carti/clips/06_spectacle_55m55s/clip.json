@@ -1,0 +1,55 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-playboi-carti-03355",
+  "rank": 6,
+  "folder": "06_spectacle_55m55s",
+  "source": {
+    "file": "Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4",
+    "in_s": 3355.38,
+    "out_s": 3380.38
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Playboi Carti",
+    "song": null
+  },
+  "category": "spectacle",
+  "scores": {
+    "detector": 0.61,
+    "judge": 0.88,
+    "final": 0.745
+  },
+  "why": "spectacle: bright_jump z=+10.0, color_jump z=+3.5, tag_explosion z=+2.4",
+  "judge_reason": "Intense pyro flames burst across the stage as the beat hits, driving the massive crowd into a wild frenzy.",
+  "detector_signals": {
+    "bright_jump": 10.0,
+    "color_jump": 3.45,
+    "tag_explosion": 2.36
+  },
+  "quality_flags": [
+    "abrupt_cuts"
+  ],
+  "captions": {
+    "social_ro": "Nebunie totală la Playboi Carti 🔥",
+    "ro": "Flăcările și energia explodează pe scenă la concertul lui Playboi Carti la Hackstage Fest! 🔥 #hackstagefest #playboicarti #festival #live",
+    "en": "Flames and pure energy erupt on stage during Playboi Carti's insane set at Hackstage Fest! 🔥 #hackstagefest #playboicarti #festival #live"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#playboicarti",
+    "#live",
+    "#festival"
+  ],
+  "on_screen_captions": [],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": false
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "06_spectacle_55m55s/clip.mp4",
+    "thumb": "06_spectacle_55m55s/thumbnail.jpg"
+  }
+}

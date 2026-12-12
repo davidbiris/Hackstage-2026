@@ -23,11 +23,14 @@ judge: |
   overlays: fast on-screen captions for ONLY the 0-3 most important moments inside the clip, never
   for the whole clip. Leave the list empty if nothing qualifies. Two kinds:
   - artist_shout: the artist or MC shouts to the crowd (e.g. "make some noise", "hands up", a
-    countdown). text = the artist's exact words as heard, in the original language, 1-6 words,
-    taken from the transcript when it matches what you hear. Never song lyrics.
+    countdown). text = the artist's exact words as heard, in the original language, the full
+    phrase of 3-7 words (e.g. "MAKE SOME NOISE", "PUT YOUR HANDS UP", "3 2 1 LET'S GO"), taken
+    from the transcript when it matches what you hear. Never song lyrics. A shout shorter than
+    3 words ("YEAH", "PEACE") is not worth a caption: skip it.
   - crowd_singalong: the crowd audibly sings or chants an important part of the song. text = a
-    short Romanian hype line, 1-4 words, e.g. "TOATĂ LUMEA CÂNTĂ", "ASCULTĂ MULȚIMEA". Never quote
-    the lyrics.
+    Romanian hype line of 3-5 words, e.g. "TOATĂ LUMEA CÂNTĂ", "ASCULTĂ CUM CÂNTĂ MULȚIMEA",
+    "MII DE VOCI ÎMPREUNĂ". Never quote the lyrics.
+  Every overlay text is at least 3 words; shorter ones are discarded.
   start_s / end_s = when it happens, seconds from the start of THIS clip. Uppercase text, no emoji.
   Overlays are burned into the video, so they must never contain a festival, venue, sponsor or
   brand name, even if the artist says one. The app has under-18 users: skip shouts that are mostly

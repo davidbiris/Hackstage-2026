@@ -78,11 +78,15 @@ def banned_words(info: dict) -> set[str]:
     return {w for w in words if len(w) >= 3 and not w.isdigit() and w not in GENERIC}
 
 
-def clean_overlays(overlays: list[dict], banned: set[str]) -> list[dict]:
+MIN_OVERLAY_WORDS = 3  # a 1-2 word caption ("YEAH", "PEACE") adds nothing
+
+
+def clean_overlays(overlays: list[dict], banned: set[str], min_words: int = MIN_OVERLAY_WORDS) -> list[dict]:
+    """Drop brand words, then drop overlays left with fewer than min_words words."""
     out = []
     for o in overlays:
         kept = [t for t in o["text"].split() if _tok(t) and _tok(t) not in banned]
-        if kept:
+        if len(kept) >= min_words:
             out.append({**o, "text": " ".join(kept)})
     return out
 
