@@ -1,0 +1,133 @@
+{
+  "lineup_version": 3,
+  "slots": [
+    {
+      "id": "s1",
+      "artist_id": "a1",
+      "stage_id": "p_arena",
+      "start": "2027-06-26T17:00",
+      "end": "2027-06-26T18:00",
+      "lineup_version": 3
+    },
+    {
+      "id": "s2",
+      "artist_id": "a2",
+      "stage_id": "p_central",
+      "start": "2027-06-26T17:30",
+      "end": "2027-06-26T18:30",
+      "lineup_version": 3
+    },
+    {
+      "id": "s3",
+      "artist_id": "a9",
+      "stage_id": "p_beraria",
+      "start": "2027-06-26T17:00",
+      "end": "2027-06-26T18:00",
+      "lineup_version": 3
+    },
+    {
+      "id": "s4",
+      "artist_id": "a14",
+      "stage_id": "p_fool",
+      "start": "2027-06-26T18:00",
+      "end": "2027-06-26T19:00",
+      "lineup_version": 3
+    },
+    {
+      "id": "s5",
+      "artist_id": "a5",
+      "stage_id": "p_arena",
+      "start": "2027-06-26T19:00",
+      "end": "2027-06-26T20:15",
+      "lineup_version": 3
+    },
+    {
+      "id": "s6",
+      "artist_id": "a7",
+      "stage_id": "p_central",
+      "start": "2027-06-26T19:30",
+      "end": "2027-06-26T20:30",
+      "lineup_version": 3
+    },
+    {
+      "id": "s7",
+      "artist_id": "a4",
+      "stage_id": "p_beraria",
+      "start": "2027-06-26T19:30",
+      "end": "2027-06-26T20:30",
+      "lineup_version": 3
+    },
+    {
+      "id": "s8",
+      "artist_id": "a11",
+      "stage_id": "p_fool",
+      "start": "2027-06-26T20:00",
+      "end": "2027-06-26T21:00",
+      "lineup_version": 3
+    },
+    {
+      "id": "s9",
+      "artist_id": "a8",
+      "stage_id": "p_arena",
+      "start": "2027-06-26T21:00",
+      "end": "2027-06-26T22:30",
+      "lineup_version": 3
+    },
+    {
+      "id": "s10",
+      "artist_id": "a3",
+      "stage_id": "p_central",
+      "start": "2027-06-26T21:30",
+      "end": "2027-06-26T22:30",
+      "lineup_version": 3
+    },
+    {
+      "id": "s11",
+      "artist_id": "a12",
+      "stage_id": "p_beraria",
+      "start": "2027-06-26T21:30",
+      "end": "2027-06-26T22:30",
+      "lineup_version": 3
+    },
+    {
+      "id": "s12",
+      "artist_id": "a15",
+      "stage_id": "p_fool",
+      "start": "2027-06-26T22:00",
+      "end": "2027-06-26T23:00",
+      "lineup_version": 3
+    },
+    {
+      "id": "s13",
+      "artist_id": "a10",
+      "stage_id": "p_beraria",
+      "start": "2027-06-26T23:00",
+      "end": "2027-06-27T00:15",
+      "lineup_version": 3
+    },
+    {
+      "id": "s14",
+      "artist_id": "a6",
+      "stage_id": "p_arena",
+      "start": "2027-06-26T23:00",
+      "end": "2027-06-27T00:30",
+      "lineup_version": 3
+    },
+    {
+      "id": "s15",
+      "artist_id": "a13",
+      "stage_id": "p_central",
+      "start": "2027-06-26T23:15",
+      "end": "2027-06-27T00:30",
+      "lineup_version": 3
+    },
+    {
+      "id": "s16",
+      "artist_id": "a16",
+      "stage_id": "p_fool",
+      "start": "2027-06-26T23:30",
+      "end": "2027-06-27T01:00",
+      "lineup_version": 3
+    }
+  ]
+}

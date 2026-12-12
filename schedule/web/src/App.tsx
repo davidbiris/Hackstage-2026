@@ -1,0 +1,63 @@
+import type { ReactNode } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import BottomNav from './components/BottomNav'
+import NudgeBody from './components/NudgeBody'
+import Sheet from './components/Sheet'
+import { Toasts } from './components/ui'
+import { AppProvider, useApp } from './state/AppContext'
+import Favorite from './screens/Favorite'
+import Home from './screens/Home'
+import MapScreen from './screens/MapScreen'
+import Friends, { Compare, GroupDetail } from './screens/Friends'
+import Profile from './screens/Profile'
+import Splash from './screens/Splash'
+import Nudge from './screens/Nudge'
+
+const SCREENS: Record<string, () => ReactNode> = {
+  home: () => <Home />, favorite: () => <Favorite />, map: () => <MapScreen />, friends: () => <Friends />, profile: () => <Profile />, nudge: () => <Nudge />,
+}
+
+function Phone({ nav = true, children }: { nav?: boolean; children: ReactNode }) {
+  const { nudgeOpen, setNudgeOpen, toasts } = useApp()
+  const { pathname } = useLocation()
+  const go = useNavigate()
+  return (
+    <div className={`phone ${pathname.startsWith('/embed') ? 'embed' : ''} ${nav ? 'has-nav' : ''}`}>
+      {children}
+      {nav && <BottomNav />}
+      <Toasts toasts={toasts} />
+      <Sheet open={nudgeOpen && !pathname.endsWith('/nudge')} onClose={() => setNudgeOpen(false)}>
+        <NudgeBody onDone={() => { setNudgeOpen(false); if (!pathname.startsWith('/embed')) go('/favorite?tab=mine') }} />
+      </Sheet>
+    </div>
+  )
+}
+
+function EmbedCompare({ detail }: { detail?: boolean }) {
+  return <Phone nav={false}>{detail ? <GroupDetail /> : <Compare />}</Phone>
+}
+
+function Embed() {
+  const { screen = '' } = useParams()
+  const render = SCREENS[screen]
+  return <Phone nav={false}>{render ? render() : <Navigate to="/embed/home" replace />}</Phone>
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <Routes>
+        <Route path="/" element={<Phone nav={false}><Splash /></Phone>} />
+        {['home', 'favorite', 'map', 'friends', 'profile'].map((s) => (
+          <Route key={s} path={`/${s}`} element={<Phone>{SCREENS[s]()}</Phone>} />
+        ))}
+        <Route path="/friends/:id" element={<Phone nav={false}><Compare /></Phone>} />
+        <Route path="/friends/groups/:gid" element={<Phone nav={false}><GroupDetail /></Phone>} />
+        <Route path="/embed/friends/groups/:gid" element={<EmbedCompare detail />} />
+        <Route path="/embed/friends/:id" element={<EmbedCompare />} />
+        <Route path="/embed/:screen" element={<Embed />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AppProvider>
+  )
+}

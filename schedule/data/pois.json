@@ -1,0 +1,122 @@
+[
+  {
+    "id": "p_arena",
+    "type": "stage",
+    "name": "Nibiru Arena",
+    "x": 85,
+    "y": 95,
+    "capacity": 8000
+  },
+  {
+    "id": "p_central",
+    "type": "stage",
+    "name": "Nibiru Central Stage",
+    "x": 250,
+    "y": 120,
+    "capacity": 6000
+  },
+  {
+    "id": "p_beraria",
+    "type": "stage",
+    "name": "Berăria Nibiru",
+    "x": 235,
+    "y": 300,
+    "capacity": 2500
+  },
+  {
+    "id": "p_fool",
+    "type": "stage",
+    "name": "The Fool",
+    "x": 70,
+    "y": 310,
+    "capacity": 1800
+  },
+  {
+    "id": "p_gate_n",
+    "type": "gate",
+    "name": "Acces rapid Nord",
+    "x": 170,
+    "y": 25,
+    "capacity": 1200
+  },
+  {
+    "id": "p_gate_s",
+    "type": "gate",
+    "name": "Acces rapid Sud",
+    "x": 170,
+    "y": 415,
+    "capacity": 1200
+  },
+  {
+    "id": "p_bar_nord",
+    "type": "bar",
+    "name": "Bar Nord",
+    "x": 150,
+    "y": 70,
+    "capacity": 150
+  },
+  {
+    "id": "p_bar_plaja",
+    "type": "bar",
+    "name": "Bar Plajă",
+    "x": 190,
+    "y": 355,
+    "capacity": 150
+  },
+  {
+    "id": "p_bar_central",
+    "type": "bar",
+    "name": "Bar Central",
+    "x": 170,
+    "y": 205,
+    "capacity": 200
+  },
+  {
+    "id": "p_food_court",
+    "type": "food",
+    "name": "Street Food Court",
+    "x": 105,
+    "y": 210,
+    "capacity": 400
+  },
+  {
+    "id": "p_pizza",
+    "type": "food",
+    "name": "Pizza Nebula",
+    "x": 275,
+    "y": 210,
+    "capacity": 120
+  },
+  {
+    "id": "p_langos",
+    "type": "food",
+    "name": "Gogoși & Langoși",
+    "x": 40,
+    "y": 150,
+    "capacity": 100
+  },
+  {
+    "id": "p_wc_1",
+    "type": "toilet",
+    "name": "Toalete Vest",
+    "x": 30,
+    "y": 230,
+    "capacity": 80
+  },
+  {
+    "id": "p_wc_2",
+    "type": "toilet",
+    "name": "Toalete Est",
+    "x": 310,
+    "y": 190,
+    "capacity": 80
+  },
+  {
+    "id": "p_wc_3",
+    "type": "toilet",
+    "name": "Toalete Centru",
+    "x": 170,
+    "y": 290,
+    "capacity": 80
+  }
+]

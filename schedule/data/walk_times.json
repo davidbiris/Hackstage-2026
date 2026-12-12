@@ -1,0 +1,1262 @@
+[
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_central",
+    "minutes": 7,
+    "meters": 500
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_beraria",
+    "minutes": 10,
+    "meters": 760
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_fool",
+    "minutes": 9,
+    "meters": 650
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_gate_n",
+    "minutes": 4,
+    "meters": 330
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_gate_s",
+    "minutes": 13,
+    "meters": 990
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_bar_nord",
+    "minutes": 3,
+    "meters": 210
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_bar_plaja",
+    "minutes": 11,
+    "meters": 840
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_bar_central",
+    "minutes": 6,
+    "meters": 420
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_food_court",
+    "minutes": 5,
+    "meters": 350
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_pizza",
+    "minutes": 9,
+    "meters": 670
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_langos",
+    "minutes": 3,
+    "meters": 210
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_wc_1",
+    "minutes": 6,
+    "meters": 440
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_wc_2",
+    "minutes": 10,
+    "meters": 730
+  },
+  {
+    "from_poi": "p_arena",
+    "to_poi": "p_wc_3",
+    "minutes": 9,
+    "meters": 640
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_arena",
+    "minutes": 7,
+    "meters": 500
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_beraria",
+    "minutes": 7,
+    "meters": 540
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_fool",
+    "minutes": 11,
+    "meters": 790
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_gate_n",
+    "minutes": 5,
+    "meters": 370
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_gate_s",
+    "minutes": 12,
+    "meters": 920
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_bar_nord",
+    "minutes": 5,
+    "meters": 340
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_bar_plaja",
+    "minutes": 10,
+    "meters": 730
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_bar_central",
+    "minutes": 5,
+    "meters": 350
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_food_court",
+    "minutes": 7,
+    "meters": 510
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_pizza",
+    "minutes": 4,
+    "meters": 280
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_langos",
+    "minutes": 9,
+    "meters": 640
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_wc_1",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_wc_2",
+    "minutes": 4,
+    "meters": 280
+  },
+  {
+    "from_poi": "p_central",
+    "to_poi": "p_wc_3",
+    "minutes": 7,
+    "meters": 560
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_arena",
+    "minutes": 10,
+    "meters": 760
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_central",
+    "minutes": 7,
+    "meters": 540
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_fool",
+    "minutes": 7,
+    "meters": 500
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_gate_n",
+    "minutes": 11,
+    "meters": 850
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_gate_s",
+    "minutes": 5,
+    "meters": 400
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_bar_nord",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_bar_plaja",
+    "minutes": 3,
+    "meters": 210
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_bar_central",
+    "minutes": 5,
+    "meters": 350
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_food_court",
+    "minutes": 6,
+    "meters": 470
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_pizza",
+    "minutes": 4,
+    "meters": 300
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_langos",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_wc_1",
+    "minutes": 9,
+    "meters": 650
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_wc_2",
+    "minutes": 5,
+    "meters": 400
+  },
+  {
+    "from_poi": "p_beraria",
+    "to_poi": "p_wc_3",
+    "minutes": 3,
+    "meters": 200
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_arena",
+    "minutes": 9,
+    "meters": 650
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_central",
+    "minutes": 11,
+    "meters": 790
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_beraria",
+    "minutes": 7,
+    "meters": 500
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_gate_n",
+    "minutes": 12,
+    "meters": 910
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_gate_s",
+    "minutes": 6,
+    "meters": 440
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_bar_nord",
+    "minutes": 10,
+    "meters": 760
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_bar_plaja",
+    "minutes": 5,
+    "meters": 380
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_bar_central",
+    "minutes": 6,
+    "meters": 440
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_food_court",
+    "minutes": 4,
+    "meters": 320
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_pizza",
+    "minutes": 9,
+    "meters": 680
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_langos",
+    "minutes": 7,
+    "meters": 490
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_wc_1",
+    "minutes": 4,
+    "meters": 270
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_wc_2",
+    "minutes": 11,
+    "meters": 800
+  },
+  {
+    "from_poi": "p_fool",
+    "to_poi": "p_wc_3",
+    "minutes": 4,
+    "meters": 310
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_arena",
+    "minutes": 4,
+    "meters": 330
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_central",
+    "minutes": 5,
+    "meters": 370
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_beraria",
+    "minutes": 11,
+    "meters": 850
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_fool",
+    "minutes": 12,
+    "meters": 910
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_gate_s",
+    "minutes": 16,
+    "meters": 1170
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_bar_nord",
+    "minutes": 2,
+    "meters": 150
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_bar_plaja",
+    "minutes": 13,
+    "meters": 990
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_bar_central",
+    "minutes": 7,
+    "meters": 540
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_food_court",
+    "minutes": 8,
+    "meters": 590
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_pizza",
+    "minutes": 9,
+    "meters": 640
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_langos",
+    "minutes": 7,
+    "meters": 540
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_wc_1",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_wc_2",
+    "minutes": 9,
+    "meters": 650
+  },
+  {
+    "from_poi": "p_gate_n",
+    "to_poi": "p_wc_3",
+    "minutes": 11,
+    "meters": 800
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_arena",
+    "minutes": 13,
+    "meters": 990
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_central",
+    "minutes": 12,
+    "meters": 920
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_beraria",
+    "minutes": 5,
+    "meters": 400
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_fool",
+    "minutes": 6,
+    "meters": 440
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_gate_n",
+    "minutes": 16,
+    "meters": 1170
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_bar_nord",
+    "minutes": 14,
+    "meters": 1040
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_bar_plaja",
+    "minutes": 3,
+    "meters": 190
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_bar_central",
+    "minutes": 8,
+    "meters": 630
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_food_court",
+    "minutes": 9,
+    "meters": 650
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_pizza",
+    "minutes": 9,
+    "meters": 690
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_langos",
+    "minutes": 12,
+    "meters": 890
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_wc_1",
+    "minutes": 9,
+    "meters": 700
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_wc_2",
+    "minutes": 11,
+    "meters": 800
+  },
+  {
+    "from_poi": "p_gate_s",
+    "to_poi": "p_wc_3",
+    "minutes": 5,
+    "meters": 380
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_arena",
+    "minutes": 3,
+    "meters": 210
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_central",
+    "minutes": 5,
+    "meters": 340
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_beraria",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_fool",
+    "minutes": 10,
+    "meters": 760
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_gate_n",
+    "minutes": 2,
+    "meters": 150
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_gate_s",
+    "minutes": 14,
+    "meters": 1040
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_bar_plaja",
+    "minutes": 11,
+    "meters": 860
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_bar_central",
+    "minutes": 5,
+    "meters": 410
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_food_court",
+    "minutes": 6,
+    "meters": 440
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_pizza",
+    "minutes": 7,
+    "meters": 560
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_langos",
+    "minutes": 5,
+    "meters": 410
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_wc_1",
+    "minutes": 8,
+    "meters": 600
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_wc_2",
+    "minutes": 8,
+    "meters": 600
+  },
+  {
+    "from_poi": "p_bar_nord",
+    "to_poi": "p_wc_3",
+    "minutes": 9,
+    "meters": 660
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_arena",
+    "minutes": 11,
+    "meters": 840
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_central",
+    "minutes": 10,
+    "meters": 730
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_beraria",
+    "minutes": 3,
+    "meters": 210
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_fool",
+    "minutes": 5,
+    "meters": 380
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_gate_n",
+    "minutes": 13,
+    "meters": 990
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_gate_s",
+    "minutes": 3,
+    "meters": 190
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_bar_nord",
+    "minutes": 11,
+    "meters": 860
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_bar_central",
+    "minutes": 6,
+    "meters": 450
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_food_court",
+    "minutes": 7,
+    "meters": 500
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_pizza",
+    "minutes": 7,
+    "meters": 500
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_langos",
+    "minutes": 10,
+    "meters": 760
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_wc_1",
+    "minutes": 8,
+    "meters": 610
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_wc_2",
+    "minutes": 8,
+    "meters": 610
+  },
+  {
+    "from_poi": "p_bar_plaja",
+    "to_poi": "p_wc_3",
+    "minutes": 3,
+    "meters": 200
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_arena",
+    "minutes": 6,
+    "meters": 420
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_central",
+    "minutes": 5,
+    "meters": 350
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_beraria",
+    "minutes": 5,
+    "meters": 350
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_fool",
+    "minutes": 6,
+    "meters": 440
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_gate_n",
+    "minutes": 7,
+    "meters": 540
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_gate_s",
+    "minutes": 8,
+    "meters": 630
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_bar_nord",
+    "minutes": 5,
+    "meters": 410
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_bar_plaja",
+    "minutes": 6,
+    "meters": 450
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_food_court",
+    "minutes": 3,
+    "meters": 200
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_pizza",
+    "minutes": 4,
+    "meters": 320
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_langos",
+    "minutes": 6,
+    "meters": 420
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_wc_1",
+    "minutes": 6,
+    "meters": 430
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_wc_2",
+    "minutes": 6,
+    "meters": 420
+  },
+  {
+    "from_poi": "p_bar_central",
+    "to_poi": "p_wc_3",
+    "minutes": 3,
+    "meters": 260
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_arena",
+    "minutes": 5,
+    "meters": 350
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_central",
+    "minutes": 7,
+    "meters": 510
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_beraria",
+    "minutes": 6,
+    "meters": 470
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_fool",
+    "minutes": 4,
+    "meters": 320
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_gate_n",
+    "minutes": 8,
+    "meters": 590
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_gate_s",
+    "minutes": 9,
+    "meters": 650
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_bar_nord",
+    "minutes": 6,
+    "meters": 440
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_bar_plaja",
+    "minutes": 7,
+    "meters": 500
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_bar_central",
+    "minutes": 3,
+    "meters": 200
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_pizza",
+    "minutes": 7,
+    "meters": 510
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_langos",
+    "minutes": 4,
+    "meters": 270
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_wc_1",
+    "minutes": 3,
+    "meters": 230
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_wc_2",
+    "minutes": 8,
+    "meters": 620
+  },
+  {
+    "from_poi": "p_food_court",
+    "to_poi": "p_wc_3",
+    "minutes": 4,
+    "meters": 310
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_arena",
+    "minutes": 9,
+    "meters": 670
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_central",
+    "minutes": 4,
+    "meters": 280
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_beraria",
+    "minutes": 4,
+    "meters": 300
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_fool",
+    "minutes": 9,
+    "meters": 680
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_gate_n",
+    "minutes": 9,
+    "meters": 640
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_gate_s",
+    "minutes": 9,
+    "meters": 690
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_bar_nord",
+    "minutes": 7,
+    "meters": 560
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_bar_plaja",
+    "minutes": 7,
+    "meters": 500
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_bar_central",
+    "minutes": 4,
+    "meters": 320
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_food_court",
+    "minutes": 7,
+    "meters": 510
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_langos",
+    "minutes": 10,
+    "meters": 730
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_wc_1",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_wc_2",
+    "minutes": 2,
+    "meters": 120
+  },
+  {
+    "from_poi": "p_pizza",
+    "to_poi": "p_wc_3",
+    "minutes": 5,
+    "meters": 400
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_arena",
+    "minutes": 3,
+    "meters": 210
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_central",
+    "minutes": 9,
+    "meters": 640
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_beraria",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_fool",
+    "minutes": 7,
+    "meters": 490
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_gate_n",
+    "minutes": 7,
+    "meters": 540
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_gate_s",
+    "minutes": 12,
+    "meters": 890
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_bar_nord",
+    "minutes": 5,
+    "meters": 410
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_bar_plaja",
+    "minutes": 10,
+    "meters": 760
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_bar_central",
+    "minutes": 6,
+    "meters": 420
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_food_court",
+    "minutes": 4,
+    "meters": 270
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_pizza",
+    "minutes": 10,
+    "meters": 730
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_wc_1",
+    "minutes": 3,
+    "meters": 240
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_wc_2",
+    "minutes": 11,
+    "meters": 820
+  },
+  {
+    "from_poi": "p_langos",
+    "to_poi": "p_wc_3",
+    "minutes": 8,
+    "meters": 570
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_arena",
+    "minutes": 6,
+    "meters": 440
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_central",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_beraria",
+    "minutes": 9,
+    "meters": 650
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_fool",
+    "minutes": 4,
+    "meters": 270
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_gate_n",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_gate_s",
+    "minutes": 9,
+    "meters": 700
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_bar_nord",
+    "minutes": 8,
+    "meters": 600
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_bar_plaja",
+    "minutes": 8,
+    "meters": 610
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_bar_central",
+    "minutes": 6,
+    "meters": 430
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_food_court",
+    "minutes": 3,
+    "meters": 230
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_pizza",
+    "minutes": 10,
+    "meters": 740
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_langos",
+    "minutes": 3,
+    "meters": 240
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_wc_2",
+    "minutes": 11,
+    "meters": 850
+  },
+  {
+    "from_poi": "p_wc_1",
+    "to_poi": "p_wc_3",
+    "minutes": 6,
+    "meters": 460
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_arena",
+    "minutes": 10,
+    "meters": 730
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_central",
+    "minutes": 4,
+    "meters": 280
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_beraria",
+    "minutes": 5,
+    "meters": 400
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_fool",
+    "minutes": 11,
+    "meters": 800
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_gate_n",
+    "minutes": 9,
+    "meters": 650
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_gate_s",
+    "minutes": 11,
+    "meters": 800
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_bar_nord",
+    "minutes": 8,
+    "meters": 600
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_bar_plaja",
+    "minutes": 8,
+    "meters": 610
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_bar_central",
+    "minutes": 6,
+    "meters": 420
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_food_court",
+    "minutes": 8,
+    "meters": 620
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_pizza",
+    "minutes": 2,
+    "meters": 120
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_langos",
+    "minutes": 11,
+    "meters": 820
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_wc_1",
+    "minutes": 11,
+    "meters": 850
+  },
+  {
+    "from_poi": "p_wc_2",
+    "to_poi": "p_wc_3",
+    "minutes": 7,
+    "meters": 520
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_arena",
+    "minutes": 9,
+    "meters": 640
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_central",
+    "minutes": 7,
+    "meters": 560
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_beraria",
+    "minutes": 3,
+    "meters": 200
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_fool",
+    "minutes": 4,
+    "meters": 310
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_gate_n",
+    "minutes": 11,
+    "meters": 800
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_gate_s",
+    "minutes": 5,
+    "meters": 380
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_bar_nord",
+    "minutes": 9,
+    "meters": 660
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_bar_plaja",
+    "minutes": 3,
+    "meters": 200
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_bar_central",
+    "minutes": 3,
+    "meters": 260
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_food_court",
+    "minutes": 4,
+    "meters": 310
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_pizza",
+    "minutes": 5,
+    "meters": 400
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_langos",
+    "minutes": 8,
+    "meters": 570
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_wc_1",
+    "minutes": 6,
+    "meters": 460
+  },
+  {
+    "from_poi": "p_wc_3",
+    "to_poi": "p_wc_2",
+    "minutes": 7,
+    "meters": 520
+  }
+]

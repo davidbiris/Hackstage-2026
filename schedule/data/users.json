@@ -1,0 +1,22 @@
+[
+  {
+    "id": "u_ana",
+    "name": "Ana Popescu",
+    "avatar_seed": "ana"
+  },
+  {
+    "id": "u_mihai",
+    "name": "Mihai Dumitru",
+    "avatar_seed": "mihai"
+  },
+  {
+    "id": "u_teo",
+    "name": "Teodora Vasile",
+    "avatar_seed": "teo"
+  },
+  {
+    "id": "u_ioana",
+    "name": "Ioana Barbu",
+    "avatar_seed": "ioana"
+  }
+]
