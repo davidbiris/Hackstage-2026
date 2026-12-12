@@ -116,3 +116,20 @@ export interface Recap {
 export const adminLineup = (night: number) => req<AdminLineup>('GET', `/api/admin/lineup${qs({ night })}`)
 export const forecastTotals = () => req<ForecastTotals>('GET', '/api/admin/forecast/totals')
 export const recap = () => req<Recap>('GET', '/api/admin/recap')
+
+/** GET /api/admin/attendance: the demo night's attendance, aggregated. `day`, `stages`, `sets` and `places`
+ *  come from David's forecast of the simulated day; `camera` is Marius's camera-counted main stage, on his own
+ *  (bigger) day, so its numbers are not comparable with the rest. */
+export interface AttendanceWrap {
+  night: number; date: string | null; festival_name: string
+  day: { people_through_gates: number | null; peak_on_site: { ts: string; count: number } | null; bin_minutes: number }
+  stages: { stage_id: string; stage_name: string; capacity: number; peak: number | null; peak_ts: string | null; artist: string | null; fill: number | null }[]
+  /** every set with people at its stage, biggest audience first */
+  sets: { slot_id: string; artist: string; stage_id: string; stage_name: string; start: string; end: string; peak: number; peak_ts: string; average: number }[]
+  /** people arriving at each kind of place, summed over the day */
+  places: { type: string; label: string; places: number; visits: number; busiest: { poi_id: string; name: string; visits: number } | null }[]
+  camera: { attendees: number | null; counting_since: string | null; sets: { artist: string; start: string; end: string; people: number; average: number | null }[] } | null
+  /** short Romanian post from the forecast day, fixed template */
+  post_ro: string
+}
+export const attendanceWrap = () => req<AttendanceWrap>('GET', '/api/admin/attendance')

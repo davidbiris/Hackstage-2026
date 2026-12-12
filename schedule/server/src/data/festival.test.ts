@@ -4,7 +4,8 @@ import assert from 'node:assert/strict'
 import path from 'node:path'
 import { after, before, describe, test } from 'node:test'
 import type { DatabaseSync } from 'node:sqlite'
-import { resetDemo } from '../admin.ts'
+import fs from 'node:fs'
+import { attendanceWrap, resetDemo } from '../admin.ts'
 import { confirmedSets, nightAnswered } from '../content/attendance.ts'
 import { buildFestivalWrapped, buildTonight } from '../content/build.ts'
 import { ContentData, DEFAULT_ROOT } from '../content/data.ts'
@@ -80,5 +81,48 @@ describe('runtime data: simulations only', () => {
     assert.equal(seedSimAttendance(db, ds), 12)
     assert.equal(confirmedSets(db, cd, u.id).length, u.sim!.chosen_slots.length)
     assert.equal(seedSimAttendance(db, ds), 0, 'answered nights are left alone')
+  })
+
+  test("attendance wrap: the night's totals from David's forecast, Marius's camera sets apart", () => {
+    const a = attendanceWrap(cd)
+    const forecast = JSON.parse(fs.readFileSync(path.join(DEFAULT_ROOT, 'forecast/model/crowd_forecast.json'), 'utf8')) as {
+      people_through_gates: number; totals: { ts: string[]; on_site: number[] }; crowd_points: { poi_id: string; ts: string; count: number; inflow: number }[]
+    }
+    assert.equal(a.night, ds.getWorld().night)
+    assert.equal(a.day.people_through_gates, forecast.people_through_gates)
+    const max = Math.max(...forecast.totals.on_site)
+    assert.deepEqual(a.day.peak_on_site, { ts: forecast.totals.ts[forecast.totals.on_site.indexOf(max)], count: max })
+
+    // Sets: biggest audience first, each peak is a forecast count at that set's stage inside its hours.
+    assert.ok(a.sets.length > 0)
+    assert.deepEqual(a.sets.map((s) => s.peak), [...a.sets.map((s) => s.peak)].sort((x, y) => y! - x!))
+    const best = a.sets[0]
+    assert.ok(forecast.crowd_points.some((p) => p.poi_id === best.stage_id && p.ts === best.peak_ts && p.count === best.peak))
+    assert.ok(best.average! <= best.peak!)
+
+    // Stages: one row each; the peak is the stage's biggest forecast count of the night.
+    assert.deepEqual(a.stages.map((s) => s.stage_id), cd.stageIds())
+    for (const s of a.stages) {
+      assert.equal(s.peak, Math.max(...forecast.crowd_points.filter((p) => p.poi_id === s.stage_id).map((p) => p.count)))
+    }
+
+    // Visits: arrivals summed over the day per kind of place.
+    const type = new Map(ds.getWorld().pois.map((p) => [p.id, p.type]))
+    for (const p of a.places) {
+      assert.equal(p.visits, forecast.crowd_points.filter((x) => type.get(x.poi_id) === p.type).reduce((t, x) => t + x.inflow, 0))
+      assert.equal(type.get(p.busiest!.poi_id), p.type)
+    }
+    assert.deepEqual(a.places.map((p) => p.type), ['bar', 'food', 'toilet', 'experience'])
+
+    // Camera sets: Marius's file as it is, with the size of his day.
+    const audience = JSON.parse(fs.readFileSync(cd.caCountsFile()!, 'utf8')) as { sets: { artist: string; people: number }[] }
+    assert.deepEqual(a.camera!.sets.map((s) => [s.artist, s.people]), audience.sets.map((s) => [s.artist, s.people]))
+    assert.ok(a.camera!.attendees! > 0)
+
+    // The post: the forecast day only, Romanian numbers, hashtag last.
+    const f = cd.festival()
+    assert.ok(a.post_ro.startsWith(`${f.name}, seara în cifre.`) && a.post_ro.endsWith(`#${f.hashtag}`))
+    assert.ok(a.post_ro.includes(best.artist) && !/\d,\d{3}/.test(a.post_ro))
+    assert.ok(a.camera!.sets.every((s) => !a.post_ro.includes(s.artist) || a.sets.slice(0, 1).some((x) => x.artist === s.artist)), 'camera numbers stay out of the post')
   })
 })

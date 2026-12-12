@@ -8,7 +8,7 @@ import type { Context, Hono } from 'hono'
 import { compress } from 'hono/compress'
 import { allUserIds, inferAttendance, nightAttendance } from './content/attendance.ts'
 import { personaLabels } from './content/build.ts'
-import { generateRecapPost } from './content/copy.ts'
+import { generateRecapPost, oameni, roCount, roNum } from './content/copy.ts'
 import { contentItems } from './content/creators.ts'
 import { clipsFile, invalidSet } from './content/crowdAnalysis.ts'
 import type { CaClip, CaSet } from './content/crowdAnalysis.ts'
@@ -227,6 +227,101 @@ export function forecastTotals(cd: ContentData) {
   return { bin_minutes: raw?.bin_minutes ?? 5, points }
 }
 
+// ---------- attendance wrap (the night's attendance, aggregated) ----------
+
+type RawForecastDay = { people_through_gates?: number; bin_minutes?: number }
+type CameraAudience = { sets?: { artist?: string; artist_id?: string; start?: string; end?: string; people?: number | null; average?: number | null }[] }
+type CamerasFile = { start?: { time?: string; attendees?: number } }
+
+/** Place types counted as "visits" in the wrap, with their Romanian names. */
+const VISIT_TYPES: [string, string][] = [['bar', 'Baruri'], ['food', 'Mâncare'], ['toilet', 'Toalete'], ['experience', 'Experiențe']]
+
+/**
+ * The demo night's attendance in one place, for the Creators "Prezență" tab. Two sources, never mixed:
+ * - `day`, `stages`, `sets`, `places`: David's forecast of the simulated day (people per place every few
+ *   minutes). A set's audience is the people at its stage while it plays; visits are the people who arrived
+ *   at a place, summed over the day.
+ * - `camera`: Marius's camera-counted main stage (anomaly-detection/wrapped/main_stage_audience.json, the
+ *   clip map's counts_file) and the size of his camera day (anomaly-detection/cameras.json). His day is a
+ *   bigger day than the forecast's, so those numbers stand on their own.
+ * `post_ro` is a short Romanian post from the forecast day, from a fixed template.
+ */
+export function attendanceWrap(cd: ContentData) {
+  const world = cd.ds.getWorld()
+  const night = world.night
+  const crowd = cd.ds.getCrowd()
+  const poi = new Map(world.pois.map((p) => [p.id, p]))
+  let raw: RawForecastDay | null = null
+  try { raw = cd.json<RawForecastDay | null>(cd.festival().sources.crowd_forecast, null) } catch { raw = null }
+
+  const totals = forecastTotals(cd).points
+  const peakAll = totals.reduce<{ ts: string; count: number } | null>((best, p) => (!best || p.on_site > best.count ? { ts: p.ts, count: p.on_site } : best), null)
+
+  // People at each stage over the night, then each set's audience from the points inside its hours.
+  const byStage = new Map<string, { min: number; ts: string; count: number }[]>()
+  for (const p of crowd) {
+    if (poi.get(p.poi_id)?.type !== 'stage') continue
+    byStage.set(p.poi_id, [...(byStage.get(p.poi_id) ?? []), { min: clock(p.ts.slice(0, 5)), ts: p.ts.slice(0, 5), count: p.count }])
+  }
+  const sets = cd.slots(night).map((s) => {
+    const pts = (byStage.get(s.stage_id) ?? []).filter((p) => p.min >= clock(s.start) && p.min < clock(s.end))
+    const top = pts.reduce<{ ts: string; count: number } | null>((b, p) => (!b || p.count > b.count ? { ts: p.ts, count: p.count } : b), null)
+    return {
+      slot_id: s.slot_id, artist: s.artist, stage_id: s.stage_id, stage_name: s.stage_name, start: s.start, end: s.end,
+      peak: top?.count ?? null, peak_ts: top?.ts ?? null,
+      average: pts.length ? Math.round(pts.reduce((t, p) => t + p.count, 0) / pts.length) : null,
+    }
+  }).filter((s) => s.peak !== null).sort((a, b) => b.peak! - a.peak! || clock(a.start) - clock(b.start))
+
+  const stages = cd.stageIds().map((id) => {
+    const pts = byStage.get(id) ?? []
+    const top = pts.reduce<{ ts: string; count: number; min: number } | null>((b, p) => (!b || p.count > b.count ? p : b), null)
+    const on = top ? cd.slots(night).find((s) => s.stage_id === id && clock(s.start) <= top.min && top.min < clock(s.end)) : undefined
+    const capacity = poi.get(id)?.capacity ?? 0
+    return { stage_id: id, stage_name: cd.stageName(id), capacity, peak: top?.count ?? null, peak_ts: top?.ts ?? null, artist: on?.artist ?? null, fill: top && capacity > 0 ? r2(top.count / capacity) : null }
+  })
+
+  const visits = new Map<string, number>()
+  for (const p of crowd) visits.set(p.poi_id, (visits.get(p.poi_id) ?? 0) + (Number(p.inflow) || 0))
+  const places = VISIT_TYPES.map(([type, label]) => {
+    const rows = [...visits].filter(([id]) => poi.get(id)?.type === type).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    const total = rows.reduce((t, [, v]) => t + v, 0)
+    return { type, label, places: rows.length, visits: total, busiest: rows[0] && rows[0][1] > 0 ? { poi_id: rows[0][0], name: poi.get(rows[0][0])!.name, visits: rows[0][1] } : null }
+  }).filter((x) => x.places > 0)
+
+  // Marius's cameras: the counted sets, and the size of the day they were counted on.
+  let camera: { attendees: number | null; counting_since: string | null; sets: { artist: string; start: string; end: string; people: number; average: number | null }[] } | null = null
+  const countsFile = cd.caCountsFile()
+  if (countsFile) {
+    let aud: CameraAudience | null = null, cams: CamerasFile | null = null
+    try { aud = cd.json<CameraAudience | null>(countsFile, null) } catch { aud = null }
+    try { cams = cd.json<CamerasFile | null>(path.resolve(path.dirname(countsFile), '..', 'cameras.json'), null) } catch { cams = null }
+    const rows = (aud?.sets ?? []).filter((s) => typeof s.people === 'number' && s.start && s.end).map((s) => ({
+      artist: s.artist ?? (s.artist_id ? cd.artist(s.artist_id).name : ''), start: s.start!, end: s.end!, people: s.people!, average: typeof s.average === 'number' ? s.average : null,
+    }))
+    if (rows.length) camera = { attendees: typeof cams?.start?.attendees === 'number' ? cams.start.attendees : null, counting_since: cams?.start?.time ?? null, sets: rows }
+  }
+
+  const gates = typeof raw?.people_through_gates === 'number' ? raw.people_through_gates : null
+  const f = cd.festival()
+  const best = sets[0]
+  const bar = places.find((x) => x.type === 'bar'), food = places.find((x) => x.type === 'food')
+  const post_ro = [
+    `${f.name}, seara în cifre.`,
+    gates !== null ? `${oameni(gates)} au intrat pe porți.` : '',
+    peakAll ? `La ${peakAll.ts} erau ${roNum(peakAll.count)} pe teren, cel mai mult din toată seara.` : '',
+    best ? `Cel mai plin set: ${best.artist}, cu ${oameni(best.peak!)} la ${best.stage_name}.` : '',
+    bar && food ? `${roCount(bar.visits, 'o oprire', 'opriri')} la baruri și ${roNum(food.visits)} la mâncare.` : '',
+    `#${f.hashtag}`,
+  ].filter(Boolean).join(' ')
+
+  return {
+    night, date: cd.nightDate(night), festival_name: f.name,
+    day: { people_through_gates: gates, peak_on_site: peakAll, bin_minutes: raw?.bin_minutes ?? 5 },
+    stages, sets, places, camera, post_ro,
+  }
+}
+
 // ---------- festival recap ("în cifre") ----------
 
 /** Highest count first, then earlier on the festival clock, then id. */
@@ -323,6 +418,8 @@ export function registerAdminRoutes(app: Hono, { db, cd, hub, caller, body, fail
   app.get('/api/admin/forecast/totals', (c) => c.json(forecastTotals(cd)))
 
   app.get('/api/admin/recap', (c) => c.json(festivalRecap(cd)))
+
+  app.get('/api/admin/attendance', (c) => c.json(attendanceWrap(cd)))
 
   app.get('/api/admin/sources', (c) => c.json(clipSources(cd)))
 
