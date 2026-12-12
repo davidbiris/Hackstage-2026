@@ -3,6 +3,7 @@ festival_tag: "#boomtown"
 stage: ""
 date: 2026
 language: en
+brand_words: [Boomtown]      # never burned into a clip
 sets:
   - id: sub-focus
     artist: Sub Focus

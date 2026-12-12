@@ -1,0 +1,13 @@
+# A$AP Rocky live (third-party footage, internal testing only).
+# Neutral festival name for the attendee app; output lands in data/hackstage-fest-2026/asap-rocky/,
+# which schedule/contracts/crowd_analysis_map.json maps to night 3, stage-B, slot-18.
+festival: "Hackstage Fest 2026"
+festival_tag: "#hackstagefest"
+stage: ""
+date: 2026
+language: en
+brand_words: [Beach, BeachPlease]   # footage is from Beach, Please! 2026: never burned into a clip
+sets:
+  - id: asap-rocky
+    artist: A$AP Rocky
+    clips_allowed: false

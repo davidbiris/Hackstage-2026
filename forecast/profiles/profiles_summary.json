@@ -73,12 +73,12 @@
  "checks": {
   "chosen_outside_presence_window": 0,
   "chosen_overlapping": 0,
-  "corr_real_stage_stops_vs_chosen_sets": 0.752
+  "corr_real_stage_stops_vs_chosen_sets": 0.778
  },
- "chosen_sets_per_profile": 2.44,
+ "chosen_sets_per_profile": 2.52,
  "ticket_shares": {
-  "stage-A": 0.424,
-  "stage-C": 0.218,
+  "stage-A": 0.425,
+  "stage-C": 0.216,
   "stage-D": 0.03
  },
  "demand_note": "Counts below are over all three Pukkelpop days (~11k profiles each); one simulated day uses one day's profiles.",
@@ -87,185 +87,203 @@
    "artist": "DJ Faby",
    "stage": "stage-A",
    "start": "18:00",
-   "profiles": 1854
+   "profiles": 1920
   },
   "slot-02": {
    "artist": "DJ Asto",
    "stage": "stage-A",
    "start": "19:15",
-   "profiles": 2264
+   "profiles": 2344
   },
   "slot-03": {
    "artist": "Clean Bandit",
    "stage": "stage-A",
    "start": "20:30",
-   "profiles": 6995
+   "profiles": 7089
   },
   "slot-04": {
    "artist": "INNA",
    "stage": "stage-A",
    "start": "21:55",
-   "profiles": 8431
+   "profiles": 8380
   },
   "slot-05": {
    "artist": "Ozuna",
    "stage": "stage-A",
    "start": "23:20",
-   "profiles": 6590
+   "profiles": 6482
   },
   "slot-06": {
    "artist": "HUGEL",
    "stage": "stage-A",
    "start": "01:05",
-   "profiles": 2158
+   "profiles": 2151
   },
   "slot-07": {
    "artist": "Emaa",
    "stage": "stage-B",
    "start": "19:00",
-   "profiles": 7609
+   "profiles": 7356
   },
   "slot-08": {
    "artist": "Andrei Bănuță",
    "stage": "stage-B",
    "start": "20:00",
-   "profiles": 5617
+   "profiles": 5287
   },
   "slot-09": {
    "artist": "Theo Rose",
    "stage": "stage-B",
    "start": "21:00",
-   "profiles": 9417
+   "profiles": 9437
   },
   "slot-10": {
    "artist": "Carla's Dreams",
    "stage": "stage-B",
    "start": "22:15",
-   "profiles": 8538
+   "profiles": 8546
   },
   "slot-11": {
    "artist": "Puya",
    "stage": "stage-B",
    "start": "23:30",
-   "profiles": 7974
+   "profiles": 7822
   },
   "slot-12": {
    "artist": "Babasha",
    "stage": "stage-C",
    "start": "20:00",
-   "profiles": 3643
+   "profiles": 3587
   },
   "slot-13": {
    "artist": "Jador",
    "stage": "stage-C",
    "start": "21:15",
-   "profiles": 2048
+   "profiles": 2112
   },
   "slot-14": {
    "artist": "Tzancă Uraganu",
    "stage": "stage-C",
    "start": "22:30",
-   "profiles": 4626
+   "profiles": 4574
   },
   "slot-15": {
    "artist": "Luis Gabriel",
    "stage": "stage-C",
    "start": "00:00",
-   "profiles": 1981
+   "profiles": 1969
   },
   "slot-16": {
    "artist": "Micuțu",
    "stage": "stage-D",
    "start": "20:00",
-   "profiles": 457
+   "profiles": 420
   },
   "slot-17": {
    "artist": "Bordea",
    "stage": "stage-D",
    "start": "22:00",
-   "profiles": 439
+   "profiles": 300
+  },
+  "slot-18": {
+   "artist": "A$AP Rocky",
+   "stage": "stage-B",
+   "start": "00:45",
+   "profiles": 2245
+  },
+  "slot-19": {
+   "artist": "Playboi Carti",
+   "stage": "stage-B",
+   "start": "02:00",
+   "profiles": 1064
+  },
+  "slot-20": {
+   "artist": "NUSHA",
+   "stage": "stage-D",
+   "start": "23:30",
+   "profiles": 221
   }
  },
  "top_favourites": [
   [
    "Lazy Ed",
-   5719
+   5638
   ],
   [
    "Puya",
-   5632
+   5474
   ],
   [
    "Rareș",
-   5443
+   5367
   ],
   [
    "Smiley",
-   4985
+   4893
   ],
   [
    "INNA",
-   4896
+   4863
   ],
   [
    "Irina Rimes",
-   4773
+   4804
   ],
   [
    "Alina Eremia",
-   4754
+   4729
   ],
   [
    "Theo Rose",
-   4541
+   4507
   ],
   [
    "Tzancă Uraganu",
-   4451
+   4443
   ],
   [
    "Carla's Dreams",
-   4275
+   4238
   ],
   [
    "Delia",
-   4211
+   4232
   ],
   [
    "Mario",
-   4171
+   4113
   ],
   [
    "Babasha",
-   4045
+   4073
   ],
   [
    "AMI",
-   3968
+   3930
   ],
   [
    "BDLP",
-   3810
-  ],
-  [
-   "Costel Biju",
-   3724
+   3702
   ],
   [
    "The Motans",
-   3564
+   3572
+  ],
+  [
+   "Costel Biju",
+   3559
   ],
   [
    "Liviu Teodorescu",
-   3359
+   3271
   ],
   [
    "Alex Botea",
-   3342
+   3238
   ],
   [
    "Luis Gabriel",
-   3272
+   3177
   ]
  ]
 }

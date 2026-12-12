@@ -23,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RO_SHARE_UNKNOWN = 0.006            # international act: Romania ~0.6% of global listeners
 RO_SHARE_ROMANIAN_EXPORT = 0.04     # Romanian act with a bigger audience abroad (top 5 cities all foreign)
-ROMANIAN_EXPORTS = {"INNA"}
+ROMANIAN_EXPORTS = {"INNA", "NUSHA"}
 BUCHAREST_SHARE_OF_BIG_CITIES = 0.5  # local acts: Bucharest is about half of the top-5 Romanian city total
 
 BLOCK_GENRE = {
@@ -59,6 +59,23 @@ DEMO_DAY = {
     ],
 }
 
+# Demo additions: artists NOT in the announced 2026 lineup, added because the highlight clipper
+# (crowd-analysis/) has footage of their sets for the attendee-app demo. Flagged demo_addition: true.
+DEMO_ARTISTS = [
+    # (name, venue, genre, why) - venue = the stage of their demo slot
+    ("NUSHA", "stage-D", "techno_house", "clipper demo footage: NUSHA live at a NEBULA X night"),
+    ("A$AP Rocky", "stage-B", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
+    ("Playboi Carti", "stage-B", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
+]
+# Their demo-day slots go after the existing ones (slot-18...), so existing slot ids never change.
+# lineup_version 2 marks them as a lineup change for the attendee app.
+DEMO_SLOTS = [
+    ("stage-B", "A$AP Rocky", "00:45", "01:45", 3),
+    ("stage-B", "Playboi Carti", "02:00", "03:00", 3),
+    ("stage-D", "NUSHA", "23:30", "00:30", 2),  # after the comedy; a 01:45 slot drew ~100 people in the sim
+]
+DEMO_SLOTS_VERSION = 2
+
 # Stand-up comedians are not on Spotify. These are guesses on the same scale as ro_listeners, kept
 # modest because a comedy set draws a seated room, not a festival crowd.
 COMEDY_AUDIENCE = {"Micuțu": 40000, "Drăcea": 25000, "Bordea": 35000, "Frînculescu": 20000}
@@ -85,6 +102,12 @@ def main():
             r["blocks"].append(b["name"])
             if b["venue"] not in r["venues"]:
                 r["venues"].append(b["venue"])
+    for name, venue, genre, why in DEMO_ARTISTS:
+        r = rows.setdefault(name, {"id": "artist-" + slug(name), "name": name, "blocks": [], "venues": [],
+                                   "genre": genre})
+        r.update(demo_addition=True, demo_note=why)
+        if venue not in r["venues"]:
+            r["venues"].append(venue)
     out = []
     for name, r in rows.items():
         s = sp.get(name)
@@ -117,6 +140,10 @@ def main():
     for i, (stage, name, a, b, billing) in enumerate(DEMO_DAY["slots"], 1):
         slots.append({"id": f"slot-{i:02d}", "stage_id": stage, "artist_id": by_name[name]["id"], "artist": name,
                       "start": a, "end": b, "billing": billing, "lineup_version": 1})
+    for stage, name, a, b, billing in DEMO_SLOTS:
+        slots.append({"id": f"slot-{len(slots) + 1:02d}", "stage_id": stage, "artist_id": by_name[name]["id"],
+                      "artist": name, "start": a, "end": b, "billing": billing,
+                      "lineup_version": DEMO_SLOTS_VERSION, "demo_addition": True})
     day = {k: v for k, v in DEMO_DAY.items() if k != "slots"}
     day["note"] = "Artists and venues are from the real 2026 lineup; set times are invented for the simulation."
     day["slots"] = slots

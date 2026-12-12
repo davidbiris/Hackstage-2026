@@ -3,6 +3,9 @@ judge: |
   Context: {festival}, {stage}, {date}. Artist: {artist}. Song (from setlist, may be wrong): {song}.
   Official crowd size: {crowd_size}.
   Detector notes: {feature_summary}.
+  Transcript of the artist's separated vocal track (speech-to-text, times from the start of THIS clip;
+  it can contain song lyrics and mistakes):
+  {transcript}
   The candidate moment runs from {cand_in:.1f}s to {cand_out:.1f}s in this clip; the rest is context.
   Watch the clip. Decide if this works as a standalone 15-60 s vertical video.
   Judge only what you can see and hear. Do not invent names, numbers or events.
@@ -17,6 +20,19 @@ judge: |
   Use a number of people only if an official crowd size is given above, written exactly as given;
   otherwise use words such as "mii de oameni" or "o mare de oameni". Correct Romanian diacritics,
   at most one emoji, no hashtags in this field.
+  overlays: fast on-screen captions for ONLY the 0-3 most important moments inside the clip, never
+  for the whole clip. Leave the list empty if nothing qualifies. Two kinds:
+  - artist_shout: the artist or MC shouts to the crowd (e.g. "make some noise", "hands up", a
+    countdown). text = the artist's exact words as heard, in the original language, 1-6 words,
+    taken from the transcript when it matches what you hear. Never song lyrics.
+  - crowd_singalong: the crowd audibly sings or chants an important part of the song. text = a
+    short Romanian hype line, 1-4 words, e.g. "TOATĂ LUMEA CÂNTĂ", "ASCULTĂ MULȚIMEA". Never quote
+    the lyrics.
+  start_s / end_s = when it happens, seconds from the start of THIS clip. Uppercase text, no emoji.
+  Overlays are burned into the video, so they must never contain a festival, venue, sponsor or
+  brand name, even if the artist says one.
+  Timing: the app's story card plays only the first 12 seconds of a clip, so pick best_in_s at most
+  8 seconds before hook_s (the payoff), and put the strongest overlay inside that first 12 seconds.
 
 # Used when no judge is run: plain, factual template captions.
 # {crowd} is the official crowd size from meta.yaml ("11.200 de oameni") or "Mii de oameni".
