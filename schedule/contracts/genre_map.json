@@ -1,0 +1,27 @@
+{
+  "note": "Draft mapping from onboarding genres to the lineup's genre ids; for the team to check.",
+  "map": {
+    "techno": ["techno_house"],
+    "house": ["techno_house", "dance_90s"],
+    "afrobeats": ["latin_global_pop", "techno_house"],
+    "latin": ["latin_global_pop"],
+    "pop": ["ro_pop", "kpop", "dance_90s"],
+    "hip_hop": ["hiphop_rnb_2000s", "ro_urban"],
+    "melodic": ["techno_house"],
+    "drum_and_bass": []
+  },
+  "labels": {
+    "ro_pop": "Pop românesc",
+    "manele_party": "Manele",
+    "ro_rock": "Rock românesc",
+    "ro_urban": "Urban",
+    "techno_house": "Techno & House",
+    "hiphop_rnb_2000s": "Hip-hop & R&B",
+    "dance_90s": "Dance anii '90",
+    "latin_global_pop": "Latin",
+    "greek_balkan": "Grecesc & Balcanic",
+    "comedy": "Stand-up",
+    "kpop": "K-pop"
+  },
+  "unmapped": ["manele_party", "ro_rock", "greek_balkan", "comedy"]
+}

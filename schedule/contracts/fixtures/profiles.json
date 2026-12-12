@@ -1,0 +1,97 @@
+[
+  {
+    "user_id": "u_ana",
+    "display_name": "Ana",
+    "age_band": "18-24",
+    "is_minor": false,
+    "country": "RO",
+    "county": "Cluj",
+    "city": "Cluj-Napoca",
+    "reasons": [
+      "gasca",
+      "festival"
+    ],
+    "genres": [
+      "pop",
+      "latin",
+      "hip_hop"
+    ],
+    "interests": [
+      "show_uri",
+      "artificii",
+      "restaurante"
+    ],
+    "group_type": "gasca_fete",
+    "push_opt_in": true
+  },
+  {
+    "user_id": "u_mihai",
+    "display_name": "Mihai",
+    "age_band": "18-24",
+    "is_minor": false,
+    "country": "RO",
+    "county": "București",
+    "city": "București",
+    "reasons": [
+      "petrec",
+      "festival"
+    ],
+    "genres": [
+      "hip_hop"
+    ],
+    "interests": [
+      "show_uri",
+      "terasa_vip"
+    ],
+    "group_type": "solo",
+    "push_opt_in": true
+  },
+  {
+    "user_id": "u_teo",
+    "display_name": "Teodora",
+    "age_band": "25-34",
+    "is_minor": false,
+    "country": "RO",
+    "county": "Constanța",
+    "city": "Constanța",
+    "reasons": [
+      "relaxez"
+    ],
+    "genres": [
+      "house",
+      "melodic",
+      "pop"
+    ],
+    "interests": [
+      "plaja",
+      "piscina",
+      "restaurante"
+    ],
+    "group_type": "cuplu",
+    "push_opt_in": true
+  },
+  {
+    "user_id": "u_ioana",
+    "display_name": "Ioana",
+    "age_band": "14-17",
+    "is_minor": true,
+    "country": "RO",
+    "county": "Brașov",
+    "city": "Brașov",
+    "reasons": [
+      "explorez",
+      "festival"
+    ],
+    "genres": [
+      "pop",
+      "latin"
+    ],
+    "interests": [
+      "show_uri",
+      "parc_distractii",
+      "shopping"
+    ],
+    "group_type": "familie",
+    "push_opt_in": true
+  }
+]

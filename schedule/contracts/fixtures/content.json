@@ -1,0 +1,72 @@
+[
+  {
+    "id": "c_n3_reel",
+    "night": 3,
+    "kind": "reel",
+    "moment_ids": [
+      "m_n3_0004",
+      "m_n3_0001",
+      "m_n3_0002"
+    ],
+    "video_path": "media/clips/c_n3_reel.mp4",
+    "thumbnail_path": "media/clips/c_n3_reel.jpg",
+    "captions": {
+      "tiktok_ro": "11.000 de oameni au sărit la Ozuna 🔥 Noaptea 3 la #{festival_hashtag}",
+      "instagram_ro": "11.000 de oameni au sărit la Ozuna 🔥 Noaptea 3 la #{festival_hashtag}",
+      "instagram_en": "11,000 people jumped at Ozuna 🔥 Night 3 at #{festival_hashtag}",
+      "story_ro": "11.000 de oameni au sărit la Ozuna 🔥 Noaptea 3 la #{festival_hashtag}"
+    },
+    "status": "draft"
+  },
+  {
+    "id": "c_m_n1_0001",
+    "night": 1,
+    "kind": "clip",
+    "moment_ids": [
+      "m_n1_0001"
+    ],
+    "video_path": "media/clips/m_n1_0001.mp4",
+    "thumbnail_path": "media/clips/m_n1_0001.jpg",
+    "captions": {
+      "tiktok_ro": "8.400 de oameni au sărit la Delia 🔥 Noaptea 1 la #{festival_hashtag}",
+      "instagram_ro": "8.400 de oameni au sărit la Delia 🔥 Noaptea 1 la #{festival_hashtag}",
+      "instagram_en": "8,400 people jumped at Delia 🔥 Night 1 at #{festival_hashtag}",
+      "story_ro": "8.400 de oameni au sărit la Delia 🔥 Noaptea 1 la #{festival_hashtag}"
+    },
+    "status": "draft"
+  },
+  {
+    "id": "c_m_n1_0003",
+    "night": 1,
+    "kind": "clip",
+    "moment_ids": [
+      "m_n1_0003"
+    ],
+    "video_path": "media/clips/m_n1_0003.mp4",
+    "thumbnail_path": "media/clips/m_n1_0003.jpg",
+    "captions": {
+      "tiktok_ro": "10.400 de oameni au sărit la Nicky Jam 🔥 Noaptea 1 la #{festival_hashtag}",
+      "instagram_ro": "10.400 de oameni au sărit la Nicky Jam 🔥 Noaptea 1 la #{festival_hashtag}",
+      "instagram_en": "10,400 people jumped at Nicky Jam 🔥 Night 1 at #{festival_hashtag}",
+      "story_ro": "10.400 de oameni au sărit la Nicky Jam 🔥 Noaptea 1 la #{festival_hashtag}"
+    },
+    "status": "draft"
+  },
+  {
+    "id": "c_m_n3_0004",
+    "night": 3,
+    "kind": "clip",
+    "moment_ids": [
+      "m_n3_0004"
+    ],
+    "video_path": "media/clips/m_n3_0004.mp4",
+    "thumbnail_path": "media/clips/m_n3_0004.jpg",
+    "captions": {
+      "tiktok_ro": "11.000 de oameni au sărit la Ozuna 🔥 Noaptea 3 la #{festival_hashtag}",
+      "instagram_ro": "11.000 de oameni au sărit la Ozuna 🔥 Noaptea 3 la #{festival_hashtag}",
+      "instagram_en": "11,000 people jumped at Ozuna 🔥 Night 3 at #{festival_hashtag}",
+      "story_ro": "11.000 de oameni au sărit la Ozuna 🔥 Noaptea 3 la #{festival_hashtag}"
+    },
+    "status": "draft"
+  }
+]

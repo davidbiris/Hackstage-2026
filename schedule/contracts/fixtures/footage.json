@@ -1,0 +1,32 @@
+[
+  {
+    "id": "f_stageB_n1",
+    "poi_id": "stage-B",
+    "night": 1,
+    "path": "media/clips/m_n1_0001.mp4",
+    "festival_start_ts": "22:50",
+    "offset_s": 4,
+    "duration_s": 8,
+    "status": "ready"
+  },
+  {
+    "id": "f_stageA_n1",
+    "poi_id": "stage-A",
+    "night": 1,
+    "path": "media/clips/m_n1_0003.mp4",
+    "festival_start_ts": "00:05",
+    "offset_s": 4,
+    "duration_s": 10,
+    "status": "ready"
+  },
+  {
+    "id": "f_stageA_n3",
+    "poi_id": "stage-A",
+    "night": 3,
+    "path": "media/clips/m_n3_0004.mp4",
+    "festival_start_ts": "23:50",
+    "offset_s": 4,
+    "duration_s": 12,
+    "status": "ready"
+  }
+]

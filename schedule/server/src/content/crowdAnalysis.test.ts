@@ -1,0 +1,176 @@
+// node --test: David's clipper output (crowd-analysis clips.json) mapped into our moment/footage/content
+// shapes, on the sample in schedule/contracts/fixtures/crowd-analysis-sample/ (his exact format).
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { after, before, describe, test } from 'node:test'
+import type { DatabaseSync } from 'node:sqlite'
+import { Hono } from 'hono'
+import { FestivalDataSource } from '../data/festival.ts'
+import { openDb } from '../db.ts'
+import { seed } from '../seed.ts'
+import { buildHighlights } from './build.ts'
+import { approvedClipVideo, contentItems, creatorsItem, PatchError, patchContent } from './creators.ts'
+import { cleanCaption, forecastCount, hhmm, momentType } from './crowdAnalysis.ts'
+import type { CaSet } from './crowdAnalysis.ts'
+import { ContentData, DEFAULT_ROOT } from './data.ts'
+import { serveTree } from './media.ts'
+
+const SAMPLE_DIR = path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/crowd-analysis-sample')
+const SET: CaSet = {
+  set_dir: 'valea-sunetului-2026/ozuna', night: 3, poi_id: 'stage-A', slot_id: 'slot-05', artist_id: 'artist-ozuna',
+  recording_start_ts: '23:20:00', crowd_size: null,
+}
+const CLIP1 = 'valea-sunetului-2026-main-ozuna-02700' // drop, 2700–2731.5 s → middle 00:05:15
+const CLIP2 = 'valea-sunetului-2026-main-ozuna-01210' // cheer, 1210–1255 s → middle 23:40:32, blocked_rights
+
+let ds: FestivalDataSource
+let cd: ContentData
+const fresh = (): DatabaseSync => {
+  const db = openDb(':memory:')
+  seed(db, ds)
+  return db
+}
+/** The forecast count for a POI at an exact "HH:MM" step, read straight from David's forecast file. */
+const forecastAt = (poi: string, ts: string) => {
+  const f = JSON.parse(fs.readFileSync(path.join(DEFAULT_ROOT, 'forecast/model/crowd_forecast.json'), 'utf8')) as { crowd_points: { poi_id: string; ts: string; count: number }[] }
+  return f.crowd_points.find((p) => p.poi_id === poi && p.ts === ts)!.count
+}
+
+before(() => {
+  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
+  cd = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [SET] }, dataDir: SAMPLE_DIR })
+})
+after(() => ds.close())
+
+describe('mapping David\'s clips.json', () => {
+  test('one footage row per set, synced to the festival clock', () => {
+    const f = cd.footage().filter((x) => x.id.startsWith('f_ca_'))
+    assert.deepEqual(f, [{
+      id: 'f_ca_ozuna', poi_id: 'stage-A', night: 3, path: 'valea_sunetului_main_ozuna.mp4',
+      festival_start_ts: '23:20', offset_s: 0, duration_s: 2731.5, status: 'ready',
+    }])
+  })
+
+  test('moment ids, times past midnight, types and counts from the forecast', () => {
+    const ms = cd.moments().filter((m) => m.source === 'camera')
+    const m1 = ms.find((m) => m.id === `m_ca_${CLIP1}`)!
+    const m2 = ms.find((m) => m.id === `m_ca_${CLIP2}`)!
+    assert.deepEqual(m1, {
+      id: `m_ca_${CLIP1}`, night: 3, ts: '00:05', poi_id: 'stage-A', slot_id: 'slot-05', artist_id: 'artist-ozuna',
+      type: 'jump', count: forecastAt('stage-A', '00:05'), energy: 3.42, duration_s: 31.5,
+      footage_id: 'f_ca_ozuna', clip_start: 2700, clip_end: 2731.5, source: 'camera',
+    })
+    assert.equal(m2.ts, '23:40')
+    assert.equal(m2.type, 'surge')
+    assert.equal(m2.count, forecastAt('stage-A', '23:40'))
+    assert.equal(m2.duration_s, 45)
+  })
+
+  test('an official crowd_size wins over the forecast', () => {
+    const cd2 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, crowd_size: 12000 }] }, dataDir: SAMPLE_DIR })
+    assert.deepEqual(cd2.moments().filter((m) => m.source === 'camera').map((m) => m.count), [12000, 12000])
+  })
+
+  test('category → type, clock helpers, nearest forecast step', () => {
+    const expect: Record<string, string> = {
+      jumping: 'jump', drop: 'jump', crowd_motion: 'jump', pit: 'jump', singalong: 'singalong', call_response: 'singalong',
+      cheer: 'surge', spectacle: 'surge', flashlights: 'surge', speech: 'peak_attendance', boo: 'peak_attendance',
+      rewind: 'peak_attendance', other: 'peak_attendance',
+    }
+    for (const [cat, type] of Object.entries(expect)) assert.equal(momentType(cat), type, cat)
+    assert.equal(hhmm(23 * 3600 + 50 * 60 + 3000), '00:40')
+    // 23:42:40 is nearest to the 23:45 step.
+    assert.equal(forecastCount(ds.getCrowd(), 'stage-A', 23 * 3600 + 42 * 60 + 40), forecastAt('stage-A', '23:45'))
+    assert.equal(forecastCount(ds.getCrowd(), 'no-such-poi', 0), null)
+  })
+
+  test('captions: his hashtags and festival name out, our hashtag in', () => {
+    const db = fresh()
+    const f = cd.festival()
+    const items = contentItems(db, cd).filter((c) => c.id.startsWith('c_ca_'))
+    assert.deepEqual(items.map((c) => c.id).sort(), [`c_ca_${CLIP2}`, `c_ca_${CLIP1}`].sort())
+    const c1 = items.find((c) => c.id === `c_ca_${CLIP1}`)!
+    assert.equal(c1.kind, 'clip')
+    assert.equal(c1.status, 'draft')
+    assert.deepEqual(c1.moment_ids, [`m_ca_${CLIP1}`])
+    assert.equal(c1.video_path, 'media/ca/valea-sunetului-2026/ozuna/clips/01_drop_45m00s/clip.mp4')
+    assert.equal(c1.thumbnail_path, 'media/ca/valea-sunetului-2026/ozuna/clips/01_drop_45m00s/thumbnail.jpg')
+    assert.equal(c1.captions.tiktok_ro, `Când pică drop-ul la Ozuna și mulțimea explodează! 🔥 #${f.hashtag}`)
+    assert.equal(c1.captions.story_ro, c1.captions.tiktok_ro)
+    assert.equal(c1.captions.instagram_ro, `Drop-ul lovește la ${f.name} și toată lumea sare #${f.hashtag}`)
+    assert.equal(c1.captions.instagram_en, `The drop hits at ${f.name} and everyone jumps #${f.hashtag}`)
+    for (const c of items) {
+      for (const text of Object.values(c.captions)) {
+        assert.equal(text.match(/#[\p{L}\p{N}_]+/gu)?.join(' '), `#${f.hashtag}`, text)
+        assert.doesNotMatch(text, /valea|sunetului|reggaeton/i)
+      }
+    }
+    assert.equal(cleanCaption('Lanternele sus la Beach, Please! 2026 🔦 #beachplease', ['Beach, Please! 2026']), 'Lanternele sus la {festival_name} 🔦 #{festival_hashtag}')
+  })
+})
+
+describe('real moments replace fixture moments of the same slot', () => {
+  test('slot-05 fixture moment and its content are gone, other slots keep their fixtures', () => {
+    const plain = new ContentData(ds)
+    assert.ok(plain.moments().some((m) => m.id === 'm_n3_0004' && m.slot_id === 'slot-05'), 'fixture has a slot-05 moment')
+    const ids = new Set(cd.moments().map((m) => m.id))
+    assert.ok(!ids.has('m_n3_0004'))
+    assert.ok(ids.has('m_n3_0001') && ids.has('m_n1_0001'))
+    assert.ok(cd.moments().filter((m) => m.slot_id === 'slot-05').every((m) => m.source === 'camera'))
+    const content = new Set(cd.contentBase().map((c) => c.id))
+    assert.ok(!content.has('c_m_n3_0004') && !content.has('c_n3_reel'), 'fixture clip and reel of the replaced moment dropped')
+    assert.ok(content.has('c_m_n1_0001') && content.has('c_m_n1_0003'))
+  })
+
+  test('an empty map changes nothing', () => {
+    const empty = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [] }, dataDir: SAMPLE_DIR })
+    assert.deepEqual(empty.moments(), new ContentData(ds).moments())
+    const missing = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, set_dir: 'nope/nope' }] }, dataDir: SAMPLE_DIR })
+    assert.deepEqual(missing.contentBase().map((c) => c.id), new ContentData(ds).contentBase().map((c) => c.id))
+  })
+})
+
+describe('rights', () => {
+  test('approving a blocked_rights clip is refused with 409; the other one approves', () => {
+    const db = fresh()
+    const blocked = `c_ca_${CLIP2}`
+    assert.equal(creatorsItem(cd, contentItems(db, cd).find((c) => c.id === blocked)!).rights_blocked, true)
+    assert.equal(creatorsItem(cd, contentItems(db, cd).find((c) => c.id === `c_ca_${CLIP1}`)!).rights_blocked, false)
+    for (const status of ['approved', 'published']) {
+      assert.throws(() => patchContent(db, cd, blocked, { status }), (e: unknown) => e instanceof PatchError && e.status === 409 && /drepturile/i.test(e.message))
+    }
+    // Captions can still be edited, and it never becomes live.
+    assert.equal(patchContent(db, cd, blocked, { captions: { tiktok_ro: 'test intern' } }).status, 'draft')
+    assert.equal(approvedClipVideo(contentItems(db, cd), `m_ca_${CLIP2}`), null)
+
+    patchContent(db, cd, `c_ca_${CLIP1}`, { status: 'approved' })
+    assert.equal(approvedClipVideo(contentItems(db, cd), `m_ca_${CLIP1}`), 'media/ca/valea-sunetului-2026/ozuna/clips/01_drop_45m00s/clip.mp4')
+    assert.ok(buildHighlights(db, cd, 'u_mihai').items.some((i) => i.id === `c_ca_${CLIP1}`))
+    assert.ok(!buildHighlights(db, cd, 'u_mihai').items.some((i) => i.id === blocked))
+  })
+})
+
+describe('/media/ca/*', () => {
+  const app = new Hono().get('/media/ca/*', serveTree(SAMPLE_DIR, '/media/ca/'))
+  const get = (p: string, headers: Record<string, string> = {}) => app.request(p, { headers })
+
+  test('serves a clip with Range support', async () => {
+    const r = await get('/media/ca/valea-sunetului-2026/ozuna/clips/01_drop_45m00s/clip.mp4', { Range: 'bytes=0-99' })
+    assert.equal(r.status, 206)
+    assert.equal(r.headers.get('Content-Type'), 'video/mp4')
+    assert.equal((await r.arrayBuffer()).byteLength, 100)
+    assert.equal((await get('/media/ca/valea-sunetului-2026/ozuna/clips/01_drop_45m00s/thumbnail.jpg')).status, 200)
+  })
+
+  test('refuses traversal and non-media files', async () => {
+    for (const p of [
+      '/media/ca/..%2F..%2Fcrowd-analysis-sample%2Fvalea-sunetului-2026%2Fozuna%2Fclips%2F01_drop_45m00s%2Fclip.mp4',
+      '/media/ca/valea-sunetului-2026/../../clips/m_n1_0001.mp4',
+      '/media/ca/valea-sunetului-2026/ozuna/..%5C..%5C..%5Cclips%5Cm_n1_0001.mp4',
+      '/media/ca/valea-sunetului-2026/ozuna/clips.json',
+      '/media/ca/C:%2FWindows%2Fwin.ini',
+      '/media/ca/',
+    ]) assert.equal((await get(p)).status, 404, p)
+  })
+})

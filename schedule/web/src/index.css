@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+html, body, #root { height: 100%; }
+#root { width: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--text);
+  font-family: var(--font-body); font-size: 16px; -webkit-font-smoothing: antialiased;
+}
+.font-head { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+input.font-head { text-transform: none; }
+.sub { font-family: var(--font-head); font-weight: 700; text-transform: uppercase; letter-spacing: .25em; font-size: 11px; color: var(--text-sub); }
+.btn-primary { box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent); }
+.phone {
+  position: relative; width: 100%; max-width: 390px; height: 100dvh; max-height: 844px;
+  margin: 0 auto; background: var(--bg); overflow: hidden; display: flex; flex-direction: column;
+}
+@media (min-width: 500px) {
+  body { display: flex; align-items: center; justify-content: center; }
+  .phone { border-radius: 36px; border: 1px solid var(--border); box-shadow: 0 0 80px color-mix(in srgb, var(--accent) 7%, transparent); }
+}
+.phone.embed { max-width: none; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+.scroll { flex: 1; overflow-y: auto; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+.phone.has-nav .scroll { padding-bottom: 112px !important; }
+.hscroll { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+.hscroll::-webkit-scrollbar { display: none; }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,141 @@
+# Perfect Schedule API (v0)
+
+Contract between `schedule/server` (Hono, Node 26, node:sqlite) and `schedule/web`. Change it only after saying so out loud.
+
+## Runtime
+
+- Server: port **8787**, binds `0.0.0.0` so phones on the same Wi-Fi reach it. Run with `npm run dev` in `schedule/server` (Node 26 runs `.ts` directly, `--watch`).
+- Web: Vite `server.host: true`, port 5173, proxies `/api` to `http://localhost:8787`. Phones open `http://<laptop-LAN-IP>:5173`.
+- Storage: SQLite file `schedule/server/data/app.db` (gitignored). Deleting it resets everything; the server reseeds on start.
+- Identity: no auth (demo). Each device picks or creates a profile on first open and keeps its id in `localStorage`. Every `/api/me/*` call sends header **`X-User-Id`**. Unknown or missing id → `401 {error}`.
+- Errors: `4xx/5xx` with `{ "error": "message in Romanian" }`.
+
+## Pluggable data source (the team's festival data)
+
+Lineup, artists, POIs, walk times and the crowd forecast are NOT owned by us. The server reads them through one `DataSource` interface (`server/src/data/source.ts`). The default implementation (`server/src/data/festival.ts`) reads `schedule/contracts/festival.json`, whose paths (relative to the repo root) point at the team's files:
+
+| festival.json key | Shape read | Served as |
+| --- | --- | --- |
+| `sources.map` | `pois[]` (+ `areas`, `graph`), metres | `poi[]`: id, type, name, x, y, capacity (missing capacity → 0); map geometry for `/api/map` |
+| `sources.walk_times` | `{ ids, minutes[i][j] }` | walk matrix (minutes rounded to 0.1) |
+| `sources.artists` | artists with `ro_listeners` / Spotify listeners | `artist[]`: id, name, genre, popularity (Romanian listeners, else 0.6% of monthly listeners, log-scaled to 1–100; unknown → 10) |
+| `nights[demo_night].lineup` | `{ slots }` | `slot[]`: id, artist_id, stage_id, start, end, lineup_version |
+| `sources.crowd_forecast` | `{ crowd_points }` | `crowd_point[]` for `/api/crowd` |
+
+Seed users stay ours: `schedule/data/users.json` (`user[]`: id, name, avatar_seed; e.g. one per Pukkelpop device later).
+
+Only the demo night's slots are served. Other nights' lineup files may be missing (`available: false` in `/api/festival`). The server watches the directories of all these files; when one changes it reloads and emits `lineup_changed`. Swapping the dataset = editing `festival.json` or writing another `DataSource`; no endpoint changes.
+
+Times are the **festival clock**: `"HH:MM"` on one night that crosses midnight (`23:20`–`00:50`). Hours before 12:00 are after midnight when comparing or sorting.
+
+## Types
+
+```ts
+type User = { id: string; name: string; avatar_seed: string }
+type FriendRequest = { id: string; from_user_id: string; to_user_id: string; status: 'pending'|'accepted'|'declined'; created_at: string }
+type Group = { id: string; name: string; owner_id: string; member_ids: string[]; created_at: string } // member_ids includes owner
+```
+
+## Endpoints
+
+### World (read-only, from DataSource; gzipped)
+- `GET /api/world` → `{ lineup_version, night, date, pois, walk, artists, slots }`
+  - `night`, `date`: the demo night from `festival.json` (`date` is `YYYY-MM-DD`); every slot belongs to it.
+  - `walk`: `{ ids: string[], minutes: number[][], walk_speed_mps }`, the `walk_time` contract as a matrix: from `ids[i]` to `ids[j]` takes `minutes[i][j]`; `meters = minutes × 60 × walk_speed_mps`. Replaces the old `walk_times` pair list (193 POIs would be ~37k objects).
+- `GET /api/festival` → `festival.json` with `stages: { id, name }[]` (names from the map) and each night flagged `available` (its lineup file exists). Includes `theme` (all app colours) and `sources`.
+- `GET /api/map` → `{ width_m, height_m, roads: [x1, y1, x2, y2][], areas: { kind, polygon? | circle? }[] }`: walkway segments and on-site ground shapes (site, lawn, plaza, venue, stalls, stage, audience) in map metres, for drawing.
+- `GET /api/crowd?ts=HH:MM&poi=id1,id2` → `{ ts, points: crowd_point[] }` from the crowd forecast. `ts` snaps down to the 5-minute bin (`21:02` → `21:00`); `poi` limits to those POIs; at least one of the two is required (else 400). The client computes the level as `count / poi.capacity` (< 0.4 calm, < 0.7 moderate, else busy).
+
+### Users
+- `GET /api/users?q=` → `User[]` (name search, case/diacritics-insensitive; empty q = all)
+- `POST /api/users` `{ name }` → `User` (device creates its own profile)
+- `GET /api/users/:id` → `User`
+
+### Friends (caller = X-User-Id)
+- `GET /api/me/friends` → `{ friends: User[], incoming: (FriendRequest & {from: User})[], outgoing: (FriendRequest & {to: User})[] }`
+- `POST /api/me/friend-requests` `{ to_user_id }` → `FriendRequest`. Already friends → 409. If the other user already has a pending request to the caller, it is accepted instead.
+- `POST /api/me/friend-requests/:id/accept` → `{ ok }` (only the recipient)
+- `POST /api/me/friend-requests/:id/decline` → `{ ok }` (only the recipient)
+- `DELETE /api/me/friend-requests/:id` → `{ ok }` (sender cancels own pending request)
+- `DELETE /api/me/friends/:userId` → `{ ok }` (unfriend; also removes them from groups the caller owns)
+
+### Favorites
+- `GET /api/me/favorites` → `{ slot_ids: string[] }`
+- `PUT /api/me/favorites/:slotId` / `DELETE /api/me/favorites/:slotId` → `{ slot_ids }`
+- `GET /api/users/:id/favorites` → `{ slot_ids }` (caller must be that user or a friend, else 403)
+- `GET /api/favorites/aggregate` → `{ artist_id, count }[]` (for the lineup simulator)
+- `GET /api/favorites/pairs` → `{ artist_a, artist_b, count }[]` (artist_a < artist_b)
+
+### Groups
+- `GET /api/me/groups` → `Group[]` (groups the caller is a member of)
+- `POST /api/me/groups` `{ name, member_ids }` → `Group` (caller becomes owner; every member must be a friend of the caller)
+- `PATCH /api/me/groups/:id` `{ name }` → `Group` (any member)
+- `DELETE /api/me/groups/:id` → `{ ok }` (owner only)
+- `POST /api/me/groups/:id/members` `{ user_id }` → `Group` (any member may add one of their own friends)
+- `DELETE /api/me/groups/:id/members/:userId` → `Group` (owner removes anyone; a member may remove only themself = leave; if the owner leaves, ownership passes to the oldest member; empty group is deleted)
+- `GET /api/me/groups/:id/lineup` → `{ members: { user: User, slot_ids: string[] }[] }`
+
+### Live events (Server-Sent Events)
+- `GET /api/events?user=<id>` → `text/event-stream`. Each message: `event: <type>` and `data: {json}`. A `ping` comment every 20 s.
+- Types and who receives them:
+  - `friend_request` `{ request_id }` → recipient
+  - `friend_request_updated` `{ request_id, status }` → sender and recipient
+  - `friend_removed` `{ user_id }` → both users
+  - `group_updated` `{ group_id }` → all current members (and a removed member)
+  - `group_deleted` `{ group_id }` → all former members
+  - `favorites_updated` `{ user_id }` → that user's friends
+  - `lineup_changed` `{ lineup_version }` → everyone
+  - `wrapped_updated` `{ user_id, night }` → that user (after a night-card confirm)
+  - `content_updated` `{ content_id, status, night }` → everyone (creators edit); also `{ content_id: null, status: null, night, source: "crowd_analysis" }` when David's clips change (see Creators)
+- The client treats events as "refetch this", never as the source of truth.
+
+## Content layer: night card, persona, Wrapped, highlights, creators (v0)
+
+Code in `server/src/content/`. Built on fixtures (`schedule/contracts/fixtures/`, read only, never written) plus answers stored in SQLite. Shapes follow `schedule/docs/hackstage_content_plan.md` and `schedule/docs/wrapped_and_creators_spec.md` §7. No location of any kind: a set is *inferred* only from the user's schedule and *confirmed* only by the user.
+
+- **Nights**: every night in `festival.json`. The demo night's slots come from the live lineup (`/api/world`); the other nights from their lineup files (fixture nights 1–2).
+- **Attendance**: nights 1–2 come from `schedule/contracts/fixtures/attendance.json`. On the demo night the inferred sets are the slots of the user's favorited artists in our DB (the seed loads `favorites.json` and `profiles.json` for the 4 demo users). Once a user confirms a night here, the stored answers replace that night's fixture answers.
+- **Media paths**: `video`, `video_path` and `thumbnail_path` are server-relative paths like `media/clips/m_n3_0004.mp4` (fixtures) or `media/ca/<set_dir>/clips/<folder>/clip.mp4` (David's clips); fetch them at `/<path>` on the API server.
+- **Real clips (crowd-analysis)**: sets listed in `schedule/contracts/crowd_analysis_map.json` whose `<data_dir>/<set_dir>/clips.json` exists add one `footage` row, one `moment` (`source: "camera"`) and one draft `clip` per clip, and replace the fixture moments of that slot (plus any fixture content using them: the slot's fixture clip and the night reel). Ships with `"sets": []` = fixtures only. Mapping in `server/src/content/crowdAnalysis.ts` and `schedule/contracts/fixtures/README.md`.
+
+### Night card
+- `GET /api/me/tonight?night=N` (default: the demo night; unknown night → 400) →
+  `{ night, date, sets: TonightSet[], lineup: SlotFields[], between_sets_options: { type, label }[], answered: boolean }`
+  - `SlotFields` = `{ slot_id, artist_id, artist, stage_id, stage_name, start, end }`
+  - `TonightSet` = `SlotFields & { inferred, confirmed: boolean|null, stayed: 'full'|'part'|null, moment: null | { moment_id, ts, count, type } }` (the user's scheduled sets, plus unplanned ones once answered; sorted by start)
+  - `lineup`: every slot of that night, for "+ Am mai fost la…"
+  - `between_sets_options`: the place types on the map among `bar`, `food`, `experience`, `shop`, `stage`, labels `baruri`, `mâncare`, `zone de relax`, `magazine`, `la scenă`
+  - `answered`: the user already answered that night's card
+- `POST /api/me/attendance/confirm` `{ night, sets: [{ slot_id, confirmed, stayed }], stayed_after_last_set, between_sets, unplanned_slot_ids }` → `{ ok: true, unlocked: [{ moment_id, slot_id, artist, ts, count, video: string|null }] }`
+  - Replaces any earlier answer for that night. Every `slot_id` must be in that night's lineup (else 400). `confirmed: true` without `stayed` counts as `full`. An unplanned slot without an entry in `sets` counts as confirmed, `full`. `between_sets` is one of the offered types or `null`.
+  - `unlocked`: every moment on a confirmed set of that night (highest count first). `video` only when the moment's `clip` content is `approved`/`published`.
+  - SSE `wrapped_updated` `{ user_id, night }` → that user.
+
+### Persona
+- `GET /api/me/persona` → `{ user_id, declared, revealed, label, twist, scores }` (B4). Labels: `front_row_fan`, `partymaker`, `chill_mode`, `gasca_leader`, `explorer`, `headliner_hunter`. `label` = `revealed` with ≥ 3 confirmed sets, else `declared`. `revealed` is `null` with no confirmed set; `declared`/`label` are `null` when nothing in the profile scores (e.g. a user with no profile and no favorites). `scores` (0–1, all six labels) are from the side that picked `label`. `twist` needs ≥ 3 confirmed sets (below that the card uses the declared persona without the twist) and at least one onboarding genre.
+
+### Festival Wrapped
+- `GET /api/me/wrapped` → `{ user_id, scope: "festival", locale: "ro", cards: Card[], share: { summary_png: null } }` (`?night=` for a daily Wrapped → 400, not built yet)
+  - `Card` = `{ type, duration_ms, palette?, props }`. `palette` is a key of `festival.theme.blobs`, or `persona:<label>` (→ `festival.theme.personas[label]`) on the persona card. All text is filled (no `{festival_name}` left).
+  - Cards in order (a card is left out when its data is missing):
+    - `intro` (always) `{ title, subtitle: "3 nopți", name, cta: "Hai!" }`, `duration_ms: 0` (waits for the tap), palette `intro`
+    - `big_number` (≥ 1 confirmed set) `{ value: hours, unit: "ore de muzică live", sub: "5 seturi în 2 nopți" }`, 6000 ms, palette `numbers`. A `part` set counts half; hours to 1 decimal.
+    - `moment` (a confirmed set has a moment) `{ moment_id, count, count_text: "10.400 de oameni", artist, verb: "au sărit la", when: "Noaptea 1, 00:05" (just "HH:MM" on a one-night festival), video: string|null, badge }`, the clip length (max 12000 ms) with a video, else 6000 ms, palette `moment`. Longer clips (crowd-analysis clips run 15–60 s) are cut by the player at 12 s with a 0.3 s audio fade-out; Highlights and Creators play the whole clip.
+    - `persona` (label not null) `{ label, title: "Front-Row Fan · Latin", genre: id|null, genre_label, declared, revealed, twist, copy }`, 7000 ms. `genre` only for `front_row_fan`.
+    - `summary` (≥ 1 confirmed set) `{ name, persona, persona_title, genre, numbers: [{ value, label }] ×4 (sets, hours, stages, nights), top_artists: string[≤3], moment: { artist, when } | null }`, 6000 ms, palette `persona_default`. Minor: `moment.when` is `null` (no set times, no stage names).
+    - `outro` (always) `{ title: "Asta a fost …", buttons: [...] }`, `duration_ms: 0`, palette `outro`
+  - Friends appear by first name only (in the `gasca_leader` copy).
+
+### Highlights
+- `GET /api/highlights` (X-User-Id) → `{ items: (Content & { moments: Moment[], video, caption, artists: string[], been_here: boolean })[] }`: `approved`/`published` content only, newest night first (reel before clips). `caption` = `captions.instagram_ro`; `been_here` = the user confirmed one of its moments' slots.
+
+### Creators (STAND-IN for Marius's `/creators/content`)
+Temporary: content comes from `schedule/contracts/fixtures/content.json` and from David's clips (crowd-analysis, see above), organizer edits are stored as overrides in SQLite (`content_overrides`). Will be replaced by Marius's endpoints; no X-User-Id needed.
+- `GET /api/creators/content?night=` → `{ items: (Content & { moments: Moment[], rights_blocked: boolean })[] }` (`{festival_hashtag}` filled). `rights_blocked: true` = one of David's clips with `status: "blocked_rights"` (internal testing only); it is not part of the `content` shape.
+- `PATCH /api/creators/content/:id` `{ captions?: { tiktok_ro?, instagram_ro?, instagram_en?, story_ro? }, status?: 'draft'|'approved'|'published' }` → the updated item (with `moments`, `rights_blocked`). Captions merge per channel. Unknown id 404, bad body 400, `approved`/`published` on a rights-blocked item 409 (`Drepturile pentru acest clip sunt blocate…`). A rights-blocked item is always served as `draft`, so it never reaches Highlights or Wrapped.
+  - SSE `content_updated` `{ content_id, status, night }` → everyone.
+  - David's clips are re-read when the map or a mapped `clips.json` changes (checked every 2 s by mtime); then SSE `content_updated` `{ content_id: null, status: null, night, source: "crowd_analysis" }` → everyone.
+
+### Media
+- `GET /media/clips/<file>` serves `schedule/contracts/fixtures/clips/` (`video/mp4`, `image/jpeg`, …) with `Accept-Ranges: bytes` and `206` Range responses, so `<video>` can seek. Not under `/api`: proxy `/media` too in Vite.
+- `GET /media/ca/<set_dir>/clips/<folder>/<file>` serves David's clipper output from the map's `data_dir` (default `crowd-analysis/data/`, override with `CROWD_ANALYSIS_DIR`), read only, same Range support. Only media extensions; empty, dot or hidden path segments, backslashes, drive letters and anything resolving outside the folder (symlinks included) → 404.

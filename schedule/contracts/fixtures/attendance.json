@@ -1,0 +1,395 @@
+{
+  "sets": [
+    {
+      "user_id": "u_ana",
+      "slot_id": "n1-slot-08",
+      "night": 1,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "01:15"
+    },
+    {
+      "user_id": "u_ana",
+      "slot_id": "n1-slot-04",
+      "night": 1,
+      "inferred": false,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "01:15"
+    },
+    {
+      "user_id": "u_ana",
+      "slot_id": "n1-slot-10",
+      "night": 1,
+      "inferred": true,
+      "confirmed": false,
+      "stayed": null,
+      "confirmed_at": "01:15"
+    },
+    {
+      "user_id": "u_ana",
+      "slot_id": "n1-slot-05",
+      "night": 1,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "01:15"
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "n1-slot-01",
+      "night": 1,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "01:25"
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "n1-slot-02",
+      "night": 1,
+      "inferred": true,
+      "confirmed": false,
+      "stayed": null,
+      "confirmed_at": "01:25"
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "n1-slot-04",
+      "night": 1,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "part",
+      "confirmed_at": "01:25"
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "n1-slot-05",
+      "night": 1,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "01:25"
+    },
+    {
+      "user_id": "u_teo",
+      "slot_id": "n1-slot-10",
+      "night": 1,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "part",
+      "confirmed_at": "23:40"
+    },
+    {
+      "user_id": "u_teo",
+      "slot_id": "n1-slot-15",
+      "night": 1,
+      "inferred": true,
+      "confirmed": false,
+      "stayed": null,
+      "confirmed_at": "23:40"
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "n1-slot-08",
+      "night": 1,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "01:25"
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "n1-slot-04",
+      "night": 1,
+      "inferred": false,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "01:25"
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "n1-slot-05",
+      "night": 1,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "01:25"
+    },
+    {
+      "user_id": "u_ana",
+      "slot_id": "n2-slot-01",
+      "night": 2,
+      "inferred": false,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "22:40"
+    },
+    {
+      "user_id": "u_ana",
+      "slot_id": "n2-slot-09",
+      "night": 2,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "22:40"
+    },
+    {
+      "user_id": "u_ana",
+      "slot_id": "n2-slot-10",
+      "night": 2,
+      "inferred": true,
+      "confirmed": false,
+      "stayed": null,
+      "confirmed_at": "22:40"
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "n2-slot-01",
+      "night": 2,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "03:35"
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "n2-slot-05",
+      "night": 2,
+      "inferred": true,
+      "confirmed": false,
+      "stayed": null,
+      "confirmed_at": "03:35"
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "n2-slot-06",
+      "night": 2,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "03:35"
+    },
+    {
+      "user_id": "u_teo",
+      "slot_id": "n2-slot-12",
+      "night": 2,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "21:25"
+    },
+    {
+      "user_id": "u_teo",
+      "slot_id": "n2-slot-11",
+      "night": 2,
+      "inferred": true,
+      "confirmed": false,
+      "stayed": null,
+      "confirmed_at": "21:25"
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "n2-slot-01",
+      "night": 2,
+      "inferred": false,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "23:55"
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "n2-slot-12",
+      "night": 2,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "full",
+      "confirmed_at": "23:55"
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "n2-slot-09",
+      "night": 2,
+      "inferred": true,
+      "confirmed": true,
+      "stayed": "part",
+      "confirmed_at": "23:55"
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "n2-slot-17",
+      "night": 2,
+      "inferred": false,
+      "confirmed": true,
+      "stayed": "part",
+      "confirmed_at": "23:55"
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "n2-slot-11",
+      "night": 2,
+      "inferred": true,
+      "confirmed": false,
+      "stayed": null,
+      "confirmed_at": "23:55"
+    },
+    {
+      "user_id": "u_ana",
+      "slot_id": "slot-09",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_ana",
+      "slot_id": "slot-05",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "slot-01",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "slot-02",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "slot-05",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_mihai",
+      "slot_id": "slot-06",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_teo",
+      "slot_id": "slot-05",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "slot-07",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "slot-09",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    },
+    {
+      "user_id": "u_ioana",
+      "slot_id": "slot-05",
+      "night": 3,
+      "inferred": true,
+      "confirmed": null,
+      "stayed": null,
+      "confirmed_at": null
+    }
+  ],
+  "nights": [
+    {
+      "user_id": "u_ana",
+      "night": 1,
+      "stayed_after_last_set": true,
+      "between_sets": "bar",
+      "unplanned_slot_ids": [
+        "n1-slot-04"
+      ]
+    },
+    {
+      "user_id": "u_ana",
+      "night": 2,
+      "stayed_after_last_set": false,
+      "between_sets": "food",
+      "unplanned_slot_ids": [
+        "n2-slot-01"
+      ]
+    },
+    {
+      "user_id": "u_mihai",
+      "night": 1,
+      "stayed_after_last_set": true,
+      "between_sets": "stage",
+      "unplanned_slot_ids": []
+    },
+    {
+      "user_id": "u_mihai",
+      "night": 2,
+      "stayed_after_last_set": false,
+      "between_sets": "stage",
+      "unplanned_slot_ids": []
+    },
+    {
+      "user_id": "u_teo",
+      "night": 1,
+      "stayed_after_last_set": false,
+      "between_sets": "bar",
+      "unplanned_slot_ids": []
+    },
+    {
+      "user_id": "u_teo",
+      "night": 2,
+      "stayed_after_last_set": false,
+      "between_sets": "food",
+      "unplanned_slot_ids": []
+    },
+    {
+      "user_id": "u_ioana",
+      "night": 1,
+      "stayed_after_last_set": false,
+      "between_sets": "food",
+      "unplanned_slot_ids": [
+        "n1-slot-04"
+      ]
+    },
+    {
+      "user_id": "u_ioana",
+      "night": 2,
+      "stayed_after_last_set": false,
+      "between_sets": "experience",
+      "unplanned_slot_ids": [
+        "n2-slot-01",
+        "n2-slot-17"
+      ]
+    }
+  ]
+}

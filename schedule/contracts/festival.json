@@ -1,0 +1,84 @@
+{
+  "name": "Hackstage Fest 2026",
+  "hashtag": "HackstageFest",
+  "nights": [
+    { "night": 1, "date": "2026-07-16", "source": "fixture", "lineup": "schedule/contracts/fixtures/lineup_n1.json" },
+    { "night": 2, "date": "2026-07-17", "source": "fixture", "lineup": "schedule/contracts/fixtures/lineup_n2.json" },
+    { "night": 3, "date": "2026-07-18", "source": "david", "lineup": "data/lineup/nibiru_day.json" }
+  ],
+  "demo_night": 3,
+  "stages": ["stage-A", "stage-B", "stage-C", "stage-D"],
+  "sources": {
+    "map": "data/map/nibiru_map.json",
+    "walk_times": "data/map/walk_times.json",
+    "artists": "data/lineup/artists.json",
+    "crowd_forecast": "forecast/model/crowd_forecast.json"
+  },
+  "theme": {
+    "page": "#040508",
+    "bg": "#07090d",
+    "surface": "#15171c",
+    "surface_2": "#1f2126",
+    "border": "#2a2d33",
+    "text": "#ffffff",
+    "text_2": "#9a9da3",
+    "text_sub": "#c8cbd2",
+    "accent": "#76f94c",
+    "accent_text": "#76f94c",
+    "on_accent": "#000000",
+    "accent_2": "#d63af0",
+    "accent_avatar": "#3fae27",
+    "shadow": "#000000",
+    "green": "#2dd4bf",
+    "green_bg": "#0e2a27",
+    "amber": "#f5c26b",
+    "amber_bg": "#33270f",
+    "red": "#ff7a7a",
+    "red_bg": "#3a1616",
+    "button_outline": { "bg": "#0b0e0a", "border": "#2f6b22" },
+    "nav": { "bg": "#232529", "border": "#34373c", "active_bg": "#0f1114", "active_text": "#9a9da3", "text": "#ffffff" },
+    "map": {
+      "bg": "#0b0b0f",
+      "site": "#111217",
+      "lawn": "#14201a",
+      "venue": "#1a1a22",
+      "road": "#202028",
+      "road_dash": "#2a2a33",
+      "marker_border": "#444444",
+      "bar": "#d63af0",
+      "food": "#f5c26b",
+      "toilet": "#2dd4bf",
+      "faint": "#5a5d63"
+    },
+    "avatar": {
+      "palette": [
+        ["#76f94c", "#1f5a14"],
+        ["#d63af0", "#4a1560"],
+        ["#4fd1c5", "#16404a"],
+        ["#8fa3c7", "#252e45"],
+        ["#a98be8", "#2e1f5a"],
+        ["#9aa4b2", "#2a2f3a"]
+      ],
+      "skin": ["#10141c", "#1a2030", "#0b0e14"],
+      "hair": "#0a0a0a",
+      "silhouette": "#000000",
+      "pattern": "#ffffff"
+    },
+    "blobs": {
+      "intro": ["#76f94c", "#d63af0", "#1b3d12"],
+      "numbers": ["#ff8a3d", "#ff4f8b", "#ffc24b"],
+      "lists": ["#1e6bff", "#14b8a6", "#0b3a6b"],
+      "moment": ["#07090d", "#1a1030", "#0b2a1a"],
+      "persona_default": ["#d63af0", "#76f94c", "#2a1040"],
+      "outro": ["#d63af0", "#76f94c", "#3a0d4a"]
+    },
+    "personas": {
+      "front_row_fan": ["#d63af0", "#ff4b5c"],
+      "partymaker": ["#ff4fd8", "#7b3af0"],
+      "chill_mode": ["#ffb38a", "#2f8fd8"],
+      "gasca_leader": ["#76f94c", "#d63af0"],
+      "explorer": ["#ff8a3d", "#2dd4bf"],
+      "headliner_hunter": ["#ffc84b", "#f04fb0"]
+    }
+  }
+}

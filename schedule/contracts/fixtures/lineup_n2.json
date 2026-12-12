@@ -1,0 +1,179 @@
+{
+  "label": "Night 2, Friday 17 July 2026 (fixture running order)",
+  "date": "2026-07-17",
+  "gates_open": "16:00",
+  "note": "Fixture night. Artists and stages are from the real lineup and map; the running order is invented. Some resident DJs and comedians also play another night.",
+  "source": "fixture",
+  "slots": [
+    {
+      "id": "n2-slot-01",
+      "stage_id": "stage-A",
+      "artist_id": "artist-dj-asto",
+      "artist": "DJ Asto",
+      "start": "18:00",
+      "end": "19:00",
+      "billing": 1,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-02",
+      "stage_id": "stage-A",
+      "artist_id": "artist-killa-fonic",
+      "artist": "Killa Fonic",
+      "start": "19:15",
+      "end": "20:15",
+      "billing": 1,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-03",
+      "stage_id": "stage-A",
+      "artist_id": "artist-alex-velea",
+      "artist": "Alex Velea",
+      "start": "20:30",
+      "end": "21:40",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-04",
+      "stage_id": "stage-A",
+      "artist_id": "artist-fat-joe",
+      "artist": "Fat Joe",
+      "start": "21:55",
+      "end": "23:05",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-05",
+      "stage_id": "stage-A",
+      "artist_id": "artist-timbaland",
+      "artist": "Timbaland",
+      "start": "23:20",
+      "end": "00:50",
+      "billing": 3,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-06",
+      "stage_id": "stage-A",
+      "artist_id": "artist-hugel",
+      "artist": "HUGEL",
+      "start": "01:05",
+      "end": "03:00",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-07",
+      "stage_id": "stage-B",
+      "artist_id": "artist-florian-rus",
+      "artist": "Florian Rus",
+      "start": "19:00",
+      "end": "19:45",
+      "billing": 1,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-08",
+      "stage_id": "stage-B",
+      "artist_id": "artist-iraida",
+      "artist": "Iraida",
+      "start": "20:00",
+      "end": "20:45",
+      "billing": 1,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-09",
+      "stage_id": "stage-B",
+      "artist_id": "artist-the-motans",
+      "artist": "The Motans",
+      "start": "21:00",
+      "end": "22:00",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-10",
+      "stage_id": "stage-B",
+      "artist_id": "artist-holy-molly",
+      "artist": "Holy Molly",
+      "start": "22:15",
+      "end": "23:15",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-11",
+      "stage_id": "stage-B",
+      "artist_id": "artist-antonia",
+      "artist": "Antonia",
+      "start": "23:30",
+      "end": "00:30",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-12",
+      "stage_id": "stage-C",
+      "artist_id": "artist-holograf",
+      "artist": "Holograf",
+      "start": "20:00",
+      "end": "21:00",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-13",
+      "stage_id": "stage-C",
+      "artist_id": "artist-iuly-neamtu",
+      "artist": "Iuly Neamțu",
+      "start": "21:15",
+      "end": "22:15",
+      "billing": 1,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-14",
+      "stage_id": "stage-C",
+      "artist_id": "artist-jean-de-la-craiova",
+      "artist": "Jean de la Craiova",
+      "start": "22:30",
+      "end": "23:45",
+      "billing": 3,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-15",
+      "stage_id": "stage-C",
+      "artist_id": "artist-vali-vijelie",
+      "artist": "Vali Vijelie",
+      "start": "00:00",
+      "end": "01:30",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-16",
+      "stage_id": "stage-D",
+      "artist_id": "artist-bordea",
+      "artist": "Bordea",
+      "start": "20:00",
+      "end": "21:15",
+      "billing": 2,
+      "lineup_version": 1
+    },
+    {
+      "id": "n2-slot-17",
+      "stage_id": "stage-D",
+      "artist_id": "artist-dracea",
+      "artist": "Drăcea",
+      "start": "22:00",
+      "end": "23:15",
+      "billing": 2,
+      "lineup_version": 1
+    }
+  ]
+}

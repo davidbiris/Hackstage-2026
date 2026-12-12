@@ -1,0 +1,50 @@
+[
+  {
+    "user_id": "u_ana",
+    "artist_ids": [
+      "artist-alina-eremia",
+      "artist-delia",
+      "artist-nicky-jam",
+      "artist-the-motans",
+      "artist-holy-molly",
+      "artist-theo-rose",
+      "artist-ozuna"
+    ]
+  },
+  {
+    "user_id": "u_mihai",
+    "artist_ids": [
+      "artist-dj-faby",
+      "artist-keri-hilson",
+      "artist-busta-rhymes",
+      "artist-nicky-jam",
+      "artist-dj-asto",
+      "artist-timbaland",
+      "artist-hugel",
+      "artist-ozuna"
+    ]
+  },
+  {
+    "user_id": "u_teo",
+    "artist_ids": [
+      "artist-delia",
+      "artist-vunk",
+      "artist-holograf",
+      "artist-antonia",
+      "artist-ozuna"
+    ]
+  },
+  {
+    "user_id": "u_ioana",
+    "artist_ids": [
+      "artist-alina-eremia",
+      "artist-nicky-jam",
+      "artist-holograf",
+      "artist-the-motans",
+      "artist-antonia",
+      "artist-emaa",
+      "artist-theo-rose",
+      "artist-ozuna"
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+/* Non-colour tokens only. Every colour comes from schedule/contracts/festival.json (theme), set at startup by src/theme.ts. */
+:root {
+  --r-card: 20px;
+  --r-chip: 12px;
+  --r-pill: 999px;
+  --page-x: 20px;
+  --font-head: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}

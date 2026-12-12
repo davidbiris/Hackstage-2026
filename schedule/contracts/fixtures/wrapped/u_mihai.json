@@ -1,0 +1,104 @@
+{
+  "user_id": "u_mihai",
+  "scope": "festival",
+  "locale": "ro",
+  "cards": [
+    {
+      "type": "intro",
+      "duration_ms": 0,
+      "palette": "pink",
+      "props": {
+        "title": "{festival_name}",
+        "subtitle": "3 nopți",
+        "name": "Mihai",
+        "cta": "Hai!"
+      }
+    },
+    {
+      "type": "big_number",
+      "duration_ms": 6000,
+      "palette": "sunset",
+      "props": {
+        "value": 6,
+        "unit": "ore de muzică live",
+        "sub": "5 seturi în 2 nopți"
+      }
+    },
+    {
+      "type": "moment",
+      "duration_ms": 10000,
+      "props": {
+        "moment_id": "m_n1_0003",
+        "count": 10400,
+        "artist": "Nicky Jam",
+        "verb": "au sărit la",
+        "when": "Noaptea 1, 00:05",
+        "video": "media/clips/m_n1_0003.mp4",
+        "badge": "Ai fost acolo."
+      }
+    },
+    {
+      "type": "persona",
+      "duration_ms": 7000,
+      "palette": "persona",
+      "props": {
+        "label": "front_row_fan",
+        "genre": "latin_global_pop",
+        "declared": "partymaker",
+        "twist": true,
+        "copy": "Ai zis că asculți hip-hop. Ai fost la 4 seturi de Latin. Bine ai venit, Front-Row Fan · Latin."
+      }
+    },
+    {
+      "type": "summary",
+      "duration_ms": 6000,
+      "props": {
+        "name": "Mihai",
+        "persona": "front_row_fan",
+        "genre": "latin_global_pop",
+        "numbers": [
+          {
+            "value": 5,
+            "label": "seturi"
+          },
+          {
+            "value": 6,
+            "label": "ore de muzică"
+          },
+          {
+            "value": 1,
+            "label": "scenă"
+          },
+          {
+            "value": 2,
+            "label": "nopți"
+          }
+        ],
+        "top_artists": [
+          "HUGEL",
+          "Nicky Jam",
+          "DJ Faby"
+        ],
+        "moment": {
+          "artist": "Nicky Jam",
+          "when": "Noaptea 1, 00:05"
+        }
+      }
+    },
+    {
+      "type": "outro",
+      "duration_ms": 0,
+      "palette": "pink",
+      "props": {
+        "title": "Asta a fost {festival_name}",
+        "buttons": [
+          "Vezi highlights",
+          "Ne vedem data viitoare"
+        ]
+      }
+    }
+  ],
+  "share": {
+    "summary_png": null
+  }
+}
