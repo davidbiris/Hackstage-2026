@@ -116,9 +116,11 @@ function Session({ userId, onLogout, children }: { userId: string; onLogout: () 
         else invalidate(`ff:${userId}`)
         invalidate('glineup:')
         break
-      case 'lineup_changed': invalidate('world'); invalidate('crowd:'); invalidate('map'); break
-      case 'wrapped_updated': invalidate(`wrapped:${userId}`); invalidate(`tonight:${userId}`); break
-      case 'content_updated': invalidate('creators:'); invalidate(`highlights:${userId}`); invalidate(`wrapped:${userId}`); break
+      case 'lineup_changed': invalidate('world'); invalidate('crowd:'); invalidate('map'); invalidate('admin:'); break
+      case 'wrapped_updated': invalidate(`wrapped:${userId}`); invalidate(`tonight:${userId}`); invalidate('admin:'); break
+      case 'content_updated': invalidate('creators:'); invalidate(`highlights:${userId}`); invalidate(`wrapped:${userId}`); invalidate('admin:'); break
+      // Organizer demo switch (e.g. Wrapped released or held back): Home shows or hides the Wrapped card.
+      case 'demo_updated': invalidate('demo'); invalidate(`wrapped:${userId}`); invalidate('admin:'); break
     }
   }, () => invalidate(''))
 

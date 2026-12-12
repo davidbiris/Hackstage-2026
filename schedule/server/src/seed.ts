@@ -8,7 +8,7 @@ import type { DatabaseSync } from 'node:sqlite'
 import type { DataSource } from './data/source.ts'
 
 const SEED_VERSION = 3
-const TABLES = ['attendance', 'attendance_nights', 'content_overrides', 'profiles', 'favorites', 'group_members', 'groups', 'friendships', 'friend_requests', 'users']
+const TABLES = ['wrapped_events', 'attendance', 'attendance_nights', 'content_overrides', 'profiles', 'favorites', 'group_members', 'groups', 'friendships', 'friend_requests', 'users']
 
 /** Wrapped fixtures (profiles, favorites) for the demo users. */
 const DEFAULT_FIXTURES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../contracts/fixtures')

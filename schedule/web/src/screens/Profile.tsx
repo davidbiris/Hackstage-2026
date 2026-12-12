@@ -1,10 +1,12 @@
 import { Bell, Pencil, Ticket } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { Avatar, Button, Card, Pill, Screen } from '../components/ui'
 import { useApp, useEmbed, useGo } from '../state/AppContext'
 
 export default function Profile() {
   const embed = useEmbed()
   const go = useGo()
+  const navigate = useNavigate()
   const { userId, me, switchProfile, setNudgeOpen } = useApp()
   return (
     <Screen title="Contul meu" embed={embed}>
@@ -31,8 +33,8 @@ export default function Profile() {
         <Button onClick={() => go('favorite', 'tab=mine')}>Vezi lineup-ul meu</Button>
         {!embed && <Button variant="outline" onClick={switchProfile}>Schimbă profilul</Button>}
       </div>
-      {/* Organizer demo: the Creators tab lives in the ops dashboard. */}
-      <button onClick={() => go('ops/creators')} className="block mx-auto mt-6 text-[14px] underline" style={{ color: 'var(--text-2)' }}>Organizator: Creators</button>
+      {/* Organizer demo: the dashboard is a desktop page outside the phone frame. */}
+      {!embed && <button onClick={() => navigate('/admin')} className="block mx-auto mt-6 text-[14px] underline" style={{ color: 'var(--text-2)' }}>Dashboard organizator</button>}
     </Screen>
   )
 }

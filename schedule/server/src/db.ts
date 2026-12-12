@@ -69,6 +69,18 @@ export function openDb(file: string): DatabaseSync {
       status TEXT,
       updated_at TEXT NOT NULL
     );
+    -- Wrapped usage (POST /api/me/wrapped/event): one row per open or share. Only counted in /api/admin/stats.
+    CREATE TABLE IF NOT EXISTS wrapped_events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      type TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    -- Organizer demo switches (/api/admin/demo), key -> JSON value. Missing key = default.
+    CREATE TABLE IF NOT EXISTS admin_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
   `)
   return db
 }

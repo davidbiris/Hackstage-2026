@@ -1,5 +1,8 @@
 // Creators tab (spec section 10): organizer screen for one night's moments and content drafts. Full width, not in the phone frame.
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import CreatorSources from '../admin/creators/CreatorSources'
+import Recap from '../admin/creators/Recap'
 import { api, errMsg } from '../api/client'
 import { invalidate, useQuery } from '../api/query'
 import type { CaptionKey, Captions, ContentItem, ContentStatus, Moment } from '../api/types'
@@ -17,8 +20,20 @@ const STATUS: Record<string, { label: string; tone: 'amber' | 'green' | 'red' }>
   draft: { label: 'Draft', tone: 'amber' }, approved: { label: 'Aprobat', tone: 'green' }, rejected: { label: 'Respins', tone: 'red' },
 }
 
-export default function Creators() {
+/** Sections of the dashboard tab (/admin/creators?s=…); the standalone /ops/creators shows only the first. */
+const SECTIONS = [
+  { id: 'momente', label: 'Momente și drafturi' },
+  { id: 'surse', label: 'Surse video' },
+  { id: 'cifre', label: 'În cifre' },
+] as const
+type Section = (typeof SECTIONS)[number]['id']
+
+/** inLayout: rendered as a tab of the organizer dashboard (/admin/creators), which owns the page chrome, scrolling and toasts. */
+export default function Creators({ inLayout = false }: { inLayout?: boolean }) {
   const { toasts } = useApp()
+  const [params, setParams] = useSearchParams()
+  const asked = params.get('s')
+  const section: Section = inLayout && SECTIONS.some((x) => x.id === asked) ? (asked as Section) : 'momente'
   const embed = useEmbed()
   const [night, setNight] = useState(FESTIVAL.demoNight)
   const q = useQuery(`creators:${night}`, () => api.creatorsContent(night))
@@ -27,18 +42,34 @@ export default function Creators() {
   const nights = Array.from({ length: FESTIVAL.nights }, (_, k) => k + 1)
 
   return (
-    <div className="relative w-full h-full overflow-y-auto" style={{ background: 'var(--page)' }}>
-      <div className="fixed inset-x-0 top-0 z-50 mx-auto" style={{ maxWidth: 480 }}><div className="relative"><Toasts toasts={toasts} /></div></div>
-      <div className="mx-auto" style={{ maxWidth: 1240, padding: embed ? '16px 20px 40px' : '40px 32px 64px' }}>
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <div className={`relative w-full ${inLayout ? '' : 'h-full overflow-y-auto'}`} style={{ background: 'var(--page)' }}>
+      {!inLayout && <div className="fixed inset-x-0 top-0 z-50 mx-auto" style={{ maxWidth: 480 }}><div className="relative"><Toasts toasts={toasts} /></div></div>}
+      <div className="mx-auto" style={{ maxWidth: 1240, padding: inLayout ? 0 : embed ? '16px 20px 40px' : '40px 32px 64px' }}>
+        <div className={`flex flex-wrap items-end justify-between gap-4 ${inLayout ? 'mb-5' : 'mb-8'}`}>
           <div>
-            <div className="sub mb-2">Organizator</div>
-            <h1 className="font-head m-0" style={{ fontSize: 36, fontWeight: 900 }}>Creators</h1>
+            {!inLayout && <div className="sub mb-2">Organizator</div>}
+            <h1 className="font-head m-0" style={{ fontSize: inLayout ? 28 : 36, fontWeight: 900 }}>Creators</h1>
           </div>
-          <Choice options={nights.map((n) => ({ id: String(n), label: `Noaptea ${n}` }))} value={String(night)} onChange={(v) => setNight(Number(v))} />
+          {section === 'momente' && <Choice options={nights.map((n) => ({ id: String(n), label: `Noaptea ${n}` }))} value={String(night)} onChange={(v) => setNight(Number(v))} />}
         </div>
 
-        {!q.data ? <StateBox loading={q.loading} error={q.error} onRetry={q.refetch} /> : (
+        {inLayout && (
+          <div role="tablist" aria-label="Secțiuni Creators" className="flex gap-1 mb-6 pb-3" style={{ borderBottom: '1px solid var(--border)' }}>
+            {SECTIONS.map((x) => {
+              const on = x.id === section
+              return (
+                <button key={x.id} role="tab" aria-selected={on} onClick={() => setParams(x.id === 'momente' ? {} : { s: x.id }, { replace: true })}
+                  className="h-9 px-3 text-[14px] font-semibold whitespace-nowrap"
+                  style={{ borderRadius: 10, background: on ? 'var(--surface-2)' : 'transparent', color: on ? 'var(--text)' : 'var(--text-2)' }}>
+                  {x.label}
+                  {x.id === 'momente' && waiting > 0 && <span className="ml-2 tabular-nums" style={{ color: 'var(--text-2)' }}>{waiting}</span>}
+                </button>
+              )
+            })}
+          </div>
+        )}
+
+        {section === 'surse' ? <CreatorSources /> : section === 'cifre' ? <Recap /> : !q.data ? <StateBox loading={q.loading} error={q.error} onRetry={q.refetch} /> : (
           <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
             <section>
               <h2 className="font-head text-[18px] m-0 mb-4">Momente</h2>

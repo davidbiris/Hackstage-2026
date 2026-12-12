@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const TYPES = ['friend_request', 'friend_request_updated', 'friend_removed', 'group_updated', 'group_deleted', 'favorites_updated', 'lineup_changed', 'wrapped_updated', 'content_updated']
+const TYPES = ['friend_request', 'friend_request_updated', 'friend_removed', 'group_updated', 'group_deleted', 'favorites_updated', 'lineup_changed', 'wrapped_updated', 'content_updated', 'demo_updated']
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type EventData = any
 

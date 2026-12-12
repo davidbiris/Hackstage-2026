@@ -62,6 +62,14 @@ export default function StoryPlayer() {
   }, [q.data])
 
   const close = useCallback(() => go('home'), [go])
+  // One "opened" per visit to the player, once there is something to show (organizer stats).
+  // The ref survives StrictMode's double effect run in dev.
+  const sentOpen = useRef(false)
+  useEffect(() => {
+    if (!cards.length || sentOpen.current) return
+    sentOpen.current = true
+    api.wrappedEvent('opened').catch(() => { /* stats only */ })
+  }, [cards.length])
   if (!q.data) {
     return (
       <div className="flex-1 flex flex-col" style={{ background: 'var(--page)', padding: '96px var(--page-x)' }}>

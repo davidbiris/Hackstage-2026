@@ -9,6 +9,7 @@ import type { DataSource } from './data/source.ts'
 import type { Hub } from './events.ts'
 import { ContentData } from './content/data.ts'
 import { registerContentRoutes } from './content/routes.ts'
+import { registerAdminRoutes } from './admin.ts'
 
 type User = { id: string; name: string; avatar_seed: string }
 type FriendRequest = { id: string; from_user_id: string; to_user_id: string; status: 'pending' | 'accepted' | 'declined'; created_at: string }
@@ -351,7 +352,11 @@ export function createApp(db: DatabaseSync, ds: DataSource, hub: Hub, opts: { ro
   })
 
   // ---------- content layer (persona, Wrapped, night card, highlights, creators stand-in, media) ----------
-  registerContentRoutes(app, { db, cd: new ContentData(ds, opts.rootDir, opts.fixturesDir), hub, caller, body, fail })
+  const cd = new ContentData(ds, opts.rootDir, opts.fixturesDir)
+  registerContentRoutes(app, { db, cd, hub, caller, body, fail })
+
+  // ---------- organizer dashboard (/api/admin/*), Wrapped tracking, teammates' pages (/team/*) ----------
+  registerAdminRoutes(app, { db, cd, hub, caller, body, fail })
 
   return app
 }
