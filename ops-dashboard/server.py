@@ -10,7 +10,7 @@ It serves three things, each from the folder that owns it:
   /live       the anomaly detection API      (anomaly-detection/live/api.py)
   /ops        this dashboard                 (ops-dashboard/web)
   /map, /data/map   the shared festival map  (web/map and data/map, read only)
-  /camera-clips     the cameras' demo clips  (camera-counts/data/demo, not in git; empty on a machine without them)
+  /camera-clips     the cameras' demo clips  (camera-counts/data/demo)
 """
 import sys
 from pathlib import Path
