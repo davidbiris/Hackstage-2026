@@ -6,7 +6,7 @@ export default function Sheet({ open, onClose, children }: { open: boolean; onCl
   if (!open) return null
   const host = document.querySelector('.phone') ?? document.body
   return createPortal(
-    <div className="absolute inset-0 z-50 flex items-end" style={{ background: 'rgba(0,0,0,.6)', animation: 'fade .2s' }} onClick={onClose}>
+    <div className="absolute inset-0 z-50 flex items-end" style={{ background: 'color-mix(in srgb, var(--shadow) 60%, transparent)', animation: 'fade .2s' }} onClick={onClose}>
       <div onClick={(e) => e.stopPropagation()} className="w-full p-5 pb-8"
         style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)', borderRadius: '24px 24px 0 0', animation: 'sheetUp .25s ease-out', maxHeight: '85%', overflowY: 'auto' }}>
         <div className="mx-auto mb-4" style={{ width: 40, height: 4, borderRadius: 4, background: 'var(--border)' }} />

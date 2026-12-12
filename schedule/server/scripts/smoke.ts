@@ -65,8 +65,21 @@ ok((await call('GET', '/api/me/groups', A.id)).json.length === 0, 'left group go
 ok((await call('DELETE', `/api/me/groups/${g.id}`, B.id)).json.ok, 'owner deleted group')
 ok((await call('GET', `/api/me/groups/${g.id}/lineup`, B.id)).status === 404, 'deleted group 404')
 
-// favorites
+// world, festival, map, crowd
 const world = (await call('GET', '/api/world')).json
+ok(world.pois.length > 0 && world.slots.length > 0 && world.artists.length > 0, 'world has pois, slots, artists')
+ok(world.walk.ids.length === world.walk.minutes.length && world.walk.minutes[0].length === world.walk.ids.length, 'walk matrix is square')
+ok(world.slots.every((s: any) => /^\d\d:\d\d$/.test(s.start) && /^\d\d:\d\d$/.test(s.end)), 'slot times are HH:MM')
+const fest = (await call('GET', '/api/festival')).json
+ok(fest.name && fest.nights.some((n: any) => n.night === fest.demo_night && n.available), 'festival config with demo night')
+ok(fest.stages.length > 0 && fest.stages.every((s: any) => s.name && s.name !== s.id), 'stage names resolved from the map')
+const map = (await call('GET', '/api/map')).json
+ok(map.roads.length > 0 && map.width_m > 0, 'map geometry')
+const crowd = (await call('GET', '/api/crowd?ts=21:02')).json
+ok(crowd.ts === '21:00' && Array.isArray(crowd.points), 'crowd snaps ts to 5-minute bin')
+ok((await call('GET', '/api/crowd?ts=25:00')).status === 400, 'bad crowd ts 400')
+
+// favorites
 const [s1, s2] = world.slots.slice(0, 2).map((s: any) => s.id)
 ok((await call('PUT', '/api/me/favorites/nope', A.id)).status === 404, 'unknown slot 404')
 await call('PUT', `/api/me/favorites/${s1}`, A.id)

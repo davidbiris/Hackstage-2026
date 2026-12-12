@@ -1,19 +1,10 @@
 import { AlertTriangle, Bell, ChevronRight, RefreshCw, User } from 'lucide-react'
-// MOCK until scheduler: the lineup-changed card and the queue nudge below are static demo content.
-import { lineup_changes } from '../mock/data'
+// MOCK until live ops: the lineup-changed card and the queue nudge below are demo content (names resolved from the world).
+import { alerts, lineup_changes } from '../mock/data'
 import { nextShow, whereAt } from '../lib/plan'
 import { Walk } from '../components/WalkSegment'
 import { Avatar, Card, Heading, IconButton, SearchField } from '../components/ui'
 import { useApp, useEmbed, useFriendFavs, useGo, useWorld } from '../state/AppContext'
-
-export const Logo = () => (
-  <svg width="44" height="44" viewBox="0 0 44 44" aria-label="Logo">
-    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#76F94C" /><stop offset="1" stopColor="#D63AF0" /></linearGradient></defs>
-    <circle cx="22" cy="22" r="22" fill="#15171C" /><circle cx="22" cy="22" r="21" fill="none" stroke="#2A2D33" />
-    <circle cx="22" cy="23" r="9" fill="url(#lg)" />
-    <ellipse cx="22" cy="23" rx="16" ry="4.5" fill="none" stroke="#fff" strokeWidth="1.8" transform="rotate(-18 22 23)" opacity=".9" />
-  </svg>
-)
 
 export default function Home() {
   const embed = useEmbed()
@@ -25,15 +16,16 @@ export default function Home() {
   const next = nextShow(mine, W)
   const here = whereAt(mine, W)?.poi_id
   const w = next && here ? W.walk(here, next.poi_id) : null
-  const changes = lineup_changes.filter((c) => favs.has(c.slot_id))
+  const changes = lineup_changes.filter((c) => favs.has(c.slot_id) && W.slotById(c.slot_id))
   const hasNudge = !moved && favs.size > 0
   const friends = friendsQ.data?.friends ?? []
+  const alert = alerts[0]
+  const altWalk = W.walk(alert.poi_id, alert.redirect_poi_id)
 
   return (
     <div className="scroll" style={{ padding: `${embed ? 16 : 56}px var(--page-x) 24px` }}>
       {!embed && (
         <div className="flex items-center gap-3 mb-6">
-          <Logo />
           <SearchField placeholder="Caută artist, scenă, prieten…" />
           <IconButton label="Notificări" onClick={() => setNudgeOpen(true)}><Bell size={20} strokeWidth={1.75} /></IconButton>
           <IconButton label="Profil" onClick={() => go('profile')}><User size={20} strokeWidth={1.75} /></IconButton>
@@ -60,9 +52,9 @@ export default function Home() {
         )}
         {hasNudge && (
           <Card tint>
-            <div className="font-head text-[17px] flex items-center gap-2"><AlertTriangle size={18} color="var(--accent-text)" />Bar Nord e aglomerat</div>
-            <div className="text-[14px] mt-1" style={{ color: 'var(--text-2)' }}>Bar Plajă e aproape, coadă 2 min.</div>
-            <button onClick={() => setNudgeOpen(true)} className="mt-2 text-[15px] font-semibold" style={{ color: 'var(--accent-text)' }}>Mută pauza</button>
+            <div className="font-head text-[17px] flex items-center gap-2"><AlertTriangle size={18} color="var(--accent-text)" />{W.poiById(alert.poi_id).name} e aglomerat</div>
+            <div className="text-[14px] mt-1" style={{ color: 'var(--text-2)' }}>{W.poiById(alert.redirect_poi_id).name} e {altWalk ? `la ${altWalk.minutes} min` : 'aproape'}, coadă {alert.alt_queue_min} min.</div>
+            <button onClick={() => setNudgeOpen(true)} className="mt-2 text-[15px] font-semibold" style={{ color: 'var(--accent-text)' }}>{alert.action}</button>
           </Card>
         )}
         <div>

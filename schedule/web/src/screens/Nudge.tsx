@@ -2,7 +2,7 @@ import { Card, Screen } from '../components/ui'
 import NudgeBody from '../components/NudgeBody'
 import { useEmbed, useGo } from '../state/AppContext'
 
-/** Standalone render of the Live ops nudge (for /embed/nudge). MOCK until scheduler. */
+/** Standalone render of the Live ops nudge (for /embed/nudge). MOCK until live ops. */
 export default function Nudge() {
   const embed = useEmbed()
   const go = useGo()

@@ -11,10 +11,10 @@ npm run smoke      # integration smoke test against a running server (BASE=... t
                    #   PORT=8788 DB_FILE=data/smoke.db npm start   (then)   BASE=http://localhost:8788 npm run smoke
 ```
 
-Env: `PORT` (8787), `DB_FILE` (`server/data/app.db`), `DATA_DIR` (`schedule/data`).
+Env: `PORT` (8787), `DB_FILE` (`server/data/app.db`), `DATA_DIR` (`schedule/data`, seed `users.json`), `ROOT_DIR` (repo root), `FESTIVAL_FILE` (`contracts/festival.json`).
 
 ## Reset the DB
-Stop the server, delete `server/data/app.db*` (db, `-wal`, `-shm`), start again: it reseeds (`src/seed.ts`, the only place with demo seeding; replace it freely).
+Stop the server, delete `server/data/app.db*` (db, `-wal`, `-shm`), start again: it reseeds (`src/seed.ts`, the only place with demo seeding; replace it freely). Bumping `SEED_VERSION` in `src/seed.ts` wipes every row and reseeds on the next start, without deleting files.
 
 ## Different DataSource
-Implement `DataSource` from `src/data/source.ts` (`getWorld`, `getSeedUsers`, `onChange`, `close`) and construct it in `src/index.ts` instead of `JsonFileDataSource`. Call the `onChange` listeners when the lineup changes; the server then emits `lineup_changed` to all clients. The default source watches `schedule/data/*.json` and reloads on change.
+Implement `DataSource` from `src/data/source.ts` (`getWorld`, `getFestival`, `getMap`, `getCrowd`, `getSeedUsers`, `onChange`, `close`) and construct it in `src/index.ts` instead of `FestivalDataSource`. Call the `onChange` listeners when the data changes; the server then emits `lineup_changed` to all clients. The default source reads the files named in `contracts/festival.json`, watches their directories and reloads on change.

@@ -1,11 +1,11 @@
-# Nibiru UI spec for Perfect Schedule (attendee app)
+# UI spec for Perfect Schedule (attendee app)
 
-Restyled to the Beach, Please! app look (see Tokens). Copy and tone stay as below.
-All UI copy is **Romanian**, same tone as Nibiru ("Cumpără bilet", "Explorează evenimente →").
+Generic festival app look (see Tokens). Copy and tone stay as below.
+All UI copy is **Romanian**, in a friendly festival-app tone ("Cumpără bilet", "Explorează evenimente").
 
-## Tokens (Beach, Please! system)
+## Tokens (theme from `contracts/festival.json`)
 
-The host app is the partner festival Beach, Please!; our features are connectors inside it, so we use its look. Do not reuse its logo or artwork.
+Our features are connectors inside a host festival app, so the look is configurable. Every colour lives in `contracts/festival.json` under `theme` and is set as a CSS custom property at startup (`web/src/theme.ts`); `web/src/styles/tokens.css` holds only radii, spacing and fonts. No logos, brand marks or artwork. The values below are the default theme.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The host app is the partner festival Beach, Please!; our features are connectors
 | Radius | cards 20px, buttons 16px, chips 12px, pills 999px | |
 | Spacing | page padding 20px, card padding 16px | |
 
-Splash: plain `--bg`, brand title in Montserrat 900, green tagline, primary button. No artwork.
+Splash: plain `--bg`, festival name from `festival.json` (plain text) in Montserrat 900, green tagline, primary button. No artwork or logo.
 
 ## Typography
 
@@ -50,26 +50,26 @@ Bottom nav for our app (same pattern): **Acasă** (house), **Favorite** (heart),
 
 Pictures are generic and generated locally (SVG): profile pictures are a person silhouette on a green/purple gradient, artist pictures are stage lights plus a silhouette; both deterministic per id.
 
-1. **Acasă** – top bar like Nibiru home: round logo, search field "Caută artist, scenă, prieten…", bordered square icon buttons (bell opens the nudge sheet, user opens Profil). Heading "**Ziua ta** azi". Cards: "Urmează" (next show, stage, time, walk minutes + meters), live nudge card (green left border, "Mută pauza →"), "Prietenii acum" (horizontal avatars + stage), "Lineup-ul s-a schimbat" card linking to Favorite → Lineup-ul meu.
+1. **Acasă** – top bar: search field "Caută artist, scenă, prieten…", bordered square icon buttons (bell opens the nudge sheet, user opens Profil). Heading "**Ziua ta** azi". Cards: "Urmează" (next show, stage, time, walk minutes + meters), live nudge card (green left border, "Mută pauza →"), "Prietenii acum" (horizontal avatars + stage), "Lineup-ul s-a schimbat" card linking to Favorite → Lineup-ul meu.
 2. **Favorite** – page title "Favorite" and a segmented control (active = green filled with black text, others text-only): **Toți artiștii** | **Lineup-ul meu** | **Lineup grup**.
    - *Toți artiștii*: search field, day and stage chips, artist rows (square picture ~96px; name 800; time and day lines with small gray icons, sentence case; stage name in green on the right; outlined pill "Adaugă în lineup +" that turns green "În lineup", no tick; square map-pin button opening Hartă focused on that stage). Adding shares state with the user's favorites.
    - *Lineup-ul meu*: vertical timeline of the day:
      - Show card: time range, artist, stage tag, crowd forecast pill (Liniștit / Moderat / Aglomerat).
-     - **Walk segment between items (required)**: (Footprints icon) "6 min, 450 m până la Berăria Nibiru".
+     - **Walk segment between items (required)**: (Footprints icon) "6 min, 450 m până la {stage}".
      - Break card: "Pauză de masă" / "Pauză la bar" at a named POI, with queue wait.
      - Clash card: two favorites side by side, proposed split.
      - "Pleacă mai devreme" hint card (green left border).
      - Banner "Lineup-ul s-a schimbat · 2 modificări" with "Vezi ce s-a mutat".
-   - *Lineup grup*: group selector chips (one per group) drive the grid and "Momente de grup"; empty state with "Creează grup"; columns per person, merged green blocks where the group is together, markers "Vă despărțiți 21:30" / "Vă reîntâlniți 23:00 la Berăria Nibiru".
-3. **Hartă** – stylized SVG map of ~15 POIs (4 stages, 2 gates "Acces rapid", bars, food, toilets). My position dot, friends as profile pictures at the stage their schedule puts them at. Tap a POI → bottom sheet: name, type, walk time + distance from me, crowd level, queue wait. `?focus=<poi_id>` opens it focused on a POI.
+   - *Lineup grup*: group selector chips (one per group) drive the grid and "Momente de grup"; empty state with "Creează grup"; columns per person, merged green blocks where the group is together, markers "Vă despărțiți 21:30" / "Vă reîntâlniți 23:00 la {stage}".
+3. **Hartă** – SVG map drawn from the team's map data (`/api/map` walkways and grounds, POIs scaled from metres): stages and gates with icons, bars, food and toilets as coloured dots, other places faint, transport points left out. My position dot, friends as profile pictures at the stage their schedule puts them at. Tap a POI → bottom sheet: name, type, walk time + distance from me, crowd level and people now (from the crowd forecast). `?focus=<poi_id>` opens it focused on a POI.
 4. **Prieteni** – same segmented control as Favorite: **Prieteni** | **Grupuri**.
-   - *Prieteni*: rows (avatar, name, "acum la Nibiru Arena · Artist") with outlined pill "Lineup" (chevron icon) and a group pill: "Adaugă în grup" opens a sheet with toggle rows per group + "Grup nou"; once the friend is in groups the pill is green filled "În grup" / "În 2 grupuri" (no checkmark). "Lineup" opens a full-screen compare page `/friends/:id` ("Tu vs Mihai", back arrow): two columns on one time axis, shared concerts green, others dark, summary "Aveți 3 concerte în comun" + group pill. "Adaugă prieten" at the bottom opens a sheet with search and suggested demo users.
-   - *Grupuri*: green "Creează grup" (sheet: name + pick friends), group cards (name, stacked member avatars, member count, gray chevron). Empty state: "Nu ai niciun grup. Creează unul ca să vedeți un lineup comun." Tap a card → `/friends/groups/:gid` (back button): editable name, members with "Scoate" (me first as "Tu"), "Adaugă membri", green "Vezi lineup grup" (→ `/favorite?tab=group&group=:gid`), and a red outlined "Șterge grupul" with a confirm sheet. Groups live in app state per demo user (Ana: "Gașca de la Nibiru" and "Colegii").
-5. **Nudge** – alert bottom sheet from Live ops: "Bar Nord e aglomerat · Bar Plajă e la 3 min, coadă 2 min" with green pill "Mută pauza".
-6. **Profil** – profile card like Nibiru's; section "Utilizator demo" with a user switcher (4 demo users) instead of sign-in.
+   - *Prieteni*: rows (avatar, name, "acum la {stage} · Artist") with outlined pill "Lineup" (chevron icon) and a group pill: "Adaugă în grup" opens a sheet with toggle rows per group + "Grup nou"; once the friend is in groups the pill is green filled "În grup" / "În 2 grupuri" (no checkmark). "Lineup" opens a full-screen compare page `/friends/:id` ("Tu vs Mihai", back arrow): two columns on one time axis, shared concerts green, others dark, summary "Aveți 3 concerte în comun" + group pill. "Adaugă prieten" at the bottom opens a sheet with search and suggested demo users.
+   - *Grupuri*: green "Creează grup" (sheet: name + pick friends), group cards (name, stacked member avatars, member count, gray chevron). Empty state: "Nu ai niciun grup. Creează unul ca să vedeți un lineup comun." Tap a card → `/friends/groups/:gid` (back button): editable name, members with "Scoate" (me first as "Tu"), "Adaugă membri", green "Vezi lineup grup" (→ `/favorite?tab=group&group=:gid`), and a red outlined "Șterge grupul" with a confirm sheet. Groups live in app state per demo user (Ana: "Gașca" and "Colegii").
+5. **Nudge** – alert bottom sheet from Live ops: "{bar} e aglomerat · {other bar} e la 3 min, coadă 2 min" with green pill "Mută pauza"; names resolved from the map.
+6. **Profil** – profile card in the host app's style; section "Utilizator demo" with a user switcher (4 demo users) instead of sign-in.
 
 ## Connector rule
 
-Every screen also renders at `/embed/<screen>?user=<id>` (screens: `home`, `favorite` with `?tab=all|mine|group` (+ `&group=<gid>`), `map` with optional `?focus=`, `friends` with `?tab=friends|groups`, `friends/<id>` compare view, `friends/groups/<gid>` group detail, `profile`, `nudge`) with no bottom nav and no page chrome, so Nibiru's native app can open it in a WebView.
+Every screen also renders at `/embed/<screen>?user=<id>` (screens: `home`, `favorite` with `?tab=all|mine|group` (+ `&group=<gid>`), `map` with optional `?focus=`, `friends` with `?tab=friends|groups`, `friends/<id>` compare view, `friends/groups/<gid>` group detail, `profile`, `nudge`) with no bottom nav and no page chrome, so the host festival's native app can open it in a WebView.
 
 **Copy rule:** no "→" arrow characters in copy; links are green bold text, list affordances use the gray chevron icon.

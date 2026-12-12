@@ -21,12 +21,12 @@ export default function Profile() {
       <div className="text-[16px] mb-2" style={{ color: 'var(--text-2)' }}>Bilete și comenzi</div>
       <Card className="!p-0 mb-6">
         {[{ I: Ticket, t: 'Biletele mele' }, { I: Bell, t: 'Notificări' }].map(({ I, t }, i) => (
-          <div key={t} className="flex items-center gap-3 px-4 h-14 text-[18px]" style={{ borderTop: i ? '1px solid var(--border)' : undefined }}><I size={22} fill="#fff" /> {t}</div>
+          <div key={t} className="flex items-center gap-3 px-4 h-14 text-[18px]" style={{ borderTop: i ? '1px solid var(--border)' : undefined }}><I size={22} fill="var(--text)" /> {t}</div>
         ))}
       </Card>
 
       <div className="flex flex-col gap-3">
-        {/* MOCK until scheduler */}
+        {/* MOCK until live ops */}
         <Button variant="outline" onClick={() => setNudgeOpen(true)}>Simulează alertă Live ops</Button>
         <Button onClick={() => go('favorite', 'tab=mine')}>Vezi lineup-ul meu</Button>
         {!embed && <Button variant="outline" onClick={switchProfile}>Schimbă profilul</Button>}

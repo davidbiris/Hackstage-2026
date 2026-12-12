@@ -3,21 +3,23 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { serve } from '@hono/node-server'
 import { createApp } from './app.ts'
-import { JsonFileDataSource } from './data/json.ts'
+import { FestivalDataSource } from './data/festival.ts'
 import type { DataSource } from './data/source.ts'
 import { openDb } from './db.ts'
 import { Hub } from './events.ts'
-import { seedIfEmpty } from './seed.ts'
+import { seed } from './seed.ts'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const PORT = Number(process.env.PORT ?? 8787)
 const dbFile = process.env.DB_FILE ?? path.resolve(here, '../data/app.db')
+const rootDir = process.env.ROOT_DIR ?? path.resolve(here, '../../..')
+const festivalFile = process.env.FESTIVAL_FILE ?? path.resolve(rootDir, 'contracts/festival.json')
 const dataDir = process.env.DATA_DIR ?? path.resolve(here, '../../data')
 
 // To plug in another source, construct it here instead.
-const ds: DataSource = new JsonFileDataSource(dataDir)
+const ds: DataSource = new FestivalDataSource(rootDir, festivalFile, path.join(dataDir, 'users.json'))
 const db = openDb(dbFile)
-seedIfEmpty(db, ds)
+seed(db, ds)
 
 const hub = new Hub()
 ds.onChange((w) => hub.broadcast('lineup_changed', { lineup_version: w.lineup_version }))

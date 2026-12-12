@@ -1,14 +1,15 @@
 import { Fragment, useState } from 'react'
 import { AlertTriangle, RefreshCw, Shuffle } from 'lucide-react'
-// MOCK until scheduler: breaks, leave-early hints and the lineup-changed banner can't be derived from favorites yet.
-import { level, lineup_changes } from '../mock/data'
+// MOCK until live ops: the lineup-changed banner is demo content (names and times resolved from the world).
+import { lineup_changes } from '../mock/data'
 import { Button, Card, Pill } from '../components/ui'
 import { CrowdPill } from '../components/poi'
 import Sheet from '../components/Sheet'
 import TimelineItem from '../components/TimelineItem'
 import WalkSegment from '../components/WalkSegment'
-import { buildEntries, slotDensity, type Entry } from '../lib/plan'
-import { dayKey, hhmm, makeDay } from '../lib/time'
+import { useSlotCrowd } from '../lib/crowd'
+import { buildEntries, type Entry } from '../lib/plan'
+import { hhmm } from '../lib/time'
 import { useApp, useGo, useWorld } from '../state/AppContext'
 
 export default function MyLineup() {
@@ -17,7 +18,7 @@ export default function MyLineup() {
   const { favs, favsReady } = useApp()
   const [changes, setChanges] = useState(false)
   const entries = buildEntries([...favs], W)
-  const mine = lineup_changes.filter((c) => favs.has(c.slot_id)) // MOCK until scheduler
+  const mine = lineup_changes.filter((c) => favs.has(c.slot_id) && W.slotById(c.slot_id)) // MOCK until live ops
 
   if (!favsReady) return <div className="py-8 text-center" style={{ color: 'var(--text-2)' }}>Se încarcă…</div>
   if (entries.length === 0) {
@@ -32,18 +33,15 @@ export default function MyLineup() {
   const firstSlot = (e: Entry) => W.slotById(e.kind === 'show' ? e.slot_id : e.slot_ids[0])!
   const lastSlot = (e: Entry) => W.slotById(e.kind === 'show' ? e.slot_id : e.slot_ids[1])!
   const count = entries.reduce((n, e) => n + (e.kind === 'clash' ? 2 : 1), 0)
-  const days = [...new Set(entries.map((e) => dayKey(firstSlot(e).start)))]
 
   let prev: Entry | null = null
   const rows = entries.map((e, i) => {
     const a = firstSlot(e)
     const p = prev ? lastSlot(prev) : null
-    const newDay = !p || dayKey(p.start) !== dayKey(a.start)
-    const w = p && !newDay ? W.walk(p.stage_id, a.stage_id) : null
+    const w = p ? W.walk(p.stage_id, a.stage_id) : null
     prev = e
     return (
       <Fragment key={i}>
-        {days.length > 1 && newDay && <div className={`font-head text-[17px] ${i ? 'mt-4' : ''} mb-2`}>{makeDay(dayKey(a.start)).long}</div>}
         {w && <div style={{ paddingLeft: 56 }}><WalkSegment minutes={w.minutes} meters={w.meters} to={W.poiById(a.stage_id).name} /></div>}
         <EntryCard e={e} />
       </Fragment>
@@ -52,7 +50,7 @@ export default function MyLineup() {
 
   return (
     <>
-      <div className="mb-4 text-[15px]" style={{ color: 'var(--text-2)' }}>{days.length === 1 ? `${makeDay(days[0]).long}, ` : ''}{count} {count === 1 ? 'concert' : 'concerte'}</div>
+      <div className="mb-4 text-[15px]" style={{ color: 'var(--text-2)' }}>{W.days[0].long}, {count} {count === 1 ? 'concert' : 'concerte'}</div>
       {mine.length > 0 && (
         <Card tint className="mb-5">
           <div className="font-head text-[17px] flex items-center gap-2"><RefreshCw size={18} color="var(--accent-text)" />Lineup-ul s-a schimbat, {mine.length} {mine.length === 1 ? 'modificare' : 'modificări'}</div>
@@ -62,7 +60,10 @@ export default function MyLineup() {
       <div className="flex flex-col">{rows}</div>
       <Sheet open={changes} onClose={() => setChanges(false)}>
         <h3 className="font-head m-0 mb-3" style={{ fontSize: 22 }}><span style={{ color: 'var(--accent-text)' }}>Ce s-a</span> mutat</h3>
-        {mine.map((c) => <div key={c.slot_id} className="py-3 text-[16px]" style={{ borderTop: '1px solid var(--border)' }}>{c.text}</div>)}
+        {mine.map((c) => {
+          const sl = W.slotById(c.slot_id)!
+          return <div key={c.slot_id} className="py-3 text-[16px]" style={{ borderTop: '1px solid var(--border)' }}>{W.artistById(sl.artist_id).name}: de la {c.was_start} la {hhmm(sl.start)}, {W.poiById(sl.stage_id).name}</div>
+        })}
       </Sheet>
     </>
   )
@@ -70,14 +71,14 @@ export default function MyLineup() {
 
 function EntryCard({ e }: { e: Entry }) {
   const W = useWorld()
-  const dens = (artistId: string) => level(slotDensity(W.artistById(artistId).popularity))
+  const crowd = useSlotCrowd()
   if (e.kind === 'show') {
     const sl = W.slotById(e.slot_id)!
     return (
       <TimelineItem time={hhmm(sl.start)} end={hhmm(sl.end)}>
         <Card>
           <div className="font-head text-[20px] leading-tight">{W.artistById(sl.artist_id).name}</div>
-          <div className="mt-3 flex gap-2 flex-wrap"><Pill>{W.poiById(sl.stage_id).name}</Pill><CrowdPill level={dens(sl.artist_id)} /></div>
+          <div className="mt-3 flex gap-2 flex-wrap"><Pill>{W.poiById(sl.stage_id).name}</Pill>{(() => { const l = crowd(sl); return l && <CrowdPill level={l} /> })()}</div>
         </Card>
       </TimelineItem>
     )

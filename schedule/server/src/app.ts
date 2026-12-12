@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { DatabaseSync } from 'node:sqlite'
 import { Hono } from 'hono'
 import type { Context } from 'hono'
+import { compress } from 'hono/compress'
 import { cors } from 'hono/cors'
 import { streamSSE } from 'hono/streaming'
 import type { DataSource } from './data/source.ts'
@@ -82,8 +83,28 @@ export function createApp(db: DatabaseSync, ds: DataSource, hub: Hub) {
     hub.emit([r.from_user_id, r.to_user_id], 'friend_request_updated', { request_id: r.id, status: 'accepted' })
   }
 
-  // ---------- world ----------
+  // ---------- world (read-only, from DataSource) ----------
+  // Big read-only payloads are gzipped (never the SSE stream).
+  for (const p of ['/api/world', '/api/map', '/api/crowd']) app.use(p, compress())
   app.get('/api/world', (c) => c.json(ds.getWorld()))
+  app.get('/api/festival', (c) => c.json(ds.getFestival()))
+  app.get('/api/map', (c) => c.json(ds.getMap()))
+  app.get('/api/crowd', (c) => {
+    const tsQ = c.req.query('ts')
+    const poiQ = c.req.query('poi')
+    let ts: string | undefined
+    if (tsQ !== undefined) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(tsQ)
+      if (!m || +m[1] > 23 || +m[2] > 59) fail(400, 'Parametrul ts trebuie să fie HH:MM')
+      const min = +m![1] * 60 + +m![2]
+      const bin = min - (min % 5)
+      ts = `${String(Math.floor(bin / 60)).padStart(2, '0')}:${String(bin % 60).padStart(2, '0')}`
+    }
+    const pois = poiQ ? new Set(poiQ.split(',').map((x) => x.trim()).filter(Boolean)) : null
+    if (!ts && !pois) fail(400, 'Cere ts=HH:MM sau poi=id1,id2')
+    const points = ds.getCrowd().filter((p) => (!ts || p.ts === ts) && (!pois || pois.has(p.poi_id)))
+    return c.json({ ts: ts ?? null, points })
+  })
 
   // ---------- users ----------
   app.get('/api/users', (c) => {

@@ -1,11 +1,21 @@
 // Demo seed. Replace this file (or its body) to seed different profiles/relations.
-// Runs only when the users table is empty (i.e. on a fresh DB).
+// Runs on a fresh DB, and again (wiping every row) whenever SEED_VERSION is bumped,
+// e.g. because the lineup's slot ids changed. The version lives in PRAGMA user_version.
 import type { DatabaseSync } from 'node:sqlite'
 import type { DataSource } from './data/source.ts'
 
-export function seedIfEmpty(db: DatabaseSync, ds: DataSource): void {
+const SEED_VERSION = 2
+const TABLES = ['favorites', 'group_members', 'groups', 'friendships', 'friend_requests', 'users']
+
+export function seed(db: DatabaseSync, ds: DataSource): void {
+  const version = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version
   const n = (db.prepare('SELECT COUNT(*) AS n FROM users').get() as { n: number }).n
-  if (n > 0) return
+  if (version >= SEED_VERSION && n > 0) return
+  if (n > 0) {
+    console.log(`[seed] seed version ${version} -> ${SEED_VERSION}: wiping demo data`)
+    db.exec('PRAGMA secure_delete = ON')
+    for (const t of TABLES) db.exec(`DELETE FROM ${t}`)
+  }
   const now = new Date().toISOString()
   const world = ds.getWorld()
 
@@ -25,7 +35,7 @@ export function seedIfEmpty(db: DatabaseSync, ds: DataSource): void {
   const addGroup = db.prepare('INSERT INTO groups (id, name, owner_id, created_at) VALUES (?,?,?,?)')
   const addMember = db.prepare('INSERT INTO group_members (group_id, user_id, seq) VALUES (?,?,?)')
   const groups: [string, string, string, string[]][] = [
-    ['g_nibiru', 'Gașca de la Nibiru', 'u_ana', ['u_mihai', 'u_teo']],
+    ['g_gasca', 'Gașca', 'u_ana', ['u_mihai', 'u_teo']],
     ['g_colegii', 'Colegii', 'u_ana', ['u_ioana']],
   ]
   for (const [id, name, owner, members] of groups) {
@@ -33,15 +43,18 @@ export function seedIfEmpty(db: DatabaseSync, ds: DataSource): void {
     ;[owner, ...members].forEach((m, i) => addMember.run(id, m, i))
   }
 
-  // Mock favorites were per artist; map them to that artist's slots.
+  // Favorites per artist (ids from the lineup data), mapped to that artist's slots on the demo night.
   const favArtists: Record<string, string[]> = {
-    u_ana: ['a1', 'a7', 'a4', 'a8', 'a10'],
-    u_mihai: ['a2', 'a5', 'a8', 'a6'],
-    u_teo: ['a9', 'a4', 'a12', 'a10'],
-    u_ioana: ['a14', 'a11', 'a15', 'a16'],
+    u_ana: ['artist-clean-bandit', 'artist-theo-rose', 'artist-inna', 'artist-ozuna', 'artist-hugel'],
+    u_mihai: ['artist-theo-rose', 'artist-carla-s-dreams', 'artist-ozuna', 'artist-puya'],
+    u_teo: ['artist-jador', 'artist-carla-s-dreams', 'artist-ozuna', 'artist-luis-gabriel'],
+    u_ioana: ['artist-micutu', 'artist-bordea', 'artist-tzanca-uraganu', 'artist-hugel'],
   }
   const addFav = db.prepare('INSERT OR IGNORE INTO favorites (user_id, slot_id) VALUES (?,?)')
   for (const [uid, arts] of Object.entries(favArtists))
     for (const s of world.slots) if (arts.includes(s.artist_id)) addFav.run(uid, s.id)
+
+  db.exec(`PRAGMA user_version = ${SEED_VERSION}`)
+  if (n > 0) { db.exec('VACUUM'); db.exec('PRAGMA wal_checkpoint(TRUNCATE)') }
   console.log('[seed] seeded demo data')
 }

@@ -1,21 +1,5 @@
+/* Non-colour tokens only. Every colour comes from contracts/festival.json (theme), set at startup by src/theme.ts. */
 :root {
-  --bg: #07090d;
-  --surface: #15171c;
-  --surface-2: #1f2126;
-  --border: #2a2d33;
-  --accent: #76f94c;
-  --accent-text: #76f94c;
-  --accent-2: #d63af0;
-  --accent-avatar: #3fae27;
-  --text: #ffffff;
-  --text-2: #9a9da3;
-  --text-sub: #c8cbd2;
-  --green: #2dd4bf;
-  --green-bg: #0e2a27;
-  --amber: #f5c26b;
-  --amber-bg: #33270f;
-  --red: #ff7a7a;
-  --red-bg: #3a1616;
   --r-card: 20px;
   --r-chip: 12px;
   --r-pill: 999px;

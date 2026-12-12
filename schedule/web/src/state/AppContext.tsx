@@ -116,7 +116,7 @@ function Session({ userId, onLogout, children }: { userId: string; onLogout: () 
         else invalidate(`ff:${userId}`)
         invalidate('glineup:')
         break
-      case 'lineup_changed': invalidate('world'); break
+      case 'lineup_changed': invalidate('world'); invalidate('crowd:'); invalidate('map'); break
     }
   }, () => invalidate(''))
 

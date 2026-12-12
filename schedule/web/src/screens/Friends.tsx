@@ -25,8 +25,8 @@ export default function Friends() {
   )
 }
 
-const outline = { borderRadius: 999, border: '1px solid rgba(255,255,255,.4)' }
-const filled = { borderRadius: 999, background: 'var(--accent)', color: '#000' }
+const outline = { borderRadius: 999, border: '1px solid color-mix(in srgb, var(--text) 40%, transparent)' }
+const filled = { borderRadius: 999, background: 'var(--accent)', color: 'var(--on-accent)' }
 const redOutline = { borderRadius: 999, border: '1px solid var(--red)', color: 'var(--red)' }
 
 function Btn({ children, onClick, style = outline, className = '' }: { children: React.ReactNode; onClick: () => void; style?: React.CSSProperties; className?: string }) {
@@ -64,7 +64,7 @@ function CreateGroupSheet({ open, onClose, preselect, onCreated }: { open: boole
         return (
           <button key={f.id} onClick={() => setPicked(on ? picked.filter((x) => x !== f.id) : [...picked, f.id])} className="w-full flex items-center gap-3 py-3 text-left" style={{ borderTop: '1px solid var(--border)' }}>
             <Avatar id={f.id} size={36} /><span className="flex-1">{f.name}</span>
-            <span className="h-8 px-3 grid place-items-center text-[13px] font-head" style={{ ...outline, background: on ? 'var(--accent)' : 'transparent', color: on ? '#000' : '#fff' }}>{on ? 'Ales' : 'Alege'}</span>
+            <span className="h-8 px-3 grid place-items-center text-[13px] font-head" style={{ ...outline, background: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--text)' }}>{on ? 'Ales' : 'Alege'}</span>
           </button>
         )
       })}
@@ -294,7 +294,7 @@ export function GroupDetail() {
           <Card className="mb-5">
             <input value={name} onChange={(e) => setName(e.target.value)} onBlur={commitName} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} maxLength={40} aria-label="Numele grupului" className="font-head bg-transparent outline-none w-full" style={{ fontSize: 22, color: 'var(--text)', borderBottom: '1px dashed var(--border)' }} />
             <div className="text-[14px] mt-2 mb-3" style={{ color: 'var(--text-2)' }}>{g.member_ids.length} {g.member_ids.length === 1 ? 'membru' : 'membri'}</div>
-            <button onClick={() => go('favorite', `tab=group&group=${gid}`)} className="h-10 px-5 text-[14px] font-head" style={{ background: 'var(--accent)', color: '#000', borderRadius: 999 }}>Vezi lineup grup</button>
+            <button onClick={() => go('favorite', `tab=group&group=${gid}`)} className="h-10 px-5 text-[14px] font-head" style={{ background: 'var(--accent)', color: 'var(--on-accent)', borderRadius: 999 }}>Vezi lineup grup</button>
           </Card>
           <div className="mb-2"><Heading lead="Membri" size={20} /></div>
           <Card className="!p-0 mb-6">
@@ -318,7 +318,7 @@ export function GroupDetail() {
             <h3 className="font-head m-0 mb-2" style={{ fontSize: 22 }}>{isOwner ? 'Ștergi grupul?' : 'Părăsești grupul?'}</h3>
             <p className="mt-0 mb-5" style={{ color: 'var(--text-2)' }}>{isOwner ? `„${g.name}” va fi șters pentru toți membrii. Prietenii tăi rămân în lista de prieteni.` : `Nu vei mai vedea lineup-ul grupului „${g.name}”.`}</p>
             <div className="flex flex-col gap-3">
-              <button onClick={async () => { const done = await (isOwner ? deleteGroup(gid) : removeMember(gid, userId)); setConfirm(false); if (done) back() }} className="w-full h-[52px] font-head text-[16px]" style={{ borderRadius: 999, background: 'var(--red)', color: '#000' }}>{isOwner ? 'Șterge' : 'Părăsește'}</button>
+              <button onClick={async () => { const done = await (isOwner ? deleteGroup(gid) : removeMember(gid, userId)); setConfirm(false); if (done) back() }} className="w-full h-[52px] font-head text-[16px]" style={{ borderRadius: 999, background: 'var(--red)', color: 'var(--on-accent)' }}>{isOwner ? 'Șterge' : 'Părăsește'}</button>
               <Button variant="outline" onClick={() => setConfirm(false)}>Anulează</Button>
             </div>
           </Sheet>
@@ -409,7 +409,7 @@ export function Compare() {
     const c = common.has(s.slot_id)
     return (
       <div key={s.slot_id} className="absolute left-[2px] right-[2px] px-1.5 py-0.5 overflow-hidden text-[11px] leading-tight"
-        style={{ top: y(s.start), height: Math.max(30, y(s.end) - y(s.start) - 2), borderRadius: 8, background: c ? 'var(--accent)' : 'var(--surface-2)', color: c ? '#000' : '#fff', fontWeight: c ? 700 : 500 }}>
+        style={{ top: y(s.start), height: Math.max(30, y(s.end) - y(s.start) - 2), borderRadius: 8, background: c ? 'var(--accent)' : 'var(--surface-2)', color: c ? 'var(--on-accent)' : 'var(--text)', fontWeight: c ? 700 : 500 }}>
         <span style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{s.label}</span>
         <div style={{ opacity: .7, fontSize: 9.5 }} className="truncate">{s.start}, {W.poiById(s.poi_id).name}</div>
       </div>
@@ -446,7 +446,7 @@ export function Compare() {
         <h3 className="font-head m-0 mb-2" style={{ fontSize: 22 }}>Elimini prietenul?</h3>
         <p className="mt-0 mb-5" style={{ color: 'var(--text-2)' }}>{friend.name} dispare din lista ta de prieteni și din grupurile tale. Nu veți mai vedea lineup-urile unul altuia.</p>
         <div className="flex flex-col gap-3">
-          <button onClick={async () => { const done = await removeFriend(id); setConfirm(false); if (done) back() }} className="w-full h-[52px] font-head text-[16px]" style={{ borderRadius: 999, background: 'var(--red)', color: '#000' }}>Elimină</button>
+          <button onClick={async () => { const done = await removeFriend(id); setConfirm(false); if (done) back() }} className="w-full h-[52px] font-head text-[16px]" style={{ borderRadius: 999, background: 'var(--red)', color: 'var(--on-accent)' }}>Elimină</button>
           <Button variant="outline" onClick={() => setConfirm(false)}>Anulează</Button>
         </div>
       </Sheet>
@@ -499,7 +499,7 @@ export function Group({ gid }: { gid: string }) {
                 const tg = together.some((t) => t.poi_id === s.poi_id && t.people.includes(m.id) && toMin(t.start) < toMin(s.end) && toMin(s.start) < toMin(t.end))
                 return (
                   <div key={s.slot_id} className="absolute left-[2px] right-[2px] px-1 py-0.5 overflow-hidden text-[10.5px] leading-tight break-words"
-                    style={{ top: y(s.start), height: Math.max(30, y(s.end) - y(s.start) - 2), borderRadius: 8, background: tg ? 'var(--accent)' : 'var(--surface-2)', color: tg ? '#000' : '#fff', fontWeight: tg ? 700 : 500 }}>
+                    style={{ top: y(s.start), height: Math.max(30, y(s.end) - y(s.start) - 2), borderRadius: 8, background: tg ? 'var(--accent)' : 'var(--surface-2)', color: tg ? 'var(--on-accent)' : 'var(--text)', fontWeight: tg ? 700 : 500 }}>
                     <span style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{s.label}</span>
                   </div>
                 )
