@@ -1,0 +1,103 @@
+{
+  "user_id": "u_teo",
+  "scope": "festival",
+  "locale": "ro",
+  "cards": [
+    {
+      "type": "intro",
+      "duration_ms": 0,
+      "palette": "pink",
+      "props": {
+        "title": "{festival_name}",
+        "subtitle": "3 nopți",
+        "name": "Teodora",
+        "cta": "Hai!"
+      }
+    },
+    {
+      "type": "big_number",
+      "duration_ms": 6000,
+      "palette": "sunset",
+      "props": {
+        "value": 1.5,
+        "unit": "ore de muzică live",
+        "sub": "2 seturi în 2 nopți"
+      }
+    },
+    {
+      "type": "moment",
+      "duration_ms": 8000,
+      "props": {
+        "moment_id": "m_n1_0001",
+        "count": 8400,
+        "artist": "Delia",
+        "verb": "au sărit la",
+        "when": "Noaptea 1, 22:50",
+        "video": "media/clips/m_n1_0001.mp4",
+        "badge": "Ai fost acolo."
+      }
+    },
+    {
+      "type": "persona",
+      "duration_ms": 7000,
+      "palette": "persona",
+      "props": {
+        "label": "chill_mode",
+        "genre": null,
+        "declared": "chill_mode",
+        "twist": false,
+        "copy": "2 seturi în 2 nopți, iar între ele barurile și locurile de mâncare au fost scena ta principală."
+      }
+    },
+    {
+      "type": "summary",
+      "duration_ms": 6000,
+      "props": {
+        "name": "Teodora",
+        "persona": "chill_mode",
+        "genre": null,
+        "numbers": [
+          {
+            "value": 2,
+            "label": "seturi"
+          },
+          {
+            "value": 1.5,
+            "label": "ore de muzică"
+          },
+          {
+            "value": 2,
+            "label": "scene"
+          },
+          {
+            "value": 2,
+            "label": "nopți"
+          }
+        ],
+        "top_artists": [
+          "Holograf",
+          "Delia"
+        ],
+        "moment": {
+          "artist": "Delia",
+          "when": "Noaptea 1, 22:50"
+        }
+      }
+    },
+    {
+      "type": "outro",
+      "duration_ms": 0,
+      "palette": "pink",
+      "props": {
+        "title": "Asta a fost {festival_name}",
+        "buttons": [
+          "Vezi highlights",
+          "Ne vedem data viitoare"
+        ]
+      }
+    }
+  ],
+  "share": {
+    "summary_png": null
+  }
+}

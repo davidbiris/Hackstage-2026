@@ -1,0 +1,104 @@
+{
+  "user_id": "u_ioana",
+  "scope": "festival",
+  "locale": "ro",
+  "cards": [
+    {
+      "type": "intro",
+      "duration_ms": 0,
+      "palette": "pink",
+      "props": {
+        "title": "{festival_name}",
+        "subtitle": "3 nopți",
+        "name": "Ioana",
+        "cta": "Hai!"
+      }
+    },
+    {
+      "type": "big_number",
+      "duration_ms": 6000,
+      "palette": "sunset",
+      "props": {
+        "value": 6.5,
+        "unit": "ore de muzică live",
+        "sub": "7 seturi în 2 nopți"
+      }
+    },
+    {
+      "type": "moment",
+      "duration_ms": 10000,
+      "props": {
+        "moment_id": "m_n1_0003",
+        "count": 10400,
+        "artist": "Nicky Jam",
+        "verb": "au sărit la",
+        "when": "Noaptea 1, 00:05",
+        "video": "media/clips/m_n1_0003.mp4",
+        "badge": "Ai fost acolo."
+      }
+    },
+    {
+      "type": "persona",
+      "duration_ms": 7000,
+      "palette": "persona",
+      "props": {
+        "label": "explorer",
+        "genre": null,
+        "declared": "explorer",
+        "twist": false,
+        "copy": "Ai văzut toate cele 4 scene cel puțin o dată."
+      }
+    },
+    {
+      "type": "summary",
+      "duration_ms": 6000,
+      "props": {
+        "name": "Ioana",
+        "persona": "explorer",
+        "genre": null,
+        "numbers": [
+          {
+            "value": 7,
+            "label": "seturi"
+          },
+          {
+            "value": 6.5,
+            "label": "ore de muzică"
+          },
+          {
+            "value": 4,
+            "label": "scene"
+          },
+          {
+            "value": 2,
+            "label": "nopți"
+          }
+        ],
+        "top_artists": [
+          "Nicky Jam",
+          "Busta Rhymes",
+          "DJ Asto"
+        ],
+        "moment": {
+          "artist": "Nicky Jam",
+          "when": null
+        }
+      }
+    },
+    {
+      "type": "outro",
+      "duration_ms": 0,
+      "palette": "pink",
+      "props": {
+        "title": "Asta a fost {festival_name}",
+        "buttons": [
+          "Vezi highlights",
+          "Ne vedem data viitoare"
+        ]
+      }
+    }
+  ],
+  "share": {
+    "summary_png": null
+  }
+}
