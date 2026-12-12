@@ -37,8 +37,15 @@ def main() -> None:
     e.add_argument("--min-craziness", type=float, default=8.0,
                    help="only clips at or above this side-by-side craziness score (0-10)")
     e.add_argument("--force", action="store_true", help="re-encode and replace existing exports")
+    s = sub.add_parser("serve", help="upload service for the organizer dashboard (Creators > Surse video)")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8790)
     a = ap.parse_args()
 
+    if a.cmd == "serve":
+        from .service import serve
+        serve(a.host, a.port)
+        return
     if a.cmd == "export":
         from .export import export
         export(a.data, [s.strip() for s in a.sets.split(",") if s.strip()], a.out, a.top, force=a.force,

@@ -33,6 +33,9 @@ export default defineConfig({
       // Marius's Live ops API (ops-dashboard/server.py). Proxied so phones and the LAN use one origin.
       // Not /ops or /map: /map is our own app route, and his /ops page is embedded from port 8000 directly.
       '^/live(/|$)': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      // David's clipper service (crowd-analysis: `python -m highlights serve`): uploads and processing jobs
+      // for Creators > Surse video. Large uploads stream through; no timeout.
+      '^/clipper(/|$)': { target: 'http://127.0.0.1:8790', changeOrigin: true, timeout: 0, proxyTimeout: 0 },
     },
   },
 })
