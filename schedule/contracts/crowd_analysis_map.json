@@ -40,6 +40,33 @@
       "artist_id": "artist-playboi-carti",
       "recording_start_ts": "02:00:00",
       "crowd_size": null
+    },
+    {
+      "set_dir": "hackstage-fest-2026/inna",
+      "night": 3,
+      "poi_id": "stage-A",
+      "slot_id": "slot-04",
+      "artist_id": "artist-inna",
+      "recording_start_ts": "21:55:00",
+      "crowd_size": null
+    },
+    {
+      "set_dir": "hackstage-fest-2026/future",
+      "night": 3,
+      "poi_id": "stage-D",
+      "slot_id": "slot-21",
+      "artist_id": "artist-future",
+      "recording_start_ts": "00:45:00",
+      "crowd_size": null
+    },
+    {
+      "set_dir": "hackstage-fest-2026/babasha",
+      "night": 3,
+      "poi_id": "stage-C",
+      "slot_id": "slot-12",
+      "artist_id": "artist-babasha",
+      "recording_start_ts": "20:00:00",
+      "crowd_size": null
     }
   ],
   "example": {

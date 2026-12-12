@@ -206,6 +206,17 @@
    "billing": 2,
    "lineup_version": 2,
    "demo_addition": true
+  },
+  {
+   "id": "slot-21",
+   "stage_id": "stage-D",
+   "artist_id": "artist-future",
+   "artist": "Future",
+   "start": "00:45",
+   "end": "01:45",
+   "billing": 3,
+   "lineup_version": 2,
+   "demo_addition": true
   }
  ]
 }
