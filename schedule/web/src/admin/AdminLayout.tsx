@@ -12,7 +12,7 @@ import { useAdminClock } from './clock'
 export const ADMIN_TABS: { to: string; label: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/admin', label: 'Acasă', icon: House, end: true },
   { to: '/admin/live', label: 'Live ops', icon: Activity },
-  { to: '/admin/lineup', label: 'Lineup și prognoză', icon: CalendarRange },
+  { to: '/admin/lineup', label: 'Lineup', icon: CalendarRange },
   { to: '/admin/creators', label: 'Creators', icon: Clapperboard },
   { to: '/admin/public', label: 'Public', icon: Users },
   { to: '/admin/setari', label: 'Setări și demo', icon: Settings },

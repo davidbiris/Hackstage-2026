@@ -1,4 +1,4 @@
-// Top row of Acasă: people now against the forecast, active alerts, drafts waiting, night confirmations.
+// Top row of Acasă: people counted now by Live ops, active alerts, drafts waiting, night confirmations.
 import type { ReactNode } from 'react'
 import { SEV_ORDER, SEV_LABEL, sevColor, fmtInt } from './common'
 import type { OverviewData } from './useOverview'
@@ -16,28 +16,14 @@ function Tile({ label, value, children }: { label: string; value: ReactNode; chi
 const dash = <span style={{ color: 'var(--text-2)' }}>–</span>
 
 export default function StatTiles({ d }: { d: OverviewData }) {
-  const { liveUp, liveTotal, forecastTotal, bin, alerts, stats, festival } = d
+  const { liveUp, liveTotal, alerts, stats, festival } = d
 
-  // People
-  let people: ReactNode
-  if (liveUp && liveTotal !== null) {
-    const diff = forecastTotal !== null ? liveTotal - forecastTotal : null
-    const pct = diff !== null && forecastTotal ? Math.round((diff / forecastTotal) * 100) : null
-    people = (
-      <Tile label="Oameni în locurile monitorizate" value={fmtInt(liveTotal)}>
-        {forecastTotal !== null ? (
-          <>Prognoză la {bin}: {fmtInt(forecastTotal)}<br />
-            Diferență: <span style={{ color: 'var(--text)' }}>{diff! >= 0 ? '+' : '−'}{fmtInt(Math.abs(diff!))}{pct !== null && ` (${pct >= 0 ? '+' : '−'}${Math.abs(pct)}%)`}</span></>
-        ) : 'Prognoza nu răspunde'}
-      </Tile>
-    )
-  } else {
-    people = (
-      <Tile label={`Prognoză pentru ${bin}`} value={forecastTotal !== null ? fmtInt(forecastTotal) : dash}>
-        <span style={{ color: 'var(--amber)' }}>Live ops offline</span>: doar prognoza, fără numărători reale
-      </Tile>
-    )
-  }
+  // People: the Live ops count, or nothing while Live ops is offline.
+  const people = (
+    <Tile label="Oameni în locurile monitorizate" value={liveTotal !== null ? fmtInt(liveTotal) : dash}>
+      {liveTotal === null && 'Nicio numărătoare'}
+    </Tile>
+  )
 
   // Alerts
   const counts = { critical: 0, warning: 0, info: 0 }

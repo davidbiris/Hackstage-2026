@@ -22,6 +22,8 @@ const PERSONA_MS = 7000
 const VIDEO_MAX_MS = 12000
 /** Moment cards after the main one: clips from other sets the person was at. */
 const MORE_CLIPS = 2
+/** Sort key by crowd: a moment without a figure (`count: null`) ranks below every counted one. */
+const crowdOf = (m: Moment) => m.count ?? -1
 
 const userName = (db: DatabaseSync, id: string) =>
   (db.prepare('SELECT name FROM users WHERE id = ?').get(id) as { name: string } | undefined)?.name ?? id
@@ -111,11 +113,11 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
   const stagesSeen = new Set(confirmed.map((r) => slotOf(r).stage_id)).size
   const setsN = confirmed.length
 
-  // The user's confirmed moment with the highest count.
+  // The user's confirmed moment with the highest count (moments without a figure come last).
   const confirmedSlots = new Set(confirmed.map((r) => r.slot_id))
   const moments = cd.moments()
   const items = contentItems(db, cd)
-  const byCrowd = (a: Moment, b: Moment) => b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts)
+  const byCrowd = (a: Moment, b: Moment) => crowdOf(b) - crowdOf(a) || a.night - b.night || clock(a.ts) - clock(b.ts)
   const biggest = moments.filter((m) => confirmedSlots.has(m.slot_id)).sort(byCrowd)[0] as Moment | undefined
   // A set with several moments (real clips): when its biggest one has no approved clip but another does, show that one.
   const top = biggest && !approvedClipVideo(items, biggest.id)
@@ -131,10 +133,10 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
     for (const m of moments) {
       if (m.slot_id === top.slot_id || !confirmedSlots.has(m.slot_id) || !approvedClipVideo(items, m.id)) continue
       const cur = bySlot.get(m.slot_id)
-      if (!cur || m.count > cur.count || (m.count === cur.count && clock(m.ts) < clock(cur.ts))) bySlot.set(m.slot_id, m)
+      if (!cur || crowdOf(m) > crowdOf(cur) || (crowdOf(m) === crowdOf(cur) && clock(m.ts) < clock(cur.ts))) bySlot.set(m.slot_id, m)
     }
     const real = (m: Moment) => (m.source === 'camera' ? 0 : 1)
-    moreClips.push(...[...bySlot.values()].sort((a, b) => real(a) - real(b) || b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts)).slice(0, MORE_CLIPS))
+    moreClips.push(...[...bySlot.values()].sort((a, b) => real(a) - real(b) || byCrowd(a, b)).slice(0, MORE_CLIPS))
   }
 
   // Top artists: confirmed minutes, then moments, then first seen.
@@ -161,11 +163,13 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
 
   for (const m of top ? [top, ...moreClips] : []) {
     const video = approvedClipVideo(items, m.id)
+    if (m.count === null && !video) continue // neither a crowd figure nor a clip: the card would be empty
     const clipMs = m.clip_end !== null ? (m.clip_end - (m.clip_start ?? 0)) * 1000 : VIDEO_MAX_MS
     cards.push({
       type: 'moment', duration_ms: video ? Math.min(VIDEO_MAX_MS, clipMs || VIDEO_MAX_MS) : DATA_MS, palette: 'moment',
       props: {
-        moment_id: m.id, count: m.count, count_text: oameni(m.count), artist: cd.artist(m.artist_id).name,
+        // No crowd figure: `count` and `count_text` are null and the card shows the clip without a number.
+        moment_id: m.id, count: m.count, count_text: m.count === null ? null : oameni(m.count), artist: cd.artist(m.artist_id).name,
         verb: momentVerb(m.type), when: when(m), video, badge: 'Ai fost acolo.',
       },
     })
@@ -237,7 +241,7 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
 // ---------- night card ----------
 
 const momentOn = (moments: Moment[], slotId: string) => {
-  const m = moments.filter((x) => x.slot_id === slotId).sort((a, b) => b.count - a.count)[0]
+  const m = moments.filter((x) => x.slot_id === slotId).sort((a, b) => crowdOf(b) - crowdOf(a))[0]
   return m ? { moment_id: m.id, ts: m.ts, count: m.count, type: m.type } : null
 }
 
@@ -264,7 +268,7 @@ export function unlockedMoments(db: DatabaseSync, cd: ContentData, rows: Attenda
   const items = contentItems(db, cd)
   const confirmed = new Set(rows.filter((r) => r.confirmed === true).map((r) => r.slot_id))
   return cd.moments().filter((m) => confirmed.has(m.slot_id))
-    .sort((a, b) => b.count - a.count || clock(a.ts) - clock(b.ts))
+    .sort((a, b) => crowdOf(b) - crowdOf(a) || clock(a.ts) - clock(b.ts))
     .map((m) => ({ moment_id: m.id, slot_id: m.slot_id, artist: cd.artist(m.artist_id).name, ts: m.ts, count: m.count, video: approvedClipVideo(items, m.id) }))
 }
 

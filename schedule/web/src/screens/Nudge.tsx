@@ -6,6 +6,6 @@ import { useEmbed, useGo } from '../state/AppContext'
 export default function Nudge() {
   const embed = useEmbed()
   const go = useGo()
-  return <Screen title="Alertă" embed={embed}><Card tint><NudgeBody onDone={(to) => go(to?.screen ?? 'favorite', to ? to.query : 'tab=mine')} /></Card></Screen>
+  return <Screen title="Alertă" embed={embed}><Card tint><NudgeBody onDone={() => go('favorite', 'tab=mine')} /></Card></Screen>
 }
 

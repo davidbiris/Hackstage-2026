@@ -4,10 +4,8 @@ import { api, errMsg } from '../api/client'
 import { invalidate, setQueryData, useQuery } from '../api/query'
 import type { TonightSet } from '../api/types'
 import { Button, Card, Choice, Pill } from '../components/ui'
-import { CrowdPill } from '../components/poi'
 import TimelineItem from '../components/TimelineItem'
 import WalkSegment from '../components/WalkSegment'
-import { useSlotCrowd } from '../lib/crowd'
 import { buildEntries, type Entry } from '../lib/plan'
 import { hhmm } from '../lib/time'
 import { useApp, useGo, useWorld } from '../state/AppContext'
@@ -105,14 +103,13 @@ export default function MyLineup() {
 
 function EntryCard({ e, at }: { e: Entry; at: Attended }) {
   const W = useWorld()
-  const crowd = useSlotCrowd()
   if (e.kind === 'show') {
     const sl = W.slotById(e.slot_id)!
     return (
       <TimelineItem time={hhmm(sl.start)} end={hhmm(sl.end)}>
         <Card>
           <div className="font-head text-[20px] leading-tight">{W.artistById(sl.artist_id).name}</div>
-          <div className="mt-3 flex gap-2 flex-wrap"><Pill>{W.poiById(sl.stage_id).name}</Pill>{(() => { const l = crowd(sl); return l && <CrowdPill level={l} /> })()}</div>
+          <div className="mt-3 flex gap-2 flex-wrap"><Pill>{W.poiById(sl.stage_id).name}</Pill></div>
           <div className="mt-3"><AttendedChoice slotId={sl.id} at={at} /></div>
         </Card>
       </TimelineItem>

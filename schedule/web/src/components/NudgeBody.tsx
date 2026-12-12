@@ -4,11 +4,8 @@ import { useWorld } from '../state/AppContext'
 import { useLiveFeed } from '../state/LiveFeed'
 import { Button } from './ui'
 
-/** Where to go after the main action, as useGo(screen, query) takes it. */
-export interface NudgeTarget { screen: string; query?: string }
-
-/** The top Live ops alert for attendees. */
-export default function NudgeBody({ onDone }: { onDone: (to?: NudgeTarget) => void }) {
+/** The top Live ops alert for attendees. `onDone` closes it. */
+export default function NudgeBody({ onDone }: { onDone: () => void }) {
   const W = useWorld()
   const { nudge, dismiss } = useLiveFeed()
   if (!nudge) {
@@ -21,16 +18,16 @@ export default function NudgeBody({ onDone }: { onDone: (to?: NudgeTarget) => vo
     )
   }
   const t = nudgeText(nudge, W)
+  // Reading it counts as acting on it: the Home card for this alert stays hidden afterwards.
   const act = () => {
     dismiss(nudge.key)
-    onDone({ screen: 'map', query: `focus=${encodeURIComponent(nudge.redirect_poi_id)}` })
+    onDone()
   }
   return (
     <div>
       <h3 className="font-head m-0 mb-2 flex items-center gap-2" style={{ fontSize: 22 }}><AlertTriangle size={20} color="var(--accent-text)" />{t.title}</h3>
       <p className="m-0 mb-5" style={{ color: 'var(--text-2)' }}>{t.long}</p>
-      <Button onClick={act}>Arată pe hartă</Button>
-      <button onClick={() => onDone()} className="w-full mt-3 py-2 text-[15px]" style={{ color: 'var(--text-2)' }}>Mai târziu</button>
+      <Button onClick={act}>Am înțeles</Button>
     </div>
   )
 }

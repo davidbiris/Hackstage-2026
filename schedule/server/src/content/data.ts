@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { CrowdPoint, DataSource } from '../data/source.ts'
+import type { DataSource } from '../data/source.ts'
 import { caSignature, EMPTY_CA, loadCrowdAnalysis, parseCounts } from './crowdAnalysis.ts'
 import type { CaMap, CaResult, CountPoint, CountSource, Footage } from './crowdAnalysis.ts'
 
@@ -21,9 +21,13 @@ export type NightRow = {
 }
 export type Moment = {
   id: string; night: number; ts: string; poi_id: string; slot_id: string; artist_id: string
-  type: string; count: number; energy: number; duration_s: number
+  type: string
+  /** People at the moment. null = no crowd figure: one of David's clips whose set has neither an official
+   *  crowd_size nor a measured count near the moment's time. */
+  count: number | null
+  energy: number; duration_s: number
   footage_id: string | null; clip_start: number | null; clip_end: number | null; source: string
-  /** David's clips only: where `count` came from (official crowd_size, the measured-counts file, the forecast). */
+  /** David's clips that have a `count` only: where it came from (official crowd_size, the measured-counts file). */
   count_source?: CountSource
 }
 export type Captions = { tiktok_ro: string; instagram_ro: string; instagram_en: string; story_ro: string }
@@ -66,7 +70,7 @@ export class ContentData {
   readonly fixturesDir: string | null
   private cache = new Map<string, { mtime: number; data: unknown }>()
   private caOpts: CrowdAnalysisOpts
-  private caCache: { sig: string; crowd: CrowdPoint[]; nights: string; res: CaResult } | null = null
+  private caCache: { sig: string; nights: string; res: CaResult } | null = null
 
   constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir: string | null = process.env.FIXTURES_DIR ?? null, crowdAnalysis: CrowdAnalysisOpts = {}) {
     this.ds = ds
@@ -150,7 +154,7 @@ export class ContentData {
     const f = this.caMap().counts_file
     return typeof f === 'string' && f ? path.resolve(this.root, f) : null
   }
-  /** Its points; [] while the file does not exist yet or cannot be read (moments then use the forecast). */
+  /** Its points; [] while the file does not exist yet or cannot be read (moments without an official figure then have none). */
   caCounts(): CountPoint[] {
     const f = this.caCountsFile()
     if (!f) return []
@@ -169,12 +173,11 @@ export class ContentData {
     const sets = Array.isArray(this.caMap().sets) ? this.caMap().sets! : []
     if (!sets.length) return EMPTY_CA
     const sig = this.caSignature()
-    const crowd = this.ds.getCrowd()
     const nights = this.nights().join(',')
     const hit = this.caCache
-    if (hit && hit.sig === sig && hit.crowd === crowd && hit.nights === nights) return hit.res
-    const res = loadCrowdAnalysis(sets, this.caDataDir(), crowd, (f, fb) => this.json(f, fb), this.nights(), this.caCounts(), (id) => this.artist(id).name)
-    this.caCache = { sig, crowd, nights, res }
+    if (hit && hit.sig === sig && hit.nights === nights) return hit.res
+    const res = loadCrowdAnalysis(sets, this.caDataDir(), (f, fb) => this.json(f, fb), this.nights(), this.caCounts(), (id) => this.artist(id).name)
+    this.caCache = { sig, nights, res }
     if (res.moments.length) console.log(`[crowd-analysis] ${res.moments.length} clips from ${res.footage.length} set(s), ${res.rightsBlocked.size} rights-blocked, ${res.moments.filter((m) => m.count_source === 'measured').length} with a measured count`)
     return res
   }

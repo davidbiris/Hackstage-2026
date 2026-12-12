@@ -54,21 +54,25 @@ describe('runtime data: simulations only', () => {
     }
   })
 
-  test("no invented moments or content: only clips, counted by Marius's cameras or by David's forecast", () => {
+  test("no invented moments or content: only clips, counted by Marius's cameras or without a crowd figure", () => {
     const moments = cd.moments()
     assert.ok(moments.length > 0)
-    assert.ok(moments.every((m) => m.source === 'camera' && (m.count_source === 'measured' || m.count_source === 'forecast')), 'every moment comes from a clip, with a simulated count')
+    assert.ok(moments.every((m) => m.source === 'camera' && (m.count_source === 'measured' ? m.count !== null : m.count === null && m.count_source === undefined)), 'every moment comes from a clip; a count is always a measured one')
     assert.ok(moments.some((m) => m.count_source === 'measured'))
     assert.ok(cd.contentBase().every((c) => c.id.startsWith('c_ca_')))
     assert.deepEqual(cd.footage().filter((f) => !f.id.startsWith('f_ca_')), [])
   })
 
   test('the Wrapped and the night card work for a simulated attendee', () => {
-    const filmed = new Set(cd.moments().map((m) => m.slot_id))
-    const u = ds.getSeedUsers().find((x) => x.sim!.chosen_slots.some((s) => filmed.has(s)))!
-    assert.ok(u, 'someone chose a filmed set')
+    // No clip is approved in a fresh database, so a moment card needs a crowd figure to have something to show.
+    const counted = new Set(cd.moments().filter((m) => m.count !== null).map((m) => m.slot_id))
+    const types = (x: { id: string; name: string }) => buildFestivalWrapped(db, cd, x).cards.map((c) => c.type).filter((t) => t !== 'persona')
+    const u = ds.getSeedUsers().find((x) => x.sim!.chosen_slots.some((s) => counted.has(s)))!
+    assert.ok(u, 'someone chose a set the cameras counted')
     const w = buildFestivalWrapped(db, cd, { id: u.id, name: u.name })
-    assert.deepEqual(w.cards.map((c) => c.type).filter((t) => t !== 'persona'), ['intro', 'big_number', 'moment', 'summary', 'outro'])
+    assert.deepEqual(types(u), ['intro', 'big_number', 'moment', 'summary', 'outro'])
+    const uncounted = ds.getSeedUsers().find((x) => !x.sim!.chosen_slots.some((s) => counted.has(s)))
+    if (uncounted) assert.ok(!types(uncounted).includes('moment'), 'no figure and no clip: no moment card')
     assert.equal(w.cards[0].props.subtitle, 'o noapte')
     assert.ok(!JSON.stringify(w).includes('Noaptea'), 'a one-night festival does not name the night')
     const t = buildTonight(db, cd, u.id, ds.getWorld().night)

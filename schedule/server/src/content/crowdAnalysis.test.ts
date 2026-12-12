@@ -11,9 +11,10 @@ import { FestivalDataSource } from '../data/festival.ts'
 import { openDb } from '../db.ts'
 import { seed } from '../seed.ts'
 import { clipSources, setDemo } from '../admin.ts'
-import { buildHighlights } from './build.ts'
+import { setSetAttendance } from './attendance.ts'
+import { buildFestivalWrapped, buildHighlights } from './build.ts'
 import { approvedClipVideo, contentItems, creatorsItem, PatchError, patchContent } from './creators.ts'
-import { cleanCaption, clockSeconds, forecastCount, hhmm, measuredCount, momentType, parseCounts } from './crowdAnalysis.ts'
+import { cleanCaption, clockSeconds, hhmm, measuredCount, momentType, parseCounts } from './crowdAnalysis.ts'
 import type { CaSet } from './crowdAnalysis.ts'
 import { ContentData, DEFAULT_ROOT } from './data.ts'
 import { serveTree } from './media.ts'
@@ -36,11 +37,6 @@ const fresh = (): DatabaseSync => {
   seed(db, ds)
   return db
 }
-/** The forecast count for a POI at an exact "HH:MM" step, read straight from David's forecast file. */
-const forecastAt = (poi: string, ts: string) => {
-  const f = JSON.parse(fs.readFileSync(path.join(DEFAULT_ROOT, 'forecast/model/crowd_forecast.json'), 'utf8')) as { crowd_points: { poi_id: string; ts: string; count: number }[] }
-  return f.crowd_points.find((p) => p.poi_id === poi && p.ts === ts)!.count
-}
 
 before(() => {
   ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/festival.json'), path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/users.json'))
@@ -57,25 +53,38 @@ describe('mapping David\'s clips.json', () => {
     }])
   })
 
-  test('moment ids, times past midnight, types and counts from the forecast', () => {
+  test('moment ids, times past midnight and types; no crowd figure without an official or measured count', () => {
     const ms = cd.moments().filter((m) => m.source === 'camera')
     const m1 = ms.find((m) => m.id === `m_ca_${CLIP1}`)!
     const m2 = ms.find((m) => m.id === `m_ca_${CLIP2}`)!
     assert.deepEqual(m1, {
       id: `m_ca_${CLIP1}`, night: 3, ts: '00:05', poi_id: 'stage-A', slot_id: 'slot-05', artist_id: 'artist-ozuna',
-      type: 'jump', count: forecastAt('stage-A', '00:05'), energy: 3.42, duration_s: 31.5,
-      footage_id: 'f_ca_ozuna', clip_start: 2700, clip_end: 2731.5, source: 'camera', count_source: 'forecast',
+      type: 'jump', count: null, energy: 3.42, duration_s: 31.5,
+      footage_id: 'f_ca_ozuna', clip_start: 2700, clip_end: 2731.5, source: 'camera',
     })
     assert.equal(m2.ts, '23:40')
     assert.equal(m2.type, 'surge')
-    assert.equal(m2.count, forecastAt('stage-A', '23:40'))
+    assert.deepEqual([m2.count, m2.count_source], [null, undefined])
     assert.equal(m2.duration_s, 45)
   })
 
-  test('an official crowd_size wins over the forecast', () => {
+  test('an official crowd_size is the count of every clip of the set', () => {
     const cd2 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, crowd_size: 12000 }] }, dataDir: SAMPLE_DIR })
     assert.deepEqual(cd2.moments().filter((m) => m.source === 'camera').map((m) => m.count), [12000, 12000])
     assert.ok(cd2.moments().filter((m) => m.source === 'camera').every((m) => m.count_source === 'official'))
+  })
+
+  test('a clip without a crowd figure: its Wrapped card has the clip and no number, after the counted moments', () => {
+    const db = fresh()
+    setSetAttendance(db, cd, 'u_mihai', 3, 'slot-05', true)
+    patchContent(db, cd, `c_ca_${CLIP1}`, { status: 'approved' })
+    const cards = buildFestivalWrapped(db, cd, { id: 'u_mihai', name: 'Mihai' }).cards.filter((c) => c.type === 'moment')
+    const mine = cards.find((c) => c.props.moment_id === `m_ca_${CLIP1}`)!
+    assert.ok(mine, 'the clip has its card')
+    assert.deepEqual([mine.props.count, mine.props.count_text], [null, null])
+    assert.equal(mine.props.video, 'media/ca/valea-sunetului-2026/ozuna/clips/01_drop_45m00s/clip.mp4')
+    assert.ok(cards.indexOf(mine) > 0 && typeof cards[0].props.count === 'number', 'a counted moment stays the first card')
+    assert.match(String(cards[0].props.count_text), /oameni$/)
   })
 })
 
@@ -112,7 +121,7 @@ describe('measured counts per artist over time (counts_file)', () => {
     assert.equal(pts.some((p) => p.artist === 'Nobody'), false)
   })
 
-  test("the repo's map reads Marius's main_stage_audience.json for the sets his cameras counted; the others keep the forecast", () => {
+  test("the repo's map reads Marius's main_stage_audience.json for the sets his cameras counted; the others have no crowd figure", () => {
     const real = new ContentData(ds)
     const file = real.caCountsFile()
     assert.ok(file && fs.existsSync(file), 'counts_file exists')
@@ -122,9 +131,9 @@ describe('measured counts per artist over time (counts_file)', () => {
     assert.ok(camera.some((m) => audience.sets.some((x) => x.artist_id === m.artist_id)), 'at least one counted set has clips')
     for (const m of camera) {
       const s = audience.sets.find((x) => x.artist_id === m.artist_id)
-      if (!s) { assert.equal(m.count_source, 'forecast', `${m.id}: not counted by the cameras`); continue }
+      if (!s) { assert.deepEqual([m.count, m.count_source], [null, undefined], `${m.id}: not counted by the cameras`); continue }
       assert.equal(m.count_source, 'measured')
-      assert.ok(m.count >= Math.min(s.at_start, s.at_end) && m.count <= Math.max(s.at_start, s.at_end), `${m.id}: ${m.count}`)
+      assert.ok(m.count !== null && m.count >= Math.min(s.at_start, s.at_end) && m.count <= Math.max(s.at_start, s.at_end), `${m.id}: ${m.count}`)
     }
   })
 
@@ -144,21 +153,21 @@ describe('measured counts per artist over time (counts_file)', () => {
     assert.equal(measuredCount(parseCounts({ night: 2, points: [{ artist_id: 'artist-ozuna', ts: '23:40', count: 5 }] }), SET, 'Ozuna', at('23:40')), null)
   })
 
-  test('a counts file links itself: each clip takes the count at its own time, the rest stay on the forecast', () => {
+  test('a counts file links itself: each clip takes the count at its own time, the rest have no figure', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-counts-'))
     const file = path.join(dir, 'artist_crowd.json')
     try {
       const cd3 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [SET], counts_file: file }, dataDir: SAMPLE_DIR })
       const camera = () => new Map(cd3.moments().filter((m) => m.source === 'camera').map((m) => [m.id, m]))
-      // No file yet: the forecast.
+      // No file yet: no figure.
       const sig0 = cd3.caSignature()
-      assert.equal(camera().get(`m_ca_${CLIP1}`)!.count_source, 'forecast')
+      assert.equal(camera().get(`m_ca_${CLIP1}`)!.count, null)
       // The file appears: CLIP2 (23:40) has a point 2 minutes away, CLIP1 (00:05) has none within 10.
       fs.writeFileSync(file, JSON.stringify({ artists: [{ artist: 'Ozuna', points: [{ ts: '23:30', count: 8100 }, { ts: '23:42', count: 9350 }] }] }))
       assert.notEqual(cd3.caSignature(), sig0, 'the change detector sees the new file')
       const m = camera()
       assert.deepEqual([m.get(`m_ca_${CLIP2}`)!.count, m.get(`m_ca_${CLIP2}`)!.count_source], [9350, 'measured'])
-      assert.deepEqual([m.get(`m_ca_${CLIP1}`)!.count, m.get(`m_ca_${CLIP1}`)!.count_source], [forecastAt('stage-A', '00:05'), 'forecast'])
+      assert.deepEqual([m.get(`m_ca_${CLIP1}`)!.count, m.get(`m_ca_${CLIP1}`)!.count_source], [null, undefined])
       // The sources list reports how many clips of the set have a measured number.
       assert.equal(clipSources(cd3)[0].measured, 1)
       // An official crowd_size still wins.
@@ -167,7 +176,7 @@ describe('measured counts per artist over time (counts_file)', () => {
     } finally { fs.rmSync(dir, { recursive: true, force: true }) }
   })
 
-  test('category → type, clock helpers, nearest forecast step', () => {
+  test('category → type, clock helpers', () => {
     const expect: Record<string, string> = {
       jumping: 'jump', drop: 'jump', crowd_motion: 'jump', pit: 'jump', singalong: 'singalong', call_response: 'singalong',
       cheer: 'surge', spectacle: 'surge', flashlights: 'surge', speech: 'peak_attendance', boo: 'peak_attendance',
@@ -175,9 +184,6 @@ describe('measured counts per artist over time (counts_file)', () => {
     }
     for (const [cat, type] of Object.entries(expect)) assert.equal(momentType(cat), type, cat)
     assert.equal(hhmm(23 * 3600 + 50 * 60 + 3000), '00:40')
-    // 23:42:40 is nearest to the 23:45 step.
-    assert.equal(forecastCount(ds.getCrowd(), 'stage-A', 23 * 3600 + 42 * 60 + 40), forecastAt('stage-A', '23:45'))
-    assert.equal(forecastCount(ds.getCrowd(), 'no-such-poi', 0), null)
   })
 
   test('captions: his hashtags and festival name out, our hashtag in', () => {

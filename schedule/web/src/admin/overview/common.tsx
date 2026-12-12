@@ -116,7 +116,7 @@ export function placeNamer(livePois: LivePoi[] | null | undefined, worldPois: Po
   return (id: string | null | undefined) => (id ? m.get(id) ?? id : '')
 }
 
-/** The place types Live ops watches (anomaly-detection/README.md): the same 136 places on both sides. */
+/** The place types Live ops watches (anomaly-detection/README.md): 136 places on the shared map. */
 export const MONITORED_TYPES = new Set(['gate', 'stage', 'bar', 'food', 'toilet', 'experience'])
 
 export const fmtInt = (n: number) => Math.round(n).toLocaleString('ro-RO')

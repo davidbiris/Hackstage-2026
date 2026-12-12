@@ -34,7 +34,7 @@ export default function Sources({ stageName }: { stageName: (id: string | null) 
                 <td className="py-2 pr-4" style={{ color: r.connected ? 'var(--text)' : 'var(--amber)' }}>{r.connected ? 'da' : 'nu (lipsește clips.json)'}</td>
                 <td className="py-2 pr-4 text-right tabular-nums">{r.clips}</td>
                 <td className="py-2 pr-4 text-right tabular-nums">{r.blocked}</td>
-                <td className="py-2 pr-4 text-right tabular-nums" title="Clipuri cu cifra luată din numerele măsurate pe artist; restul folosesc prognoza">{r.measured ?? 0} din {r.clips}</td>
+                <td className="py-2 pr-4 text-right tabular-nums" title="Clipuri cu cifra luată din numerele măsurate pe artist; restul au cifra oficială a setului sau nicio cifră">{r.measured ?? 0} din {r.clips}</td>
               </tr>
             ))}</tbody>
           </table>

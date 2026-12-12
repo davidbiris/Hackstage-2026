@@ -1,22 +1,18 @@
-// "Lineup și prognoză" tab of the organizer dashboard: the running order of a night, David's crowd forecast per
-// stage, the demand from favorites with the fan clashes, and David's simulation page. Sections are sub-tabs
-// kept in the URL (?sectiune=, ?noapte=) so each one can be linked.
+// "Lineup" tab of the organizer dashboard: the running order of a night and the demand from favorites with
+// the fan clashes. Sections are sub-tabs kept in the URL (?sectiune=, ?noapte=) so each one can be linked;
+// an unknown ?sectiune= value falls back to the lineup.
 import { useSearchParams } from 'react-router-dom'
 import { admin, adminLineup } from '../api'
 import { useAdminClock } from '../clock'
 import { StateBox } from '../../components/ui'
 import { makeDay } from '../../lib/time'
 import LineupGrid from '../lineup/LineupGrid'
-import Forecast from '../lineup/Forecast'
 import { Clashes, SwapPlaceholder, TopArtists } from '../lineup/Demand'
-import SimEmbed from '../lineup/SimEmbed'
 import { CHART_VARS, useLoad, type NightSlot } from '../lineup/shared'
 
 const SECTIONS = [
   { id: 'lineup', label: 'Lineup' },
-  { id: 'prognoza', label: 'Prognoză pe scene' },
   { id: 'cerere', label: 'Cerere și conflicte' },
-  { id: 'simulare', label: 'Simulare' },
 ] as const
 type Section = (typeof SECTIONS)[number]['id']
 
@@ -39,9 +35,9 @@ export default function Lineup() {
 
   const header = (
     <div className="mb-6">
-      <h1 className="font-head m-0 mb-2" style={{ fontSize: 28, fontWeight: 900 }}>Lineup și prognoză</h1>
+      <h1 className="font-head m-0 mb-2" style={{ fontSize: 28, fontWeight: 900 }}>Lineup</h1>
       <p className="m-0 text-[15px]" style={{ color: 'var(--text-2)' }}>
-        Ordinea seturilor, cât de pline vor fi scenele după prognoza lui David și unde se ciocnesc favoritele fanilor.
+        Ordinea seturilor și unde se ciocnesc favoritele fanilor.
       </p>
     </div>
   )
@@ -60,7 +56,6 @@ export default function Lineup() {
   const info = nights.find((n) => n.night === night)
   const day = info ? makeDay(info.date) : null
   const nowForNight = isDemo && online ? now : null
-  const usesNight = section === 'lineup' || section === 'cerere'
 
   return (
     <section style={CHART_VARS}>
@@ -78,24 +73,22 @@ export default function Lineup() {
             )
           })}
         </div>
-        {usesNight && (
-          <div className="flex items-center gap-2 ml-auto">
-            <span className="text-[13px]" style={{ color: 'var(--text-2)' }}>Noaptea</span>
-            <div role="group" aria-label="Noaptea" className="flex" style={{ border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
-              {nights.map((n) => {
-                const on = n.night === night
-                return (
-                  <button key={n.night} disabled={!n.available} onClick={() => set('noapte', String(n.night))} aria-pressed={on}
-                    title={n.available ? makeDay(n.date).long : 'Lineup-ul acestei nopți lipsește'}
-                    className="h-9 px-3.5 text-[14px] font-semibold tabular-nums disabled:opacity-40"
-                    style={{ background: on ? 'var(--surface-2)' : 'transparent', color: on ? 'var(--text)' : 'var(--text-2)' }}>
-                    {n.night}
-                  </button>
-                )
-              })}
-            </div>
+        <div className="flex items-center gap-2 ml-auto">
+          <span className="text-[13px]" style={{ color: 'var(--text-2)' }}>Noaptea</span>
+          <div role="group" aria-label="Noaptea" className="flex" style={{ border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
+            {nights.map((n) => {
+              const on = n.night === night
+              return (
+                <button key={n.night} disabled={!n.available} onClick={() => set('noapte', String(n.night))} aria-pressed={on}
+                  title={n.available ? makeDay(n.date).long : 'Lineup-ul acestei nopți lipsește'}
+                  className="h-9 px-3.5 text-[14px] font-semibold tabular-nums disabled:opacity-40"
+                  style={{ background: on ? 'var(--surface-2)' : 'transparent', color: on ? 'var(--text)' : 'var(--text-2)' }}>
+                  {n.night}
+                </button>
+              )
+            })}
           </div>
-        )}
+        </div>
       </div>
 
       {section === 'lineup' && (
@@ -114,10 +107,6 @@ export default function Lineup() {
         </div>
       )}
 
-      {section === 'prognoza' && (
-        <Forecast world={world} stages={stages} slots={demoSlots} now={online ? now : null} />
-      )}
-
       {section === 'cerere' && (
         <div className="flex flex-col gap-4">
           <div className="grid gap-4 grid-cols-[minmax(0,4fr)_minmax(0,7fr)] max-[1180px]:grid-cols-1 items-start">
@@ -129,8 +118,6 @@ export default function Lineup() {
           <SwapPlaceholder />
         </div>
       )}
-
-      {section === 'simulare' && <SimEmbed />}
     </section>
   )
 }

@@ -1,12 +1,7 @@
-// Crowd levels. Now: Marius's live counts (GET /live/state) while Live ops answers, else David's crowd
-// forecast (shared `crowd_point`, GET /api/crowd) at the festival clock. Per set: always the forecast.
-import { api } from '../api/client'
-import { useQuery } from '../api/query'
-import type { CrowdPoint, Slot } from '../api/types'
+// Crowd levels right now, from Marius's live counts (GET /live/state) only. While Live ops does not
+// answer there is no crowd data at all: the attendee app shows what is counted now and nothing else.
 import type { LivePoiState } from './live'
-import { toMin } from './time'
 import { useWorld } from '../state/AppContext'
-import { useNow } from '../state/LiveClock'
 import { useLiveFeed } from '../state/LiveFeed'
 
 export type Level = 'calm' | 'mid' | 'busy'
@@ -16,7 +11,7 @@ export const levelLabel: Record<Level, string> = { calm: 'Liniștit', mid: 'Mode
 export interface PoiCrowd {
   count: number
   level: Level | null
-  /** queue wait in minutes, live only (bars, food, toilets, experiences, gates) */
+  /** queue wait in minutes (bars, food, toilets, experiences, gates); null where Live ops reports none */
   queueMin: number | null
 }
 
@@ -34,45 +29,15 @@ export function liveCrowd(row: LivePoiState, capacity: number): PoiCrowd {
   return { count: row.count, level: l, queueMin }
 }
 
-/** Crowd at every POI right now: live counts when Live ops answers, else the forecast at the clock. */
+/** Crowd at every POI right now, from the live rows. With no live rows `at()` returns null for every place. */
 export function useCrowdNow() {
   const W = useWorld()
-  const now = useNow()
   const { rows } = useLiveFeed()
-  const q = useQuery(rows ? null : `crowd:ts:${now}`, () => api.crowd({ ts: now }))
-  const by = new Map((q.data?.points ?? []).map((p) => [p.poi_id, p.count]))
   return {
-    ready: !!rows || !!q.data,
     live: !!rows,
     at: (poiId: string): PoiCrowd | null => {
-      if (rows) {
-        const r = rows.get(poiId)
-        return r ? liveCrowd(r, W.poiById(poiId).capacity) : null
-      }
-      if (!q.data) return null
-      const count = by.get(poiId) ?? 0
-      const cap = W.poiById(poiId).capacity
-      return { count, level: cap > 0 ? level(count / cap) : null, queueMin: null }
+      const r = rows?.get(poiId)
+      return r ? liveCrowd(r, W.poiById(poiId).capacity) : null
     },
-  }
-}
-
-/** Crowd level of a set: the stage's peak forecast count during the slot over the stage capacity. */
-export function useSlotCrowd() {
-  const W = useWorld()
-  const stages = [...new Set(W.slots.map((s) => s.stage_id))].sort()
-  const q = useQuery(stages.length ? `crowd:poi:${stages.join(',')}` : null, () => api.crowd({ poi: stages }))
-  const series = new Map<string, CrowdPoint[]>()
-  for (const p of q.data?.points ?? []) {
-    if (!series.has(p.poi_id)) series.set(p.poi_id, [])
-    series.get(p.poi_id)!.push(p)
-  }
-  return (slot: Slot): Level | null => {
-    const pts = series.get(slot.stage_id)
-    const cap = W.poiById(slot.stage_id).capacity
-    if (!pts || cap <= 0) return null
-    const a = toMin(slot.start), b = toMin(slot.end)
-    const peak = Math.max(0, ...pts.filter((p) => toMin(p.ts) >= a && toMin(p.ts) < b).map((p) => p.count))
-    return level(peak / cap)
   }
 }

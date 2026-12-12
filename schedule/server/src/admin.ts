@@ -1,5 +1,5 @@
 // Organizer dashboard API (/api/admin/*, no X-User-Id): aggregate stats, fan clashes, any night's lineup,
-// the whole-site forecast totals, the festival recap, David's clipper sources and demo controls; plus Wrapped usage tracking (/api/me/wrapped/event) and the teammates'
+// the festival recap, David's clipper sources and demo controls; plus Wrapped usage tracking (/api/me/wrapped/event) and the teammates'
 // static pages under /team/*. Aggregates only: nothing here returns per-user data.
 import { seedSimAttendance } from './seed.ts'
 import path from 'node:path'
@@ -182,7 +182,7 @@ export function clipSources(cd: ContentData) {
       connected: list !== null,
       clips: list?.length ?? 0,
       blocked: list?.filter((c) => c?.status === 'blocked_rights').length ?? 0,
-      // Clips of this set whose crowd number comes from the measured-counts file (the rest: official or forecast).
+      // Clips of this set whose crowd number comes from the measured-counts file (the rest: the set's official figure, or no figure).
       measured: moments.filter((m) => m.slot_id === s.slot_id && m.night === s.night && m.count_source === 'measured').length,
     }
   })
@@ -324,33 +324,36 @@ export function attendanceWrap(cd: ContentData) {
 
 // ---------- festival recap ("în cifre") ----------
 
+/** A moment that has a crowd figure. */
+type Counted = Moment & { count: number }
 /** Highest count first, then earlier on the festival clock, then id. */
-const byCount = (a: Moment, b: Moment) =>
+const byCount = (a: Counted, b: Counted) =>
   b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts) || a.id.localeCompare(b.id)
 
 /**
  * Festival-wide numbers from the moments the Creators tab uses (fixtures plus David's clips), and a
  * short Romanian post from a deterministic template (copy.ts generateRecapPost, the LLM hook).
+ * A moment without a crowd figure (`count: null`) counts as a moment but is in no peak or ranking.
  */
 export function festivalRecap(cd: ContentData) {
   const nights = cd.nights()
-  const moments = cd.moments().filter((m) => nights.includes(m.night)).sort(byCount)
+  const all = cd.moments().filter((m) => nights.includes(m.night))
+  const moments = all.filter((m): m is Counted => m.count !== null).sort(byCount)
   const slots = cd.slotIndex()
   const artistOf = (m: Moment) => slots.get(m.slot_id)?.artist ?? cd.artist(m.artist_id).name
-  const view = (m: Moment) => ({
+  const view = (m: Counted) => ({
     moment_id: m.id, night: m.night, ts: m.ts, artist: artistOf(m), stage_name: cd.stageName(m.poi_id), count: m.count, type: m.type,
   })
 
   const perNight = nights.map((night) => {
-    const mine = moments.filter((m) => m.night === night)
-    const top = mine[0]
+    const top = moments.find((m) => m.night === night)
     return {
-      night, date: cd.nightDate(night), moments: mine.length,
+      night, date: cd.nightDate(night), moments: all.filter((m) => m.night === night).length,
       peak: top ? { ts: top.ts, poi_id: top.poi_id, stage_name: cd.stageName(top.poi_id), count: top.count } : null,
     }
   })
 
-  const best = new Map<string, Moment>()
+  const best = new Map<string, Counted>()
   for (const m of moments) if (!best.has(m.artist_id)) best.set(m.artist_id, m) // sorted: the first is the max
   const top_artists_by_crowd = [...best.values()].slice(0, 10)
     .map((m) => ({ artist_id: m.artist_id, artist: artistOf(m), peak_count: m.count, night: m.night }))
@@ -361,7 +364,7 @@ export function festivalRecap(cd: ContentData) {
   return {
     festival_name: f.name,
     nights: perNight,
-    total_moments: moments.length,
+    total_moments: all.length,
     biggest_moment: biggest ? view(biggest) : null,
     top_moments: moments.slice(0, 5).map(view),
     top_artists_by_crowd,
@@ -369,7 +372,7 @@ export function festivalRecap(cd: ContentData) {
     post_ro: generateRecapPost({
       festival: { name: f.name, hashtag: f.hashtag },
       nights: nights.length,
-      total_moments: moments.length,
+      total_moments: all.length,
       biggest: biggest ? { artist: artistOf(biggest), count: biggest.count, type: biggest.type, night: biggest.night } : null,
       peak_night,
     }),
@@ -414,8 +417,6 @@ export function registerAdminRoutes(app: Hono, { db, cd, hub, caller, body, fail
     if (!cd.nights().includes(night)) fail(400, 'Noaptea nu există')
     return c.json(adminLineup(cd, night))
   })
-
-  app.get('/api/admin/forecast/totals', (c) => c.json(forecastTotals(cd)))
 
   app.get('/api/admin/recap', (c) => c.json(festivalRecap(cd)))
 

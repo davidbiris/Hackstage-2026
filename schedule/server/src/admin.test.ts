@@ -200,23 +200,6 @@ describe('GET /api/admin/lineup', () => {
   })
 })
 
-describe('GET /api/admin/forecast/totals', () => {
-  test('zips David\'s totals into points', async () => {
-    const { cd, req } = setup()
-    const r = await req('GET', '/api/admin/forecast/totals')
-    assert.equal(r.status, 200)
-    const t = await r.json()
-    const raw = cd.json<{ bin_minutes: number; totals: { ts: string[]; on_site: number[]; walking: number[] } }>(cd.festival().sources.crowd_forecast, null as never)
-    assert.equal(t.bin_minutes, raw.bin_minutes)
-    assert.equal(t.points.length, raw.totals.ts.length)
-    assert.ok(t.points.length > 0)
-    for (const i of [0, Math.floor(t.points.length / 2), t.points.length - 1]) {
-      assert.deepEqual(t.points[i], { ts: raw.totals.ts[i], on_site: raw.totals.on_site[i], walking: raw.totals.walking[i] })
-    }
-    assert.ok(t.points.some((p: { on_site: number }) => p.on_site > 0))
-  })
-})
-
 describe('GET /api/admin/recap', () => {
   test('festival numbers from the Creators moments, and the Romanian post', async () => {
     const { cd, req } = setup()
@@ -224,27 +207,31 @@ describe('GET /api/admin/recap', () => {
     assert.equal(r.status, 200)
     const x = await r.json()
     const moments = cd.moments()
+    // Peaks and rankings use only the moments that have a crowd figure (a clip without one has `count: null`).
+    const counts = (ms: Moment[]) => ms.map((m) => m.count).filter((n): n is number => n !== null)
+    const counted = counts(moments).length
+    assert.ok(counted > 0 && counted < moments.length, 'the data has moments with and without a figure')
     assert.equal(x.festival_name, cd.festivalName())
     assert.equal(x.total_moments, moments.length)
     assert.deepEqual(x.nights.map((n: { night: number }) => n.night), [1, 2, 3])
     assert.equal(x.nights.reduce((a: number, n: { moments: number }) => a + n.moments, 0), moments.length)
     for (const n of x.nights) {
-      const mine = moments.filter((m) => m.night === n.night)
+      const mine = counts(moments.filter((m) => m.night === n.night))
       assert.equal(n.date, cd.nightDate(n.night))
-      assert.equal(n.peak?.count ?? null, mine.length ? Math.max(...mine.map((m) => m.count)) : null)
+      assert.equal(n.peak?.count ?? null, mine.length ? Math.max(...mine) : null)
     }
-    const max = Math.max(...moments.map((m) => m.count))
+    const max = Math.max(...counts(moments))
     assert.equal(x.biggest_moment.count, max)
     assert.deepEqual(Object.keys(x.biggest_moment).sort(), ['artist', 'count', 'moment_id', 'night', 'stage_name', 'ts', 'type'])
     assert.equal(x.peak_night, x.biggest_moment.night)
-    assert.equal(x.top_moments.length, Math.min(5, moments.length))
+    assert.equal(x.top_moments.length, Math.min(5, counted))
     assert.deepEqual(x.top_moments[0], x.biggest_moment)
     for (let i = 1; i < x.top_moments.length; i++) assert.ok(x.top_moments[i - 1].count >= x.top_moments[i].count)
     // One row per artist, their biggest moment.
     assert.ok(x.top_artists_by_crowd.length <= 10)
     assert.equal(new Set(x.top_artists_by_crowd.map((a: { artist_id: string }) => a.artist_id)).size, x.top_artists_by_crowd.length)
     for (const a of x.top_artists_by_crowd) {
-      assert.equal(a.peak_count, Math.max(...moments.filter((m) => m.artist_id === a.artist_id).map((m) => m.count)))
+      assert.equal(a.peak_count, Math.max(...counts(moments.filter((m) => m.artist_id === a.artist_id))))
     }
     // The post: festival name, Romanian numbers, hashtag last, no number that is not in the data.
     const f = cd.festival()

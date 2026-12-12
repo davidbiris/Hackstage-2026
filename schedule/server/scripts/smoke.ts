@@ -119,7 +119,7 @@ ok((await call('GET', '/api/me/persona')).status === 401, 'persona 401 without h
 const wm = (await call('GET', '/api/me/wrapped', 'u_mihai')).json
 ok(wm.scope === 'festival' && wm.locale === 'ro' && wm.share?.summary_png === null, 'wrapped envelope')
 ok(wm.cards.some((c: any) => c.type === 'persona' && c.props.twist === true && c.palette === 'persona:front_row_fan'), 'wrapped persona card with twist')
-ok(wm.cards.some((c: any) => c.type === 'moment' && c.props.moment_id && c.props.count > 0), 'wrapped moment card')
+ok(wm.cards.some((c: any) => c.type === 'moment' && c.props.moment_id && (c.props.count === null || c.props.count > 0)), 'wrapped moment card')
 ok(!JSON.stringify(wm).includes('{festival_'), 'wrapped placeholders filled')
 
 const tonight = (await call('GET', '/api/me/tonight?night=3', 'u_ana')).json

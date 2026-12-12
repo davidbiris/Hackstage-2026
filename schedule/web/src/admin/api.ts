@@ -2,7 +2,7 @@
 // endpoints (/api/admin/*, see schedule/API.md) and the existing read-only festival endpoints.
 // Types follow anomaly-detection/live/api.py and engine.py as of Dec 12.
 import { api as appApi } from '../api/client'
-import type { CrowdPayload, WorldData } from '../api/types'
+import type { WorldData } from '../api/types'
 import { request as req, qs } from '../lib/live'
 
 // Live ops (/live): the client and types live in lib/live.ts, shared with the attendee app.
@@ -13,8 +13,6 @@ export type {
 
 /** Marius's own Live ops page. It uses absolute /map/... paths, so it is embedded from his port, same host. */
 export const OPS_DASHBOARD_URL = `${window.location.protocol}//${window.location.hostname}:8000/ops/`
-/** David's crowd simulation page, served read only by our API under /team (see API.md). */
-export const SIM_PAGE_URL = '/team/web/sim/index.html'
 
 // ---------- our admin API (/api/admin) ----------
 
@@ -39,7 +37,7 @@ export interface Clashes { night: number; fans_with_clash: number; pairs: ClashP
 export interface ClipSource {
   set_dir: string | null; night: number | null; poi_id: string | null; slot_id: string | null; artist: string | null
   connected: boolean; clips: number; blocked: number
-  /** clips whose crowd number comes from the measured counts per artist (the rest: official figure or forecast) */
+  /** clips whose crowd number comes from the measured counts per artist (the rest: the set's official figure, or no figure) */
   measured: number
 }
 
@@ -61,7 +59,6 @@ export const admin = {
   // Existing read-only endpoints the dashboard also uses.
   world: (): Promise<WorldData> => appApi.world(),
   festival: () => req<FestivalInfo>('GET', '/api/festival'),
-  crowd: (q: { ts?: string; poi?: string[] }): Promise<CrowdPayload> => appApi.crowd(q),
   favoritesAggregate: () => req<AggregateRow[]>('GET', '/api/favorites/aggregate'),
   favoritesPairs: () => req<PairRow[]>('GET', '/api/favorites/pairs'),
 }
@@ -75,7 +72,7 @@ export interface FestivalInfo {
   theme: Record<string, unknown>
 }
 
-// ---------- lineup, forecast totals and recap (/api/admin, see API.md) ----------
+// ---------- lineup and recap (/api/admin, see API.md) ----------
 
 /** One slot of a festival night, with stage name and genre already resolved. */
 export interface AdminLineupSlot {
@@ -87,9 +84,6 @@ export interface AdminLineupSlot {
 }
 /** GET /api/admin/lineup?night=N. `source` "fixture" for our nights 1–2, "david" for David's night. */
 export interface AdminLineup { night: number; date: string; source: 'fixture' | 'david'; slots: AdminLineupSlot[] }
-
-/** GET /api/admin/forecast/totals: whole-site forecast, people on site and people walking between places. */
-export interface ForecastTotals { bin_minutes: number; points: { ts: string; on_site: number; walking: number }[] }
 
 export interface RecapMoment {
   moment_id: string; night: number; ts: string; artist: string; stage_name: string; count: number; type: string
@@ -114,11 +108,10 @@ export interface Recap {
 }
 
 export const adminLineup = (night: number) => req<AdminLineup>('GET', `/api/admin/lineup${qs({ night })}`)
-export const forecastTotals = () => req<ForecastTotals>('GET', '/api/admin/forecast/totals')
 export const recap = () => req<Recap>('GET', '/api/admin/recap')
 
 /** GET /api/admin/attendance: the demo night's attendance, aggregated. `day`, `stages`, `sets` and `places`
- *  come from David's forecast of the simulated day; `camera` is Marius's camera-counted main stage, on his own
+ *  come from David's simulated day; `camera` is Marius's camera-counted main stage, on his own
  *  (bigger) day, so its numbers are not comparable with the rest. */
 export interface AttendanceWrap {
   night: number; date: string | null; festival_name: string
@@ -129,7 +122,7 @@ export interface AttendanceWrap {
   /** people arriving at each kind of place, summed over the day */
   places: { type: string; label: string; places: number; visits: number; busiest: { poi_id: string; name: string; visits: number } | null }[]
   camera: { attendees: number | null; counting_since: string | null; sets: { artist: string; start: string; end: string; people: number; average: number | null }[] } | null
-  /** short Romanian post from the forecast day, fixed template */
+  /** short Romanian post from the simulated day, fixed template */
   post_ro: string
 }
 export const attendanceWrap = () => req<AttendanceWrap>('GET', '/api/admin/attendance')

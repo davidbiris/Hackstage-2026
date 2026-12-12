@@ -4,7 +4,6 @@ export interface Poi { id: string; type: PoiType; name: string; x: number; y: nu
 export interface WalkTime { from_poi: string; to_poi: string; minutes: number; meters: number }
 export interface Artist { id: string; name: string; genre: string; popularity: number }
 export interface Slot { id: string; artist_id: string; stage_id: string; start: string; end: string; lineup_version: number }
-export interface CrowdPoint { poi_id: string; ts: string; count: number; inflow: number; outflow: number; kind: 'observed' | 'forecast'; lineup_version: number }
 export interface Alert {
   id: string; ts: string; poi_id: string; type: string; severity: 'info' | 'warning' | 'critical'
   message: string; action: string; redirect_poi_id: string
@@ -17,7 +16,6 @@ export interface Group { id: string; name: string; owner_id: string; member_ids:
 /** walk_time as a matrix: minutes[i][j] from ids[i] to ids[j]; meters = minutes × 60 × walk_speed_mps. */
 export interface WalkMatrix { ids: string[]; minutes: number[][]; walk_speed_mps: number }
 export interface WorldData { lineup_version: number; night: number; date: string; pois: Poi[]; walk: WalkMatrix; artists: Artist[]; slots: Slot[] }
-export interface CrowdPayload { ts: string | null; points: CrowdPoint[] }
 export interface MapGeometry { width_m: number; height_m: number; roads: [number, number, number, number][]; areas: { kind: string; polygon?: [number, number][]; circle?: { x: number; y: number; r: number } }[] }
 export interface FriendsPayload {
   friends: User[]
@@ -32,7 +30,8 @@ export interface WrappedCard { type: string; duration_ms: number; palette?: stri
 export interface WrappedPayload { user_id: string; scope: string; locale: string; cards: WrappedCard[]; share: { summary_png: string | null } }
 
 export type Stayed = 'full' | 'part'
-export interface TonightMoment { moment_id: string; ts: string; count: number; type: string }
+/** `count` is null when the moment has no crowd figure (see Moment). */
+export interface TonightMoment { moment_id: string; ts: string; count: number | null; type: string }
 export interface TonightSet {
   slot_id: string; artist_id: string; artist: string; stage_id: string; stage_name: string; start: string; end: string
   inferred: boolean; confirmed: boolean | null; stayed: Stayed | null; moment: TonightMoment | null
@@ -45,14 +44,16 @@ export interface ConfirmBody {
   between_sets: string | null
   unplanned_slot_ids: string[]
 }
-export interface UnlockedMoment { moment_id: string; slot_id: string; artist: string; ts: string; count: number; video: string | null }
+export interface UnlockedMoment { moment_id: string; slot_id: string; artist: string; ts: string; count: number | null; video: string | null }
 export interface ConfirmResult { ok: boolean; unlocked: UnlockedMoment[] }
 
 export interface Moment {
-  id: string; night: number; ts: string; poi_id: string; slot_id: string; artist_id: string; type: string; count: number
+  id: string; night: number; ts: string; poi_id: string; slot_id: string; artist_id: string; type: string
+  /** People at the moment. null = no crowd figure: a real clip whose set has neither an official figure nor a measured count. */
+  count: number | null
   energy?: number; duration_s?: number; artist?: string; stage_name?: string
-  /** Real clips only: where `count` came from (the set's official figure, the measured counts per artist, the forecast). */
-  count_source?: 'official' | 'measured' | 'forecast'
+  /** Real clips that have a `count` only: where it came from (the set's official figure, the measured counts per artist). */
+  count_source?: 'official' | 'measured'
 }
 export type CaptionKey = 'tiktok_ro' | 'instagram_ro' | 'instagram_en' | 'story_ro'
 export type Captions = Record<CaptionKey, string>

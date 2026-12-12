@@ -162,7 +162,7 @@ function Unlocked({ result, onWrapped }: { result: ConfirmResult; onWrapped: () 
               {src && <video src={src} controls playsInline preload="metadata" className="block w-full" style={{ aspectRatio: '9 / 16', maxHeight: 420, objectFit: 'cover', background: 'var(--page)' }} />}
               <div className="p-4">
                 <div className="font-head text-[20px]">{m.artist}</div>
-                <div className="mt-1 text-[15px]">Ai fost acolo: {hhmm(m.ts)}, {count(m.count, 'om', 'oameni')}</div>
+                <div className="mt-1 text-[15px]">Ai fost acolo: {hhmm(m.ts)}{m.count !== null && `, ${count(m.count, 'om', 'oameni')}`}</div>
                 {!src && <div className="mt-2 text-[14px]" style={{ color: 'var(--text-2)' }}>Clipul apare aici după ce îl aprobă organizatorul.</div>}
               </div>
             </Card>

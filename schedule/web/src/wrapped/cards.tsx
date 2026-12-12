@@ -69,14 +69,15 @@ function BigNumberCard({ card }: CardProps) {
 
 function MomentCard({ card, hasVideo }: CardProps) {
   const p = card.props
-  const n = Number(p.count) || 0
-  const people = String(p.count_text ?? count(n, 'om', 'oameni')).replace(/^[\d.,]+\s*/, '')
+  // No crowd figure for this moment (count: null): the card keeps the clip, the artist and the time, without a number.
+  const n = typeof p.count === 'number' ? p.count : null
+  const people = n === null ? null : String(p.count_text ?? count(n, 'om', 'oameni')).replace(/^[\d.,]+\s*/, '')
   return (
     <Frame card={card} bg={!hasVideo} className="justify-end">
       {hasVideo && <div className="absolute inset-x-0 bottom-0" style={{ height: '62%', background: 'linear-gradient(to bottom, transparent, color-mix(in srgb, var(--page) 80%, transparent) 45%, var(--page))' }} />}
       <div className="relative">
-        <div style={{ ...display, fontSize: 92 }}><CountUp value={n} /></div>
-        <div className="font-head mt-2" style={{ fontSize: 24 }}>{people}</div>
+        {n !== null && <div style={{ ...display, fontSize: 92 }}><CountUp value={n} /></div>}
+        {people && <div className="font-head mt-2" style={{ fontSize: 24 }}>{people}</div>}
         <Words text={`${p.verb ?? ''} ${p.artist ?? ''}`} delay={0.5} style={{ ...display, fontSize: 34, display: 'block', marginTop: 6, color: 'var(--accent-text)' }} />
         {p.when && <div className="mt-4 text-[17px]" style={{ color: 'var(--text-sub)' }}>{p.when}</div>}
         {p.badge && <motion.div className="font-head mt-5 text-[17px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }}>{p.badge}</motion.div>}

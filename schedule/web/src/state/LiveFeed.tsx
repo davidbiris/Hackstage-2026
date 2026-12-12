@@ -1,6 +1,6 @@
 // Live ops for the attendee screens: per-place counts and queues (GET /live/state) and the alerts that
 // become nudges (GET /live/alerts?status=active), each polled every 5 s while the festival clock answers.
-// Offline: no live rows (crowd falls back to David's forecast) and no alerts.
+// Offline: no live rows (so no crowd levels) and no alerts.
 // The organizer dashboard polls its own data, so nothing is fetched here on /admin or /ops pages.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'

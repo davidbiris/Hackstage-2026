@@ -36,7 +36,7 @@ export default function MapScreen() {
   const [q] = useSearchParams()
   const focus = q.get('focus')
   const [sel, setSel] = useState<string | null>(focus && shown.some((p) => p.id === focus) ? focus : null)
-  // A nudge can send someone here while the map is already open: follow the new ?focus= too.
+  // ?focus= comes from "Vezi pe hartă" in the artist list; follow it too if it changes while the map is open.
   useEffect(() => { if (focus && W.pois.some((p) => p.id === focus && SHOWN.includes(p.type))) setSel(focus) }, [focus, W])
 
   // Fit the shown places (David's metre coordinates) into the box.
@@ -129,9 +129,10 @@ export default function MapScreen() {
             <div className="flex flex-col gap-2 text-[16px]">
               {live && <Row k="Acum pe scenă" v={W.artistById(live.artist_id).name} />}
               <Row k="De la tine" v={meAt === poi.id ? 'Ești aici' : w ? <Walk minutes={w.minutes} meters={w.meters} /> : '-'} />
-              <Row k="Aglomerație" v={c?.level ? <CrowdPill level={c.level} /> : '-'} />
+              {c?.level && <Row k="Aglomerație" v={<CrowdPill level={c.level} />} />}
               {c && <Row k="Oameni acum" v={`~${roundCount(c.count)}`} />}
               {c && c.queueMin !== null && <Row k="Coadă acum" v={c.queueMin >= 1 ? `~${Math.round(c.queueMin)} min` : 'Fără coadă'} />}
+              {!crowd.live && <p className="m-0 py-2 text-[14px]" style={{ color: 'var(--text-2)', borderTop: '1px solid var(--border)' }}>Aglomerația apare când sunt date live.</p>}
             </div>
           </div>
         )}

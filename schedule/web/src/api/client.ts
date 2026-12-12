@@ -1,5 +1,5 @@
 import type {
-  ConfirmBody, ConfirmResult, ContentItem, CrowdPayload, FriendRequest, FriendsPayload, Group, GroupLineup, HighlightItem, MapGeometry, TonightPayload, User, WorldData, WrappedPayload,
+  ConfirmBody, ConfirmResult, ContentItem, FriendRequest, FriendsPayload, Group, GroupLineup, HighlightItem, MapGeometry, TonightPayload, User, WorldData, WrappedPayload,
 } from './types'
 
 export const USER_KEY = 'ps_user_id'
@@ -41,8 +41,6 @@ const list = <T,>(r: T[] | { items: T[] }) => (Array.isArray(r) ? r : r.items)
 export const api = {
   world: () => call<WorldData>('GET', '/world'),
   map: () => call<MapGeometry>('GET', '/map'),
-  crowd: (q: { ts?: string; poi?: string[] }) =>
-    call<CrowdPayload>('GET', `/crowd?${[q.ts ? `ts=${e(q.ts)}` : '', q.poi?.length ? `poi=${q.poi.map(e).join(',')}` : ''].filter(Boolean).join('&')}`),
   users: (q = '') => call<User[]>('GET', `/users?q=${e(q)}`),
   createUser: (name: string) => call<User>('POST', '/users', { name }),
   user: (id: string) => call<User>('GET', `/users/${e(id)}`),

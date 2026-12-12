@@ -1,5 +1,5 @@
 // "Prezența serii" inside Creators > În cifre: the night's attendance as GET /api/admin/attendance
-// aggregates it. The day, the sets and the visits come from David's forecast of the simulated day; the
+// aggregates it. The day, the sets and the visits come from David's simulated day; the
 // main stage counted by Marius's cameras is shown apart, because his day is a bigger one.
 import { attendanceWrap } from '../api'
 import { Notice, Panel, usePoll } from '../overview/common'
@@ -27,7 +27,7 @@ export default function Attendance() {
           Noaptea {a.night}{a.date ? `, ${shortDate(a.date)}` : ''}, din simularea zilei
         </Tile>
         <Tile label="Vârf pe teren" value={a.day.peak_on_site ? fmtNum(a.day.peak_on_site.count) : dash}>
-          {a.day.peak_on_site ? `oameni în același timp, la ora ${hhmm(a.day.peak_on_site.ts)}` : 'Nicio prognoză încă'}
+          {a.day.peak_on_site ? `oameni în același timp, la ora ${hhmm(a.day.peak_on_site.ts)}` : 'Nicio zi simulată încă'}
         </Tile>
         <Tile label="Cel mai plin set" value={best ? fmtNum(best.peak) : dash}>
           {best ? <><span className="font-semibold" style={{ color: 'var(--text)' }}>{best.artist}</span>, {best.stage_name}, ora {hhmm(best.peak_ts)}</> : 'Niciun set cu public încă'}
@@ -88,7 +88,7 @@ export default function Attendance() {
       <div className="grid gap-5 grid-cols-1 min-[1200px]:grid-cols-2 items-start">
         {a.camera && (
           <Panel title="Scena principală, numărată de camere"
-            note={<>Oamenii numărați de camerele Live ops la scena principală în timpul fiecărui set{a.camera.attendees !== null && <>, într-o zi cu {fmtNum(a.camera.attendees)} de participanți</>}. E altă zi decât cea din prognoză, deci cifrele nu se compară cu cele de mai sus.</>}>
+            note={<>Oamenii numărați de camerele Live ops la scena principală în timpul fiecărui set{a.camera.attendees !== null && <>, într-o zi cu {fmtNum(a.camera.attendees)} de participanți</>}. E altă zi decât ziua simulată, deci cifrele nu se compară cu cele de mai sus.</>}>
             <table className="w-full text-[14px]" style={{ borderCollapse: 'collapse' }}>
               <thead><tr className="text-left text-[13px]" style={{ color: 'var(--text-2)' }}>
                 <th className="font-semibold py-1.5 pr-3">Artist</th>
@@ -107,7 +107,7 @@ export default function Attendance() {
             </table>
           </Panel>
         )}
-        <PostText title="Textul postării" note="„Seara în cifre”, generat de server din cifrele prognozei." text={a.post_ro} />
+        <PostText title="Textul postării" note="„Seara în cifre”, generat de server din cifrele zilei simulate." text={a.post_ro} />
       </div>
     </div>
   )
