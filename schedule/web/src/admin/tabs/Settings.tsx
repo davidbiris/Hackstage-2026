@@ -1,9 +1,29 @@
-// STUB: the "Setări și demo" tab of the organizer dashboard. To be filled; data in ../api.ts, clock in ../clock.tsx.
+// The "Setări și demo" tab: the festival configuration (read only), the demo controls, Live ops
+// incidents and the video sources for Creators.
+import { admin } from '../api'
+import { PageTitle, usePoll } from '../overview/common'
+import { AppDemo, ClockControls } from '../settings/DemoControls'
+import FestivalCard from '../settings/FestivalCard'
+import Incidents from '../settings/Incidents'
+import Sources from '../settings/Sources'
+
 export default function Settings() {
+  const festival = usePoll(admin.festival, 0)
+  const stageName = (id: string | null) => festival.data?.stages.find((s) => s.id === id)?.name ?? id ?? ''
   return (
-    <section>
-      <h1 className="font-head m-0 mb-2" style={{ fontSize: 28, fontWeight: 900 }}>Setări și demo</h1>
-      <p className="m-0 text-[15px]" style={{ color: 'var(--text-2)' }}>În lucru</p>
+    <section className="flex flex-col gap-5">
+      <PageTitle title="Setări și demo" sub="Controalele demo-ului și configurația festivalului." />
+      <div className="grid gap-5 grid-cols-1 min-[1360px]:grid-cols-2 items-start">
+        <div className="flex flex-col gap-5 min-w-0">
+          <ClockControls />
+          <AppDemo />
+          <Incidents />
+        </div>
+        <div className="flex flex-col gap-5 min-w-0">
+          <FestivalCard f={festival.data} error={festival.error} />
+          <Sources stageName={stageName} />
+        </div>
+      </div>
     </section>
   )
 }

@@ -1,20 +1,20 @@
 // Organizer dashboard data: Marius's Live ops API (/live/*, proxied by Vite to port 8000), our admin
 // endpoints (/api/admin/*, see schedule/API.md) and the existing read-only festival endpoints.
 // Types follow anomaly-detection/live/api.py and engine.py as of Dec 12.
-import { api as appApi, ApiError } from '../api/client'
-import type { CrowdPayload, WorldData } from '../api/types'
+import { api as appApi, ApiError, USER_KEY } from '../api/client'
+import type { CrowdPayload, TonightPayload, User, WorldData } from '../api/types'
 
 /** Marius's own Live ops page. It uses absolute /map/... paths, so it is embedded from his port, same host. */
 export const OPS_DASHBOARD_URL = `${window.location.protocol}//${window.location.hostname}:8000/ops/`
 /** David's crowd simulation page, served read only by our API under /team (see API.md). */
 export const SIM_PAGE_URL = '/team/web/sim/index.html'
 
-async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
+async function req<T>(method: string, url: string, body?: unknown, headers?: Record<string, string>): Promise<T> {
   let res: Response
   try {
     res = await fetch(url, {
       method,
-      headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+      headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...headers },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     })
   } catch {
@@ -153,6 +153,14 @@ export const admin = {
   crowd: (q: { ts?: string; poi?: string[] }): Promise<CrowdPayload> => appApi.crowd(q),
   favoritesAggregate: () => req<AggregateRow[]>('GET', '/api/favorites/aggregate'),
   favoritesPairs: () => req<PairRow[]>('GET', '/api/favorites/pairs'),
+  /** Every slot of a festival night (fixture nights 1–2 included). The API has no organizer endpoint for
+   *  other nights' lineups, only the night card's `lineup` (GET /api/me/tonight), which needs some
+   *  X-User-Id: this device's profile, else the first seeded user. The lineup is the same for everyone. */
+  nightLineup: async (night: number): Promise<TonightPayload> => {
+    const id = localStorage.getItem(USER_KEY) ?? (await req<User[]>('GET', '/api/users'))[0]?.id
+    if (!id) throw new ApiError(404, 'Nu există niciun profil prin care să citesc lineup-ul nopții.')
+    return req<TonightPayload>('GET', `/api/me/tonight${qs({ night })}`, undefined, { 'X-User-Id': id })
+  },
 }
 
 /** GET /api/festival: festival.json with stage names and nights flagged `available`. */
