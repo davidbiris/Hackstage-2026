@@ -24,6 +24,6 @@ Each place has `id`, `type`, `category`, `name`, `x`, `y`, and where known `code
 
 - `type` is the shared-contract type: `gate`, `stage`, `bar`, `food`, `toilet`, `experience`. The map adds `shop`, `service` and `outside`, which still has to be agreed with the team.
 - Ids are unique even where the official map reuses a label. For example `food-1` and `fashion-1`, `partner-A` and `stage-A`. A stand number used twice becomes `food-17` and `food-17b`.
-- Stage capacity is the audience area × 2 people/m². All other capacities are rough estimates and are labelled as such.
+- Stage capacity is the figure Nibiru has published where one exists: Nibiru Arena 30,000 people and Berăria Nibiru 1,000 seats (`capacity_source` holds the link, read on 13 December 2026). Nibiru Central Stage and The Fool have no published figure and keep the estimate, audience area × 2 people/m². The Arena's drawn audience area is far too small for 30,000 people, so do not derive a density from it. All other capacities are rough estimates and are labelled as such.
 
 The legend from the official map is not reproduced. Its names are stored on the places instead.

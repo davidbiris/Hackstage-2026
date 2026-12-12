@@ -67,6 +67,15 @@
       "artist_id": "artist-babasha",
       "recording_start_ts": "20:00:00",
       "crowd_size": null
+    },
+    {
+      "set_dir": "hackstage-fest-2026/ian-azteca-7cf86c",
+      "night": 3,
+      "poi_id": "stage-D",
+      "slot_id": "slot-22",
+      "artist_id": "artist-ian-azteca",
+      "recording_start_ts": "02:30:00",
+      "crowd_size": null
     }
   ],
   "example": {

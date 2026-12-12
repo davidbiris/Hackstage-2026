@@ -29,8 +29,8 @@ Each agent stands for `people / agents` people, about 3.8 at the defaults. Place
 
 - About 30,000 people on site at the 22:30–23:00 peak.
 - **Center Stage goes over capacity** (about 12,000 against 9,400) for Theo Rose, Carla's Dreams and Puya. It's free, so the whole promenade crowd can come.
-- **The Berăria passes capacity** for Tzancă Uraganu around 22:40 (about 5,600 against 4,100).
+- **The Berăria is far over capacity** for Tzancă Uraganu around 22:50: about 5,600 people against its 1,000 published seats. The simulation does not turn people away from a full venue, so read this as demand for the set, not as a crowd that would fit.
 - **Toilets are the bottleneck.** The official map shows only 3 toilet blocks, so each gets 1,000–2,000 people at peak. Either the map leaves toilets out, or this is the first thing Live ops will flag.
-- The Arena peaks at about 9,200 against 11,200 for INNA and Ozuna.
+- The Arena peaks at about 9,200 for INNA and Ozuna, a third of its published capacity of 30,000.
 
 The set times are invented (see `data/lineup/nibiru_day.json`), so these peaks show how the model behaves, not a prediction of the real 18 July.
