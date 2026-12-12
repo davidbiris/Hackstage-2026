@@ -2,8 +2,8 @@
   "name": "Hackstage Fest 2026",
   "hashtag": "HackstageFest",
   "nights": [
-    { "night": 1, "date": "2026-07-16", "source": "fixture", "lineup": "contracts/fixtures/lineup_n1.json" },
-    { "night": 2, "date": "2026-07-17", "source": "fixture", "lineup": "contracts/fixtures/lineup_n2.json" },
+    { "night": 1, "date": "2026-07-16", "source": "fixture", "lineup": "schedule/contracts/fixtures/lineup_n1.json" },
+    { "night": 2, "date": "2026-07-17", "source": "fixture", "lineup": "schedule/contracts/fixtures/lineup_n2.json" },
     { "night": 3, "date": "2026-07-18", "source": "david", "lineup": "data/lineup/nibiru_day.json" }
   ],
   "demo_night": 3,

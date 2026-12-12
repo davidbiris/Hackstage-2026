@@ -46,7 +46,7 @@ export type PersonaInput = {
   max_sets: number
   festival_nights: number
   stages_total: number
-  /** onboarding genre → lineup genre ids (contracts/genre_map.json) */
+  /** onboarding genre → lineup genre ids (schedule/contracts/genre_map.json) */
   genre_map: Record<string, string[]>
 }
 

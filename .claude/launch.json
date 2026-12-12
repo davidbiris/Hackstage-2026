@@ -17,6 +17,7 @@
       "name": "schedule-server",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "schedule/server", "run", "dev"],
+      "autoPort": false,
       "port": 8787
     }
   ]

@@ -32,12 +32,12 @@ const confirmDefaults = (db: DatabaseSync, userId: string, night: number, extra:
   })
 
 before(() => {
-  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
+  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
   cd = new ContentData(ds)
 })
 after(() => ds.close())
 
-describe('demo users (contracts/fixtures/README.md)', () => {
+describe('demo users (schedule/contracts/fixtures/README.md)', () => {
   test('each demo user gets the expected label', () => {
     const db = fresh()
     const expected: Record<string, string> = { u_mihai: 'front_row_fan', u_ana: 'gasca_leader', u_teo: 'chill_mode', u_ioana: 'explorer' }

@@ -38,12 +38,12 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 const e = encodeURIComponent
 
 type Fallback = typeof import('./devFallback')
-/** Dev only: while schedule/server has no such endpoint (404), answer from contracts/fixtures. Production builds always use the API. */
+/** Dev only: while schedule/server has no such endpoint (404), answer from schedule/contracts/fixtures. Production builds always use the API. */
 async function orFixture<T>(p: Promise<T>, fb: (f: Fallback, user: string) => T | Promise<T>): Promise<T> {
   try { return await p } catch (err) {
     if (!import.meta.env.DEV || !(err instanceof ApiError) || err.status !== 404) throw err
     const f = await import('./devFallback')
-    console.info('[dev] endpoint missing on the server, using contracts/fixtures')
+    console.info('[dev] endpoint missing on the server, using schedule/contracts/fixtures')
     return fb(f, apiUser ?? '')
   }
 }

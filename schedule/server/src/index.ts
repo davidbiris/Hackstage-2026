@@ -13,9 +13,9 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const PORT = Number(process.env.PORT ?? 8787)
 const dbFile = process.env.DB_FILE ?? path.resolve(here, '../data/app.db')
 const rootDir = process.env.ROOT_DIR ?? path.resolve(here, '../../..')
-const festivalFile = process.env.FESTIVAL_FILE ?? path.resolve(rootDir, 'contracts/festival.json')
+const festivalFile = process.env.FESTIVAL_FILE ?? path.resolve(rootDir, 'schedule/contracts/festival.json')
 const dataDir = process.env.DATA_DIR ?? path.resolve(here, '../../data')
-const fixturesDir = process.env.FIXTURES_DIR ?? path.resolve(rootDir, 'contracts/fixtures')
+const fixturesDir = process.env.FIXTURES_DIR ?? path.resolve(rootDir, 'schedule/contracts/fixtures')
 
 // To plug in another source, construct it here instead.
 const ds: DataSource = new FestivalDataSource(rootDir, festivalFile, path.join(dataDir, 'users.json'))

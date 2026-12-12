@@ -41,7 +41,7 @@ export function openDb(file: string): DatabaseSync {
       user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
       json TEXT NOT NULL
     );
-    -- Night-card answers per set (overlay over contracts/fixtures/attendance.json, which is never written).
+    -- Night-card answers per set (overlay over schedule/contracts/fixtures/attendance.json, which is never written).
     CREATE TABLE IF NOT EXISTS attendance (
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       night INTEGER NOT NULL,
@@ -62,7 +62,7 @@ export function openDb(file: string): DatabaseSync {
       answered_at TEXT NOT NULL,
       PRIMARY KEY (user_id, night)
     );
-    -- STAND-IN for Marius's creators store: overrides over contracts/fixtures/content.json.
+    -- STAND-IN for Marius's creators store: overrides over schedule/contracts/fixtures/content.json.
     CREATE TABLE IF NOT EXISTS content_overrides (
       content_id TEXT PRIMARY KEY,
       captions TEXT,

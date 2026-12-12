@@ -1,5 +1,5 @@
 // ─── STAND-IN for Marius's creators endpoints (/creators/content in the content plan) ───────────
-// Content items come from contracts/fixtures/content.json (never written). Organizer edits
+// Content items come from schedule/contracts/fixtures/content.json (never written). Organizer edits
 // (captions, status) are stored as overrides in SQLite (table content_overrides). When Marius's
 // live/creators service exists, replace contentItems()/patchContent() with calls to it.
 // ─────────────────────────────────────────────────────────────────────────────────────────────

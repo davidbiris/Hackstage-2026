@@ -1,6 +1,6 @@
 // Read-only access to everything the content layer needs: the festival config and every night's lineup
 // (David's data through the DataSource, fixture nights from their files), the genre map, and the
-// Wrapped fixtures in contracts/fixtures/. Files are re-read when their mtime changes.
+// Wrapped fixtures in schedule/contracts/fixtures/. Files are re-read when their mtime changes.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -56,7 +56,7 @@ export class ContentData {
   readonly fixturesDir: string
   private cache = new Map<string, { mtime: number; data: unknown }>()
 
-  constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir = process.env.FIXTURES_DIR ?? path.join(root, 'contracts', 'fixtures')) {
+  constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir = process.env.FIXTURES_DIR ?? path.join(root, 'schedule', 'contracts', 'fixtures')) {
     this.ds = ds
     this.root = root
     this.fixturesDir = fixturesDir
@@ -108,7 +108,7 @@ export class ContentData {
   }
 
   genreMap(): GenreMap {
-    const g = this.json<Partial<GenreMap>>('contracts/genre_map.json', {})
+    const g = this.json<Partial<GenreMap>>('schedule/contracts/genre_map.json', {})
     return { map: g.map ?? {}, labels: g.labels ?? {} }
   }
   genreLabel(id: string) { return this.genreMap().labels[id] ?? id }

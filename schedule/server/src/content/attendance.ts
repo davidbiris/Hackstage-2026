@@ -1,4 +1,4 @@
-// Attendance: fixture rows (contracts/fixtures/attendance.json, never written) merged with the
+// Attendance: fixture rows (schedule/contracts/fixtures/attendance.json, never written) merged with the
 // night-card answers stored in SQLite. No location of any kind: a set is inferred only from the
 // user's schedule, and confirmed only by the user.
 import type { DatabaseSync } from 'node:sqlite'

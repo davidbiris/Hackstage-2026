@@ -1,15 +1,15 @@
-// DEV ONLY. Answers the Wrapped, night card, Creators and Highlights endpoints from contracts/fixtures while
+// DEV ONLY. Answers the Wrapped, night card, Creators and Highlights endpoints from schedule/contracts/fixtures while
 // schedule/server does not serve them yet (client.ts imports this only on a 404 in dev, so it is never in a build).
 // State (approvals, caption edits, confirmed nights) lives in memory and resets on reload.
-import attendance from '../../../../contracts/fixtures/attendance.json'
-import contentFixture from '../../../../contracts/fixtures/content.json'
-import momentsFixture from '../../../../contracts/fixtures/moments.json'
-import lineupN1 from '../../../../contracts/fixtures/lineup_n1.json'
-import lineupN2 from '../../../../contracts/fixtures/lineup_n2.json'
+import attendance from '../../../contracts/fixtures/attendance.json'
+import contentFixture from '../../../contracts/fixtures/content.json'
+import momentsFixture from '../../../contracts/fixtures/moments.json'
+import lineupN1 from '../../../contracts/fixtures/lineup_n1.json'
+import lineupN2 from '../../../contracts/fixtures/lineup_n2.json'
 import type { ConfirmBody, ConfirmResult, ContentItem, HighlightItem, Moment, TonightPayload, TonightSet, WorldData, WrappedPayload } from './types'
 
-const wrappedFiles = import.meta.glob('../../../../contracts/fixtures/wrapped/*.json', { eager: true, import: 'default' }) as Record<string, WrappedPayload>
-const clipFiles = import.meta.glob('../../../../contracts/fixtures/clips/*', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
+const wrappedFiles = import.meta.glob('../../../contracts/fixtures/wrapped/*.json', { eager: true, import: 'default' }) as Record<string, WrappedPayload>
+const clipFiles = import.meta.glob('../../../contracts/fixtures/clips/*', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 
 /** media/clips/x.mp4 → the fixture file, served by Vite from the contracts folder. */
 const media = (p: string | null) => {
@@ -37,7 +37,7 @@ async function slotsOf(night: number, user: string) {
 const isApproved = (momentId: string) => store.some((c) => c.kind === 'clip' && c.moment_ids.includes(momentId) && c.status === 'approved')
 
 export function wrapped(user: string): WrappedPayload {
-  const w = wrappedFiles[`../../../../contracts/fixtures/wrapped/${user}.json`] ?? Object.values(wrappedFiles)[0]
+  const w = wrappedFiles[`../../../contracts/fixtures/wrapped/${user}.json`] ?? Object.values(wrappedFiles)[0]
   return { ...w, cards: w.cards.map((c) => (c.type === 'moment' ? { ...c, props: { ...c.props, video: media(c.props.video) } } : c)) }
 }
 

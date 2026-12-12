@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // The theme and festival name are imported from the shared contracts folder (outside this package).
-const contracts = fileURLToPath(new URL('../../contracts', import.meta.url))
+const contracts = fileURLToPath(new URL('../contracts', import.meta.url))
 const web = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({

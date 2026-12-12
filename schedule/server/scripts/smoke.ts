@@ -98,7 +98,7 @@ ok((await call('DELETE', `/api/me/friends/${B.id}`, A.id)).json.ok, 'unfriended'
 await new Promise((r) => setTimeout(r, 300))
 ok(events.join('').includes('event: friend_removed'), 'SSE friend_removed event received')
 
-// ---------- content layer (demo users from contracts/fixtures; run against a throwaway DB) ----------
+// ---------- content layer (demo users from schedule/contracts/fixtures; run against a throwaway DB) ----------
 const anaEvents: string[] = []
 const ac2 = new AbortController()
 const sse2 = await fetch(`${BASE}/api/events?user=u_ana`, { signal: ac2.signal })

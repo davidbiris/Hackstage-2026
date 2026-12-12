@@ -1,4 +1,4 @@
-// Shared contract shapes (see docs/Hackstage_plan_3_workstreams_and_how_they_link.md). Do not change them.
+// Shared contract shapes (see Hackstage plan 3 workstreams and how they link.md). Do not change them.
 export type PoiType = 'stage' | 'gate' | 'bar' | 'food' | 'toilet' | 'experience' | 'shop' | 'service' | 'outside'
 export interface Poi { id: string; type: PoiType; name: string; x: number; y: number; capacity: number }
 export interface WalkTime { from_poi: string; to_poi: string; minutes: number; meters: number }
@@ -26,7 +26,7 @@ export interface FriendsPayload {
 }
 export interface GroupLineup { members: { user: User; slot_ids: string[] }[] }
 
-// Wrapped, night card and Creators (docs/wrapped_and_creators_spec.md, docs/hackstage_content_plan.md).
+// Wrapped, night card and Creators (schedule/docs/wrapped_and_creators_spec.md, schedule/docs/hackstage_content_plan.md).
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface WrappedCard { type: string; duration_ms: number; palette?: string | null; props: Record<string, any> }
 export interface WrappedPayload { user_id: string; scope: string; locale: string; cards: WrappedCard[]; share: { summary_png: string | null } }

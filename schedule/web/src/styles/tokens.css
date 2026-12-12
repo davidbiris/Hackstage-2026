@@ -1,4 +1,4 @@
-/* Non-colour tokens only. Every colour comes from contracts/festival.json (theme), set at startup by src/theme.ts. */
+/* Non-colour tokens only. Every colour comes from schedule/contracts/festival.json (theme), set at startup by src/theme.ts. */
 :root {
   --r-card: 20px;
   --r-chip: 12px;

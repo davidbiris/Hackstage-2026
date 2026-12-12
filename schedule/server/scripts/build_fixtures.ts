@@ -1,4 +1,4 @@
-// Builds the Wrapped thin-slice fixtures into contracts/fixtures/.
+// Builds the Wrapped thin-slice fixtures into schedule/contracts/fixtures/.
 //   node scripts/build_fixtures.ts               (JSON + clips, from schedule/server)
 //   node scripts/build_fixtures.ts --skip-clips  (JSON only)
 // Deterministic: fixed data plus a seeded PRNG. Re-running gives byte-identical files.
@@ -9,7 +9,7 @@ import { join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 
 const ROOT = resolve(import.meta.dirname, '..', '..', '..')
-const OUT = join(ROOT, 'contracts', 'fixtures')
+const OUT = join(ROOT, 'schedule', 'contracts', 'fixtures')
 const CLIPS = join(OUT, 'clips')
 const SKIP_CLIPS = process.argv.includes('--skip-clips')
 
@@ -27,7 +27,7 @@ type Moment = { id: string; night: number; ts: string; poi_id: string; slot_id: 
 const readJson = <T>(p: string): T => JSON.parse(readFileSync(join(ROOT, p), 'utf8')) as T
 const writeJson = (name: string, data: unknown) => {
   writeFileSync(join(OUT, name), JSON.stringify(data, null, 2) + '\n', 'utf8')
-  console.log('  wrote', 'contracts/fixtures/' + name)
+  console.log('  wrote', 'schedule/contracts/fixtures/' + name)
 }
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error('fixture check failed: ' + msg)
@@ -375,9 +375,9 @@ for (const u of USERS) {
 }
 
 // ---------- Wrapped payloads (spec section 7) ----------
-// Lineup genre labels from contracts/genre_map.json (fallback if that file is missing).
-const GENRE_LABEL: Record<string, string> = existsSync(join(ROOT, 'contracts', 'genre_map.json'))
-  ? readJson<{ labels: Record<string, string> }>('contracts/genre_map.json').labels
+// Lineup genre labels from schedule/contracts/genre_map.json (fallback if that file is missing).
+const GENRE_LABEL: Record<string, string> = existsSync(join(ROOT, 'schedule', 'contracts', 'genre_map.json'))
+  ? readJson<{ labels: Record<string, string> }>('schedule/contracts/genre_map.json').labels
   : { latin_global_pop: 'Latin' }
 const ONBOARDING_LABEL: Record<string, string> = { hip_hop: 'hip-hop' }
 const FESTIVAL_NIGHTS = nights.length
@@ -500,7 +500,7 @@ function makeClip(l: Look) {
   execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(PEAK_S), '-i', mp4, '-frames:v', '1', '-q:v', '4', ...bitexact, join(CLIPS, l.file + '.jpg')], { stdio: 'inherit' })
   const kb = Math.round(statSync(mp4).size / 1024)
   assert(kb < 600, `${l.file}.mp4 under 600 KB (${kb} KB)`)
-  console.log(`  wrote contracts/fixtures/clips/${l.file}.mp4 (${kb} KB) + .jpg`)
+  console.log(`  wrote schedule/contracts/fixtures/clips/${l.file}.mp4 (${kb} KB) + .jpg`)
 }
 if (SKIP_CLIPS) console.log('[fixtures] --skip-clips: clips left as they are' + (existsSync(join(CLIPS, 'c_n3_reel.mp4')) ? '' : ' (none built yet)'))
 else {

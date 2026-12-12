@@ -11,7 +11,7 @@ const SEED_VERSION = 3
 const TABLES = ['attendance', 'attendance_nights', 'content_overrides', 'profiles', 'favorites', 'group_members', 'groups', 'friendships', 'friend_requests', 'users']
 
 /** Wrapped fixtures (profiles, favorites) for the demo users. */
-const DEFAULT_FIXTURES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../contracts/fixtures')
+const DEFAULT_FIXTURES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../contracts/fixtures')
 const readFixture = <T>(dir: string, name: string, fallback: T): T => {
   try { return JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')) as T } catch { return fallback }
 }
@@ -52,7 +52,7 @@ export function seed(db: DatabaseSync, ds: DataSource, fixturesDir = process.env
     ;[owner, ...members].forEach((m, i) => addMember.run(id, m, i))
   }
 
-  // Demo users' favorites and onboarding profiles come from contracts/fixtures (favorites.json lists artist
+  // Demo users' favorites and onboarding profiles come from schedule/contracts/fixtures (favorites.json lists artist
   // ids; a user's schedule = the demo night's slots of those artists), so the DB matches the Wrapped fixtures.
   const known = new Set(ds.getSeedUsers().map((u) => u.id))
   const favArtists = readFixture<{ user_id: string; artist_ids: string[] }[]>(fixturesDir, 'favorites.json', [])

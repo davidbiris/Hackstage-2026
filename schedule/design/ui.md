@@ -3,9 +3,9 @@
 Generic festival app look (see Tokens). Copy and tone stay as below.
 All UI copy is **Romanian**, in a friendly festival-app tone ("Cumpără bilet", "Explorează evenimente").
 
-## Tokens (theme from `contracts/festival.json`)
+## Tokens (theme from `schedule/contracts/festival.json`)
 
-Our features are connectors inside a host festival app, so the look is configurable. Every colour lives in `contracts/festival.json` under `theme` and is set as a CSS custom property at startup (`web/src/theme.ts`); `web/src/styles/tokens.css` holds only radii, spacing and fonts. No logos, brand marks or artwork. The values below are the default theme.
+Our features are connectors inside a host festival app, so the look is configurable. Every colour lives in `schedule/contracts/festival.json` under `theme` and is set as a CSS custom property at startup (`web/src/theme.ts`); `web/src/styles/tokens.css` holds only radii, spacing and fonts. No logos, brand marks or artwork. The values below are the default theme.
 
 | Token | Value | Use |
 | --- | --- | --- |

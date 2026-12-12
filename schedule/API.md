@@ -12,7 +12,7 @@ Contract between `schedule/server` (Hono, Node 26, node:sqlite) and `schedule/we
 
 ## Pluggable data source (the team's festival data)
 
-Lineup, artists, POIs, walk times and the crowd forecast are NOT owned by us. The server reads them through one `DataSource` interface (`server/src/data/source.ts`). The default implementation (`server/src/data/festival.ts`) reads `contracts/festival.json`, whose paths (relative to the repo root) point at the team's files:
+Lineup, artists, POIs, walk times and the crowd forecast are NOT owned by us. The server reads them through one `DataSource` interface (`server/src/data/source.ts`). The default implementation (`server/src/data/festival.ts`) reads `schedule/contracts/festival.json`, whose paths (relative to the repo root) point at the team's files:
 
 | festival.json key | Shape read | Served as |
 | --- | --- | --- |
@@ -91,10 +91,10 @@ type Group = { id: string; name: string; owner_id: string; member_ids: string[];
 
 ## Content layer: night card, persona, Wrapped, highlights, creators (v0)
 
-Code in `server/src/content/`. Built on fixtures (`contracts/fixtures/`, read only, never written) plus answers stored in SQLite. Shapes follow `docs/hackstage_content_plan.md` and `docs/wrapped_and_creators_spec.md` §7. No location of any kind: a set is *inferred* only from the user's schedule and *confirmed* only by the user.
+Code in `server/src/content/`. Built on fixtures (`schedule/contracts/fixtures/`, read only, never written) plus answers stored in SQLite. Shapes follow `schedule/docs/hackstage_content_plan.md` and `schedule/docs/wrapped_and_creators_spec.md` §7. No location of any kind: a set is *inferred* only from the user's schedule and *confirmed* only by the user.
 
 - **Nights**: every night in `festival.json`. The demo night's slots come from the live lineup (`/api/world`); the other nights from their lineup files (fixture nights 1–2).
-- **Attendance**: nights 1–2 come from `contracts/fixtures/attendance.json`. On the demo night the inferred sets are the slots of the user's favorited artists in our DB (the seed loads `favorites.json` and `profiles.json` for the 4 demo users). Once a user confirms a night here, the stored answers replace that night's fixture answers.
+- **Attendance**: nights 1–2 come from `schedule/contracts/fixtures/attendance.json`. On the demo night the inferred sets are the slots of the user's favorited artists in our DB (the seed loads `favorites.json` and `profiles.json` for the 4 demo users). Once a user confirms a night here, the stored answers replace that night's fixture answers.
 - **Media paths**: `video`, `video_path` and `thumbnail_path` are server-relative paths like `media/clips/m_n3_0004.mp4`; fetch them at `/<path>` on the API server.
 
 ### Night card
@@ -129,10 +129,10 @@ Code in `server/src/content/`. Built on fixtures (`contracts/fixtures/`, read on
 - `GET /api/highlights` (X-User-Id) → `{ items: (Content & { moments: Moment[], video, caption, artists: string[], been_here: boolean })[] }`: `approved`/`published` content only, newest night first (reel before clips). `caption` = `captions.instagram_ro`; `been_here` = the user confirmed one of its moments' slots.
 
 ### Creators (STAND-IN for Marius's `/creators/content`)
-Temporary: content comes from `contracts/fixtures/content.json`, organizer edits are stored as overrides in SQLite (`content_overrides`). Will be replaced by Marius's endpoints; no X-User-Id needed.
+Temporary: content comes from `schedule/contracts/fixtures/content.json`, organizer edits are stored as overrides in SQLite (`content_overrides`). Will be replaced by Marius's endpoints; no X-User-Id needed.
 - `GET /api/creators/content?night=` → `{ items: (Content & { moments: Moment[] })[] }` (`{festival_hashtag}` filled)
 - `PATCH /api/creators/content/:id` `{ captions?: { tiktok_ro?, instagram_ro?, instagram_en?, story_ro? }, status?: 'draft'|'approved'|'published' }` → the updated item (with `moments`). Captions merge per channel. Unknown id 404, bad body 400.
   - SSE `content_updated` `{ content_id, status, night }` → everyone.
 
 ### Media
-- `GET /media/clips/<file>` serves `contracts/fixtures/clips/` (`video/mp4`, `image/jpeg`, …) with `Accept-Ranges: bytes` and `206` Range responses, so `<video>` can seek. Not under `/api`: proxy `/media` too in Vite.
+- `GET /media/clips/<file>` serves `schedule/contracts/fixtures/clips/` (`video/mp4`, `image/jpeg`, …) with `Accept-Ranges: bytes` and `206` Range responses, so `<video>` can seek. Not under `/api`: proxy `/media` too in Vite.

@@ -1,17 +1,17 @@
 # Hackstage: content layer plan (Creators tab + Festival Wrapped)
 
-> **Changed 12 Dec 2026: generic festival.** This plan is for a generic festival, not a named one. David's lineup (`data/lineup`) and map (`data/map`) are the source of truth. The festival name, nights (count and dates) and stages live in one config, `contracts/festival.json`, filled from David's data. All copy uses `{festival_name}` as plain text, and no festival, venue, date or artist name is hardcoded in copy, templates or fixtures. The number of nights is a variable. David's real night is the demo night, and any extra nights are fixtures built from his artists and stages, marked `"source": "fixture"`. Personas are genre-agnostic (`front_row_fan`, `chill_mode`), and onboarding genres map to David's genre ids in `contracts/genre_map.json`. The edits below follow from this.
+> **Changed 12 Dec 2026: generic festival.** This plan is for a generic festival, not a named one. David's lineup (`data/lineup`) and map (`data/map`) are the source of truth. The festival name, nights (count and dates) and stages live in one config, `schedule/contracts/festival.json`, filled from David's data. All copy uses `{festival_name}` as plain text, and no festival, venue, date or artist name is hardcoded in copy, templates or fixtures. The number of nights is a variable. David's real night is the demo night, and any extra nights are fixtures built from his artists and stages, marked `"source": "fixture"`. Personas are genre-agnostic (`front_row_fan`, `chill_mode`), and onboarding genres map to David's genre ids in `schedule/contracts/genre_map.json`. The edits below follow from this.
 
 Extends `Hackstage plan: 3 workstreams and how they link` (the base plan). Read the base plan first. Everything here builds on its contract (`poi`, `walk_time`, `artist`, `slot`, `crowd_point`, `alert`, `favorites`), its festival clock and its repo layout.
 
 **No live location tracking.** The app never tracks where a user is during the festival. Attendance comes from the user's schedule and their own answers in the night card, and crowd numbers come only from cameras and replay as aggregate counts. Do not add GPS, geofencing, Bluetooth or any per-user position signal anywhere.
 
-Context: the product works for any festival described by `contracts/festival.json` (name, hashtag, nights with dates, stages), filled from David's lineup and map. The live demo runs David's real night on the festival clock. Wrapped covers every night in the config: with one night it is a one-night Wrapped, and with fixture nights added it covers all of them, the demo night being the last. Copy says "{n} nopți" with correct Romanian singular and plural ("o noapte", "2 nopți", "20 de nopți").
+Context: the product works for any festival described by `schedule/contracts/festival.json` (name, hashtag, nights with dates, stages), filled from David's lineup and map. The live demo runs David's real night on the festival clock. Wrapped covers every night in the config: with one night it is a one-night Wrapped, and with fixture nights added it covers all of them, the demo night being the last. Copy says "{n} nopți" with correct Romanian singular and plural ("o noapte", "2 nopți", "20 de nopți").
 
 ## Instructions for Claude Code
 
 - Do not change the 7 existing contract shapes. The new shapes below are additions. If a change to an existing shape looks necessary, stop and list it as an open question instead of editing.
-- Build against fixtures first (`contracts/fixtures/*.json`), then swap in the live endpoint. Every new feature must run on fixtures alone.
+- Build against fixtures first (`schedule/contracts/fixtures/*.json`), then swap in the live endpoint. Every new feature must run on fixtures alone.
 - Work in priority order: all **P0** tasks before any **P1**, all P1 before **P2**. The core loop from the base plan (forecast → live ops → alerts → schedule) has priority over everything in this file.
 - Keep every LLM call behind one function per use (`generate_captions`, `generate_wrapped_copy`, `generate_night_story`) with a deterministic template fallback when no API key is set, so the demo never depends on the network.
 - Each task has acceptance criteria. A task is done when they pass, with a test or a script that shows it.
@@ -34,7 +34,7 @@ attendance (confirmed) ──> persona (revealed) ┴──> persona label + cop
 
 ```
 hackstage/
-  contracts/
+  schedule/contracts/
     festival.json   genre_map.json   (config: festival name, nights, stages; onboarding genre → lineup genre ids)
     schemas/moment.json  attendance.json  persona.json  content.json  footage.json  profile.json
     fixtures/moments.json  attendance.json  profiles.json  footage.json  content.json
@@ -263,7 +263,7 @@ Deterministic scoring in `persona.py`. The LLM writes copy only and never picks 
 | `explorer` | `explorez` in reasons | attended sets on all 4 stages |
 | `headliner_hunter` | few favorites (≤ 4) | attended mostly headliner slots |
 
-- Genres: an attended set's genre is its artist's `genre` in David's `artists.json`. Onboarding genres are compared through `contracts/genre_map.json`, the one place that maps onboarding genres (`techno`, `house`, `afrobeats`, `latin`, `pop`, `hip_hop`, `melodic`, `drum_and_bass`…) to lineup genre ids, so the team can check it.
+- Genres: an attended set's genre is its artist's `genre` in David's `artists.json`. Onboarding genres are compared through `schedule/contracts/genre_map.json`, the one place that maps onboarding genres (`techno`, `house`, `afrobeats`, `latin`, `pop`, `hip_hop`, `melodic`, `drum_and_bass`…) to lineup genre ids, so the team can check it.
 - Twist: `twist` is true when the user's most-seen lineup genre is not among the lineup genres their onboarding genres map to.
 - Score each label 0–1 for declared and for revealed. `declared` is the top declared score, `revealed` the top revealed score, `label = revealed` when at least 3 sets are confirmed, otherwise `declared`.
 - Never use gender, age or location of origin in scoring. There is no position data to use: everything "revealed" comes from what the user confirmed or answered.
@@ -362,6 +362,6 @@ Pitch line: "Everyone predicts the crowd. We predict it, listen to it, and turn 
 
 - [ ] Which video clip is used for the real energy detection and the reel (needs a crowd shot of a stage, ideally with a visible jump moment)
 - [ ] LLM provider and whether an API key is available on demo day (the fallbacks must work either way)
-- [x] Lineup: David's lineup and map are the source of truth, for a generic festival configured in `contracts/festival.json`
+- [x] Lineup: David's lineup and map are the source of truth, for a generic festival configured in `schedule/contracts/festival.json`
 - [ ] Wrapped language default: Romanian with an EN toggle, or by profile country
 - [ ] Who renders share images: server (Playwright) or client (`html-to-image`)

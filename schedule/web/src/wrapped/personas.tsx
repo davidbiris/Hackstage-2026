@@ -1,7 +1,7 @@
 // Persona labels and their objects (spec section 4): flat inline SVGs coloured from theme.personas.
 import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
-import genreMap from '../../../../contracts/genre_map.json'
+import genreMap from '../../../contracts/genre_map.json'
 import { personaColors } from './visuals'
 
 const NAMES: Record<string, string> = {
