@@ -1,0 +1,62 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-playboi-carti-02341",
+  "rank": 2,
+  "folder": "02_drop_39m01s",
+  "source": {
+    "file": "Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4",
+    "in_s": 2341.1,
+    "out_s": 2362.05
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Playboi Carti",
+    "song": null
+  },
+  "category": "drop",
+  "scores": {
+    "detector": 0.691,
+    "judge": 0.95,
+    "final": 0.821
+  },
+  "why": "drop: drop_raw z=+10.0, low_db z=+1.1, onset_density z=-1.4",
+  "judge_reason": "An intense countdown builds immense tension before an explosive pyro drop triggers a massive mosh pit in the crowd.",
+  "detector_signals": {
+    "drop_raw": 10.0,
+    "low_db": 1.09,
+    "onset_density": -1.35
+  },
+  "quality_flags": [
+    "burned_in_text"
+  ],
+  "captions": {
+    "social_ro": "Mosh pit nebun când pică drop-ul la Playboi Carti 🔥",
+    "ro": "Playboi Carti dezlănțuie haosul total cu un drop exploziv și flăcări uriașe pe scenă! #hackstagefest #playboicarti #moshpit #drop",
+    "en": "Playboi Carti unleashes pure chaos with a massive pyro drop and an intense mosh pit! #hackstagefest #playboicarti #moshpit #drop"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#playboicarti",
+    "#moshpit",
+    "#drop"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "artist_shout",
+      "text": "ONE TWO THREE",
+      "at_s": 1.5,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "02_drop_39m01s/clip.mp4",
+    "thumb": "02_drop_39m01s/thumbnail.jpg"
+  }
+}

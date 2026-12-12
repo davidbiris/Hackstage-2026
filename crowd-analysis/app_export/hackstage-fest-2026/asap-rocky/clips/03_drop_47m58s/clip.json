@@ -1,0 +1,54 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-02878",
+  "rank": 3,
+  "folder": "03_drop_47m58s",
+  "source": {
+    "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+    "in_s": 2878.78,
+    "out_s": 2899.47
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "A$AP Rocky",
+    "song": null
+  },
+  "category": "drop",
+  "scores": {
+    "detector": 0.686,
+    "judge": 0.82,
+    "final": 0.753
+  },
+  "why": "drop: drop_raw z=+10.0, low_db z=+0.9, onset_density z=-0.7",
+  "judge_reason": "A$AP Rocky energizes the sunrise crowd before the heavy trap beat drops alongside impressive stage flames and visual effects.",
+  "detector_signals": {
+    "drop_raw": 10.0,
+    "low_db": 0.92,
+    "onset_density": -0.67
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Răsărit de neuitat cu A$AP Rocky la festival 🔥",
+    "ro": "A$AP Rocky aprinde scena la răsărit cu flăcări uriașe și un drop intens la Hackstage Fest. #hackstagefest #asaprocky #festival #sunrise",
+    "en": "A$AP Rocky ignites the sunrise crowd with massive flames and a heavy drop at Hackstage Fest. #hackstagefest #asaprocky #festival #sunrise"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#asaprocky",
+    "#festival",
+    "#sunrise",
+    "#trap"
+  ],
+  "on_screen_captions": [],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": false
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "03_drop_47m58s/clip.mp4",
+    "thumb": "03_drop_47m58s/thumbnail.jpg"
+  }
+}

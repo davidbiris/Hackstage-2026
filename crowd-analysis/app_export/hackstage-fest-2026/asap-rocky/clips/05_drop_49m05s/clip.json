@@ -1,0 +1,54 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-02945",
+  "rank": 5,
+  "folder": "05_drop_49m05s",
+  "source": {
+    "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+    "in_s": 2945.22,
+    "out_s": 2962.57
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "A$AP Rocky",
+    "song": null
+  },
+  "category": "drop",
+  "scores": {
+    "detector": 0.651,
+    "judge": 0.85,
+    "final": 0.75
+  },
+  "why": "drop: drop_raw z=+7.8, low_db z=+0.1, onset_density z=+0.0",
+  "judge_reason": "A$AP Rocky hypes the crowd before an explosive beat drop accompanied by flame cannons and stage visuals.",
+  "detector_signals": {
+    "drop_raw": 7.84,
+    "low_db": 0.06,
+    "onset_density": 0.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Drop incendiar cu A$AP Rocky pe scenă 🔥",
+    "ro": "A$AP Rocky declanșează un drop incendiar cu efecte pirotehnice pe scena Hackstage Fest! 🔥 #hackstagefest #asaprocky #festival #live",
+    "en": "A$AP Rocky unleashes a fiery beat drop on the Hackstage Fest main stage! 🔥 #hackstagefest #asaprocky #festival #live"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#asaprocky",
+    "#festival",
+    "#livemusic",
+    "#hiphop"
+  ],
+  "on_screen_captions": [],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": false
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "05_drop_49m05s/clip.mp4",
+    "thumb": "05_drop_49m05s/thumbnail.jpg"
+  }
+}
