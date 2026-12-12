@@ -39,6 +39,8 @@ export interface Clashes { night: number; fans_with_clash: number; pairs: ClashP
 export interface ClipSource {
   set_dir: string | null; night: number | null; poi_id: string | null; slot_id: string | null; artist: string | null
   connected: boolean; clips: number; blocked: number
+  /** clips whose crowd number comes from the measured counts per artist (the rest: official figure or forecast) */
+  measured: number
 }
 
 /** `test_clips`: clips without cleared rights may be approved and shown in the attendee app (demo only, never published). */

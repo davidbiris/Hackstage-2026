@@ -2,6 +2,7 @@
 // shapes, on the sample in schedule/contracts/fixtures/crowd-analysis-sample/ (his exact format).
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { after, before, describe, test } from 'node:test'
 import type { DatabaseSync } from 'node:sqlite'
@@ -9,10 +10,10 @@ import { Hono } from 'hono'
 import { FestivalDataSource } from '../data/festival.ts'
 import { openDb } from '../db.ts'
 import { seed } from '../seed.ts'
-import { setDemo } from '../admin.ts'
+import { clipSources, setDemo } from '../admin.ts'
 import { buildHighlights } from './build.ts'
 import { approvedClipVideo, contentItems, creatorsItem, PatchError, patchContent } from './creators.ts'
-import { cleanCaption, forecastCount, hhmm, momentType } from './crowdAnalysis.ts'
+import { cleanCaption, clockSeconds, forecastCount, hhmm, measuredCount, momentType, parseCounts } from './crowdAnalysis.ts'
 import type { CaSet } from './crowdAnalysis.ts'
 import { ContentData, DEFAULT_ROOT } from './data.ts'
 import { serveTree } from './media.ts'
@@ -60,7 +61,7 @@ describe('mapping David\'s clips.json', () => {
     assert.deepEqual(m1, {
       id: `m_ca_${CLIP1}`, night: 3, ts: '00:05', poi_id: 'stage-A', slot_id: 'slot-05', artist_id: 'artist-ozuna',
       type: 'jump', count: forecastAt('stage-A', '00:05'), energy: 3.42, duration_s: 31.5,
-      footage_id: 'f_ca_ozuna', clip_start: 2700, clip_end: 2731.5, source: 'camera',
+      footage_id: 'f_ca_ozuna', clip_start: 2700, clip_end: 2731.5, source: 'camera', count_source: 'forecast',
     })
     assert.equal(m2.ts, '23:40')
     assert.equal(m2.type, 'surge')
@@ -71,6 +72,61 @@ describe('mapping David\'s clips.json', () => {
   test('an official crowd_size wins over the forecast', () => {
     const cd2 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, crowd_size: 12000 }] }, dataDir: SAMPLE_DIR })
     assert.deepEqual(cd2.moments().filter((m) => m.source === 'camera').map((m) => m.count), [12000, 12000])
+    assert.ok(cd2.moments().filter((m) => m.source === 'camera').every((m) => m.count_source === 'official'))
+  })
+})
+
+describe('measured counts per artist over time (counts_file)', () => {
+  const at = (ts: string) => clockSeconds(ts)!
+
+  test('parseCounts reads the three layouts and drops unusable rows', () => {
+    const flat = parseCounts([{ artist_id: 'artist-ozuna', ts: '23:40', count: 9000 }, { artist_id: 'artist-ozuna', ts: 'soon', count: 1 }, { ts: '23:40', count: 5 }, { poi_id: 'stage-A', ts: '23:40' }])
+    assert.deepEqual(flat, [{ slot_id: undefined, artist_id: 'artist-ozuna', artist: undefined, poi_id: undefined, sec: at('23:40'), count: 9000 }])
+    const wrapped = parseCounts({ night: 3, crowd_points: [{ poi_id: 'stage-A', ts: '2026-07-19T00:05:00', count: 10500, kind: 'observed' }] })
+    assert.deepEqual(wrapped.map((p) => [p.poi_id, p.night, p.sec, p.count]), [['stage-A', 3, at('00:05'), 10500]])
+    const nested = parseCounts({ artists: [{ artist: 'Ozuna', points: [{ ts: '23:30', total: 8000 }, { ts: '23:45', count: 9500 }] }, { slot_id: 'slot-05', night: 3, points: [{ ts: '00:00', count: 11000 }] }] })
+    assert.deepEqual(nested.map((p) => [p.artist ?? p.slot_id, p.night, p.sec, p.count]), [['Ozuna', undefined, at('23:30'), 8000], ['Ozuna', undefined, at('23:45'), 9500], ['slot-05', 3, at('00:00'), 11000]])
+    assert.deepEqual(parseCounts(null), [])
+    assert.deepEqual(parseCounts({ points: 'x' }), [])
+  })
+
+  test('measuredCount: nearest point across midnight, most specific key, none past 10 minutes or on another night', () => {
+    const pts = parseCounts({ artists: [
+      { artist: 'OZUNA!', points: [{ ts: '23:40', count: 9000 }, { ts: '23:55', count: 10000 }, { ts: '00:05', count: 10800 }] },
+      { poi_id: 'stage-A', points: [{ ts: '23:40', count: 1 }] },
+    ] })
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('23:46')), 9000)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('23:58:30')), 10000)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:05:15')), 10800)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:20')), null, 'nothing within 10 minutes')
+    assert.equal(measuredCount(pts, SET, 'INNA', at('23:41')), 1, 'no rows for the artist: the stage rows')
+    assert.equal(measuredCount(pts, { ...SET, poi_id: 'stage-B' }, 'INNA', at('23:41')), null)
+    const slot = parseCounts([{ slot_id: 'slot-05', ts: '23:40', count: 7777 }, { artist_id: 'artist-ozuna', ts: '23:40', count: 1 }])
+    assert.equal(measuredCount(slot, SET, 'Ozuna', at('23:40')), 7777, 'slot rows win over artist rows')
+    assert.equal(measuredCount(parseCounts({ night: 2, points: [{ artist_id: 'artist-ozuna', ts: '23:40', count: 5 }] }), SET, 'Ozuna', at('23:40')), null)
+  })
+
+  test('a counts file links itself: each clip takes the count at its own time, the rest stay on the forecast', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-counts-'))
+    const file = path.join(dir, 'artist_crowd.json')
+    try {
+      const cd3 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [SET], counts_file: file }, dataDir: SAMPLE_DIR })
+      const camera = () => new Map(cd3.moments().filter((m) => m.source === 'camera').map((m) => [m.id, m]))
+      // No file yet: the forecast.
+      const sig0 = cd3.caSignature()
+      assert.equal(camera().get(`m_ca_${CLIP1}`)!.count_source, 'forecast')
+      // The file appears: CLIP2 (23:40) has a point 2 minutes away, CLIP1 (00:05) has none within 10.
+      fs.writeFileSync(file, JSON.stringify({ artists: [{ artist: 'Ozuna', points: [{ ts: '23:30', count: 8100 }, { ts: '23:42', count: 9350 }] }] }))
+      assert.notEqual(cd3.caSignature(), sig0, 'the change detector sees the new file')
+      const m = camera()
+      assert.deepEqual([m.get(`m_ca_${CLIP2}`)!.count, m.get(`m_ca_${CLIP2}`)!.count_source], [9350, 'measured'])
+      assert.deepEqual([m.get(`m_ca_${CLIP1}`)!.count, m.get(`m_ca_${CLIP1}`)!.count_source], [forecastAt('stage-A', '00:05'), 'forecast'])
+      // The sources list reports how many clips of the set have a measured number.
+      assert.equal(clipSources(cd3)[0].measured, 1)
+      // An official crowd_size still wins.
+      const cd4 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, crowd_size: 12000 }], counts_file: file }, dataDir: SAMPLE_DIR })
+      assert.ok(cd4.moments().filter((x) => x.source === 'camera').every((x) => x.count === 12000 && x.count_source === 'official'))
+    } finally { fs.rmSync(dir, { recursive: true, force: true }) }
   })
 
   test('category → type, clock helpers, nearest forecast step', () => {

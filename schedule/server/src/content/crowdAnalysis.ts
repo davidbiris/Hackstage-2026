@@ -4,6 +4,8 @@
 // row per set, one `moment` and one draft `clip` content item per clip. Nothing is written back.
 // Rights: clips with status "blocked_rights" are listed in `rightsBlocked` (not in the content shape);
 // Creators shows them but refuses to approve or publish them.
+// Crowd number of each moment, first that exists: the set's `crowd_size` in the map (official), the
+// measured count at the moment's time from the map's `counts_file` (per artist over time), David's forecast.
 import fs from 'node:fs'
 import path from 'node:path'
 import type { CrowdPoint } from '../data/source.ts'
@@ -19,7 +21,12 @@ export type CaSet = {
   set_dir: string; night: number; poi_id: string; slot_id: string; artist_id: string
   recording_start_ts: string; crowd_size: number | null
 }
-export type CaMap = { data_dir?: string; sets?: CaSet[] }
+export type CaMap = { data_dir?: string; counts_file?: string; sets?: CaSet[] }
+
+/** Where a moment's crowd number came from. */
+export type CountSource = 'official' | 'measured' | 'forecast'
+/** One measured crowd number: who (any of the four keys), when (seconds since 00:00) and how many. */
+export type CountPoint = { slot_id?: string; artist_id?: string; artist?: string; poi_id?: string; night?: number; sec: number; count: number }
 
 /** One element of David's clips.json (only the fields we read). Times are seconds in the recording. */
 export type CaClip = {
@@ -93,6 +100,65 @@ export function forecastCount(crowd: CrowdPoint[], poiId: string, secOfDay: numb
   return best ? best.count : null
 }
 
+const str = (x: unknown) => (typeof x === 'string' && x.trim() ? x.trim() : undefined)
+/** "HH:MM", "HH:MM:SS" or an ISO date-time ("2026-07-18T23:30") → seconds since 00:00, or null. */
+const timeOfDay = (x: unknown) => (typeof x === 'string' ? clockSeconds(x.includes('T') ? x.split('T')[1].replace(/(Z|[+-]\d{2}:?\d{2})$/, '') : x) : null)
+
+/**
+ * The measured-counts file (the map's `counts_file`), in any of these layouts:
+ *   [ point, … ]   or   { night?, points | crowd_points | counts: [ point, … ] }
+ *   { night?, artists: [ { artist_id | artist | slot_id | poi_id, points: [ { ts, count }, … ] }, … ] }
+ * point = { artist_id | artist | slot_id | poi_id, ts, count (or total), night? }. Rows without a usable
+ * key, time or number are dropped.
+ */
+export function parseCounts(raw: unknown): CountPoint[] {
+  const out: CountPoint[] = []
+  const add = (o: Record<string, unknown>, base: Record<string, unknown>, night: unknown) => {
+    const sec = timeOfDay(o.ts ?? o.time)
+    const count = [o.count, o.total].find((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0) as number | undefined
+    const key = { slot_id: str(o.slot_id ?? base.slot_id), artist_id: str(o.artist_id ?? base.artist_id), artist: str(o.artist ?? base.artist), poi_id: str(o.poi_id ?? base.poi_id) }
+    if (sec === null || count === undefined || !(key.slot_id || key.artist_id || key.artist || key.poi_id)) return
+    const n = o.night ?? base.night ?? night
+    out.push({ ...key, ...(Number.isInteger(n) ? { night: n as number } : {}), sec, count })
+  }
+  const obj = (x: unknown) => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null)
+  const top = obj(raw)
+  const flat = Array.isArray(raw) ? raw : [top?.points, top?.crowd_points, top?.counts].find(Array.isArray)
+  for (const p of (flat as unknown[] | undefined) ?? []) { const o = obj(p); if (o) add(o, {}, top?.night) }
+  for (const a of Array.isArray(top?.artists) ? (top!.artists as unknown[]) : []) {
+    const base = obj(a)
+    for (const p of Array.isArray(base?.points) ? (base!.points as unknown[]) : []) { const o = obj(p); if (o) add(o, base!, top?.night) }
+  }
+  return out
+}
+
+/** A measured point further than this from the moment is not used (the forecast is, instead). */
+export const MAX_COUNT_GAP_MIN = 10
+const bare = (s: string | undefined) => (s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+
+/**
+ * Measured count for a set at `secOfDay`: the nearest point in time among the most specific rows that
+ * exist for it (its slot, else its artist id, else its artist name, else its stage), or null when
+ * there are none within MAX_COUNT_GAP_MIN minutes.
+ */
+export function measuredCount(points: CountPoint[], set: CaSet, artistName: string, secOfDay: number): number | null {
+  const mine = points.filter((p) => p.night === undefined || p.night === set.night)
+  const groups = [
+    mine.filter((p) => p.slot_id === set.slot_id),
+    mine.filter((p) => p.artist_id === set.artist_id),
+    mine.filter((p) => !!p.artist && !!artistName && bare(p.artist) === bare(artistName)),
+    mine.filter((p) => !p.slot_id && !p.artist_id && !p.artist && p.poi_id === set.poi_id),
+  ]
+  const rows = groups.find((g) => g.length) ?? []
+  const target = festMinutes(secOfDay)
+  let best: CountPoint | null = null, bestD = Infinity
+  for (const p of rows) {
+    const d = Math.abs(festMinutes(p.sec) - target)
+    if (d < bestD) { best = p; bestD = d }
+  }
+  return best && bestD <= MAX_COUNT_GAP_MIN ? best.count : null
+}
+
 const reEscape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const NOT_WORD = '[^\\p{L}\\p{N}]'
 /** Regexes for a festival name: as written, any punctuation/spacing between its words, and without the year. */
@@ -133,7 +199,7 @@ const validClip = (c: Partial<CaClip>): c is CaClip =>
   isStr(c?.clip_id) && !!c.source && isNum(c.source.in_s) && isNum(c.source.out_s) && c.source.out_s > c.source.in_s
 
 /** One mapped set's clips → our footage, moments and content. Pure: the test calls it directly. */
-export function mapSet(set: CaSet, clips: CaClip[], crowd: CrowdPoint[]): CaResult {
+export function mapSet(set: CaSet, clips: CaClip[], crowd: CrowdPoint[], counts: CountPoint[] = [], artistName = ''): CaResult {
   const out: CaResult = { footage: [], moments: [], content: [], rightsBlocked: new Set(), slotIds: new Set() }
   const start = clockSeconds(set.recording_start_ts)!
   const good = clips.filter(validClip)
@@ -153,10 +219,12 @@ export function mapSet(set: CaSet, clips: CaClip[], crowd: CrowdPoint[]): CaResu
     const mid = start + (in_s + out_s) / 2
     const mId = `m_ca_${c.clip_id}`
     const cId = `c_ca_${c.clip_id}`
+    const measured = set.crowd_size === null ? measuredCount(counts, set, artistName, mid) : null
+    const count_source: CountSource = set.crowd_size !== null ? 'official' : measured !== null ? 'measured' : 'forecast'
     out.moments.push({
       id: mId, night: set.night, ts: hhmm(mid), poi_id: set.poi_id, slot_id: set.slot_id, artist_id: set.artist_id,
       type: momentType(c.category),
-      count: Math.round(set.crowd_size ?? forecastCount(crowd, set.poi_id, mid) ?? 0),
+      count: Math.round(set.crowd_size ?? measured ?? forecastCount(crowd, set.poi_id, mid) ?? 0), count_source,
       energy: round2(c.scores?.final ?? 0),
       duration_s: round2(out_s - in_s),
       footage_id: footageId, clip_start: in_s, clip_end: out_s, source: 'camera',
@@ -182,16 +250,17 @@ export function mapSet(set: CaSet, clips: CaClip[], crowd: CrowdPoint[]): CaResu
 
 export const clipsFile = (dataDir: string, set: CaSet) => path.join(dataDir, ...set.set_dir.split(/[\\/]/), 'clips.json')
 
-/** Change detector for the re-read: the map file and every mapped clips.json, by mtime. */
-export function caSignature(mapFile: string | null, dataDir: string, sets: CaSet[]): string {
+/** Change detector for the re-read: the map file, the measured-counts file and every mapped clips.json, by mtime. */
+export function caSignature(mapFile: string | null, dataDir: string, sets: CaSet[], countsFile: string | null = null): string {
   const mt = (f: string) => { try { return String(fs.statSync(f).mtimeMs) } catch { return '-' } }
-  return [mapFile ? mt(mapFile) : 'inline', dataDir, ...sets.map((s) => `${s.set_dir}@${isStr(s.set_dir) ? mt(clipsFile(dataDir, s)) : '-'}`)].join('|')
+  return [mapFile ? mt(mapFile) : 'inline', countsFile ? `counts@${mt(countsFile)}` : 'no-counts', dataDir, ...sets.map((s) => `${s.set_dir}@${isStr(s.set_dir) ? mt(clipsFile(dataDir, s)) : '-'}`)].join('|')
 }
 
 /** Every mapped set that has a clips.json, merged. `readJson` returns the fallback for a missing file. */
 export function loadCrowdAnalysis(
   sets: Partial<CaSet>[], dataDir: string, crowd: CrowdPoint[],
   readJson: <T>(file: string, fallback: T) => T, nights?: number[],
+  counts: CountPoint[] = [], artistName: (artistId: string) => string = () => '',
 ): CaResult {
   const out: CaResult = { footage: [], moments: [], content: [], rightsBlocked: new Set(), slotIds: new Set() }
   const seen = new Set<string>()
@@ -206,7 +275,7 @@ export function loadCrowdAnalysis(
     }
     if (clips === null) continue
     if (!Array.isArray(clips)) { console.warn(`[crowd-analysis] ${set.set_dir}/clips.json is not a list`); continue }
-    const r = mapSet(set, (clips as CaClip[]).filter((c) => !seen.has(c?.clip_id)), crowd)
+    const r = mapSet(set, (clips as CaClip[]).filter((c) => !seen.has(c?.clip_id)), crowd, counts, artistName(set.artist_id))
     for (const c of clips as CaClip[]) if (c?.clip_id) seen.add(c.clip_id)
     out.footage.push(...r.footage)
     out.moments.push(...r.moments)

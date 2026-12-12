@@ -1,0 +1,63 @@
+{
+  "note": {
+    "what": "EXAMPLE of the measured crowd numbers per artist over time. Save the real file as schedule/contracts/artist_crowd.json (the path in crowd_analysis_map.json `counts_file`). Every clip moment in Creators, Highlights and the Wrapped then shows the count at its own time, taken from the nearest point (at most 10 minutes away); with no point that close it keeps David's forecast.",
+    "who": "Each series names its set by ONE of: slot_id (\"slot-20\"), artist_id (\"artist-nusha\", from data/lineup/artists.json), artist (the display name, \"NUSHA\"; case, spaces and punctuation are ignored) or poi_id (\"stage-D\", used only for rows that name no artist or slot). The most specific that has rows wins: slot, then artist id, then artist name, then stage.",
+    "ts": "Festival clock, \"HH:MM\" or \"HH:MM:SS\"; an ISO date-time works too (only its time is used). Hours before 12:00 are after midnight.",
+    "count": "People at that stage at that time (`total` is accepted as well).",
+    "night": "Optional, on the file or on a row: our festival night (1..3). Leave it out when the file covers one day.",
+    "other_layouts": "A flat list also works: { \"points\": [ { \"artist_id\": \"artist-nusha\", \"ts\": \"23:30\", \"count\": 1840 }, ... ] } (or \"crowd_points\", the shared crowd_point shape with poi_id)."
+  },
+  "night": 3,
+  "artists": [
+    {
+      "artist_id": "artist-nusha",
+      "points": [
+        {
+          "ts": "23:30",
+          "count": 1840
+        },
+        {
+          "ts": "23:45",
+          "count": 2310
+        },
+        {
+          "ts": "00:00",
+          "count": 2650
+        },
+        {
+          "ts": "00:15",
+          "count": 2480
+        },
+        {
+          "ts": "00:30",
+          "count": 2100
+        }
+      ]
+    },
+    {
+      "artist": "A$AP Rocky",
+      "points": [
+        {
+          "ts": "00:45",
+          "count": 7200
+        },
+        {
+          "ts": "01:00",
+          "count": 8900
+        },
+        {
+          "ts": "01:15",
+          "count": 9400
+        },
+        {
+          "ts": "01:30",
+          "count": 9100
+        },
+        {
+          "ts": "01:45",
+          "count": 8300
+        }
+      ]
+    }
+  ]
+}

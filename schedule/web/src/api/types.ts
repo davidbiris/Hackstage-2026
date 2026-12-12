@@ -51,6 +51,8 @@ export interface ConfirmResult { ok: boolean; unlocked: UnlockedMoment[] }
 export interface Moment {
   id: string; night: number; ts: string; poi_id: string; slot_id: string; artist_id: string; type: string; count: number
   energy?: number; duration_s?: number; artist?: string; stage_name?: string
+  /** Real clips only: where `count` came from (the set's official figure, the measured counts per artist, the forecast). */
+  count_source?: 'official' | 'measured' | 'forecast'
 }
 export type CaptionKey = 'tiktok_ro' | 'instagram_ro' | 'instagram_en' | 'story_ro'
 export type Captions = Record<CaptionKey, string>

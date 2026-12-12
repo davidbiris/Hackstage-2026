@@ -74,8 +74,8 @@ export default function Creators({ inLayout = false }: { inLayout?: boolean }) {
         {section === 'surse' ? <CreatorSources /> : section === 'cifre' ? <Recap /> : !q.data ? <StateBox loading={q.loading} error={q.error} onRetry={q.refetch} /> : (
           <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
             <section>
-              <h2 className="font-head text-[18px] m-0 mb-4">Momente</h2>
-              <MomentsByStage items={items} />
+              <h2 className="font-head text-[18px] m-0 mb-4">Artiști și momente</h2>
+              <MomentsByArtist items={items} />
             </section>
             <section className="min-w-0">
               <div className="flex items-baseline justify-between mb-4">
@@ -94,29 +94,53 @@ export default function Creators({ inLayout = false }: { inLayout?: boolean }) {
   )
 }
 
-function MomentsByStage({ items }: { items: ContentItem[] }) {
+const COUNT_SOURCE: Record<string, string> = { measured: 'măsurat', forecast: 'prognoză', official: 'oficial' }
+
+/** Artists of the night with the moments that go into video: time, crowd total at that moment, where the
+ *  number comes from, and whether the clip is in the app. The same totals are shown in Highlights and the Wrapped. */
+function MomentsByArtist({ items }: { items: ContentItem[] }) {
   const W = useWorld()
-  const all = new Map<string, Moment>()
-  for (const c of items) for (const m of c.moments ?? []) all.set(m.id, m)
-  const stages = new Map<string, Moment[]>()
-  for (const m of [...all.values()].sort((a, b) => byTime(a.ts, b.ts))) stages.set(m.poi_id, [...(stages.get(m.poi_id) ?? []), m])
-  if (!stages.size) return <p className="text-[15px]" style={{ color: 'var(--text-2)' }}>Niciun moment detectat.</p>
+  // A moment is "in the app" once a clip of it is approved.
+  const all = new Map<string, { m: Moment; live: boolean }>()
+  for (const c of items) for (const m of c.moments ?? []) {
+    const live = c.kind === 'clip' && c.status === 'approved'
+    all.set(m.id, { m, live: live || (all.get(m.id)?.live ?? false) })
+  }
+  const artists = new Map<string, { m: Moment; live: boolean }[]>()
+  for (const x of [...all.values()].sort((a, b) => byTime(a.m.ts, b.m.ts))) artists.set(x.m.artist_id, [...(artists.get(x.m.artist_id) ?? []), x])
+  if (!artists.size) return <p className="text-[15px]" style={{ color: 'var(--text-2)' }}>Niciun moment detectat.</p>
+  const anyForecast = [...all.values()].some((x) => x.m.count_source === 'forecast')
   return (
     <div className="flex flex-col gap-5">
-      {[...stages].sort(([a], [b]) => a.localeCompare(b)).map(([poi, ms]) => (
-        <div key={poi}>
-          <div className="text-[13px] font-semibold mb-2" style={{ color: 'var(--text-2)' }}>{ms[0].stage_name ?? W.poiById(poi).name}</div>
-          <div style={{ border: '1px solid var(--border)', borderRadius: 14, background: 'var(--surface)' }}>
-            {ms.map((m, i) => (
-              <div key={m.id} className="flex items-center gap-3 px-4 py-3" style={{ borderTop: i ? '1px solid var(--border)' : undefined }}>
-                <span className="tabular-nums text-[14px]" style={{ color: 'var(--text-2)', width: 44 }}>{hhmm(m.ts)}</span>
-                <span className="flex-1 min-w-0 truncate font-semibold">{m.artist ?? W.artistById(m.artist_id).name}</span>
-                <span className="tabular-nums text-[14px]">{fmtNum(m.count)}</span>
+      {[...artists.values()].map((rows) => {
+        const first = rows[0].m
+        const peak = Math.max(...rows.map((x) => x.m.count))
+        return (
+          <div key={first.artist_id}>
+            <div className="flex items-baseline justify-between gap-2 mb-2">
+              <div className="min-w-0">
+                <div className="font-semibold truncate">{first.artist ?? W.artistById(first.artist_id).name}</div>
+                <div className="text-[13px] truncate" style={{ color: 'var(--text-2)' }}>{first.stage_name ?? W.poiById(first.poi_id).name}</div>
               </div>
-            ))}
+              <span className="shrink-0 text-[13px] tabular-nums" style={{ color: 'var(--text-2)' }}>vârf {fmtNum(peak)}</span>
+            </div>
+            <div style={{ border: '1px solid var(--border)', borderRadius: 14, background: 'var(--surface)' }}>
+              {rows.map(({ m, live }, i) => (
+                <div key={m.id} className="flex items-center gap-3 px-4 py-2.5" style={{ borderTop: i ? '1px solid var(--border)' : undefined }}>
+                  <span className="tabular-nums text-[14px]" style={{ color: 'var(--text-2)', width: 44 }}>{hhmm(m.ts)}</span>
+                  <span className="flex-1 min-w-0 truncate text-[13px]" style={{ color: live ? 'var(--accent-text)' : 'var(--text-2)' }}>{live ? 'în aplicație' : 'draft'}</span>
+                  {m.count_source && <span className="text-[12px]" style={{ color: m.count_source === 'forecast' ? 'var(--amber)' : 'var(--text-2)' }}>{COUNT_SOURCE[m.count_source]}</span>}
+                  <span className="tabular-nums text-[14px] font-semibold text-right" style={{ minWidth: 52 }}>{fmtNum(m.count)}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        )
+      })}
+      <p className="m-0 text-[13px] leading-snug" style={{ color: 'var(--text-2)' }}>
+        Totalul fiecărui moment se ia de la ora lui și ajunge la fel în Highlights și în Wrapped.
+        {anyForecast && ' „prognoză” = încă nu avem cifra măsurată pentru acel artist la acea oră; se schimbă singură când sosesc datele.'}
+      </p>
     </div>
   )
 }

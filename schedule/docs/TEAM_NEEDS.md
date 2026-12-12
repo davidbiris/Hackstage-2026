@@ -22,6 +22,12 @@ Kept up to date by Iarina's workstream. Each item says who it's for, what we use
 | `GET /forecast/actuals?night=` (C1) and queues dodged (C2) | Daily Wrapped line "cozi evitate" (P1) | Card hidden until it exists |
 | Can your simulated profiles (`forecast/profiles/profiles.jsonl`) stand in for "all attendees"? | "Ai văzut mai multe seturi decât X% dintre cei de la festival" (P1) | Not used yet |
 
+## From Dexter (crowd numbers per artist)
+
+| Need | Why | Stand-in until then |
+| --- | --- | --- |
+| **People at the stage over time, per artist, for night 3** (at least NUSHA, A$AP Rocky, Playboi Carti: the sets we have video of). Save it as `schedule/contracts/artist_crowd.json`; the layout and a filled example are in `schedule/contracts/artist_crowd.example.json` (one series per artist, `ts` on the festival clock, `count`; a flat list or the shared `crowd_point` shape works too). Our set times: NUSHA 23:30 to 00:30 (stage-D), A$AP Rocky 00:45 to 01:45 and Playboi Carti 02:00 to 03:00 (stage-B). A point every 5 minutes is ideal; a clip uses the nearest point, at most 10 minutes away. | The crowd total of each video moment in Creators ("Artiști și momente"), in Highlights and on the Wrapped moment cards ("{count} de oameni au sărit la {artist}") | David's forecast count for that stage at the nearest 5-minute step (shown as "prognoză" in Creators). Nothing to change on our side when the file arrives: the numbers switch by themselves within 2 seconds. |
+
 ## For the whole team
 
 - **Who owns `schedule/contracts/`.** We created `schedule/contracts/festival.json`, `schedule/contracts/genre_map.json` and `schedule/contracts/fixtures/`. Please say if you want them elsewhere.

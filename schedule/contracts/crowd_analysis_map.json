@@ -8,9 +8,11 @@
     "slot_id": "Our slot id for that set in that night's lineup (night 3 is David's real lineup, slot-01..slot-17).",
     "artist_id": "Our artist id (data/lineup/artists.json).",
     "recording_start_ts": "Festival-clock time at second 0 of the RECORDING (the source file, not the set), HH:MM:SS or HH:MM. Clip times in clips.json are seconds in the recording, so moment time = recording_start_ts + clip middle; times after midnight roll over (23:20:00 + 50 min = 00:10).",
-    "crowd_size": "Official crowd figure for the set (the number shown in Creators and Wrapped). null = use David's forecast count (forecast/model/crowd_forecast.json) for that stage at the nearest 5-minute step of each clip."
+    "crowd_size": "Official crowd figure for the whole set (the number shown in Creators and Wrapped for every clip of it). null = each clip takes the measured count at its own time from counts_file; when that has nothing within 10 minutes, David's forecast count (forecast/model/crowd_forecast.json) for that stage at the nearest 5-minute step.",
+    "counts_file": "Measured crowd numbers per artist over time, relative to the repo root. Layout and example: schedule/contracts/artist_crowd.example.json. The file may not exist yet: clips then use the forecast, and switch to the measured numbers by themselves when it appears or changes (re-read within 2 seconds)."
   },
   "data_dir": "crowd-analysis/app_export",
+  "counts_file": "schedule/contracts/artist_crowd.json",
   "sets": [
     {
       "set_dir": "hackstage-fest-2026/nusha",

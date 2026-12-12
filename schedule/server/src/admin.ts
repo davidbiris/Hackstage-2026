@@ -168,6 +168,7 @@ export function fanClashes(db: DatabaseSync, cd: ContentData, night: number) {
 export function clipSources(cd: ContentData) {
   const sets = Array.isArray(cd.caMap().sets) ? cd.caMap().sets! : []
   const dataDir = cd.caDataDir()
+  const moments = cd.crowdAnalysis().moments
   return sets.map((s: Partial<CaSet>) => {
     let clips: unknown = null
     if (!invalidSet(s)) {
@@ -180,6 +181,8 @@ export function clipSources(cd: ContentData) {
       connected: list !== null,
       clips: list?.length ?? 0,
       blocked: list?.filter((c) => c?.status === 'blocked_rights').length ?? 0,
+      // Clips of this set whose crowd number comes from the measured-counts file (the rest: official or forecast).
+      measured: moments.filter((m) => m.slot_id === s.slot_id && m.night === s.night && m.count_source === 'measured').length,
     }
   })
 }
