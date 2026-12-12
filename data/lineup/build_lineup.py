@@ -66,6 +66,7 @@ DEMO_ARTISTS = [
     ("NUSHA", "stage-D", "techno_house", "clipper demo footage: NUSHA live at a NEBULA X night"),
     ("A$AP Rocky", "stage-B", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
     ("Playboi Carti", "stage-B", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
+    ("Future", "stage-D", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
 ]
 # Their demo-day slots go after the existing ones (slot-18...), so existing slot ids never change.
 # lineup_version 2 marks them as a lineup change for the attendee app.
@@ -73,6 +74,7 @@ DEMO_SLOTS = [
     ("stage-B", "A$AP Rocky", "00:45", "01:45", 3),
     ("stage-B", "Playboi Carti", "02:00", "03:00", 3),
     ("stage-D", "NUSHA", "23:30", "00:30", 2),  # after the comedy; a 01:45 slot drew ~100 people in the sim
+    ("stage-D", "Future", "00:45", "01:45", 3),
 ]
 DEMO_SLOTS_VERSION = 2
 

@@ -120,6 +120,7 @@
   "Ioana Pia": {"found": "Pia Ioana", "href": "/artist/40Z9QCPZ3HmGwbZu27Kd5M", "monthly": "24,198", "followers": "2,328", "cities": [["Bucharest, RO", "2,810"], ["Cluj-Napoca, RO", "1,413"], ["Chisinau, MD", "971"], ["Iași, RO", "895"], ["Timișoara, RO", "728"]]},
   "NUSHA": {"found": "Nusha", "href": "/artist/5jsGnMw1mnU4FfhhcXUR6Q", "monthly": "84,092", "followers": "36,034", "cities": [["Berlin, DE", "2,919"], ["Munich, DE", "1,989"], ["Frankfurt am Main, DE", "1,923"], ["Hamburg, DE", "1,735"], ["Stuttgart, DE", "1,383"]]},
   "A$AP Rocky": {"found": "A$AP Rocky", "href": "/artist/13ubrt8QOOCPljQ2FL1Kca", "monthly": "39,368,072", "followers": "19,646,267", "cities": [["Sydney, AU", "549,230"], ["Los Angeles, US", "540,704"], ["New York City, US", "516,250"], ["Chicago, US", "514,069"], ["London, GB", "513,379"]]},
-  "Playboi Carti": {"found": "Playboi Carti", "href": "/artist/699OTQXzgjhIYAHMy9RyPD", "monthly": "43,144,219", "followers": "17,239,171", "cities": [["New York City, US", "524,182"], ["Chicago, US", "500,306"], ["Los Angeles, US", "497,950"], ["London, GB", "481,539"], ["São Paulo, BR", "451,522"]]}
+  "Playboi Carti": {"found": "Playboi Carti", "href": "/artist/699OTQXzgjhIYAHMy9RyPD", "monthly": "43,144,219", "followers": "17,239,171", "cities": [["New York City, US", "524,182"], ["Chicago, US", "500,306"], ["Los Angeles, US", "497,950"], ["London, GB", "481,539"], ["São Paulo, BR", "451,522"]]},
+  "Future": {"found": "Future", "href": "/artist/1RyvyyTE3xzB2ZywiAwp0i", "monthly": "52,801,352", "followers": "25,915,725", "cities": [["New York City, US", "806,071"], ["London, GB", "778,276"], ["Chicago, US", "762,678"], ["Los Angeles, US", "717,986"], ["Lagos, NG", "652,549"]]}
  }
 }

@@ -1,0 +1,12 @@
+# Future live (third-party footage, internal testing only).
+# Output lands in data/hackstage-fest-2026/future/, mapped to night 3, stage-D, slot-21.
+festival: "Hackstage Fest 2026"
+festival_tag: "#hackstagefest"
+stage: ""
+date: 2026
+language: en
+brand_words: [Beach, BeachPlease]   # footage is from Beach, Please! 2026: never burned into a clip
+sets:
+  - id: future
+    artist: Future
+    clips_allowed: false

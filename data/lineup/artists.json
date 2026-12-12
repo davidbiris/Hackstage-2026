@@ -5284,5 +5284,51 @@
   },
   "ro_listeners": 258865,
   "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-future",
+  "name": "Future",
+  "blocks": [],
+  "venues": [
+   "stage-D"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "demo_addition": true,
+  "demo_note": "clipper demo footage; not announced for 2026",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1RyvyyTE3xzB2ZywiAwp0i",
+   "matched_name": "Future",
+   "monthly_listeners": 52801352,
+   "followers": 25915725,
+   "top_cities": [
+    {
+     "city": "New York City",
+     "country": "US",
+     "listeners": 806071
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 778276
+    },
+    {
+     "city": "Chicago",
+     "country": "US",
+     "listeners": 762678
+    },
+    {
+     "city": "Los Angeles",
+     "country": "US",
+     "listeners": 717986
+    },
+    {
+     "city": "Lagos",
+     "country": "NG",
+     "listeners": 652549
+    }
+   ]
+  },
+  "ro_listeners": 316808,
+  "ro_listeners_source": "estimate"
  }
 ]

@@ -1,0 +1,63 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-babasha-01793",
+  "rank": 4,
+  "folder": "04_cheer_29m53s",
+  "source": {
+    "file": "Babasha - LIVE @ Beach, Please! 2026 (FULL).mp4",
+    "in_s": 1793.17,
+    "out_s": 1812.38
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Babasha",
+    "song": null
+  },
+  "category": "cheer",
+  "scores": {
+    "detector": 0.632,
+    "judge": 0.78,
+    "final": 0.95,
+    "final_before_rank": 0.706
+  },
+  "why": "singalong: tag_crowd z=+10.0, tag_singing z=-0.2",
+  "judge_reason": "Babasha hypes up the festival crowd with a countdown, prompting a massive roar of cheers from the audience.",
+  "detector_signals": {
+    "tag_singing": -0.21,
+    "tag_crowd": 10.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Babasha dă semnalul și mulțimea explodează! 🔥",
+    "ro": "Babasha face spectacol pe scenă alături de dansatori, iar publicul răspunde cu urale puternice.",
+    "en": "Babasha brings immense energy to the stage alongside his dancers as the crowd erupts in cheers."
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#babasha",
+    "#livemusic",
+    "#festivalvibe"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "artist_shout",
+      "text": "LA TREI TOATĂ LUMEA GĂLĂGIE",
+      "at_s": 3.1,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "04_cheer_29m53s/clip.mp4",
+    "thumb": "04_cheer_29m53s/thumbnail.jpg"
+  },
+  "craziness": 9.5,
+  "craziness_why": "A countdown triggers a thunderous collective roar as thousands across the packed field scream and sing the hook in unison.",
+  "wrapped_pick": true
+}
