@@ -17,7 +17,8 @@ const STATUS: Record<string, { label: string; tone: 'amber' | 'green' | 'red' }>
   draft: { label: 'Draft', tone: 'amber' }, approved: { label: 'Aprobat', tone: 'green' }, rejected: { label: 'Respins', tone: 'red' },
 }
 
-export default function Creators() {
+/** inLayout: rendered as a tab of the organizer dashboard (/admin/creators), which owns the page chrome, scrolling and toasts. */
+export default function Creators({ inLayout = false }: { inLayout?: boolean }) {
   const { toasts } = useApp()
   const embed = useEmbed()
   const [night, setNight] = useState(FESTIVAL.demoNight)
@@ -27,13 +28,13 @@ export default function Creators() {
   const nights = Array.from({ length: FESTIVAL.nights }, (_, k) => k + 1)
 
   return (
-    <div className="relative w-full h-full overflow-y-auto" style={{ background: 'var(--page)' }}>
-      <div className="fixed inset-x-0 top-0 z-50 mx-auto" style={{ maxWidth: 480 }}><div className="relative"><Toasts toasts={toasts} /></div></div>
-      <div className="mx-auto" style={{ maxWidth: 1240, padding: embed ? '16px 20px 40px' : '40px 32px 64px' }}>
+    <div className={`relative w-full ${inLayout ? '' : 'h-full overflow-y-auto'}`} style={{ background: 'var(--page)' }}>
+      {!inLayout && <div className="fixed inset-x-0 top-0 z-50 mx-auto" style={{ maxWidth: 480 }}><div className="relative"><Toasts toasts={toasts} /></div></div>}
+      <div className="mx-auto" style={{ maxWidth: 1240, padding: inLayout ? 0 : embed ? '16px 20px 40px' : '40px 32px 64px' }}>
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <div className="sub mb-2">Organizator</div>
-            <h1 className="font-head m-0" style={{ fontSize: 36, fontWeight: 900 }}>Creators</h1>
+            {!inLayout && <div className="sub mb-2">Organizator</div>}
+            <h1 className="font-head m-0" style={{ fontSize: inLayout ? 28 : 36, fontWeight: 900 }}>Creators</h1>
           </div>
           <Choice options={nights.map((n) => ({ id: String(n), label: `Noaptea ${n}` }))} value={String(night)} onChange={(v) => setNight(Number(v))} />
         </div>

@@ -16,6 +16,12 @@ import Tonight from './screens/Tonight'
 import Highlights from './screens/Highlights'
 import Creators from './screens/Creators'
 import StoryPlayer from './wrapped/StoryPlayer'
+import AdminLayout from './admin/AdminLayout'
+import Overview from './admin/tabs/Overview'
+import LiveOps from './admin/tabs/LiveOps'
+import Lineup from './admin/tabs/Lineup'
+import Audience from './admin/tabs/Audience'
+import Settings from './admin/tabs/Settings'
 
 const SCREENS: Record<string, () => ReactNode> = {
   home: () => <Home />, favorite: () => <Favorite />, map: () => <MapScreen />, friends: () => <Friends />, profile: () => <Profile />, nudge: () => <Nudge />,
@@ -59,7 +65,16 @@ export default function App() {
         {['wrapped', 'tonight', 'highlights'].map((s) => (
           <Route key={s} path={`/${s}`} element={<Phone nav={false}>{SCREENS[s]()}</Phone>} />
         ))}
-        {/* Organizer screen: full width, outside the phone frame. */}
+        {/* Organizer screens: full width, outside the phone frame. */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Overview />} />
+          <Route path="live" element={<LiveOps />} />
+          <Route path="lineup" element={<Lineup />} />
+          <Route path="creators" element={<Creators inLayout />} />
+          <Route path="public" element={<Audience />} />
+          <Route path="setari" element={<Settings />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
+        </Route>
         <Route path="/ops/creators" element={<Creators />} />
         <Route path="/embed/ops/creators" element={<Creators />} />
         <Route path="/friends/:id" element={<Phone nav={false}><Compare /></Phone>} />

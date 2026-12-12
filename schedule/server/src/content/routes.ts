@@ -2,6 +2,7 @@
 import path from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import type { Context, Hono } from 'hono'
+import { getDemo, WRAPPED_LOCKED_MSG } from '../admin.ts'
 import type { Hub } from '../events.ts'
 import { ConfirmError, confirmAttendance, parseConfirmBody } from './attendance.ts'
 import { buildFestivalWrapped, buildHighlights, buildTonight, personaFor, unlockedMoments } from './build.ts'
@@ -34,6 +35,7 @@ export function registerContentRoutes(app: Hono, { db, cd, hub, caller, body, fa
 
   app.get('/api/me/wrapped', (c) => {
     const me = caller(c)
+    if (!getDemo(db).wrapped_released) fail(403, WRAPPED_LOCKED_MSG)
     if (c.req.query('night')) fail(400, 'Wrapped-ul zilnic nu este încă disponibil; cere-l fără night')
     return c.json(buildFestivalWrapped(db, cd, me))
   })

@@ -73,6 +73,17 @@ export function personaInputFor(db: DatabaseSync, cd: ContentData, userId: strin
 
 export const personaFor = (db: DatabaseSync, cd: ContentData, userId: string): Persona => computePersona(personaInputFor(db, cd, userId))
 
+/** Persona label of every user (shared context built once). Users without a label are left out. */
+export function personaLabels(db: DatabaseSync, cd: ContentData): Map<string, string> {
+  const c = ctx(db, cd)
+  const out = new Map<string, string>()
+  for (const id of allUserIds(db)) {
+    const label = computePersona(personaInputFor(db, cd, id, c)).label
+    if (label) out.set(id, label)
+  }
+  return out
+}
+
 // ---------- festival Wrapped ----------
 
 export type Card = { type: string; duration_ms: number; palette?: string; props: Record<string, unknown> }

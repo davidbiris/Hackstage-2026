@@ -78,6 +78,10 @@ export const api = {
   groupLineup: (id: string) => call<GroupLineup>('GET', `/me/groups/${e(id)}/lineup`),
 
   wrapped: () => orFixture(call<WrappedPayload>('GET', '/me/wrapped'), (f, u) => f.wrapped(u)),
+  /** Wrapped usage for the organizer stats ("shared" is reserved until sharing exists). */
+  wrappedEvent: (type: 'opened' | 'shared') => call<{ ok: boolean }>('POST', '/me/wrapped/event', { type }),
+  /** Organizer demo switches (no user needed); Home hides the Wrapped card while wrapped_released is false. */
+  demo: () => call<{ wrapped_released: boolean }>('GET', '/admin/demo'),
   tonight: (night: number) => orFixture(call<TonightPayload>('GET', `/me/tonight?night=${night}`), (f, u) => f.tonight(u, night)),
   confirmNight: (body: ConfirmBody) => orFixture(call<ConfirmResult>('POST', '/me/attendance/confirm', body), (f, u) => f.confirm(u, body)),
   creatorsContent: (night: number) =>

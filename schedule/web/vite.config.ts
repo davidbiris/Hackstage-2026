@@ -28,6 +28,11 @@ export default defineConfig({
       },
       // Clips and thumbnails (media/clips/…) are served by the API server.
       '/media': { target: 'http://localhost:8787', changeOrigin: true },
+      // Teammates' static pages (David's simulation and map), served read only by the API server.
+      '^/team(/|$)': { target: 'http://localhost:8787', changeOrigin: true },
+      // Marius's Live ops API (ops-dashboard/server.py). Proxied so phones and the LAN use one origin.
+      // Not /ops or /map: /map is our own app route, and his /ops page is embedded from port 8000 directly.
+      '^/live(/|$)': { target: 'http://127.0.0.1:8000', changeOrigin: true },
     },
   },
 })

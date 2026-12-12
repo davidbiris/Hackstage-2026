@@ -12,16 +12,28 @@ const TYPES: Record<string, string> = {
 const body = (file: string, start: number, end: number) =>
   Readable.toWeb(fs.createReadStream(file, { start, end })) as unknown as ReadableStream
 
+/** Teammates' static pages (/team/*): text assets plus the media types above. */
+const PAGE_TYPES: Record<string, string> = {
+  ...TYPES,
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
+  '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf',
+  '.txt': 'text/plain; charset=utf-8',
+}
+
+type SendOpts = { types?: Record<string, string>; cache?: string; ranges?: boolean }
+
 /** File response with Range support. `file` must already be checked by the caller. */
-function sendFile(c: Context, file: string, st: fs.Stats) {
+function sendFile(c: Context, file: string, st: fs.Stats, opts: SendOpts = {}) {
   const size = st.size
+  const ranges = opts.ranges ?? true
   const headers: Record<string, string> = {
-    'Content-Type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream',
-    'Accept-Ranges': 'bytes',
-    'Cache-Control': 'public, max-age=300',
+    'Content-Type': (opts.types ?? TYPES)[path.extname(file).toLowerCase()] ?? 'application/octet-stream',
+    ...(ranges ? { 'Accept-Ranges': 'bytes' } : {}),
+    'Cache-Control': opts.cache ?? 'public, max-age=300',
     'Last-Modified': st.mtime.toUTCString(),
   }
-  const range = c.req.header('Range')
+  const range = ranges ? c.req.header('Range') : undefined
   if (range) {
     const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim())
     let start = NaN, end = NaN
@@ -62,14 +74,29 @@ export function serveDir(dir: string, prefix: string) {
  * resolves (symlinks included) outside `dir`.
  */
 export function serveTree(dir: string, prefix: string) {
+  return treeHandler(dir, prefix, {})
+}
+
+/**
+ * Serves a teammate's static page folder read only, for routes like `/team/web/sim/*` (html, css, js,
+ * json, images, fonts). A path ending in `/` serves its index.html. Same traversal rules as serveTree.
+ * No Range support (the responses may be gzipped); revalidated on every load so edits show up.
+ */
+export function servePages(dir: string, prefix: string) {
+  return treeHandler(dir, prefix, { types: PAGE_TYPES, cache: 'no-cache', ranges: false, index: true })
+}
+
+function treeHandler(dir: string, prefix: string, opts: SendOpts & { index?: boolean }) {
+  const types = opts.types ?? TYPES
   return (c: Context) => {
     const notFound = () => c.json({ error: 'Fișierul nu există' }, 404)
     let rel: string
     try { rel = decodeURIComponent(c.req.path.slice(prefix.length)) } catch { return notFound() }
+    if (opts.index && (rel === '' || rel.endsWith('/'))) rel += 'index.html'
     const parts = rel.split('/')
     if (!rel || rel.includes('\\') || rel.includes('\0') || rel.includes(':')
       || parts.some((p) => !p || p === '.' || p === '..' || p.startsWith('.'))) return notFound()
-    if (!TYPES[path.extname(rel).toLowerCase()]) return notFound()
+    if (!types[path.extname(rel).toLowerCase()]) return notFound()
     let root: string, file: string, st: fs.Stats
     try {
       root = fs.realpathSync(dir)
@@ -78,6 +105,6 @@ export function serveTree(dir: string, prefix: string) {
     } catch { return notFound() }
     const inside = path.relative(root, file)
     if (!inside || inside.startsWith('..') || path.isAbsolute(inside) || !st.isFile()) return notFound()
-    return sendFile(c, file, st)
+    return sendFile(c, file, st, opts)
   }
 }

@@ -5,7 +5,7 @@ Contract between `schedule/server` (Hono, Node 26, node:sqlite) and `schedule/we
 ## Runtime
 
 - Server: port **8787**, binds `0.0.0.0` so phones on the same Wi-Fi reach it. Run with `npm run dev` in `schedule/server` (Node 26 runs `.ts` directly, `--watch`).
-- Web: Vite `server.host: true`, port 5173, proxies `/api` to `http://localhost:8787`. Phones open `http://<laptop-LAN-IP>:5173`.
+- Web: Vite `server.host: true`, port 5173, proxies `/api`, `/media` and `/team` to `http://localhost:8787`, and `/live` to Marius's Live ops server at `http://127.0.0.1:8000`. Phones open `http://<laptop-LAN-IP>:5173`.
 - Storage: SQLite file `schedule/server/data/app.db` (gitignored). Deleting it resets everything; the server reseeds on start.
 - Identity: no auth (demo). Each device picks or creates a profile on first open and keeps its id in `localStorage`. Every `/api/me/*` call sends header **`X-User-Id`**. Unknown or missing id → `401 {error}`.
 - Errors: `4xx/5xx` with `{ "error": "message in Romanian" }`.
@@ -86,7 +86,8 @@ type Group = { id: string; name: string; owner_id: string; member_ids: string[];
   - `favorites_updated` `{ user_id }` → that user's friends
   - `lineup_changed` `{ lineup_version }` → everyone
   - `wrapped_updated` `{ user_id, night }` → that user (after a night-card confirm)
-  - `content_updated` `{ content_id, status, night }` → everyone (creators edit); also `{ content_id: null, status: null, night, source: "crowd_analysis" }` when David's clips change (see Creators)
+  - `content_updated` `{ content_id, status, night }` → everyone (creators edit); also `{ content_id: null, status: null, night, source: "crowd_analysis" }` when David's clips change (see Creators), and `{ content_id: null, status: null, night: null, source: "reset" }` after a demo reset
+  - `demo_updated` `{ wrapped_released }` → everyone (organizer demo switch changed)
 - The client treats events as "refetch this", never as the source of truth.
 
 ## Content layer: night card, persona, Wrapped, highlights, creators (v0)
@@ -115,7 +116,7 @@ Code in `server/src/content/`. Built on fixtures (`schedule/contracts/fixtures/`
 - `GET /api/me/persona` → `{ user_id, declared, revealed, label, twist, scores }` (B4). Labels: `front_row_fan`, `partymaker`, `chill_mode`, `gasca_leader`, `explorer`, `headliner_hunter`. `label` = `revealed` with ≥ 3 confirmed sets, else `declared`. `revealed` is `null` with no confirmed set; `declared`/`label` are `null` when nothing in the profile scores (e.g. a user with no profile and no favorites). `scores` (0–1, all six labels) are from the side that picked `label`. `twist` needs ≥ 3 confirmed sets (below that the card uses the declared persona without the twist) and at least one onboarding genre.
 
 ### Festival Wrapped
-- `GET /api/me/wrapped` → `{ user_id, scope: "festival", locale: "ro", cards: Card[], share: { summary_png: null } }` (`?night=` for a daily Wrapped → 400, not built yet)
+- `GET /api/me/wrapped` → 403 `{ error: "Wrapped-ul nu a fost lansat încă. Revino după festival." }` while the organizer holds it back (`wrapped_released: false`, see Organizer dashboard); otherwise `{ user_id, scope: "festival", locale: "ro", cards: Card[], share: { summary_png: null } }` (`?night=` for a daily Wrapped → 400, not built yet)
   - `Card` = `{ type, duration_ms, palette?, props }`. `palette` is a key of `festival.theme.blobs`, or `persona:<label>` (→ `festival.theme.personas[label]`) on the persona card. All text is filled (no `{festival_name}` left).
   - Cards in order (a card is left out when its data is missing):
     - `intro` (always) `{ title, subtitle: "3 nopți", name, cta: "Hai!" }`, `duration_ms: 0` (waits for the tap), palette `intro`
@@ -139,3 +140,35 @@ Temporary: content comes from `schedule/contracts/fixtures/content.json` and fro
 ### Media
 - `GET /media/clips/<file>` serves `schedule/contracts/fixtures/clips/` (`video/mp4`, `image/jpeg`, …) with `Accept-Ranges: bytes` and `206` Range responses, so `<video>` can seek. Not under `/api`: proxy `/media` too in Vite.
 - `GET /media/ca/<set_dir>/clips/<folder>/<file>` serves David's clipper output from the map's `data_dir` (default `crowd-analysis/data/`, override with `CROWD_ANALYSIS_DIR`), read only, same Range support. Only media extensions; empty, dot or hidden path segments, backslashes, drive letters and anything resolving outside the folder (symlinks included) → 404.
+
+## Organizer dashboard (`/admin` in the web app)
+
+Code in `server/src/admin.ts`. `/api/admin/*` needs no X-User-Id (demo). **Aggregates only**: no endpoint here returns a user id, name or per-user row.
+
+### Wrapped tracking
+- `POST /api/me/wrapped/event` (X-User-Id) `{ type: "opened" | "shared" }` → 201 `{ ok: true }`. Stored in SQLite (`wrapped_events`). The StoryPlayer sends `opened` once per open; `shared` is reserved for when sharing exists. Other types → 400.
+
+### Stats
+- `GET /api/admin/stats` →
+  `{ users, groups, friendships, favorites_total, top_artists: [{ artist_id, name, count }], confirmations: [{ night, inferred_users, confirmed_users, rate }], personas: { <label>: count }, minors, wrapped: { opened, shared }, content: { draft, approved, published } }`
+  - `friendships`: pairs (not directed rows). `favorites_total`: favorite rows (demo night slots).
+  - `top_artists`: top 10 by distinct users who favorited one of the artist's demo-night slots.
+  - `confirmations`, one per festival night: `inferred_users` = users with at least one set on their schedule that night; `confirmed_users` = users with at least one confirmed set (fixture answers on nights 1–2 count); `rate` = share of `inferred_users` who confirmed (0–1, 2 decimals; 0 when nobody is inferred).
+  - `personas`: every label of `persona.ts` (`front_row_fan`, `partymaker`, `chill_mode`, `gasca_leader`, `explorer`, `headliner_hunter`) with how many users currently have it; users with no label are not counted.
+  - `minors`: profiles with `is_minor: true`. `wrapped`: event counts. `content`: Creators items by status (as served, rights-blocked clips count as `draft`).
+
+### Fan clashes
+- `GET /api/admin/clashes?night=N` (default the demo night; unknown night → 400) → `{ night, fans_with_clash, pairs: [{ slot_a, slot_b, artist_a, artist_b, stage_a, stage_b, kind: "overlap" | "too_far", fans }] }`
+  - Per user, the sets on their schedule that night (the night card's inferred sets: favorites on the demo night, fixture schedule on nights 1–2). Two sets of different artists clash when they overlap (`overlap`), or when the gap from the first one's end to the second one's start is shorter than the walk between their stages in the walk matrix (`too_far`). `slot_a` starts first. `fans` = users with that clash; `fans_with_clash` = users with at least one. Sorted by `fans`, highest first.
+
+### Clip sources (David's clipper)
+- `GET /api/admin/sources` → `[{ set_dir, night, poi_id, slot_id, artist, connected, clips, blocked }]`, one per entry of `schedule/contracts/crowd_analysis_map.json` `sets`: `connected` = its `clips.json` exists and is a list; `clips` = clips in it; `blocked` = clips with `status: "blocked_rights"`; `artist` = display name. Empty map → `[]`.
+
+### Demo controls
+- `GET /api/admin/demo` → `{ wrapped_released: boolean }` (default `true`). Read by the app's Home screen too (the Wrapped card is hidden while `false`).
+- `POST /api/admin/demo` `{ wrapped_released: boolean }` → the settings. Stored in SQLite (`admin_settings`). SSE `demo_updated` → everyone.
+- `POST /api/admin/demo/reset` → `{ ok: true, cleared: { attendance, attendance_nights, content_overrides, wrapped_events } }` (rows deleted). Clears night-card answers, Creators overrides and Wrapped events; keeps users, friends, groups and favorites. Then SSE `wrapped_updated` `{ user_id, night: null }` → each user, and `content_updated` `{ content_id: null, status: null, night: null, source: "reset" }` → everyone.
+
+### Teammates' pages (`/team/*`)
+- Read only, gzipped, from four repo folders under the same relative layout: `/team/web/sim/`, `/team/web/map/`, `/team/data/map/`, `/team/forecast/sim/out/` (so `web/sim/index.html` finds `../map/map.css`, `../../data/map/nibiru_map.js`, `../../forecast/sim/out/sim_day.js`). A path ending in `/` serves `index.html`; the folder without the slash redirects to it. Only html, css, js, json, images, fonts and media; dot segments, hidden files, backslashes, drive letters and anything resolving outside the folder → 404. Vite proxies `/team` to the API server.
+- Marius's Live ops server (port 8000) is not proxied through here: the web app proxies `/live` to it, and embeds his page at `http://<same host>:8000/ops/` (it uses absolute `/map/...` paths).

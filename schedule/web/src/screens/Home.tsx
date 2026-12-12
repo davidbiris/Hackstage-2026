@@ -5,6 +5,8 @@ import { nextShow, whereAt } from '../lib/plan'
 import { Walk } from '../components/WalkSegment'
 import { Avatar, Card, Heading, IconButton, SearchField } from '../components/ui'
 import { useApp, useEmbed, useFriendFavs, useGo, useWorld } from '../state/AppContext'
+import { api } from '../api/client'
+import { useQuery } from '../api/query'
 import { FESTIVAL } from '../theme'
 import { nightsLabel } from '../lib/ro'
 import { Blobs, Grain, cardPalette } from '../wrapped/visuals'
@@ -24,6 +26,9 @@ export default function Home() {
   const friends = friendsQ.data?.friends ?? []
   const alert = alerts[0]
   const altWalk = W.walk(alert.poi_id, alert.redirect_poi_id)
+  // The organizer can hold the Wrapped back (Setări și demo). Unknown (error, older server) = released.
+  const demoQ = useQuery('demo', api.demo)
+  const wrappedReleased = demoQ.data?.wrapped_released !== false
 
   return (
     <div className="scroll" style={{ padding: `${embed ? 16 : 56}px var(--page-x) 24px` }}>
@@ -36,7 +41,7 @@ export default function Home() {
       )}
       <div className="mb-5"><Heading lead="Ziua ta" rest="azi" size={40} /></div>
       <div className="flex flex-col gap-4">
-        <WrappedHero onOpen={() => go('wrapped')} />
+        {wrappedReleased && <WrappedHero onOpen={() => go('wrapped')} />}
         <Card onClick={() => go('tonight')} className="flex items-center gap-3">
           <MoonStar size={22} color="var(--accent-text)" />
           <div className="flex-1">
