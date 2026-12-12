@@ -17,7 +17,8 @@
   "scores": {
     "detector": 0.69,
     "judge": 0.88,
-    "final": 0.785
+    "final": 0.85,
+    "final_before_rank": 0.785
   },
   "why": "drop: drop_raw z=+10.0, low_db z=+0.6, onset_density z=+0.0",
   "judge_reason": "NUSHA builds up anticipation before dropping a massive techno beat, sending the huge festival crowd into energetic bouncing under dazzling stage lights.",
@@ -50,5 +51,8 @@
   "files": {
     "mp4": "03_drop_13m17s/clip.mp4",
     "thumb": "03_drop_13m17s/thumbnail.jpg"
-  }
+  },
+  "craziness": 8.5,
+  "craziness_why": "A booming 'hands up' vocal call triggers an explosive bass drop with plumes of CO2 and massive crowd bouncing.",
+  "wrapped_pick": true
 }

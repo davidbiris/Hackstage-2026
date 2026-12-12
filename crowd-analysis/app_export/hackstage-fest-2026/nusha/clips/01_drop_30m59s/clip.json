@@ -17,7 +17,8 @@
   "scores": {
     "detector": 0.751,
     "judge": 0.85,
-    "final": 0.8
+    "final": 0.8,
+    "final_before_rank": 0.8
   },
   "why": "singalong: tag_crowd z=+10.0, tag_singing z=+8.2; extended to include the drop at 00:31:09",
   "judge_reason": "A dramatic buildup with atmospheric lighting leads directly into a hard-hitting techno drop with blinding strobes and NUSHA hyping up the crowd.",
@@ -49,5 +50,8 @@
   "files": {
     "mp4": "01_drop_30m59s/clip.mp4",
     "thumb": "01_drop_30m59s/thumbnail.jpg"
-  }
+  },
+  "craziness": 8.0,
+  "craziness_why": "A blinding light flash erupts into a punchy drop as the camera pulls back across a sea of jumping festivalgoers.",
+  "wrapped_pick": false
 }

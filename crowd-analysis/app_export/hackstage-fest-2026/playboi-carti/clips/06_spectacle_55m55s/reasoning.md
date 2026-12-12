@@ -38,3 +38,7 @@ Strongest signals at the peak:
 ## Source
 
 Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4, 00:55:55.38 to 00:56:20.38 (3355.4 s to 3380.4 s)
+
+## Craziness ranking
+
+**8.2 / 10** compared with the set's other clips. Intense fireballs erupt across the entire stage rig while mosh pits churn violently throughout the field.

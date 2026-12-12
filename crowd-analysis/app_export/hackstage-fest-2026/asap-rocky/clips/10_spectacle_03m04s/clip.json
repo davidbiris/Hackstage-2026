@@ -1,0 +1,57 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-00184",
+  "rank": 10,
+  "folder": "10_spectacle_03m04s",
+  "source": {
+    "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+    "in_s": 184.82,
+    "out_s": 211.6
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "A$AP Rocky",
+    "song": null
+  },
+  "category": "spectacle",
+  "scores": {
+    "detector": 0.621,
+    "judge": 0.85,
+    "final": 0.9,
+    "final_before_rank": 0.736
+  },
+  "why": "singalong: tag_crowd z=+10.0, tag_singing z=-0.4",
+  "judge_reason": "A$AP Rocky performs while suspended in a prop helicopter above the stage as the crowd hypes him up.",
+  "detector_signals": {
+    "tag_singing": -0.38,
+    "tag_crowd": 10.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "A$AP Rocky într-un elicopter deasupra scenei 🚁",
+    "ro": "A$AP Rocky a urcat deasupra scenei într-un elicopter la Hackstage Fest! 🚁🔥 #hackstagefest #asaprocky #festival #livemusic #hiphop",
+    "en": "A$AP Rocky floating in a helicopter above the stage at Hackstage Fest! 🚁🔥 #hackstagefest #asaprocky #festival #livemusic #hiphop"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#asaprocky",
+    "#festival",
+    "#livemusic",
+    "#hiphop"
+  ],
+  "on_screen_captions": [],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": false
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "10_spectacle_03m04s/clip.mp4",
+    "thumb": "10_spectacle_03m04s/thumbnail.jpg"
+  },
+  "craziness": 9.0,
+  "craziness_why": "An insane visual stunt featuring Rocky suspended high in mid-air off the landing skids of a helicopter rapping through a megaphone.",
+  "wrapped_pick": true
+}

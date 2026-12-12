@@ -56,6 +56,26 @@ Needs `ffmpeg` and `ffprobe` on PATH. The Gemini key is read from `GEMINI_API_KE
 Crowd numbers in captions ("11.200 de oameni sar la ...") come only from `crowd_size` in meta.yaml, the official
 figure. Without it, captions say "mii de oameni" / "o mare de oameni"; Gemini is told never to estimate a number.
 
+## Upload from the organizer dashboard
+
+```powershell
+cd crowd-analysis
+.\.venv\Scripts\python.exe -m highlights serve        # http://127.0.0.1:8790
+```
+
+With this running next to the attendee app (`npm --prefix schedule/web run dev`, which proxies `/clipper` to port
+8790), **Creators → Surse video** (`/admin/creators?s=surse`) has an **Încarcă un set** panel:
+
+1. Choose a video file and the set it shows (night, slot, artist), and tick the rights box if the footage is cleared.
+2. The file uploads to `crowd-analysis/uploads/` (not in git), and a job runs the whole pipeline: detectors, Gemini
+   judge, render, side-by-side craziness ranking. The panel shows the current stage and a progress bar.
+3. When it finishes, the craziest clips (`service.top`, at least `service.min_craziness`) are exported to
+   `app_export/` and the set is added to `schedule/contracts/crowd_analysis_map.json`. The attendee server re-reads
+   the map, so the shorts appear under **Momente și drafturi** as drafts waiting for approval. Without the rights
+   box they are rights-blocked test clips that can't be approved.
+
+One job runs at a time (the GPU is shared); more uploads queue. Endpoints are documented in `highlights/service.py`.
+
 ## Rules from the attendee app (schedule/docs/FOR_DAVID.md)
 
 The clips feed the attendee app's Creators tab, Highlights and the Wrapped story (`schedule/server/src/content/crowdAnalysis.ts`).

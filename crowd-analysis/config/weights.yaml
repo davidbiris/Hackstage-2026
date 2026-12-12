@@ -118,6 +118,11 @@ snap_tolerance_s: 3
 per_category_cap: 3
 shortlist_factor: 3
 
+service:                      # python -m highlights serve (uploads from the organizer dashboard)
+  top: 3                      # clips per uploaded set sent to Creators
+  min_craziness: 8.0          # only clips at least this crazy (side-by-side ranking, 0-10)
+  brand_words: [Nibiru, NebulaX, Beach, BeachPlease, Boomtown]   # never burned into a clip
+
 captions:                     # burned-in key-moment captions (one word at a time)
   burn: true
   font: Arial Black
@@ -138,6 +143,7 @@ judge:
   context_s: 10
   max_calls_per_set: 40       # budget cap (candidates sent)
   workers: 4                  # parallel Gemini calls
+  rank_model: gemini-3.8-flash  # side-by-side craziness ranking, one call per set (2.5-pro is retired for new keys)
   max_overlays: 3             # on-screen caption moments per clip
   max_usd_per_set: 1.00      # budget cap (estimated spend); remaining candidates use the fallback
   usd_per_m_input: 0.30

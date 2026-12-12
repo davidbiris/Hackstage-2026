@@ -2,8 +2,10 @@ __pycache__/
 *.pyc
 
 # Benchmark footage and results (MOT20, Juelich pedestrian experiments): large, and partly
-# licensed for non-commercial use only.
-data/
+# licensed for non-commercial use only. The five short demo clips in data/demo/ are kept in git
+# (this repository is private), so the dashboard's live camera view works for everyone.
+data/*
+!data/demo/
 
 # Model weights: large, and most public head models are non-commercial.
 weights/
