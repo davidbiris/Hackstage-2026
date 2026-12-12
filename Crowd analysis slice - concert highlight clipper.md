@@ -52,6 +52,10 @@ Optional, used automatically once downloaded (they were too slow to fetch today)
 
 On-screen captions are at least 3 words. Captions not timed to the artist's actual words (all of them until Whisper is downloaded) show the whole phrase at once. Only Whisper-timed shouts appear word by word. The top 5 clips of NUSHA, A$AP Rocky and Playboi Carti are exported at 540×960 to `crowd-analysis/app_export/`, which is what the Creators tab reads.
 
+## Upload from the dashboard
+
+Creators → Surse video (`/admin/creators?s=surse`) has an **Încarcă un set** panel: pick a long video and the set it shows, and the clipper processes it in the background. That means the detectors, the Gemini judge, rendering and a side-by-side craziness ranking. When it's done, only the craziest shorts (craziness ≥ 8, at most 3) land under Momente as drafts for approval. Run `python -m highlights serve` in `crowd-analysis/` next to the attendee app; the web app proxies `/clipper` to it. Tested end to end with a 4-minute excerpt: about 5 minutes, and 2 of 4 clips reached Creators.
+
 ## Connection to the attendee app (for Iarina)
 
 - **Lineup.** NUSHA, A$AP Rocky and Playboi Carti were added to `data/lineup/` as **demo additions**. They are not in the announced 2026 lineup; we have footage of their sets. Each is flagged `demo_addition: true` in `artists.json` and `nibiru_day.json`, and their Spotify numbers were read the same way as the others.

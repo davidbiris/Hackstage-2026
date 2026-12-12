@@ -17,7 +17,8 @@
   "scores": {
     "detector": 0.651,
     "judge": 0.85,
-    "final": 0.75
+    "final": 0.82,
+    "final_before_rank": 0.75
   },
   "why": "drop: drop_raw z=+7.8, low_db z=+0.1, onset_density z=+0.0",
   "judge_reason": "A$AP Rocky hypes the crowd before an explosive beat drop accompanied by flame cannons and stage visuals.",
@@ -50,5 +51,8 @@
   "files": {
     "mp4": "05_drop_49m05s/clip.mp4",
     "thumb": "05_drop_49m05s/thumbnail.jpg"
-  }
+  },
+  "craziness": 8.2,
+  "craziness_why": "A hard-hitting drop triggers bursts of real stage flames as Rocky energetically bounds across the deck.",
+  "wrapped_pick": false
 }

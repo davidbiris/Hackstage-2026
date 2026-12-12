@@ -1,0 +1,65 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-03554",
+  "rank": 7,
+  "folder": "07_speech_59m14s",
+  "source": {
+    "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+    "in_s": 3554.1,
+    "out_s": 3572.4
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "A$AP Rocky",
+    "song": null
+  },
+  "category": "speech",
+  "scores": {
+    "detector": 0.639,
+    "judge": 0.85,
+    "final": 0.96,
+    "final_before_rank": 0.744
+  },
+  "why": "cheer: tag_cheer z=+8.8, tag_applause z=+7.4, flatness z=-0.1",
+  "judge_reason": "A$AP Rocky signs off with a memorable farewell speech after an epic fireworks finale, met with massive cheers from the crowd.",
+  "detector_signals": {
+    "tag_cheer": 8.78,
+    "tag_applause": 7.42,
+    "loud_db": -0.33,
+    "flatness": -0.12
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "A$AP Rocky își ia rămas bun de la festival 🔥",
+    "ro": "A$AP Rocky își ia rămas bun de la scenă după un spectacol exploziv de artificii și aplauze furtunoase. #hackstagefest #asaprocky #festival",
+    "en": "A$AP Rocky delivers an iconic sign-off following an incredible fireworks finale to loud festival cheers. #hackstagefest #asaprocky #festival"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#asaprocky",
+    "#flacko",
+    "#festival"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "artist_shout",
+      "text": "EVERYBODY GET HOME SAFE",
+      "at_s": 5.6,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "07_speech_59m14s/clip.mp4",
+    "thumb": "07_speech_59m14s/thumbnail.jpg"
+  },
+  "craziness": 9.6,
+  "craziness_why": "An explosive, jaw-dropping fireworks finale completely blankets the festival sky as Rocky bids the massive crowd farewell.",
+  "wrapped_pick": true
+}
