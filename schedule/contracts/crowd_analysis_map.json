@@ -1,0 +1,24 @@
+{
+  "note": {
+    "what": "Maps sets cut by David's highlight clipper (crowd-analysis/) to our festival. For every entry whose <data_dir>/<set_dir>/clips.json exists, the server adds one footage row, one moment and one draft `clip` content item per clip (schedule/server/src/content/crowdAnalysis.ts). Real moments for a slot replace the fixture moments of that slot, and the fixture content that uses them. Everything else stays on fixtures. Empty `sets` = fixtures only. The file and every clips.json are re-read when they change.",
+    "data_dir": "Folder that holds David's outputs, relative to the repo root (his `data/` folder). Read only; served at /media/ca/.",
+    "set_dir": "<slug(festival)>/<set_id> inside data_dir, exactly as the clipper wrote it: slug() lowercases the festival name from meta.yaml and turns every run of other characters into '-' (\"Hackstage Fest 2026\" -> \"hackstage-fest-2026\"); set_id is the set's `id` in meta.yaml (else slug(artist)).",
+    "night": "Our festival night (1..n in schedule/contracts/festival.json).",
+    "poi_id": "Our stage id (stage-A..stage-D) where the set was filmed.",
+    "slot_id": "Our slot id for that set in that night's lineup (night 3 is David's real lineup, slot-01..slot-17).",
+    "artist_id": "Our artist id (data/lineup/artists.json).",
+    "recording_start_ts": "Festival-clock time at second 0 of the RECORDING (the source file, not the set), HH:MM:SS or HH:MM. Clip times in clips.json are seconds in the recording, so moment time = recording_start_ts + clip middle; times after midnight roll over (23:20:00 + 50 min = 00:10).",
+    "crowd_size": "Official crowd figure for the set (the number shown in Creators and Wrapped). null = use David's forecast count (forecast/model/crowd_forecast.json) for that stage at the nearest 5-minute step of each clip."
+  },
+  "data_dir": "crowd-analysis/data",
+  "sets": [],
+  "example": {
+    "set_dir": "hackstage-fest-2026/ozuna",
+    "night": 3,
+    "poi_id": "stage-A",
+    "slot_id": "slot-05",
+    "artist_id": "artist-ozuna",
+    "recording_start_ts": "23:20:00",
+    "crowd_size": null
+  }
+}

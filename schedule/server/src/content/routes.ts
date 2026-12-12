@@ -5,9 +5,12 @@ import type { Context, Hono } from 'hono'
 import type { Hub } from '../events.ts'
 import { ConfirmError, confirmAttendance, parseConfirmBody } from './attendance.ts'
 import { buildFestivalWrapped, buildHighlights, buildTonight, personaFor, unlockedMoments } from './build.ts'
-import { contentItems, PatchError, patchContent, withMoments } from './creators.ts'
+import { contentItems, creatorsItem, PatchError, patchContent } from './creators.ts'
 import type { ContentData } from './data.ts'
-import { serveDir } from './media.ts'
+import { serveDir, serveTree } from './media.ts'
+
+/** How often David's mapped clips.json files are checked for changes (stat only). */
+const CA_POLL_MS = 2000
 
 type Deps = {
   db: DatabaseSync
@@ -58,7 +61,7 @@ export function registerContentRoutes(app: Hono, { db, cd, hub, caller, body, fa
   // STAND-IN for Marius's /creators/content endpoints (see content/creators.ts).
   app.get('/api/creators/content', (c) => {
     const night = nightParam(c, null)
-    const items = contentItems(db, cd).filter((x) => night === null || x.night === night).map((x) => withMoments(cd, x))
+    const items = contentItems(db, cd).filter((x) => night === null || x.night === night).map((x) => creatorsItem(cd, x))
     return c.json({ items })
   })
   app.patch('/api/creators/content/:id', async (c) => {
@@ -66,7 +69,7 @@ export function registerContentRoutes(app: Hono, { db, cd, hub, caller, body, fa
     try {
       const item = patchContent(db, cd, c.req.param('id'), b)
       hub.broadcast('content_updated', { content_id: item.id, status: item.status, night: item.night })
-      return c.json(withMoments(cd, item))
+      return c.json(creatorsItem(cd, item))
     } catch (e) {
       if (e instanceof PatchError) fail(e.status, e.message)
       throw e
@@ -75,4 +78,19 @@ export function registerContentRoutes(app: Hono, { db, cd, hub, caller, body, fa
 
   // Placeholder clips and thumbnails (content JSON paths are "media/clips/<file>").
   app.get('/media/clips/*', serveDir(path.join(cd.fixturesDir, 'clips'), '/media/clips/'))
+  // David's rendered clips (content paths "media/ca/<set_dir>/clips/<folder>/clip.mp4"), read only.
+  app.get('/media/ca/*', (c) => serveTree(cd.caDataDir(), '/media/ca/')(c))
+
+  // Re-read David's clips when the map or a clips.json changes, and tell every client (same event as a PATCH).
+  let caSig = cd.caSignature()
+  const timer = setInterval(() => {
+    let sig: string
+    try { sig = cd.caSignature() } catch { return }
+    if (sig === caSig) return
+    caSig = sig
+    const ca = cd.crowdAnalysis()
+    const nights = [...new Set(ca.moments.map((m) => m.night))]
+    hub.broadcast('content_updated', { content_id: null, status: null, night: nights.length === 1 ? nights[0] : null, source: 'crowd_analysis' })
+  }, CA_POLL_MS)
+  timer.unref()
 }

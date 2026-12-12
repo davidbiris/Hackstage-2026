@@ -1,0 +1,92 @@
+[
+  {
+    "clip_id": "valea-sunetului-2026-main-ozuna-02700",
+    "rank": 1,
+    "folder": "01_drop_45m00s",
+    "source": {
+      "file": "valea_sunetului_main_ozuna.mp4",
+      "in_s": 2700.0,
+      "out_s": 2731.5
+    },
+    "set": {
+      "festival": "Valea Sunetului 2026",
+      "stage": "Main",
+      "artist": "Ozuna",
+      "song": null
+    },
+    "category": "drop",
+    "scores": {
+      "detector": 0.81,
+      "judge": 9,
+      "final": 3.417
+    },
+    "why": "bass energy +4.1 MAD, drop at 45:02, crowd motion +3.2 MAD",
+    "judge_reason": "The drop lands and the whole floor jumps at once; clear wide shot of the crowd.",
+    "detector_signals": {
+      "bass": 4.1,
+      "crowd_motion": 3.2
+    },
+    "quality_flags": [],
+    "captions": {
+      "social_ro": "Când pică drop-ul la Ozuna și mulțimea explodează! 🔥",
+      "ro": "Drop-ul lovește la Valea Sunetului 2026 și toată lumea sare #valeasunetului #ozuna #reggaeton",
+      "en": "The drop hits at Valea Sunetului 2026 and everyone jumps #valeasunetului #ozuna #reggaeton"
+    },
+    "hashtags": ["#valeasunetului", "#ozuna", "#reggaeton"],
+    "render": {
+      "reframe": "blur_fallback",
+      "lufs": -14,
+      "size": "1080x1920"
+    },
+    "status": "pending_review",
+    "files": {
+      "mp4": "01_drop_45m00s/clip.mp4",
+      "thumb": "01_drop_45m00s/thumbnail.jpg"
+    }
+  },
+  {
+    "clip_id": "valea-sunetului-2026-main-ozuna-01210",
+    "rank": 2,
+    "folder": "02_cheer_20m10s",
+    "source": {
+      "file": "valea_sunetului_main_ozuna.mp4",
+      "in_s": 1210.0,
+      "out_s": 1255.0
+    },
+    "set": {
+      "festival": "Valea Sunetului 2026",
+      "stage": "Main",
+      "artist": "Ozuna",
+      "song": null
+    },
+    "category": "cheer",
+    "scores": {
+      "detector": 0.64,
+      "judge": 7,
+      "final": 2.58
+    },
+    "why": "cheer tag +3.6 MAD, loudness +2.4 MAD",
+    "judge_reason": "Long roar after the song ends, hands up across the front rows.",
+    "detector_signals": {
+      "cheer": 3.6,
+      "loudness": 2.4
+    },
+    "quality_flags": ["shaky"],
+    "captions": {
+      "social_ro": "Mii de oameni urlă pentru Ozuna la Valea Sunetului",
+      "ro": "Publicul explodează pentru Ozuna la Valea Sunetului #ValeaSunetului2026 #ozuna",
+      "en": "The crowd goes loud for Ozuna at Valea Sunetului! #ValeaSunetului2026 #ozuna"
+    },
+    "hashtags": ["#ValeaSunetului2026", "#ozuna"],
+    "render": {
+      "reframe": "blur_fallback",
+      "lufs": -14,
+      "size": "1080x1920"
+    },
+    "status": "blocked_rights",
+    "files": {
+      "mp4": "02_cheer_20m10s/clip.mp4",
+      "thumb": "02_cheer_20m10s/thumbnail.jpg"
+    }
+  }
+]

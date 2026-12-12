@@ -47,7 +47,9 @@ function useMediaController() {
     if (!el) return
     if (on) { el.volume = 0; el.muted = false; fade(el, 1) } else fade(el, 0, () => { el.muted = true })
   }, [fade])
-  return { activate, setSound, current }
+  /** Fade the sounding clip's audio out (it keeps playing): used just before a long clip is cut at 12 s. */
+  const fadeOut = useCallback((el: HTMLVideoElement) => { if (current.current === el) fade(el, 0) }, [fade])
+  return { activate, setSound, fadeOut, current }
 }
 
 export default function StoryPlayer() {
@@ -83,6 +85,7 @@ function Player({ cards, onClose, onHighlights }: { cards: WrappedCard[]; onClos
   const videos = useRef<Record<number, HTMLVideoElement | null>>({})
   const fills = useRef<(HTMLDivElement | null)[]>([])
   const media = useMediaController()
+  const { fadeOut } = media
   const card = cards[i]
   const last = cards.length - 1
 
@@ -117,8 +120,9 @@ function Player({ cards, onClose, onHighlights }: { cards: WrappedCard[]; onClos
   }, [held, media])
 
   // Progress and auto-advance: timed cards by duration_ms, video cards by the clip (max 12 s).
+  // Clips longer than 12 s (crowd-analysis clips run 15–60 s) are cut there, with the audio faded out first.
   useEffect(() => {
-    let raf = 0, elapsed = 0, t = performance.now(), done = false
+    let raf = 0, elapsed = 0, t = performance.now(), done = false, faded = false
     fills.current.forEach((f, k) => { if (f) f.style.width = k < i ? '100%' : '0%' })
     const tick = (now: number) => {
       const dt = Math.min(now - t, 100); t = now // clamp: a throttled background tab must not skip cards
@@ -127,6 +131,8 @@ function Player({ cards, onClose, onHighlights }: { cards: WrappedCard[]; onClos
       if (v) {
         const len = Math.min(Number.isFinite(v.duration) && v.duration > 0 ? v.duration : MAX_VIDEO_S, MAX_VIDEO_S)
         p = v.currentTime / len
+        const cut = !(Number.isFinite(v.duration) && v.duration > 0 && v.duration <= MAX_VIDEO_S)
+        if (cut && started && !faded && v.currentTime >= MAX_VIDEO_S - FADE_MS / 1000) { faded = true; fadeOut(v) }
       } else if (card.duration_ms > 0 && started && !held && !document.hidden) {
         elapsed += dt
         p = elapsed / card.duration_ms
@@ -138,7 +144,7 @@ function Player({ cards, onClose, onHighlights }: { cards: WrappedCard[]; onClos
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [i, card, started, held, failed, next])
+  }, [i, card, started, held, failed, next, fadeOut])
 
   // Gestures: tap left/right half, press and hold to pause, swipe down to close.
   const press = useRef<{ x: number; y: number; timer: number; holding: boolean } | null>(null)

@@ -1,10 +1,13 @@
 // Read-only access to everything the content layer needs: the festival config and every night's lineup
 // (David's data through the DataSource, fixture nights from their files), the genre map, and the
-// Wrapped fixtures in schedule/contracts/fixtures/. Files are re-read when their mtime changes.
+// Wrapped fixtures in schedule/contracts/fixtures/, plus David's real clips mapped in
+// schedule/contracts/crowd_analysis_map.json (see crowdAnalysis.ts). Files are re-read when their mtime changes.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { DataSource } from '../data/source.ts'
+import type { CrowdPoint, DataSource } from '../data/source.ts'
+import { caSignature, EMPTY_CA, loadCrowdAnalysis } from './crowdAnalysis.ts'
+import type { CaMap, CaResult, Footage } from './crowdAnalysis.ts'
 
 export type Stayed = 'full' | 'part'
 export type AttendanceRow = {
@@ -50,16 +53,22 @@ export const clock = (hhmm: string) => {
 }
 export const slotMinutes = (s: { start: string; end: string }) => Math.max(0, clock(s.end) - clock(s.start))
 
+/** Where David's clipper output is read from. Defaults: schedule/contracts/crowd_analysis_map.json, its data_dir. */
+export type CrowdAnalysisOpts = { map?: CaMap; mapFile?: string; dataDir?: string }
+
 export class ContentData {
   readonly ds: DataSource
   readonly root: string
   readonly fixturesDir: string
   private cache = new Map<string, { mtime: number; data: unknown }>()
+  private caOpts: CrowdAnalysisOpts
+  private caCache: { sig: string; crowd: CrowdPoint[]; nights: string; res: CaResult } | null = null
 
-  constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir = process.env.FIXTURES_DIR ?? path.join(root, 'schedule', 'contracts', 'fixtures')) {
+  constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir = process.env.FIXTURES_DIR ?? path.join(root, 'schedule', 'contracts', 'fixtures'), crowdAnalysis: CrowdAnalysisOpts = {}) {
     this.ds = ds
     this.root = root
     this.fixturesDir = fixturesDir
+    this.caOpts = crowdAnalysis
   }
 
   /** JSON file (absolute or repo-relative), cached until its mtime changes. Missing file → fallback. */
@@ -116,8 +125,61 @@ export class ContentData {
   /** Place types present on the map. */
   placeTypes(): Set<string> { return new Set(this.ds.getWorld().pois.map((p) => p.type)) }
 
-  moments(): Moment[] { return this.fixture<Moment[]>('moments.json', []) }
-  contentBase(): ContentItem[] { return this.fixture<ContentItem[]>('content.json', []) }
+  // ---------- David's clips (crowd-analysis) ----------
+
+  caMapFile(): string | null {
+    return this.caOpts.map ? null : (this.caOpts.mapFile ?? process.env.CROWD_ANALYSIS_MAP ?? path.join(this.root, 'schedule', 'contracts', 'crowd_analysis_map.json'))
+  }
+  caMap(): CaMap {
+    if (this.caOpts.map) return this.caOpts.map
+    try { return this.json<CaMap>(this.caMapFile()!, {}) } catch (e) {
+      console.warn('[crowd-analysis] crowd_analysis_map.json unreadable:', (e as Error).message)
+      return {}
+    }
+  }
+  /** David's data/ folder (read only; served at /media/ca/). */
+  caDataDir(): string {
+    return this.caOpts.dataDir ?? process.env.CROWD_ANALYSIS_DIR ?? path.resolve(this.root, this.caMap().data_dir ?? 'crowd-analysis/data')
+  }
+  /** Changes whenever the map or a mapped clips.json changes (polled by routes.ts for the SSE). */
+  caSignature(): string {
+    const sets = Array.isArray(this.caMap().sets) ? this.caMap().sets! : []
+    return caSignature(this.caMapFile(), this.caDataDir(), sets)
+  }
+  /** Real footage, moments and content from the mapped clips.json files, re-mapped when one changes. */
+  crowdAnalysis(): CaResult {
+    const sets = Array.isArray(this.caMap().sets) ? this.caMap().sets! : []
+    if (!sets.length) return EMPTY_CA
+    const sig = this.caSignature()
+    const crowd = this.ds.getCrowd()
+    const nights = this.nights().join(',')
+    const hit = this.caCache
+    if (hit && hit.sig === sig && hit.crowd === crowd && hit.nights === nights) return hit.res
+    const res = loadCrowdAnalysis(sets, this.caDataDir(), crowd, (f, fb) => this.json(f, fb), this.nights())
+    this.caCache = { sig, crowd, nights, res }
+    if (res.moments.length) console.log(`[crowd-analysis] ${res.moments.length} clips from ${res.footage.length} set(s), ${res.rightsBlocked.size} rights-blocked`)
+    return res
+  }
+  /** True when the content item is one of David's clips marked blocked_rights (internal testing only). */
+  rightsBlocked(contentId: string) { return this.crowdAnalysis().rightsBlocked.has(contentId) }
+
+  /** Fixture moments, except those of slots that have real moments, plus the real ones. */
+  moments(): Moment[] {
+    const ca = this.crowdAnalysis()
+    const fixture = this.fixture<Moment[]>('moments.json', [])
+    if (!ca.slotIds.size) return fixture
+    return [...fixture.filter((m) => !ca.slotIds.has(m.slot_id)), ...ca.moments]
+  }
+  /** Fixture content, minus any item that uses a replaced fixture moment, plus the real clips. */
+  contentBase(): ContentItem[] {
+    const ca = this.crowdAnalysis()
+    const fixture = this.fixture<ContentItem[]>('content.json', [])
+    if (!ca.slotIds.size) return fixture
+    const replaced = new Set(this.fixture<Moment[]>('moments.json', []).filter((m) => ca.slotIds.has(m.slot_id)).map((m) => m.id))
+    return [...fixture.filter((c) => !c.moment_ids.some((id) => replaced.has(id))), ...ca.content]
+  }
+  /** Fixture footage plus one row per mapped set. */
+  footage(): Footage[] { return [...this.fixture<Footage[]>('footage.json', []), ...this.crowdAnalysis().footage] }
   attendanceFixture(): { sets: AttendanceRow[]; nights: NightRow[] } {
     const a = this.fixture<{ sets?: AttendanceRow[]; nights?: NightRow[] }>('attendance.json', {})
     return { sets: a.sets ?? [], nights: a.nights ?? [] }

@@ -86,7 +86,7 @@ type Group = { id: string; name: string; owner_id: string; member_ids: string[];
   - `favorites_updated` `{ user_id }` → that user's friends
   - `lineup_changed` `{ lineup_version }` → everyone
   - `wrapped_updated` `{ user_id, night }` → that user (after a night-card confirm)
-  - `content_updated` `{ content_id, status, night }` → everyone (creators edit)
+  - `content_updated` `{ content_id, status, night }` → everyone (creators edit); also `{ content_id: null, status: null, night, source: "crowd_analysis" }` when David's clips change (see Creators)
 - The client treats events as "refetch this", never as the source of truth.
 
 ## Content layer: night card, persona, Wrapped, highlights, creators (v0)
@@ -95,7 +95,8 @@ Code in `server/src/content/`. Built on fixtures (`schedule/contracts/fixtures/`
 
 - **Nights**: every night in `festival.json`. The demo night's slots come from the live lineup (`/api/world`); the other nights from their lineup files (fixture nights 1–2).
 - **Attendance**: nights 1–2 come from `schedule/contracts/fixtures/attendance.json`. On the demo night the inferred sets are the slots of the user's favorited artists in our DB (the seed loads `favorites.json` and `profiles.json` for the 4 demo users). Once a user confirms a night here, the stored answers replace that night's fixture answers.
-- **Media paths**: `video`, `video_path` and `thumbnail_path` are server-relative paths like `media/clips/m_n3_0004.mp4`; fetch them at `/<path>` on the API server.
+- **Media paths**: `video`, `video_path` and `thumbnail_path` are server-relative paths like `media/clips/m_n3_0004.mp4` (fixtures) or `media/ca/<set_dir>/clips/<folder>/clip.mp4` (David's clips); fetch them at `/<path>` on the API server.
+- **Real clips (crowd-analysis)**: sets listed in `schedule/contracts/crowd_analysis_map.json` whose `<data_dir>/<set_dir>/clips.json` exists add one `footage` row, one `moment` (`source: "camera"`) and one draft `clip` per clip, and replace the fixture moments of that slot (plus any fixture content using them: the slot's fixture clip and the night reel). Ships with `"sets": []` = fixtures only. Mapping in `server/src/content/crowdAnalysis.ts` and `schedule/contracts/fixtures/README.md`.
 
 ### Night card
 - `GET /api/me/tonight?night=N` (default: the demo night; unknown night → 400) →
@@ -119,7 +120,7 @@ Code in `server/src/content/`. Built on fixtures (`schedule/contracts/fixtures/`
   - Cards in order (a card is left out when its data is missing):
     - `intro` (always) `{ title, subtitle: "3 nopți", name, cta: "Hai!" }`, `duration_ms: 0` (waits for the tap), palette `intro`
     - `big_number` (≥ 1 confirmed set) `{ value: hours, unit: "ore de muzică live", sub: "5 seturi în 2 nopți" }`, 6000 ms, palette `numbers`. A `part` set counts half; hours to 1 decimal.
-    - `moment` (a confirmed set has a moment) `{ moment_id, count, count_text: "10.400 de oameni", artist, verb: "au sărit la", when: "Noaptea 1, 00:05" (just "HH:MM" on a one-night festival), video: string|null, badge }`, the clip length (max 12000 ms) with a video, else 6000 ms, palette `moment`
+    - `moment` (a confirmed set has a moment) `{ moment_id, count, count_text: "10.400 de oameni", artist, verb: "au sărit la", when: "Noaptea 1, 00:05" (just "HH:MM" on a one-night festival), video: string|null, badge }`, the clip length (max 12000 ms) with a video, else 6000 ms, palette `moment`. Longer clips (crowd-analysis clips run 15–60 s) are cut by the player at 12 s with a 0.3 s audio fade-out; Highlights and Creators play the whole clip.
     - `persona` (label not null) `{ label, title: "Front-Row Fan · Latin", genre: id|null, genre_label, declared, revealed, twist, copy }`, 7000 ms. `genre` only for `front_row_fan`.
     - `summary` (≥ 1 confirmed set) `{ name, persona, persona_title, genre, numbers: [{ value, label }] ×4 (sets, hours, stages, nights), top_artists: string[≤3], moment: { artist, when } | null }`, 6000 ms, palette `persona_default`. Minor: `moment.when` is `null` (no set times, no stage names).
     - `outro` (always) `{ title: "Asta a fost …", buttons: [...] }`, `duration_ms: 0`, palette `outro`
@@ -129,10 +130,12 @@ Code in `server/src/content/`. Built on fixtures (`schedule/contracts/fixtures/`
 - `GET /api/highlights` (X-User-Id) → `{ items: (Content & { moments: Moment[], video, caption, artists: string[], been_here: boolean })[] }`: `approved`/`published` content only, newest night first (reel before clips). `caption` = `captions.instagram_ro`; `been_here` = the user confirmed one of its moments' slots.
 
 ### Creators (STAND-IN for Marius's `/creators/content`)
-Temporary: content comes from `schedule/contracts/fixtures/content.json`, organizer edits are stored as overrides in SQLite (`content_overrides`). Will be replaced by Marius's endpoints; no X-User-Id needed.
-- `GET /api/creators/content?night=` → `{ items: (Content & { moments: Moment[] })[] }` (`{festival_hashtag}` filled)
-- `PATCH /api/creators/content/:id` `{ captions?: { tiktok_ro?, instagram_ro?, instagram_en?, story_ro? }, status?: 'draft'|'approved'|'published' }` → the updated item (with `moments`). Captions merge per channel. Unknown id 404, bad body 400.
+Temporary: content comes from `schedule/contracts/fixtures/content.json` and from David's clips (crowd-analysis, see above), organizer edits are stored as overrides in SQLite (`content_overrides`). Will be replaced by Marius's endpoints; no X-User-Id needed.
+- `GET /api/creators/content?night=` → `{ items: (Content & { moments: Moment[], rights_blocked: boolean })[] }` (`{festival_hashtag}` filled). `rights_blocked: true` = one of David's clips with `status: "blocked_rights"` (internal testing only); it is not part of the `content` shape.
+- `PATCH /api/creators/content/:id` `{ captions?: { tiktok_ro?, instagram_ro?, instagram_en?, story_ro? }, status?: 'draft'|'approved'|'published' }` → the updated item (with `moments`, `rights_blocked`). Captions merge per channel. Unknown id 404, bad body 400, `approved`/`published` on a rights-blocked item 409 (`Drepturile pentru acest clip sunt blocate…`). A rights-blocked item is always served as `draft`, so it never reaches Highlights or Wrapped.
   - SSE `content_updated` `{ content_id, status, night }` → everyone.
+  - David's clips are re-read when the map or a mapped `clips.json` changes (checked every 2 s by mtime); then SSE `content_updated` `{ content_id: null, status: null, night, source: "crowd_analysis" }` → everyone.
 
 ### Media
 - `GET /media/clips/<file>` serves `schedule/contracts/fixtures/clips/` (`video/mp4`, `image/jpeg`, …) with `Accept-Ranges: bytes` and `206` Range responses, so `<video>` can seek. Not under `/api`: proxy `/media` too in Vite.
+- `GET /media/ca/<set_dir>/clips/<folder>/<file>` serves David's clipper output from the map's `data_dir` (default `crowd-analysis/data/`, override with `CROWD_ANALYSIS_DIR`), read only, same Range support. Only media extensions; empty, dot or hidden path segments, backslashes, drive letters and anything resolving outside the folder (symlinks included) → 404.

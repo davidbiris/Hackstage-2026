@@ -119,7 +119,10 @@ function Draft({ item, night }: { item: ContentItem; night: number }) {
             <div className="font-head text-[16px] leading-tight">{item.kind === 'reel' ? `Reel noaptea ${item.night}` : 'Clip moment'}</div>
             {artists.length > 0 && <div className="text-[13px] mt-0.5 truncate" style={{ color: 'var(--text-2)' }}>{artists.join(', ')}</div>}
           </div>
-          <Pill tone={st.tone} className="!text-[12px] !py-0.5">{st.label}</Pill>
+          <div className="flex flex-col items-end gap-1 shrink-0">
+            <Pill tone={st.tone} className="!text-[12px] !py-0.5">{st.label}</Pill>
+            {item.rights_blocked && <Pill tone="red" className="!text-[12px] !py-0.5">Drepturi blocate, doar pentru test</Pill>}
+          </div>
         </div>
         {CHANNELS.map(({ key, label }) => (
           <label key={key} className="block">
@@ -130,7 +133,7 @@ function Draft({ item, night }: { item: ContentItem; night: number }) {
           </label>
         ))}
         <div className="flex flex-wrap gap-2 mt-1">
-          <button disabled={busy || item.status === 'approved'} onClick={() => patch({ status: 'approved', ...(dirty ? { captions } : {}) }, 'Aprobat. Apare în Highlights.')} className={small}
+          <button disabled={busy || item.status === 'approved' || item.rights_blocked} title={item.rights_blocked ? 'Clipul nu are drepturi confirmate' : undefined} onClick={() => patch({ status: 'approved', ...(dirty ? { captions } : {}) }, 'Aprobat. Apare în Highlights.')} className={small}
             style={{ background: 'var(--accent)', color: 'var(--on-accent)', borderRadius: 10 }}>Aprobă</button>
           <button disabled={busy || item.status === 'draft'} onClick={() => patch({ status: 'draft' }, 'Mutat înapoi în drafturi.')} className={small}
             style={{ border: '1px solid var(--border)', color: 'var(--text)', borderRadius: 10 }}>Respinge</button>

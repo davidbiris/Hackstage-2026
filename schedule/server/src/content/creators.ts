@@ -1,5 +1,6 @@
 // ─── STAND-IN for Marius's creators endpoints (/creators/content in the content plan) ───────────
-// Content items come from schedule/contracts/fixtures/content.json (never written). Organizer edits
+// Content items come from schedule/contracts/fixtures/content.json and from David's clips mapped in
+// schedule/contracts/crowd_analysis_map.json (both never written). Organizer edits
 // (captions, status) are stored as overrides in SQLite (table content_overrides). When Marius's
 // live/creators service exists, replace contentItems()/patchContent() with calls to it.
 // ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -17,13 +18,21 @@ type Override = { content_id: string; captions: string | null; status: string | 
 export function contentItems(db: DatabaseSync, cd: ContentData): ContentItem[] {
   const ov = new Map((db.prepare('SELECT content_id, captions, status FROM content_overrides').all() as Override[]).map((o) => [o.content_id, o]))
   const f = cd.festival()
+  const blocked = cd.crowdAnalysis().rightsBlocked
   return cd.contentBase().map((c) => {
     const o = ov.get(c.id)
     const caps = { ...c.captions, ...(o?.captions ? (JSON.parse(o.captions) as Partial<Captions>) : {}) }
     const captions = Object.fromEntries(CAPTION_KEYS.map((k) => [k, fillFestival(caps[k] ?? '', f)])) as Captions
-    return { ...c, captions, status: (o?.status as ContentStatus | null) ?? c.status }
+    const status = (o?.status as ContentStatus | null) ?? c.status
+    // A rights-blocked clip never counts as live, even if an older override approved it.
+    return { ...c, captions, status: isLive(status) && blocked.has(c.id) ? 'draft' : status }
   })
 }
+
+/** Creators API item: the content shape plus its moments and the rights flag (not stored in the shape). */
+export const creatorsItem = (cd: ContentData, c: ContentItem) => ({ ...withMoments(cd, c), rights_blocked: cd.rightsBlocked(c.id) })
+
+export const RIGHTS_BLOCKED_MSG = 'Drepturile pentru acest clip sunt blocate: e doar pentru test și nu poate fi aprobat sau publicat.'
 
 /** Content item with its moments resolved. */
 export function withMoments(cd: ContentData, c: ContentItem): ContentItem & { moments: Moment[] } {
@@ -44,6 +53,7 @@ export function patchContent(db: DatabaseSync, cd: ContentData, id: string, b: R
   if (b.status !== undefined) {
     if (typeof b.status !== 'string' || !CONTENT_STATUSES.includes(b.status as ContentStatus)) throw new PatchError(400, 'status trebuie să fie draft, approved sau published')
     status = b.status as ContentStatus
+    if (isLive(status) && cd.rightsBlocked(id)) throw new PatchError(409, RIGHTS_BLOCKED_MSG)
   }
   let captions: Partial<Captions> | null = null
   if (b.captions !== undefined) {

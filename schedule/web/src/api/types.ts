@@ -58,5 +58,7 @@ export type ContentStatus = 'draft' | 'approved' | 'rejected'
 export interface ContentItem {
   id: string; night: number; kind: string; moment_ids: string[]; video_path: string | null; thumbnail_path: string | null
   captions: Captions; status: ContentStatus; moments: Moment[]
+  /** Creators API only: a crowd-analysis clip without cleared rights (internal testing, cannot be approved). */
+  rights_blocked?: boolean
 }
 export interface HighlightItem extends ContentItem { been_here: boolean; video?: string | null; caption?: string; artists?: string[] }
