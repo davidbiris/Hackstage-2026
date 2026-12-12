@@ -34,7 +34,7 @@ folder per clip, `clips/NN_<category>_<MMmSSs>/`:
 | File | Contents |
 |---|---|
 | `clip.mp4` | 1080x1920 H.264, -14 LUFS, with burned-in key-moment captions |
-| `captions.ass` | the key-moment captions: artist shouts word by word (yellow, timed by Whisper), crowd singalongs as a Romanian hype line (white). Only the 0-3 moments Gemini picked, never the whole clip. Absent when the clip has none. |
+| `captions.ass` | the key-moment captions: artist shouts word by word (yellow, timed by Whisper), crowd singalongs as a Romanian hype line (white). Only the 0-3 moments Gemini picked, never the whole clip, and each at least 3 words (`captions.min_words`); swear words masked, slurs dropped. Absent when the clip has none. |
 | `thumbnail.jpg` | frame at the hook point |
 | `caption_ro.txt` | ready-to-paste Romanian social caption + hashtags |
 | `reasoning.md` | why the clip was chosen: what Gemini saw, strongest detector signals, score breakdown |
@@ -66,6 +66,10 @@ The clips feed the attendee app's Creators tab, Highlights and the Wrapped story
 - **Payoff in the first 8 s.** The Wrapped card plays only the first 12 s of a clip, so a clip never starts more
   than `captions.max_hook_offset_s` (8 s) before its hook.
 - **No logo** option for app clips.
+- **Export for the app.** `data/` stays out of git, so the app reads `app_export/` instead (the map's
+  `data_dir`): the top 5 clips per set at 540x960, preferring clips whose burned-in captions are clean.
+  Refresh it after a run with
+  `.\.venv\Scripts\python.exe -m highlights export --sets hackstage-fest-2026/nusha,hackstage-fest-2026/asap-rocky --force`.
 - **Map entry.** Each set needs one entry in `schedule/contracts/crowd_analysis_map.json` (night, stage, slot,
   artist id, festival-clock time at second 0 of the recording) before the app shows its clips.
 

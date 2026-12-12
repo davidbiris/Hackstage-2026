@@ -1,0 +1,66 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-playboi-carti-01781",
+  "rank": 5,
+  "folder": "05_call-response_29m41s",
+  "source": {
+    "file": "Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4",
+    "in_s": 1781.95,
+    "out_s": 1803.33
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Playboi Carti",
+    "song": null
+  },
+  "category": "call_response",
+  "scores": {
+    "detector": 0.608,
+    "judge": 0.95,
+    "final": 0.779
+  },
+  "why": "singalong: tag_crowd z=+5.9, tag_singing z=+3.6; extended to include the drop at 00:29:57",
+  "judge_reason": "Playboi Carti challenges the massive festival audience with a powerful call-and-response chant, matched with an epic aerial drone shot of the roaring crowd.",
+  "detector_signals": {
+    "tag_singing": 3.56,
+    "tag_crowd": 5.93
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "O mare de oameni strigă la unison cu Playboi Carti 🔥",
+    "ro": "Playboi Carti testează energia fanilor și primește un răspuns asurzitor de la o mare de oameni! #hackstagefest #playboicarti #festival #livemusic",
+    "en": "Playboi Carti tests the crowd's energy and gets a deafening response from the massive audience! #hackstagefest #playboicarti #festival #livemusic"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#playboicarti",
+    "#festival",
+    "#livemusic",
+    "#crowdenergy"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "crowd_singalong",
+      "text": "TOATĂ LUMEA STRIGĂ ÎMPREUNĂ",
+      "at_s": 2.2,
+      "synced_to_audio": false
+    },
+    {
+      "kind": "crowd_singalong",
+      "text": "ASCULTĂ CUM SUNĂ MULȚIMEA",
+      "at_s": 5.9,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "05_call-response_29m41s/clip.mp4",
+    "thumb": "05_call-response_29m41s/thumbnail.jpg"
+  }
+}

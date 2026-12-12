@@ -47,7 +47,10 @@ Optional, used automatically once downloaded (they were too slow to fetch today)
 | --- | --- | --- | --- | --- |
 | Sub Focus (test only, not in our lineup) | 10 | 5 clips, e.g. "HANDS IN THE AIR", "ONE TWO THREE", "TOATĂ LUMEA CÂNTĂ" | $0.068 | ~10 min |
 | NUSHA (night 3, slot-20) | 10: 7 drops, 3 stage spectacles | none: a techno DJ set with no MC or crowd singing | $0.068 | ~13 min |
-| A$AP Rocky (slot-18), Playboi Carti (slot-19) | waiting for the footage to download | | | |
+| A$AP Rocky (night 3, slot-18) | 10 | 6 clips, e.g. "3 2 1 LET'S GO", "EVERYBODY GET HOME SAFE" | $0.071 | ~16 min |
+| Playboi Carti (night 3, slot-19) | 10 | 5 clips, e.g. "MII DE VOCI ÎMPREUNĂ", "OPEN IT UP" | $0.069 | ~11 min |
+
+On-screen captions are at least 3 words. Captions not timed to the artist's actual words (all of them until Whisper is downloaded) show the whole phrase at once. Only Whisper-timed shouts appear word by word. The top 5 clips of NUSHA, A$AP Rocky and Playboi Carti are exported at 540×960 to `crowd-analysis/app_export/`, which is what the Creators tab reads.
 
 ## Connection to the attendee app (for Iarina)
 
