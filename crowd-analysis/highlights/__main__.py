@@ -29,7 +29,18 @@ def main() -> None:
                    help="skip Demucs vocal stem, CLAP and Whisper (no MC cues, no shout captions)")
     r.add_argument("--until", choices=STAGES, default="review", help="stop after this stage")
     r.add_argument("--force", default="", help="comma-separated stages to recompute, or 'all'")
+    e = sub.add_parser("export", help="app-sized copies of the top clips, for the attendee app (committed)")
+    e.add_argument("--sets", required=True, help="comma-separated set dirs, e.g. hackstage-fest-2026/nusha")
+    e.add_argument("--data", type=Path, default=ROOT / "data")
+    e.add_argument("--out", type=Path, default=ROOT / "app_export")
+    e.add_argument("--top", type=int, default=5, help="clips per set")
+    e.add_argument("--force", action="store_true", help="re-encode and replace existing exports")
     a = ap.parse_args()
+
+    if a.cmd == "export":
+        from .export import export
+        export(a.data, [s.strip() for s in a.sets.split(",") if s.strip()], a.out, a.top, force=a.force)
+        return
 
     from . import audio, fuse, ingest, judge, render, review
 
