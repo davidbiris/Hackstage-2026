@@ -2,7 +2,7 @@
 // (crowd-analysis/, `python -m highlights serve`, proxied at /clipper) cuts the craziest moments
 // into vertical shorts. When a job finishes, its set is added to crowd_analysis_map.json and the
 // shorts show up under Momente as drafts waiting for approval.
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { errMsg } from '../../api/client'
 import { useApp } from '../../state/AppContext'
 import { Btn, Notice, Panel, usePoll } from '../overview/common'
@@ -41,6 +41,8 @@ function upload(file: File, onProgress: (p: number) => void) {
   })
 }
 
+const FORMATS = ['.mp4', '.mov', '.mkv', '.webm', '.m4v']   // what the clipper service accepts
+const fileSize = (bytes: number) => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1).replace('.', ',')} GB` : `${Math.round(bytes / 1e6)} MB`
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`
 
 export default function ClipperUpload({ stageName }: { stageName: (id: string | null) => string }) {
@@ -53,12 +55,33 @@ export default function ClipperUpload({ stageName }: { stageName: (id: string | 
   const [slotKey, setSlotKey] = useState('')
   const [rights, setRights] = useState(false)
   const [sending, setSending] = useState<number | null>(null)
+  const [over, setOver] = useState(false)
 
   const byNight = useMemo(() => {
     const m = new Map<number, Slot[]>()
     for (const s of slots.data ?? []) m.set(s.night, [...(m.get(s.night) ?? []), s])
     return [...m.entries()].sort((a, b) => b[0] - a[0])
   }, [slots.data])
+
+  const clearFile = () => {
+    setFile(null)
+    if (fileRef.current) fileRef.current.value = ''
+  }
+  const pick = (f: File | undefined) => {
+    if (!f) return
+    if (!FORMATS.some((ext) => f.name.toLowerCase().endsWith(ext))) {
+      toast('Format nesuportat. Folosește MP4, MOV, MKV sau WebM.', 'error')
+      return
+    }
+    setFile(f)
+  }
+  // A video dropped next to the zone would otherwise open in the tab and lose the page.
+  useEffect(() => {
+    const stop = (e: DragEvent) => e.preventDefault()
+    window.addEventListener('dragover', stop)
+    window.addEventListener('drop', stop)
+    return () => { window.removeEventListener('dragover', stop); window.removeEventListener('drop', stop) }
+  }, [])
 
   const submit = async () => {
     const slot = (slots.data ?? []).find((s) => `${s.night}|${s.slot_id}` === slotKey)
@@ -72,8 +95,7 @@ export default function ClipperUpload({ stageName }: { stageName: (id: string | 
       })
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? 'Nu am putut porni procesarea.')
       toast(`Video încărcat. Procesăm setul ${slot.artist}.`, 'info')
-      setFile(null); setSlotKey(''); setRights(false)
-      if (fileRef.current) fileRef.current.value = ''
+      clearFile(); setSlotKey(''); setRights(false)
       void jobs.reload()
     } catch (e) {
       toast(errMsg(e), 'error')
@@ -93,13 +115,52 @@ export default function ClipperUpload({ stageName }: { stageName: (id: string | 
           {health.data && !health.data.judge_key && (
             <Notice>Lipsește cheia Gemini: clipurile se aleg doar după detectoare, fără evaluarea video.</Notice>
           )}
-          <div className="grid gap-3 md:grid-cols-[1fr_1fr_auto] items-end">
-            <label className="grid gap-1.5 text-[13px] font-semibold" style={{ color: 'var(--text-2)' }}>
-              Video
-              <input ref={fileRef} type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,.mp4,.mov,.mkv,.webm,.m4v"
-                onChange={(e) => setFile(e.target.files?.[0] ?? null)} disabled={sending !== null}
-                className="text-[14px] font-normal" style={{ color: 'var(--text)' }} />
-            </label>
+          <label
+            onDragOver={(e) => { e.preventDefault(); if (sending === null) setOver(true) }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(e) => { e.preventDefault(); setOver(false); if (sending === null) pick(e.dataTransfer.files[0]) }}
+            className={`grid gap-1.5 place-items-center text-center px-4 py-7 focus-within:outline focus-within:outline-2 focus-within:outline-[var(--accent)] ${sending === null ? 'cursor-pointer' : ''}`}
+            style={{
+              border: `1.5px dashed ${over ? 'var(--accent)' : 'color-mix(in srgb, var(--text-2) 55%, transparent)'}`, borderRadius: 12,
+              background: over ? 'color-mix(in srgb, var(--accent) 8%, var(--surface-2))' : 'var(--surface-2)',
+            }}>
+            <input ref={fileRef} type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,.mp4,.mov,.mkv,.webm,.m4v"
+              onChange={(e) => pick(e.target.files?.[0])} disabled={sending !== null} className="sr-only" />
+            {!file ? (
+              <>
+                <div className="text-[15px] font-semibold">{over ? 'Dă-i drumul aici' : 'Trage aici înregistrarea concertului'}</div>
+                <div className="text-[14px]" style={{ color: 'var(--text-2)' }}>
+                  sau <span className="underline font-semibold" style={{ color: 'var(--accent-text)' }}>alege un fișier</span> de pe calculator
+                </div>
+                <div className="text-[13px] mt-1" style={{ color: 'var(--text-2)' }}>Tot setul, de la început până la sfârșit. MP4, MOV, MKV sau WebM, cu sunet.</div>
+              </>
+            ) : (
+              <div className="grid gap-2 w-full" style={{ maxWidth: 560 }}>
+                <div className="text-[15px] font-semibold truncate" title={file.name}>{file.name}</div>
+                {sending === null ? (
+                  <div className="flex items-center justify-center gap-3 text-[13px]" style={{ color: 'var(--text-2)' }}>
+                    <span className="tabular-nums">{fileSize(file.size)}</span>
+                    <span className="underline font-semibold" style={{ color: 'var(--accent-text)' }}>Alege alt fișier</span>
+                    <button type="button" className="underline font-semibold" style={{ color: 'var(--text-2)' }}
+                      onClick={(e) => { e.preventDefault(); clearFile() }}>Scoate</button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="h-1.5 overflow-hidden" style={{ background: 'var(--border)', borderRadius: 999 }}
+                      role="progressbar" aria-label="Încărcare video" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(sending * 100)}>
+                      <div className="h-full" style={{ width: `${Math.max(2, sending * 100)}%`, background: 'var(--accent)', borderRadius: 999, transition: 'width .3s' }} />
+                    </div>
+                    <div className="text-[13px] tabular-nums" style={{ color: 'var(--text-2)' }}>
+                      {sending < 1
+                        ? `Se încarcă: ${fileSize(file.size * sending)} din ${fileSize(file.size)} (${Math.round(sending * 100)}%). Nu închide pagina.`
+                        : 'Video încărcat. Îl verificăm și pornim procesarea.'}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+          </label>
+          <div className="grid gap-3 md:grid-cols-[1fr_auto] items-end">
             <label className="grid gap-1.5 text-[13px] font-semibold" style={{ color: 'var(--text-2)' }}>
               Ce set e filmat
               <select value={slotKey} onChange={(e) => setSlotKey(e.target.value)} disabled={sending !== null || !slots.data}
@@ -117,7 +178,7 @@ export default function ClipperUpload({ stageName }: { stageName: (id: string | 
               </select>
             </label>
             <Btn tone="primary" onClick={() => void submit()} disabled={!file || !slotKey || sending !== null}>
-              {sending === null ? 'Încarcă și procesează' : sending < 1 ? `Se încarcă ${Math.round(sending * 100)}%` : 'Pornește procesarea'}
+              {sending === null ? 'Încarcă și procesează' : sending < 1 ? `Se încarcă ${Math.round(sending * 100)}%` : 'Se pornește procesarea'}
             </Btn>
           </div>
           <label className="flex items-center gap-2 text-[14px] cursor-pointer select-none">
