@@ -176,3 +176,21 @@ export function Toasts({ toasts }: { toasts: { id: number; text: string; tone: '
     </div>
   )
 }
+
+/** Compact two-or-more-option switch (no icons): the selected option is filled. */
+export function Choice<T extends string | boolean>({ options, value, onChange, size = 'md' }: { options: { id: T; label: string }[]; value: T | null; onChange: (v: T) => void; size?: 'sm' | 'md' }) {
+  const h = size === 'sm' ? 32 : 40
+  return (
+    <div className="inline-flex p-0.5" role="radiogroup" style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 'var(--r-pill)' }}>
+      {options.map((o) => {
+        const on = o.id === value
+        return (
+          <button key={String(o.id)} role="radio" aria-checked={on} onClick={() => onChange(o.id)} className="px-3 font-semibold whitespace-nowrap"
+            style={{ height: h, fontSize: size === 'sm' ? 13 : 14, borderRadius: 'var(--r-pill)', background: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--text-2)' }}>
+            {o.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}

@@ -26,6 +26,8 @@ export default defineConfig({
           })
         },
       },
+      // Clips and thumbnails (media/clips/…) are served by the API server.
+      '/media': { target: 'http://localhost:8787', changeOrigin: true },
     },
   },
 })

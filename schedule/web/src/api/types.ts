@@ -25,3 +25,38 @@ export interface FriendsPayload {
   outgoing: (FriendRequest & { to: User })[]
 }
 export interface GroupLineup { members: { user: User; slot_ids: string[] }[] }
+
+// Wrapped, night card and Creators (docs/wrapped_and_creators_spec.md, docs/hackstage_content_plan.md).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface WrappedCard { type: string; duration_ms: number; palette?: string | null; props: Record<string, any> }
+export interface WrappedPayload { user_id: string; scope: string; locale: string; cards: WrappedCard[]; share: { summary_png: string | null } }
+
+export type Stayed = 'full' | 'part'
+export interface TonightMoment { moment_id: string; ts: string; count: number; type: string }
+export interface TonightSet {
+  slot_id: string; artist_id: string; artist: string; stage_id: string; stage_name: string; start: string; end: string
+  inferred: boolean; confirmed: boolean | null; stayed: Stayed | null; moment: TonightMoment | null
+}
+export interface TonightPayload { night: number; date: string; sets: TonightSet[]; lineup: TonightSet[]; between_sets_options: { type: string; label: string }[]; answered: boolean }
+export interface ConfirmBody {
+  night: number
+  sets: { slot_id: string; confirmed: boolean; stayed: Stayed | null }[]
+  stayed_after_last_set: boolean | null
+  between_sets: string | null
+  unplanned_slot_ids: string[]
+}
+export interface UnlockedMoment { moment_id: string; slot_id: string; artist: string; ts: string; count: number; video: string | null }
+export interface ConfirmResult { ok: boolean; unlocked: UnlockedMoment[] }
+
+export interface Moment {
+  id: string; night: number; ts: string; poi_id: string; slot_id: string; artist_id: string; type: string; count: number
+  energy?: number; duration_s?: number; artist?: string; stage_name?: string
+}
+export type CaptionKey = 'tiktok_ro' | 'instagram_ro' | 'instagram_en' | 'story_ro'
+export type Captions = Record<CaptionKey, string>
+export type ContentStatus = 'draft' | 'approved' | 'rejected'
+export interface ContentItem {
+  id: string; night: number; kind: string; moment_ids: string[]; video_path: string | null; thumbnail_path: string | null
+  captions: Captions; status: ContentStatus; moments: Moment[]
+}
+export interface HighlightItem extends ContentItem { been_here: boolean; video?: string | null; caption?: string; artists?: string[] }

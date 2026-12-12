@@ -1,10 +1,13 @@
-import { AlertTriangle, Bell, ChevronRight, RefreshCw, User } from 'lucide-react'
+import { AlertTriangle, Bell, ChevronRight, MoonStar, RefreshCw, User } from 'lucide-react'
 // MOCK until live ops: the lineup-changed card and the queue nudge below are demo content (names resolved from the world).
 import { alerts, lineup_changes } from '../mock/data'
 import { nextShow, whereAt } from '../lib/plan'
 import { Walk } from '../components/WalkSegment'
 import { Avatar, Card, Heading, IconButton, SearchField } from '../components/ui'
 import { useApp, useEmbed, useFriendFavs, useGo, useWorld } from '../state/AppContext'
+import { FESTIVAL } from '../theme'
+import { nightsLabel } from '../lib/ro'
+import { Blobs, Grain, cardPalette } from '../wrapped/visuals'
 
 export default function Home() {
   const embed = useEmbed()
@@ -33,6 +36,15 @@ export default function Home() {
       )}
       <div className="mb-5"><Heading lead="Ziua ta" rest="azi" size={40} /></div>
       <div className="flex flex-col gap-4">
+        <WrappedHero onOpen={() => go('wrapped')} />
+        <Card onClick={() => go('tonight')} className="flex items-center gap-3">
+          <MoonStar size={22} color="var(--accent-text)" />
+          <div className="flex-1">
+            <div className="font-head text-[17px]">Confirmă seara</div>
+            <div className="text-[14px]" style={{ color: 'var(--text-2)' }}>Spune la ce seturi ai fost</div>
+          </div>
+          <ChevronRight size={20} color="var(--text-2)" />
+        </Card>
         {favsReady && !next && (
           <Card>
             <div className="font-head text-[20px] leading-tight">{favs.size ? 'Nu mai urmează niciun concert' : 'Ziua ta e goală'}</div>
@@ -86,5 +98,22 @@ export default function Home() {
         )}
       </div>
     </div>
+  )
+}
+
+/** Wrapped entry point: "{festival} Wrapped", the number of nights, "Hai!". */
+function WrappedHero({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button onClick={onOpen} className="relative overflow-hidden text-left active:opacity-90" style={{ borderRadius: 'var(--r-card)', minHeight: 188 }}>
+      <Blobs colors={cardPalette({ type: 'intro', duration_ms: 0, props: {} })} />
+      <Grain />
+      <div className="relative flex flex-col justify-between h-full p-5" style={{ minHeight: 188 }}>
+        <div>
+          <div className="font-head" style={{ fontSize: 30, fontWeight: 900, lineHeight: 1 }}>{FESTIVAL.name} Wrapped</div>
+          <div className="mt-2 text-[16px] font-semibold">{nightsLabel(FESTIVAL.nights)}</div>
+        </div>
+        <span className="self-start mt-5 px-6 py-2.5 font-head text-[15px]" style={{ background: 'var(--text)', color: 'var(--page)', borderRadius: 'var(--r-pill)', fontWeight: 900 }}>Hai!</span>
+      </div>
+    </button>
   )
 }

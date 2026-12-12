@@ -1,9 +1,9 @@
 // Festival config (name, nights, stages, theme) from the shared contracts folder.
 // Imported statically so the theme is in place before the first render, even with the API down.
 // Named imports, so the bundle carries only these fields.
-import { name, hashtag, theme } from '../../../contracts/festival.json'
+import { name, hashtag, nights, demo_night, theme } from '../../../contracts/festival.json'
 
-export const FESTIVAL = { name, hashtag }
+export const FESTIVAL = { name, hashtag, nights: nights.length, demoNight: demo_night }
 export { theme }
 
 const kebab = (k: string) => k.replace(/_/g, '-')

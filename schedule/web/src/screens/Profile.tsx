@@ -31,6 +31,8 @@ export default function Profile() {
         <Button onClick={() => go('favorite', 'tab=mine')}>Vezi lineup-ul meu</Button>
         {!embed && <Button variant="outline" onClick={switchProfile}>Schimbă profilul</Button>}
       </div>
+      {/* Organizer demo: the Creators tab lives in the ops dashboard. */}
+      <button onClick={() => go('ops/creators')} className="block mx-auto mt-6 text-[14px] underline" style={{ color: 'var(--text-2)' }}>Organizator: Creators</button>
     </Screen>
   )
 }

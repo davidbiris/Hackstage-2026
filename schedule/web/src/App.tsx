@@ -12,9 +12,14 @@ import Friends, { Compare, GroupDetail } from './screens/Friends'
 import Profile from './screens/Profile'
 import Splash from './screens/Splash'
 import Nudge from './screens/Nudge'
+import Tonight from './screens/Tonight'
+import Highlights from './screens/Highlights'
+import Creators from './screens/Creators'
+import StoryPlayer from './wrapped/StoryPlayer'
 
 const SCREENS: Record<string, () => ReactNode> = {
   home: () => <Home />, favorite: () => <Favorite />, map: () => <MapScreen />, friends: () => <Friends />, profile: () => <Profile />, nudge: () => <Nudge />,
+  wrapped: () => <StoryPlayer />, tonight: () => <Tonight />, highlights: () => <Highlights />,
 }
 
 function Phone({ nav = true, children }: { nav?: boolean; children: ReactNode }) {
@@ -51,6 +56,12 @@ export default function App() {
         {['home', 'favorite', 'map', 'friends', 'profile'].map((s) => (
           <Route key={s} path={`/${s}`} element={<Phone>{SCREENS[s]()}</Phone>} />
         ))}
+        {['wrapped', 'tonight', 'highlights'].map((s) => (
+          <Route key={s} path={`/${s}`} element={<Phone nav={false}>{SCREENS[s]()}</Phone>} />
+        ))}
+        {/* Organizer screen: full width, outside the phone frame. */}
+        <Route path="/ops/creators" element={<Creators />} />
+        <Route path="/embed/ops/creators" element={<Creators />} />
         <Route path="/friends/:id" element={<Phone nav={false}><Compare /></Phone>} />
         <Route path="/friends/groups/:gid" element={<Phone nav={false}><GroupDetail /></Phone>} />
         <Route path="/embed/friends/groups/:gid" element={<EmbedCompare detail />} />

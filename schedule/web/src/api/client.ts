@@ -1,4 +1,6 @@
-import type { CrowdPayload, FriendRequest, FriendsPayload, Group, GroupLineup, MapGeometry, User, WorldData } from './types'
+import type {
+  ConfirmBody, ConfirmResult, ContentItem, CrowdPayload, FriendRequest, FriendsPayload, Group, GroupLineup, HighlightItem, MapGeometry, TonightPayload, User, WorldData, WrappedPayload,
+} from './types'
 
 export const USER_KEY = 'ps_user_id'
 
@@ -34,6 +36,18 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 }
 
 const e = encodeURIComponent
+
+type Fallback = typeof import('./devFallback')
+/** Dev only: while schedule/server has no such endpoint (404), answer from contracts/fixtures. Production builds always use the API. */
+async function orFixture<T>(p: Promise<T>, fb: (f: Fallback, user: string) => T | Promise<T>): Promise<T> {
+  try { return await p } catch (err) {
+    if (!import.meta.env.DEV || !(err instanceof ApiError) || err.status !== 404) throw err
+    const f = await import('./devFallback')
+    console.info('[dev] endpoint missing on the server, using contracts/fixtures')
+    return fb(f, apiUser ?? '')
+  }
+}
+const list = <T,>(r: T[] | { items: T[] }) => (Array.isArray(r) ? r : r.items)
 export const api = {
   world: () => call<WorldData>('GET', '/world'),
   map: () => call<MapGeometry>('GET', '/map'),
@@ -62,4 +76,13 @@ export const api = {
   addMember: (id: string, user_id: string) => call<Group>('POST', `/me/groups/${e(id)}/members`, { user_id }),
   removeMember: (id: string, userId: string) => call<Group>('DELETE', `/me/groups/${e(id)}/members/${e(userId)}`),
   groupLineup: (id: string) => call<GroupLineup>('GET', `/me/groups/${e(id)}/lineup`),
+
+  wrapped: () => orFixture(call<WrappedPayload>('GET', '/me/wrapped'), (f, u) => f.wrapped(u)),
+  tonight: (night: number) => orFixture(call<TonightPayload>('GET', `/me/tonight?night=${night}`), (f, u) => f.tonight(u, night)),
+  confirmNight: (body: ConfirmBody) => orFixture(call<ConfirmResult>('POST', '/me/attendance/confirm', body), (f, u) => f.confirm(u, body)),
+  creatorsContent: (night: number) =>
+    orFixture(call<{ items: ContentItem[] }>('GET', `/creators/content?night=${night}`), (f) => f.content(night)).then((r) => r.items),
+  patchContent: (id: string, patch: Partial<Pick<ContentItem, 'captions' | 'status'>>) =>
+    orFixture(call<ContentItem>('PATCH', `/creators/content/${e(id)}`, patch), (f) => f.patchContent(id, patch)),
+  highlights: () => orFixture(call<HighlightItem[] | { items: HighlightItem[] }>('GET', '/highlights'), (f, u) => f.highlights(u)).then(list),
 }
