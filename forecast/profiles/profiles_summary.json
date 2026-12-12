@@ -73,229 +73,229 @@
  "checks": {
   "chosen_outside_presence_window": 0,
   "chosen_overlapping": 0,
-  "corr_real_stage_stops_vs_chosen_sets": 0.791
+  "corr_real_stage_stops_vs_chosen_sets": 0.853
  },
- "chosen_sets_per_profile": 2.56,
+ "chosen_sets_per_profile": 2.77,
  "ticket_shares": {
-  "stage-A": 0.425,
-  "stage-C": 0.211,
-  "stage-D": 0.031
+  "stage-A": 0.427,
+  "stage-C": 0.244,
+  "stage-D": 0.03
  },
  "demand_note": "Counts below are over all three Pukkelpop days (~11k profiles each); one simulated day uses one day's profiles.",
  "demand_per_slot": {
   "slot-01": {
    "artist": "DJ Faby",
-   "stage": "stage-A",
+   "stage": "stage-B",
    "start": "18:00",
-   "profiles": 1836
+   "profiles": 3991
   },
   "slot-02": {
    "artist": "DJ Asto",
-   "stage": "stage-A",
-   "start": "19:15",
-   "profiles": 2321
+   "stage": "stage-C",
+   "start": "20:00",
+   "profiles": 620
   },
   "slot-03": {
    "artist": "Clean Bandit",
-   "stage": "stage-A",
-   "start": "20:30",
-   "profiles": 6901
+   "stage": "stage-B",
+   "start": "00:45",
+   "profiles": 2189
   },
   "slot-04": {
    "artist": "INNA",
    "stage": "stage-A",
-   "start": "21:55",
-   "profiles": 8545
+   "start": "21:05",
+   "profiles": 8022
   },
   "slot-05": {
    "artist": "Ozuna",
-   "stage": "stage-A",
-   "start": "23:20",
-   "profiles": 6995
+   "stage": "stage-B",
+   "start": "02:00",
+   "profiles": 1794
   },
   "slot-06": {
    "artist": "HUGEL",
-   "stage": "stage-A",
-   "start": "01:05",
-   "profiles": 2749
+   "stage": "stage-D",
+   "start": "23:30",
+   "profiles": 537
   },
   "slot-07": {
    "artist": "Emaa",
    "stage": "stage-B",
    "start": "19:00",
-   "profiles": 6679
+   "profiles": 5194
   },
   "slot-08": {
    "artist": "Andrei Bănuță",
    "stage": "stage-B",
    "start": "20:00",
-   "profiles": 4922
+   "profiles": 6350
   },
   "slot-09": {
    "artist": "Theo Rose",
    "stage": "stage-B",
    "start": "21:00",
-   "profiles": 9191
+   "profiles": 9736
   },
   "slot-10": {
    "artist": "Carla's Dreams",
    "stage": "stage-B",
    "start": "22:15",
-   "profiles": 8465
+   "profiles": 8623
   },
   "slot-11": {
    "artist": "Puya",
    "stage": "stage-B",
    "start": "23:30",
-   "profiles": 8330
+   "profiles": 10299
   },
   "slot-12": {
    "artist": "Babasha",
-   "stage": "stage-C",
-   "start": "20:00",
-   "profiles": 3298
+   "stage": "stage-A",
+   "start": "19:00",
+   "profiles": 6200
   },
   "slot-13": {
    "artist": "Jador",
    "stage": "stage-C",
    "start": "21:15",
-   "profiles": 1941
+   "profiles": 2562
   },
   "slot-14": {
    "artist": "Tzancă Uraganu",
    "stage": "stage-C",
    "start": "22:30",
-   "profiles": 4632
+   "profiles": 5659
   },
   "slot-15": {
    "artist": "Luis Gabriel",
    "stage": "stage-C",
    "start": "00:00",
-   "profiles": 2130
+   "profiles": 3087
   },
   "slot-16": {
    "artist": "Micuțu",
    "stage": "stage-D",
    "start": "20:00",
-   "profiles": 293
+   "profiles": 252
   },
   "slot-17": {
    "artist": "Bordea",
    "stage": "stage-D",
    "start": "22:00",
-   "profiles": 214
+   "profiles": 166
   },
   "slot-18": {
    "artist": "A$AP Rocky",
-   "stage": "stage-B",
+   "stage": "stage-A",
    "start": "00:45",
-   "profiles": 3000
+   "profiles": 3136
   },
   "slot-19": {
    "artist": "Playboi Carti",
-   "stage": "stage-B",
+   "stage": "stage-A",
    "start": "02:00",
-   "profiles": 1718
+   "profiles": 1463
   },
   "slot-20": {
    "artist": "NUSHA",
-   "stage": "stage-D",
+   "stage": "stage-A",
    "start": "23:30",
-   "profiles": 98
+   "profiles": 145
   },
   "slot-21": {
    "artist": "Future",
-   "stage": "stage-D",
-   "start": "00:45",
-   "profiles": 362
+   "stage": "stage-A",
+   "start": "22:15",
+   "profiles": 6361
   },
   "slot-22": {
    "artist": "Ian & Azteca",
-   "stage": "stage-D",
-   "start": "02:30",
-   "profiles": 61
+   "stage": "stage-A",
+   "start": "20:00",
+   "profiles": 5123
   }
  },
  "top_favourites": [
   [
-   "Lazy Ed",
-   5631
-  ],
-  [
-   "Puya",
-   5298
-  ],
-  [
-   "Rareș",
-   5226
-  ],
-  [
-   "Smiley",
-   4681
-  ],
-  [
-   "INNA",
-   4680
-  ],
-  [
-   "Irina Rimes",
-   4615
-  ],
-  [
-   "Alina Eremia",
-   4500
-  ],
-  [
-   "Theo Rose",
-   4393
-  ],
-  [
    "Tzancă Uraganu",
-   4212
-  ],
-  [
-   "Carla's Dreams",
-   4083
-  ],
-  [
-   "Delia",
-   4031
-  ],
-  [
-   "Mario",
-   4015
+   5123
   ],
   [
    "Babasha",
-   3870
+   4728
   ],
   [
-   "AMI",
-   3644
+   "Lazy Ed",
+   4493
+  ],
+  [
+   "Puya",
+   4473
   ],
   [
    "BDLP",
-   3536
+   4330
   ],
   [
-   "The Motans",
-   3465
+   "Rareș",
+   4264
   ],
   [
    "Costel Biju",
-   3348
+   4174
   ],
   [
-   "Liviu Teodorescu",
-   3247
+   "Smiley",
+   3969
+  ],
+  [
+   "INNA",
+   3938
+  ],
+  [
+   "Irina Rimes",
+   3931
   ],
   [
    "Alex Botea",
-   3147
+   3889
+  ],
+  [
+   "Alina Eremia",
+   3873
+  ],
+  [
+   "Luis Gabriel",
+   3817
   ],
   [
    "Iuly Neamțu",
-   3057
+   3804
+  ],
+  [
+   "Theo Rose",
+   3663
+  ],
+  [
+   "Denis Rămniceanu",
+   3549
+  ],
+  [
+   "Mario",
+   3444
+  ],
+  [
+   "Delia",
+   3382
+  ],
+  [
+   "Carla's Dreams",
+   3256
+  ],
+  [
+   "AMI",
+   3170
   ]
  ]
 }
