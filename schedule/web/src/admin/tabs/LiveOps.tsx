@@ -11,7 +11,9 @@ import Nudges from '../live/Nudges'
 const START_CMD = '.venv\\Scripts\\python -m uvicorn server:app --app-dir ops-dashboard --port 8000'
 const INSTALL_CMD = '.venv\\Scripts\\python -m pip install -r ops-dashboard\\requirements.txt'
 
-function useWide(q = '(min-width: 1280px)') {
+// Marius's page (map, zones, cameras and the camera picture) needs about 1100 px to sit side by side, so the
+// nudges go beside it only on very wide screens; otherwise they fold into a bar above and the page gets the full width.
+function useWide(q = '(min-width: 1760px)') {
   const [wide, setWide] = useState(() => window.matchMedia(q).matches)
   useEffect(() => {
     const m = window.matchMedia(q)
