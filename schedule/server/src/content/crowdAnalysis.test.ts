@@ -125,9 +125,10 @@ describe('real moments replace fixture moments of the same slot', () => {
 
   test('an empty map changes nothing', () => {
     const empty = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [] }, dataDir: SAMPLE_DIR })
-    assert.deepEqual(empty.moments(), new ContentData(ds).moments())
+    // Fixtures only. Not `new ContentData(ds)`: the repo's own map now has David's exported sets.
+    assert.deepEqual(empty.moments(), empty.fixture('moments.json', []))
     const missing = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, set_dir: 'nope/nope' }] }, dataDir: SAMPLE_DIR })
-    assert.deepEqual(missing.contentBase().map((c) => c.id), new ContentData(ds).contentBase().map((c) => c.id))
+    assert.deepEqual(missing.contentBase().map((c) => c.id), empty.contentBase().map((c) => c.id))
   })
 })
 

@@ -250,7 +250,8 @@ describe('GET /api/admin/recap', () => {
   })
 
   test('no moments → empty numbers, still a post', () => {
-    const cd = new ContentData(ds, DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/no-such-fixtures'))
+    // No fixtures and no mapped clips (the repo's own map now has David's exported sets).
+    const cd = new ContentData(ds, DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/no-such-fixtures'), { map: { sets: [] } })
     const x = festivalRecap(cd)
     assert.equal(x.total_moments, 0)
     assert.equal(x.biggest_moment, null)
