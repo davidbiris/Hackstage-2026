@@ -265,6 +265,8 @@ export function buildHighlights(db: DatabaseSync, cd: ContentData, userId: strin
         caption: c.captions.instagram_ro,
         artists: [...new Set(full.moments.map((m) => cd.artist(m.artist_id).name))],
         been_here: full.moments.some((m) => mine.has(m.slot_id)),
+        // One of David's clips without cleared rights, shown only while the "test clips" demo switch is on.
+        test_only: cd.rightsBlocked(c.id),
       }
     })
   return { items }

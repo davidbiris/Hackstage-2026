@@ -88,10 +88,12 @@ describe('POST /api/me/wrapped/event', () => {
 describe('demo controls', () => {
   test('Wrapped is released by default; locking it returns 403 and tells everyone', async () => {
     const { req, events } = setup()
-    assert.deepEqual(await (await req('GET', '/api/admin/demo')).json(), { wrapped_released: true })
+    assert.deepEqual(await (await req('GET', '/api/admin/demo')).json(), { wrapped_released: true, test_clips: false })
     assert.equal((await req('GET', '/api/me/wrapped', undefined, 'u_ana')).status, 200)
     assert.equal((await req('POST', '/api/admin/demo', { wrapped_released: 'nu' })).status, 400)
-    assert.deepEqual(await (await req('POST', '/api/admin/demo', { wrapped_released: false })).json(), { wrapped_released: false })
+    assert.equal((await req('POST', '/api/admin/demo', { test_clips: 1 })).status, 400)
+    assert.equal((await req('POST', '/api/admin/demo', {})).status, 400)
+    assert.deepEqual(await (await req('POST', '/api/admin/demo', { wrapped_released: false })).json(), { wrapped_released: false, test_clips: false })
     const locked = await req('GET', '/api/me/wrapped', undefined, 'u_ana')
     assert.equal(locked.status, 403)
     assert.match((await locked.json()).error, /lansat/)

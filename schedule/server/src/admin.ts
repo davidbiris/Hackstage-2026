@@ -22,13 +22,16 @@ const count = (db: DatabaseSync, sql: string) => (db.prepare(sql).get() as { n: 
 
 // ---------- demo switches ----------
 
-export type DemoSettings = { wrapped_released: boolean }
-const DEMO_DEFAULTS: DemoSettings = { wrapped_released: true }
+/** `test_clips`: clips without cleared rights (David's `blocked_rights`) may be approved and shown inside
+ *  the attendee app, for the demo only. They can never be published. Off by default. */
+export type DemoSettings = { wrapped_released: boolean; test_clips: boolean }
+const DEMO_DEFAULTS: DemoSettings = { wrapped_released: true, test_clips: false }
+const DEMO_KEYS = Object.keys(DEMO_DEFAULTS) as (keyof DemoSettings)[]
 
 export function getDemo(db: DatabaseSync): DemoSettings {
   const rows = db.prepare('SELECT key, value FROM admin_settings').all() as { key: string; value: string }[]
   const out: DemoSettings = { ...DEMO_DEFAULTS }
-  for (const r of rows) if (r.key === 'wrapped_released') out.wrapped_released = JSON.parse(r.value) === true
+  for (const r of rows) for (const k of DEMO_KEYS) if (r.key === k) out[k] = JSON.parse(r.value) === true
   return out
 }
 export function setDemo(db: DatabaseSync, patch: Partial<DemoSettings>): DemoSettings {
@@ -322,9 +325,17 @@ export function registerAdminRoutes(app: Hono, { db, cd, hub, caller, body, fail
   app.get('/api/admin/demo', (c) => c.json(getDemo(db)))
   app.post('/api/admin/demo', async (c) => {
     const b = await body(c)
-    if (typeof b.wrapped_released !== 'boolean') fail(400, 'wrapped_released trebuie să fie true sau false')
-    const demo = setDemo(db, { wrapped_released: b.wrapped_released as boolean })
+    const patch: Partial<DemoSettings> = {}
+    for (const k of DEMO_KEYS) {
+      if (b[k] === undefined) continue
+      if (typeof b[k] !== 'boolean') fail(400, `${k} trebuie să fie true sau false`)
+      patch[k] = b[k] as boolean
+    }
+    if (!Object.keys(patch).length) fail(400, 'Trimite wrapped_released sau test_clips')
+    const demo = setDemo(db, patch)
     hub.broadcast('demo_updated', demo)
+    // Test clips appear in or leave Creators, Highlights and the Wrapped: same event as a Creators edit.
+    if (patch.test_clips !== undefined) hub.broadcast('content_updated', { content_id: null, status: null, night: null, source: 'demo' })
     return c.json(demo)
   })
   app.post('/api/admin/demo/reset', (c) => {

@@ -41,7 +41,8 @@ export interface ClipSource {
   connected: boolean; clips: number; blocked: number
 }
 
-export interface DemoSettings { wrapped_released: boolean }
+/** `test_clips`: clips without cleared rights may be approved and shown in the attendee app (demo only, never published). */
+export interface DemoSettings { wrapped_released: boolean; test_clips: boolean }
 export interface DemoReset { ok: true; cleared: { attendance: number; attendance_nights: number; content_overrides: number; wrapped_events: number } }
 
 export type AggregateRow = { artist_id: string; count: number }
@@ -52,7 +53,7 @@ export const admin = {
   clashes: (night?: number) => req<Clashes>('GET', `/api/admin/clashes${qs({ night })}`),
   sources: () => req<ClipSource[]>('GET', '/api/admin/sources'),
   demo: () => req<DemoSettings>('GET', '/api/admin/demo'),
-  setDemo: (s: DemoSettings) => req<DemoSettings>('POST', '/api/admin/demo', s),
+  setDemo: (s: Partial<DemoSettings>) => req<DemoSettings>('POST', '/api/admin/demo', s),
   resetDemo: () => req<DemoReset>('POST', '/api/admin/demo/reset'),
 
   // Existing read-only endpoints the dashboard also uses.

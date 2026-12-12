@@ -38,6 +38,8 @@ export default function Creators({ inLayout = false }: { inLayout?: boolean }) {
   const [night, setNight] = useState(FESTIVAL.demoNight)
   const q = useQuery(`creators:${night}`, () => api.creatorsContent(night))
   const items = q.data ?? []
+  // Organizer demo switch (Setări și demo): clips without cleared rights can be approved for the app only.
+  const testClips = useQuery('demo', api.demo).data?.test_clips === true
   const waiting = items.filter((c) => c.status === 'draft').length
   const nights = Array.from({ length: FESTIVAL.nights }, (_, k) => k + 1)
 
@@ -82,7 +84,7 @@ export default function Creators({ inLayout = false }: { inLayout?: boolean }) {
               </div>
               {items.length === 0 && <p className="text-[15px]" style={{ color: 'var(--text-2)' }}>Niciun conținut pentru noaptea asta.</p>}
               <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(440px, 100%), 1fr))' }}>
-                {items.map((c) => <Draft key={`${c.id}:${c.status}:${JSON.stringify(c.captions)}`} item={c} night={night} />)}
+                {items.map((c) => <Draft key={`${c.id}:${c.status}:${JSON.stringify(c.captions)}`} item={c} night={night} testClips={testClips} />)}
               </div>
             </section>
           </div>
@@ -121,7 +123,7 @@ function MomentsByStage({ items }: { items: ContentItem[] }) {
 
 const small = 'h-10 px-4 text-[14px] font-semibold active:opacity-80 disabled:opacity-40'
 
-function Draft({ item, night }: { item: ContentItem; night: number }) {
+function Draft({ item, night, testClips }: { item: ContentItem; night: number; testClips: boolean }) {
   const { toast } = useApp()
   const W = useWorld()
   const [captions, setCaptions] = useState<Captions>(() => fillCopy(item.captions))
@@ -130,6 +132,8 @@ function Draft({ item, night }: { item: ContentItem; night: number }) {
   const st = STATUS[item.status] ?? STATUS.draft
   const src = mediaUrl(item.video_path)
   const artists = [...new Set((item.moments ?? []).map((m) => m.artist ?? W.artistById(m.artist_id).name))]
+  // A clip without cleared rights can be approved only while "Clipuri de test în aplicație" is on (Setări și demo).
+  const locked = !!item.rights_blocked && !testClips
 
   const patch = async (p: { captions?: Captions; status?: ContentStatus }, done: string) => {
     setBusy(true)
@@ -152,7 +156,7 @@ function Draft({ item, night }: { item: ContentItem; night: number }) {
           </div>
           <div className="flex flex-col items-end gap-1 shrink-0">
             <Pill tone={st.tone} className="!text-[12px] !py-0.5">{st.label}</Pill>
-            {item.rights_blocked && <Pill tone="red" className="!text-[12px] !py-0.5">Drepturi blocate, doar pentru test</Pill>}
+            {item.rights_blocked && <Pill tone="red" className="!text-[12px] !py-0.5">{testClips ? 'Clip de test, doar în aplicație' : 'Drepturi blocate, doar pentru test'}</Pill>}
           </div>
         </div>
         {CHANNELS.map(({ key, label }) => (
@@ -163,8 +167,10 @@ function Draft({ item, night }: { item: ContentItem; night: number }) {
               style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 10 }} />
           </label>
         ))}
+        {locked && <div className="text-[13px]" style={{ color: 'var(--text-2)' }}>Nu poate fi aprobat: drepturile nu sunt confirmate. Pentru demo, pornește „Clipuri de test în aplicație” din Setări și demo.</div>}
         <div className="flex flex-wrap gap-2 mt-1">
-          <button disabled={busy || item.status === 'approved' || item.rights_blocked} title={item.rights_blocked ? 'Clipul nu are drepturi confirmate' : undefined} onClick={() => patch({ status: 'approved', ...(dirty ? { captions } : {}) }, 'Aprobat. Apare în Highlights.')} className={small}
+          <button disabled={busy || item.status === 'approved' || locked} title={locked ? 'Clipul nu are drepturi confirmate. Pornește „Clipuri de test în aplicație” din Setări și demo.' : undefined}
+            onClick={() => patch({ status: 'approved', ...(dirty ? { captions } : {}) }, item.rights_blocked ? 'Aprobat ca test. Apare doar în aplicație.' : 'Aprobat. Apare în Highlights.')} className={small}
             style={{ background: 'var(--accent)', color: 'var(--on-accent)', borderRadius: 10 }}>Aprobă</button>
           <button disabled={busy || item.status === 'draft'} onClick={() => patch({ status: 'draft' }, 'Mutat înapoi în drafturi.')} className={small}
             style={{ border: '1px solid var(--border)', color: 'var(--text)', borderRadius: 10 }}>Respinge</button>

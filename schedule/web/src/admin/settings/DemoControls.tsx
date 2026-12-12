@@ -1,10 +1,10 @@
-// Demo controls: the Live ops festival clock, the Wrapped switch and the demo data reset.
+// Demo controls: the Live ops festival clock, the Wrapped and test-clips switches and the demo data reset.
 import { useEffect, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { errMsg } from '../../api/client'
 import { hhmm } from '../../lib/time'
 import { useApp } from '../../state/AppContext'
-import { admin, type ClockChange, type DemoReset } from '../api'
+import { admin, type ClockChange, type DemoReset, type DemoSettings } from '../api'
 import { useAdminClock } from '../clock'
 import { Btn, Notice, Panel, usePoll } from '../overview/common'
 import Confirm from './Confirm'
@@ -65,11 +65,18 @@ export function AppDemo() {
   useEffect(() => { if (cleared) { const t = setTimeout(() => setCleared(null), 15000); return () => clearTimeout(t) } }, [cleared])
 
   const on = demo.data?.wrapped_released ?? false
-  const toggle = async () => {
+  const testClips = demo.data?.test_clips ?? false
+  const set = async (patch: Partial<DemoSettings>) => {
     setBusy(true)
-    try { demo.setData(await admin.setDemo({ wrapped_released: !on })) } catch (e) { toast(errMsg(e), 'error') }
+    try { demo.setData(await admin.setDemo(patch)) } catch (e) { toast(errMsg(e), 'error') }
     setBusy(false)
   }
+  const sw = (checked: boolean, labelId: string, onClick: () => void) => (
+    <button role="switch" aria-checked={checked} aria-labelledby={labelId} disabled={busy || !demo.data} onClick={onClick}
+      className="ml-auto shrink-0 relative disabled:opacity-40" style={{ width: 46, height: 26, borderRadius: 13, background: checked ? 'var(--accent)' : 'var(--surface-2)', border: '1px solid var(--border)' }}>
+      <span aria-hidden style={{ position: 'absolute', top: 2, left: checked ? 22 : 2, width: 20, height: 20, borderRadius: 10, background: checked ? 'var(--on-accent)' : 'var(--text-2)', transition: 'left .15s' }} />
+    </button>
+  )
 
   return (
     <Panel title="Aplicația participanților">
@@ -80,10 +87,19 @@ export function AppDemo() {
             {demo.error ? demo.error : on ? 'Cardul Wrapped apare pe ecranul principal al aplicației.' : 'Cardul Wrapped e ascuns în aplicație.'}
           </div>
         </div>
-        <button role="switch" aria-checked={on} aria-labelledby="wrapped-label" disabled={busy || !demo.data} onClick={toggle}
-          className="ml-auto shrink-0 relative disabled:opacity-40" style={{ width: 46, height: 26, borderRadius: 13, background: on ? 'var(--accent)' : 'var(--surface-2)', border: '1px solid var(--border)' }}>
-          <span aria-hidden style={{ position: 'absolute', top: 2, left: on ? 22 : 2, width: 20, height: 20, borderRadius: 10, background: on ? 'var(--on-accent)' : 'var(--text-2)', transition: 'left .15s' }} />
-        </button>
+        {sw(on, 'wrapped-label', () => void set({ wrapped_released: !on }))}
+      </div>
+
+      <div className="mt-5 pt-5 flex items-start gap-4" style={{ borderTop: '1px solid var(--border)' }}>
+        <div className="min-w-0">
+          <div className="text-[15px] font-semibold" id="test-clips-label">Clipuri de test în aplicație</div>
+          <div className="text-[13px] mt-0.5" style={{ color: 'var(--text-2)' }}>
+            {testClips
+              ? 'Clipurile fără drepturi confirmate pot fi aprobate în Creators și apar în aplicație, marcate „Clip de test”. Nu pot fi publicate.'
+              : 'Clipurile fără drepturi confirmate rămân drafturi în Creators și nu apar în aplicație.'}
+          </div>
+        </div>
+        {sw(testClips, 'test-clips-label', () => void set({ test_clips: !testClips }))}
       </div>
 
       <div className="mt-5 pt-5 flex flex-col gap-3" style={{ borderTop: '1px solid var(--border)' }}>

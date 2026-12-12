@@ -9,6 +9,7 @@ import { Hono } from 'hono'
 import { FestivalDataSource } from '../data/festival.ts'
 import { openDb } from '../db.ts'
 import { seed } from '../seed.ts'
+import { setDemo } from '../admin.ts'
 import { buildHighlights } from './build.ts'
 import { approvedClipVideo, contentItems, creatorsItem, PatchError, patchContent } from './creators.ts'
 import { cleanCaption, forecastCount, hhmm, momentType } from './crowdAnalysis.ts'
@@ -149,6 +150,25 @@ describe('rights', () => {
     assert.equal(approvedClipVideo(contentItems(db, cd), `m_ca_${CLIP1}`), 'media/ca/valea-sunetului-2026/ozuna/clips/01_drop_45m00s/clip.mp4')
     assert.ok(buildHighlights(db, cd, 'u_mihai').items.some((i) => i.id === `c_ca_${CLIP1}`))
     assert.ok(!buildHighlights(db, cd, 'u_mihai').items.some((i) => i.id === blocked))
+  })
+
+  test('the "test clips" demo switch lets a blocked clip into the app, never published', () => {
+    const db = fresh()
+    const blocked = `c_ca_${CLIP2}`
+    setDemo(db, { test_clips: true })
+    assert.throws(() => patchContent(db, cd, blocked, { status: 'published' }), (e: unknown) => e instanceof PatchError && e.status === 409 && /publicat/.test(e.message))
+    assert.equal(patchContent(db, cd, blocked, { status: 'approved' }).status, 'approved')
+    assert.ok(approvedClipVideo(contentItems(db, cd), `m_ca_${CLIP2}`))
+    const hl = buildHighlights(db, cd, 'u_mihai').items
+    assert.equal(hl.find((i) => i.id === blocked)?.test_only, true)
+    assert.ok(hl.filter((i) => i.id !== blocked).every((i) => i.test_only === false))
+    // Switch off: served as a draft again and gone from the app, without touching what was stored.
+    setDemo(db, { test_clips: false })
+    assert.equal(contentItems(db, cd).find((c) => c.id === blocked)!.status, 'draft')
+    assert.equal(approvedClipVideo(contentItems(db, cd), `m_ca_${CLIP2}`), null)
+    assert.ok(!buildHighlights(db, cd, 'u_mihai').items.some((i) => i.id === blocked))
+    setDemo(db, { test_clips: true })
+    assert.equal(contentItems(db, cd).find((c) => c.id === blocked)!.status, 'approved')
   })
 })
 

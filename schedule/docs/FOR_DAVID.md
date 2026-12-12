@@ -72,7 +72,7 @@ You can add the entry yourself and push it, or send us these values and we'll ad
 | `captions.social_ro` | TikTok and Story captions |
 | `captions.ro` / `captions.en` | Instagram RO / EN captions |
 | `hashtags` | dropped; we add our festival hashtag from `festival.json` |
-| `status: blocked_rights` | shown in Creators as "Drepturi blocate, doar pentru test", and it can't be approved |
+| `status: blocked_rights` | shown in Creators as "Drepturi blocate, doar pentru test", and it can't be approved. Demo only: with the organizer switch "Clipuri de test în aplicație" on (Setări și demo, off by default), it can be approved and shown inside the attendee app, labelled "Clip de test"; it can never be marked published. Set `clips_allowed: true` when the rights are cleared and it becomes a normal clip |
 | `files.mp4` / `files.thumb` | served read-only at `/media/ca/<set_dir>/clips/...` |
 
 Your clips for a slot replace our placeholder moments and clips for that slot only; every other slot stays on placeholders. The Wrapped moment card plays the first 12 seconds of a clip (the spec's limit), while Highlights and Creators play the whole clip.
