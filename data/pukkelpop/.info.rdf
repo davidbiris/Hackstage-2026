@@ -1,0 +1,1750 @@
+<rdf:RDF
+    xmlns:dc="http://purl.org/dc/terms/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:opmv="http://purl.org/net/opmv/ns#"
+    xmlns:dctypes="http://purl.org/dc/dcmitype/"
+    xmlns:schema="http://schema.org/"
+    xmlns:bibo="http://purl.org/ontology/bibo/"
+    xmlns:repo="http://vocab.bris.ac.uk/data/repository#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/">
+  <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08">
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:24:53.172Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.IndexDepositTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:24:59.613Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:issued>2022</dc:issued>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:55.603Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:55.708Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:36.959Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:37.972Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:55.586Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:55.592Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+    >157267719</dc:extent>
+    <dc:publisher>University of Bristol</dc:publisher>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:21.871Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:21.899Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:25.415Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:26.437Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:32.107Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:32.358Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:25:10.089Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PublishSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:25:10.149Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:18.317Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.331Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:38.447Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:38.699Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:hasPart>
+      <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/README.txt">
+        <rdfs:label>README.txt</rdfs:label>
+        <dc:format>text/plain; charset=UTF-8</dc:format>
+        <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1826</dc:extent>
+        <foaf:sha1>77c6c8f7949275ca99c292e504a471e10a05dc6c</foaf:sha1>
+      </rdf:Description>
+    </dc:hasPart>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.632Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.878Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:language>eng</dc:language>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:48.554Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:55.572Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:20.771Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:21.807Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:license rdf:resource="http://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/non-commercial-government-licence.htm"/>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:31.977Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:32.085Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:31.95Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:31.956Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:01.509Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:01.547Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:creator rdf:parseType="Collection">
+      <rdf:Description rdf:about="http://data.bris.ac.uk/people/337697">
+        <rdfs:label>Nikolai Bode</rdfs:label>
+      </rdf:Description>
+      <rdf:Description rdf:about="http://data.bris.ac.uk/people/468778">
+        <rdfs:label>Christopher King</rdfs:label>
+      </rdf:Description>
+    </dc:creator>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.493Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.872Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:24:53.053Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.RemovePreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:24:53.117Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:22.115Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:22.364Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:00.953Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:01.11Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <repo:base-directory>/RDSF3/projects/Pedestrian_dynamics</repo:base-directory>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:26.969Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:27.005Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.368Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.376Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:21.927Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:22.085Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:25:08.502Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.DataCiteSubmit</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:25:09.945Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.935Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.973Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <bibo:doi>10.5523/bris.7ob8ukji8iwp2n0l94n4ykc08</bibo:doi>
+    <dc:description>Deposit contains anonymous WiFi localisation data of festival visitors indicating if WiFi enabled devices are within the range of a detector (from: doi:10.1109/WoWMoM.2013.6583443) and derived from this sequences of locations visited by devices alongside properties of the locations.&#xD;
+&#xD;
+This dataset is published under the Creative Commons Attribution-ShareAlike CC BY SA license.</dc:description>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.367Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.427Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:56.073Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:56.088Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:17.895Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:17.945Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:16.86Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:16.873Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:26.686Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:26.941Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:00.305Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:00.834Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:25:04.144Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.MDExtractTika</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:25:08.22Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/Dataset"/>
+    <dc:available>2022-07-08</dc:available>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:26.52Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:26.666Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.902Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.908Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.448Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:07:19.577Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:17.587Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:17.849Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:dateSubmitted rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+    >2022-06-24T09:11:45.45Z</dc:dateSubmitted>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:31.405Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:31.928Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <repo:organisation rdf:resource="http://data.bris.ac.uk/orgs/FENG"/>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:38.059Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:38.07Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:38.754Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:38.796Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:isReferencedBy>
+      <rdf:Description rdf:about="https://doi.org/10.1109/WoWMoM.2013.6583443">
+        <rdfs:label>WiFiPi: Involuntary tracking of visitors at mass events</rdfs:label>
+      </rdf:Description>
+    </dc:isReferencedBy>
+    <repo:includes-third-party-data>1</repo:includes-third-party-data>
+    <repo:other-licences>1</repo:other-licences>
+    <dc:title>WiFi localisation of festival visitors</dc:title>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:55.719Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-10-28T13:12:56.059Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <repo:state>Publishing</repo:state>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:16.974Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:17.53Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:32.382Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:10:32.404Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <repo:depositor>nb14397</repo:depositor>
+    <dc:hasPart>
+      <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed">
+        <rdfs:label>Processed</rdfs:label>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/README.txt">
+            <rdfs:label>README.txt</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >2121</dc:extent>
+            <foaf:sha1>a18b2cf67bb99054f0d0120940cea2619296de5a</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/dayminus1">
+            <rdfs:label>dayminus1</rdfs:label>
+          </dctypes:Collection>
+        </dc:hasPart>
+        <dc:hasPart>
+          <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1">
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=3600_confl_all_choice_data.csv">
+                <rdfs:label>day1_win=3600_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3297850</dc:extent>
+                <foaf:sha1>7544ddc3ff7d3630dce9dc340a037beb14a2015b</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=9000_confl_all_choice_data.csv">
+                <rdfs:label>day1_win=9000_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3293983</dc:extent>
+                <foaf:sha1>bbe43ab474534491a556cf3f7ae9e138afaf9cfe</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=3600_all_choice_data.csv">
+                <rdfs:label>day1_win=3600_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >2256764</dc:extent>
+                <foaf:sha1>7a71bf4bca01662b5fc4d2371f1f5fddc1acfe7d</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=7200_all_choice_data.csv">
+                <rdfs:label>day1_win=7200_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >2254224</dc:extent>
+                <foaf:sha1>9d0f407f71168647b21ec2ca0ff025a8ce1ee988</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=5400_confl_all_choice_data.csv">
+                <rdfs:label>day1_win=5400_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3295775</dc:extent>
+                <foaf:sha1>e551a87a35796dc9e491e71e351feca9ea291b4c</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=10800_all_choice_data.csv">
+                <rdfs:label>day1_win=10800_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >2252917</dc:extent>
+                <foaf:sha1>3d076c596fded57a79455c1e9dbf99e1655238b5</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_confl_all_choice_data.csv">
+                <rdfs:label>day1_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3295775</dc:extent>
+                <foaf:sha1>e551a87a35796dc9e491e71e351feca9ea291b4c</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=5400_all_choice_data.csv">
+                <rdfs:label>day1_win=5400_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >2255239</dc:extent>
+                <foaf:sha1>3af3702fe47e9ed70d11a93e588b3b49a6cf4f67</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=10800_confl_all_choice_data.csv">
+                <rdfs:label>day1_win=10800_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3292191</dc:extent>
+                <foaf:sha1>cf286276cba398421217da0de58c8188eab68ccf</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=9000_all_choice_data.csv">
+                <rdfs:label>day1_win=9000_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >2254070</dc:extent>
+                <foaf:sha1>18a84f5dadc5e80f11d404494fcd5a45ea728d48</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=1800_confl_all_choice_data.csv">
+                <rdfs:label>day1_win=1800_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3298219</dc:extent>
+                <foaf:sha1>ac343862e2ab98f998bfeb4794b1e825187d7815</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <rdfs:label>day1</rdfs:label>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=7200_confl_all_choice_data.csv">
+                <rdfs:label>day1_win=7200_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3294258</dc:extent>
+                <foaf:sha1>dd9e2d6c9d415d4ca52d6aa20f6de77eb982afaf</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_all_choice_data.csv">
+                <rdfs:label>day1_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >2255239</dc:extent>
+                <foaf:sha1>3af3702fe47e9ed70d11a93e588b3b49a6cf4f67</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=1800_all_choice_data.csv">
+                <rdfs:label>day1_win=1800_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >2256955</dc:extent>
+                <foaf:sha1>823f1eb6412434a6965b1897af8af280ecc39443</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+          </dctypes:Collection>
+        </dc:hasPart>
+        <dc:hasPart>
+          <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2">
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=7200_confl_all_choice_data.csv">
+                <rdfs:label>day2_win=7200_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1798546</dc:extent>
+                <foaf:sha1>a205128ef24c02b36a6a0baed7218784583db6f2</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=3600_confl_all_choice_data.csv">
+                <rdfs:label>day2_win=3600_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1798457</dc:extent>
+                <foaf:sha1>5be79cc9c4b779a96d6c154396198b3951cec88c</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=9000_confl_all_choice_data.csv">
+                <rdfs:label>day2_win=9000_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1798916</dc:extent>
+                <foaf:sha1>109ab0309319b641b47dd63700d0de71e4ccbd26</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=3600_all_choice_data.csv">
+                <rdfs:label>day2_win=3600_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1169816</dc:extent>
+                <foaf:sha1>389e9d2c26f5e379947fdce246f4d1872bd992ee</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=10800_all_choice_data.csv">
+                <rdfs:label>day2_win=10800_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1168946</dc:extent>
+                <foaf:sha1>b4e59a8f77d8f26e52309f296413dcebe82d713c</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_confl_all_choice_data.csv">
+                <rdfs:label>day2_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1797224</dc:extent>
+                <foaf:sha1>d63e0eefbbea706ba422efb6bd0ea599e6f6846b</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=1800_all_choice_data.csv">
+                <rdfs:label>day2_win=1800_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1169858</dc:extent>
+                <foaf:sha1>771fbe988b87bb9467a86fc784c9f5867a97134b</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <rdfs:label>day2</rdfs:label>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=9000_all_choice_data.csv">
+                <rdfs:label>day2_win=9000_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1170232</dc:extent>
+                <foaf:sha1>694882e54c8656705097cc170f8e7294818b0ebc</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=7200_all_choice_data.csv">
+                <rdfs:label>day2_win=7200_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1169933</dc:extent>
+                <foaf:sha1>bd96132cc6bfb1a8275204220e7f49d0442fe551</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=5400_confl_all_choice_data.csv">
+                <rdfs:label>day2_win=5400_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1797224</dc:extent>
+                <foaf:sha1>d63e0eefbbea706ba422efb6bd0ea599e6f6846b</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=1800_confl_all_choice_data.csv">
+                <rdfs:label>day2_win=1800_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1798352</dc:extent>
+                <foaf:sha1>a9750099ab3f070c17feb0f00b7ec961c5261366</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=5400_all_choice_data.csv">
+                <rdfs:label>day2_win=5400_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1169082</dc:extent>
+                <foaf:sha1>9d8a14a8e747f2e03bfee8a71f0762b254b4f2a6</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_all_choice_data.csv">
+                <rdfs:label>day2_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1169082</dc:extent>
+                <foaf:sha1>9d8a14a8e747f2e03bfee8a71f0762b254b4f2a6</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=10800_confl_all_choice_data.csv">
+                <rdfs:label>day2_win=10800_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >1797122</dc:extent>
+                <foaf:sha1>8394722972647265cafa33075d45a1514f3a3b20</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+          </dctypes:Collection>
+        </dc:hasPart>
+        <dc:hasPart>
+          <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3">
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=9000_all_choice_data.csv">
+                <rdfs:label>day3_win=9000_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3890335</dc:extent>
+                <foaf:sha1>65ed8f553c3b650ebb3b4c0412c9dc3f57e5eb49</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=7200_all_choice_data.csv">
+                <rdfs:label>day3_win=7200_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3919917</dc:extent>
+                <foaf:sha1>1381b68c9ca2650718354730aeafa913373b24cb</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_confl_all_choice_data.csv">
+                <rdfs:label>day3_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >6401610</dc:extent>
+                <foaf:sha1>26ace0ae92ebc238e5ab71a8e4a16665c69f90fc</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=7200_confl_all_choice_data.csv">
+                <rdfs:label>day3_win=7200_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >6377751</dc:extent>
+                <foaf:sha1>ced1dbff12cb07eefdc70fa48b472b08f3a80e48</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=1800_confl_all_choice_data.csv">
+                <rdfs:label>day3_win=1800_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >6431674</dc:extent>
+                <foaf:sha1>00cf10962535597a364dfc88218798f8a9b5bf44</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=5400_confl_all_choice_data.csv">
+                <rdfs:label>day3_win=5400_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >5836214</dc:extent>
+                <foaf:sha1>62a2be094e7ceaa8064f0ea395faad05e5c29c13</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=9000_confl_all_choice_data.csv">
+                <rdfs:label>day3_win=9000_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >6324336</dc:extent>
+                <foaf:sha1>704073003ac1cae2c9aa259cbb1eb521b1adcd66</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=10800_confl_all_choice_data.csv">
+                <rdfs:label>day3_win=10800_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >6240054</dc:extent>
+                <foaf:sha1>c4a48b88f5f9e3b067914c7077ee0013e14d1bc7</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=5400_all_choice_data.csv">
+                <rdfs:label>day3_win=5400_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3565667</dc:extent>
+                <foaf:sha1>7dd06928d62ec68c15238b7799e9d0e2f1e17b7d</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=10800_all_choice_data.csv">
+                <rdfs:label>day3_win=10800_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3831645</dc:extent>
+                <foaf:sha1>2e29c6505309bc93bfc4bbb1b3c2c35d77f0b146</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=1800_all_choice_data.csv">
+                <rdfs:label>day3_win=1800_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3951568</dc:extent>
+                <foaf:sha1>e1e1de93763db01f066a657b6207bf46c435e133</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=3600_all_choice_data.csv">
+                <rdfs:label>day3_win=3600_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3945575</dc:extent>
+                <foaf:sha1>09f871370029a3203b997e9f196045fbdde3ed55</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <rdfs:label>day3</rdfs:label>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=3600_confl_all_choice_data.csv">
+                <rdfs:label>day3_win=3600_confl_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >6420141</dc:extent>
+                <foaf:sha1>38fba6772ebb08c4153976c482cf377a7e9307ee</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_all_choice_data.csv">
+                <rdfs:label>day3_all_choice_data.csv</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >3934258</dc:extent>
+                <foaf:sha1>bb1a878f1346acbc136a76a37dd5a67ca551906a</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+          </dctypes:Collection>
+        </dc:hasPart>
+      </dctypes:Collection>
+    </dc:hasPart>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:25:10.259Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.ZipPreTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:25:10.297Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:15.736Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-16T14:22:16.782Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <repo:project>Pedestrian_dynamics</repo:project>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:26.468Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-11T11:07:26.497Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:hasFormat>
+      <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/7ob8ukji8iwp2n0l94n4ykc08.zip">
+        <dc:format>application/zip</dc:format>
+      </rdf:Description>
+    </dc:hasFormat>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.922Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.945Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <repo:data-steward rdf:resource="http://data.bris.ac.uk/people/337697"/>
+    <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+    >2022-11-23T11:24:52.861Z</dc:date>
+    <dc:hasPart>
+      <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code">
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/confl_mod_cal_vs_win_size.R">
+            <rdfs:label>confl_mod_cal_vs_win_size.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >18465</dc:extent>
+            <foaf:sha1>492780ab0f41538106771e3cdba4114d5ecb7b9f</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <rdfs:label>Code</rdfs:label>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/data_collation_vs_occ_win_size.R">
+            <rdfs:label>data_collation_vs_occ_win_size.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >15647</dc:extent>
+            <foaf:sha1>afd9c71e2940ceac2f993f50581fae4c7edef498</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/distance_extractor.R">
+            <rdfs:label>distance_extractor.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >3065</dc:extent>
+            <foaf:sha1>a6c7ee3c416e1754195824776badf98ab6d19cd7</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/occupancy_extractor.R">
+            <rdfs:label>occupancy_extractor.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >41005</dc:extent>
+            <foaf:sha1>2a8b2d376547846eba67704d36f81d3b93ad4356</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/dest_seq_extractor.R">
+            <rdfs:label>dest_seq_extractor.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >36441</dc:extent>
+            <foaf:sha1>6fe1536ce1f1cf2113574a0c9b8c2b1072023f3d</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/stay_time_extractor.R">
+            <rdfs:label>stay_time_extractor.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >19889</dc:extent>
+            <foaf:sha1>d636dc1333cef32246ddbab886459e4eb8850413</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/model_calibration.R">
+            <rdfs:label>model_calibration.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >13524</dc:extent>
+            <foaf:sha1>36184e117c3cf1e748396a1487bdba37ebf9be7b</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/choice_data_collation.R">
+            <rdfs:label>choice_data_collation.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >16494</dc:extent>
+            <foaf:sha1>68bfbe203940ec809e6816f83a94e1e1e04b373c</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/clean_mod_cal_vs_win_size.R">
+            <rdfs:label>clean_mod_cal_vs_win_size.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >17937</dc:extent>
+            <foaf:sha1>6054f36852edc0cb56d4fc643f7198f55e76313c</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/confl_data_bootstrap.R">
+            <rdfs:label>confl_data_bootstrap.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >14224</dc:extent>
+            <foaf:sha1>cb8a22937aa64ae36609f723c84244613c958e85</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/data_explore.R">
+            <rdfs:label>data_explore.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >21874</dc:extent>
+            <foaf:sha1>c4ff9161d10af29931a225c4645d576a17d3d2df</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/README.txt">
+            <rdfs:label>README.txt</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >7896</dc:extent>
+            <foaf:sha1>b1dfe192e2c44f2af7ed4c8776850f5af0ed188a</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Code/desirability_extractor.R">
+            <rdfs:label>desirability_extractor.R</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >11967</dc:extent>
+            <foaf:sha1>dd7e7911bd13a3996aad0ae60b0eeb8d06034ca2</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+      </dctypes:Collection>
+    </dc:hasPart>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:17.731Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.SyncTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-06-24T09:20:18.289Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:00.885Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.PreviewSymLinkTask</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:00.897Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:hasPart>
+      <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw">
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/map.png">
+            <rdfs:label>map.png</rdfs:label>
+            <dc:format>image/png</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >353081</dc:extent>
+            <foaf:sha1>ff7e33261a20704679b799ddb2ea17da84d6f118</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1">
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Boiler_schedule.txt">
+                <rdfs:label>Boiler_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >64</dc:extent>
+                <foaf:sha1>5b6028ba033943eec820c13b121509612303d3bd</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Castello-50.95753-5.35504-anon">
+                <rdfs:label>Castello-50.95753-5.35504-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >522089</dc:extent>
+                <foaf:sha1>d768bb49fd0f00e25513da82d6d29c9ac3624674</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Wablief_schedule.txt">
+                <rdfs:label>Wablief_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>5670c04edf668a2213f32c0c635fad13fc162847</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <rdfs:label>day1</rdfs:label>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Boiler-50.95820-5.35763-anon">
+                <rdfs:label>Boiler-50.95820-5.35763-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >859022</dc:extent>
+                <foaf:sha1>3ca0ef08b875fbab2584fa580a75eebcc00c4f93</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/DoorgangMain-50.96048-5.35568-anon">
+                <rdfs:label>DoorgangMain-50.96048-5.35568-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >998681</dc:extent>
+                <foaf:sha1>ac6c3c446d5d9a997fe75e024af80d346b5b2fbb</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/DoorgangBoiler-50.95850-5.35542-anon">
+                <rdfs:label>DoorgangBoiler-50.95850-5.35542-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >703016</dc:extent>
+                <foaf:sha1>c2be548578f7cc04f31f48809eac7db17ee128aa</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Marquee_schedule.txt">
+                <rdfs:label>Marquee_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>e3868a5195f29aad310933a8bda66a9645aefaa0</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon">
+                <rdfs:label>Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >998251</dc:extent>
+                <foaf:sha1>c98d72d216fb674967f771ca52e5d5286c7d54a5</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Wablief-50.96019-5.35431-ANTENNE_LOS-anon">
+                <rdfs:label>Wablief-50.96019-5.35431-ANTENNE_LOS-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >60023</dc:extent>
+                <foaf:sha1>8d3398b2f98d1b25aa51eb6096b9021b411d6b41</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Marquee-50.95948-5.35673-anon">
+                <rdfs:label>Marquee-50.95948-5.35673-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >847312</dc:extent>
+                <foaf:sha1>15f22fc8b8c3a3f4f058e5d97f3fdc6b826ed359</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Club_schedule.txt">
+                <rdfs:label>Club_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>d67622ee0b369bb8e997b03d733f6d0fc0073d38</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Castello_schedule.txt">
+                <rdfs:label>Castello_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >379</dc:extent>
+                <foaf:sha1>be0e3431c09db448b6c221ff48d78dd96b34d4a2</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Ingang-50.95948-5.35390-anon">
+                <rdfs:label>Ingang-50.95948-5.35390-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >879061</dc:extent>
+                <foaf:sha1>505c4d3be02dd9aa531527ac8f3a6d1c31b94dd1</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Eettent-50.96101-5.35452-anon">
+                <rdfs:label>Eettent-50.96101-5.35452-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >876297</dc:extent>
+                <foaf:sha1>0a70ac465a9282d87b0cbeeb7e0310bc6246dba4</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon">
+                <rdfs:label>DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >526974</dc:extent>
+                <foaf:sha1>14f736a8928b428ff711178fc17046d53c0ea001</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Shelter-50.95903-5.35801-anon">
+                <rdfs:label>Shelter-50.95903-5.35801-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >74137</dc:extent>
+                <foaf:sha1>ee7c9a43afc94a9fbc86e82099bed6695c9499cc</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Club-50.96218-5.35555-anon">
+                <rdfs:label>Club-50.96218-5.35555-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >467968</dc:extent>
+                <foaf:sha1>0e17a231a6bf75609e7fbc24c8d54fb4c88e7520</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Dance_schedule.txt">
+                <rdfs:label>Dance_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>8c78970de857f20e0220423f627afa9e373e39f5</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Main_schedule.txt">
+                <rdfs:label>Main_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >379</dc:extent>
+                <foaf:sha1>bd1ffe2e4b303aae768a63436e828f51ea86d169</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Main-50.96094-5.35693-anon">
+                <rdfs:label>Main-50.96094-5.35693-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >279671</dc:extent>
+                <foaf:sha1>c104aeca0d47bb87163f09066fd5974ce8a68164</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Dance-50.95761-5.35816-anon">
+                <rdfs:label>Dance-50.95761-5.35816-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >766795</dc:extent>
+                <foaf:sha1>6f5e06f4449f9078fa8738408e69a75b27b575f0</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Shelter_schedule.txt">
+                <rdfs:label>Shelter_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>c7e5229fba16d463cfa2b880af7dbb34027f7df3</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+          </dctypes:Collection>
+        </dc:hasPart>
+        <rdfs:label>Raw</rdfs:label>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/map.kml">
+            <rdfs:label>map.kml</rdfs:label>
+            <dc:format>application/xml</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >5710</dc:extent>
+            <foaf:sha1>1454ab8d336a52ae18a1b1829863cf991291292b</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2">
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Wablief-50.96019-5.35431-ANTENNE_LOS-anon">
+                <rdfs:label>Wablief-50.96019-5.35431-ANTENNE_LOS-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >57962</dc:extent>
+                <foaf:sha1>8298e1f7ba8cb3c09771ab10d98245cf8651309b</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Castello-50.95753-5.35504-anon">
+                <rdfs:label>Castello-50.95753-5.35504-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >720482</dc:extent>
+                <foaf:sha1>20c9b8d91910592107bac7b3cd237c89f35496ab</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Marquee_schedule.txt">
+                <rdfs:label>Marquee_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >469</dc:extent>
+                <foaf:sha1>5826918f9a7c9891b39ac8d129e99dabf0e5962a</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/DoorgangBoiler-50.95850-5.35542-anon">
+                <rdfs:label>DoorgangBoiler-50.95850-5.35542-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >808703</dc:extent>
+                <foaf:sha1>1a38c29ccfc51e3c5ba6aa791d221ad8d7a1c361</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Club_schedule.txt">
+                <rdfs:label>Club_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>8669c3223263a6a5a966a61ed02126e66f9a8cc8</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Castello_schedule.txt">
+                <rdfs:label>Castello_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >334</dc:extent>
+                <foaf:sha1>eaddfbb41834f319452abfb39d50391c9923a82a</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/DoorgangMain-50.96048-5.35568-anon">
+                <rdfs:label>DoorgangMain-50.96048-5.35568-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >923224</dc:extent>
+                <foaf:sha1>e08484f4893975d7396ded3b2325fb9726fade9e</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Shelter-50.95903-5.35801-anon">
+                <rdfs:label>Shelter-50.95903-5.35801-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >412164</dc:extent>
+                <foaf:sha1>edf039f6c1c289d19b5eba7de05f732297f7a644</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Club-50.96218-5.35555-anon">
+                <rdfs:label>Club-50.96218-5.35555-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >308406</dc:extent>
+                <foaf:sha1>9b883ecb0bb310bcfd4257639417312cfe2f8e87</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Eettent-50.96101-5.35452-anon">
+                <rdfs:label>Eettent-50.96101-5.35452-anon</rdfs:label>
+                <dc:format>application/octet-stream</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >0</dc:extent>
+                <foaf:sha1>da39a3ee5e6b4b0d3255bfef95601890afd80709</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Dance_schedule.txt">
+                <rdfs:label>Dance_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>be999614d1072d07ad23b88d2170a642b2674f6f</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Boiler-50.95820-5.35763-anon">
+                <rdfs:label>Boiler-50.95820-5.35763-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >881945</dc:extent>
+                <foaf:sha1>1936746f2376c6a258ce0d075d3ff1d3cc0edbe7</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Wablief_schedule.txt">
+                <rdfs:label>Wablief_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >379</dc:extent>
+                <foaf:sha1>c6bb87197444570b7efe578a38835c84649d505f</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Marquee-50.95948-5.35673-anon">
+                <rdfs:label>Marquee-50.95948-5.35673-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >799479</dc:extent>
+                <foaf:sha1>ccad2f8ba7436bcc682a510dc09614717d95a8b9</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Boiler_schedule.txt">
+                <rdfs:label>Boiler_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >64</dc:extent>
+                <foaf:sha1>f13ac78e922a7eb00cb04fd075d59d2ae50b0d25</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon">
+                <rdfs:label>Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >976378</dc:extent>
+                <foaf:sha1>372a400d0df1f774a87aec9d0cdb2084af9f26f5</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Shelter_schedule.txt">
+                <rdfs:label>Shelter_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>580c8f2e7df104f2fd0a2c2c5eebd5d965d0975a</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon">
+                <rdfs:label>DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >566163</dc:extent>
+                <foaf:sha1>bcb6a5ed6d75c3365d0f8973117817df7018a8c8</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Dance-50.95761-5.35816-anon">
+                <rdfs:label>Dance-50.95761-5.35816-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >765508</dc:extent>
+                <foaf:sha1>a21dc60b32ab1365458b7ec5792070f22725de06</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <rdfs:label>day2</rdfs:label>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Ingang-50.95948-5.35390-anon">
+                <rdfs:label>Ingang-50.95948-5.35390-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >637978</dc:extent>
+                <foaf:sha1>bc119d56817607d11b2c31288ac08c203adebf54</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Main-50.96094-5.35693-anon">
+                <rdfs:label>Main-50.96094-5.35693-anon</rdfs:label>
+                <dc:format>application/octet-stream</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >0</dc:extent>
+                <foaf:sha1>da39a3ee5e6b4b0d3255bfef95601890afd80709</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+          </dctypes:Collection>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/README.txt">
+            <rdfs:label>README.txt</rdfs:label>
+            <dc:format>text/plain; charset=windows-1252</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >2653</dc:extent>
+            <foaf:sha1>cca4e1a5e18344a1c0ff5181ce0c891f5f8e18a9</foaf:sha1>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1">
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Boiler-50.95820-5.35763-anon">
+                <rdfs:label>Boiler-50.95820-5.35763-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >491833</dc:extent>
+                <foaf:sha1>fbd4ddefe9dd77f9ab95d942f335fd46969c8057</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon">
+                <rdfs:label>Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >484903</dc:extent>
+                <foaf:sha1>c286516280dfefe232774d9ec81149ca4b800c53</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Main-50.96094-5.35693-anon">
+                <rdfs:label>Main-50.96094-5.35693-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >377642</dc:extent>
+                <foaf:sha1>6462cac8ca739c06b0ceec1b73a4c299f061dbff</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <rdfs:label>dayminus1</rdfs:label>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon">
+                <rdfs:label>DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >93776</dc:extent>
+                <foaf:sha1>eab96635b51609589d7ec2a72cba61d16fca0121</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Shelter-50.95903-5.35801-anon">
+                <rdfs:label>Shelter-50.95903-5.35801-anon</rdfs:label>
+                <dc:format>application/octet-stream</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >0</dc:extent>
+                <foaf:sha1>da39a3ee5e6b4b0d3255bfef95601890afd80709</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Marquee-50.95948-5.35673-anon">
+                <rdfs:label>Marquee-50.95948-5.35673-anon</rdfs:label>
+                <dc:format>application/octet-stream</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >0</dc:extent>
+                <foaf:sha1>da39a3ee5e6b4b0d3255bfef95601890afd80709</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Dance-50.95761-5.35816-anon">
+                <rdfs:label>Dance-50.95761-5.35816-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >427374</dc:extent>
+                <foaf:sha1>be3d31aeeb3d220e6b19c27fb2ffbb3caff0111c</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Wablief-50.96019-5.35431-ANTENNE_LOS-anon">
+                <rdfs:label>Wablief-50.96019-5.35431-ANTENNE_LOS-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >9452</dc:extent>
+                <foaf:sha1>1e08653fd51089a644dc869c8b6a2c6183f87c5a</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Club-50.96218-5.35555-anon">
+                <rdfs:label>Club-50.96218-5.35555-anon</rdfs:label>
+                <dc:format>application/octet-stream</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >0</dc:extent>
+                <foaf:sha1>da39a3ee5e6b4b0d3255bfef95601890afd80709</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/DoorgangMain-50.96048-5.35568-anon">
+                <rdfs:label>DoorgangMain-50.96048-5.35568-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >463288</dc:extent>
+                <foaf:sha1>f4cbf17cab2b2ad50f21e2539e5a6e2e5afcbb90</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/DoorgangBoiler-50.95850-5.35542-anon">
+                <rdfs:label>DoorgangBoiler-50.95850-5.35542-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >60945</dc:extent>
+                <foaf:sha1>7cae8f29f1ace452012497e07e7820248b3a4d64</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Eettent-50.96101-5.35452-anon">
+                <rdfs:label>Eettent-50.96101-5.35452-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >9618</dc:extent>
+                <foaf:sha1>ab01058953b13b143771e8afb14c5b89bc3b23cb</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Castello-50.95753-5.35504-anon">
+                <rdfs:label>Castello-50.95753-5.35504-anon</rdfs:label>
+                <dc:format>application/octet-stream</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >0</dc:extent>
+                <foaf:sha1>da39a3ee5e6b4b0d3255bfef95601890afd80709</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Ingang-50.95948-5.35390-anon">
+                <rdfs:label>Ingang-50.95948-5.35390-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >39506</dc:extent>
+                <foaf:sha1>0757427b291caa346c233fb8eaaa8d285b3d2a57</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+          </dctypes:Collection>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/TimetablePP12Day2.pdf">
+            <rdfs:label>TimetablePP12Day2.pdf</rdfs:label>
+            <dc:format>application/pdf</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >12697</dc:extent>
+            <foaf:sha1>aa285ec18144a32c695c08107565b8f9a4d9d0ac</foaf:sha1>
+            <dc:modified>2021-07-27T13:38:01Z</dc:modified>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/TimetablePP12Day1.pdf">
+            <rdfs:label>TimetablePP12Day1.pdf</rdfs:label>
+            <dc:format>application/pdf</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >12591</dc:extent>
+            <foaf:sha1>d7f6e74d021a4a9c2a86106128d29e4983308340</foaf:sha1>
+            <dc:modified>2021-07-27T13:35:54Z</dc:modified>
+          </rdf:Description>
+        </dc:hasPart>
+        <dc:hasPart>
+          <dctypes:Collection rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3">
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Eettent-50.96101-5.35452-anon">
+                <rdfs:label>Eettent-50.96101-5.35452-anon</rdfs:label>
+                <dc:format>application/octet-stream</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >0</dc:extent>
+                <foaf:sha1>da39a3ee5e6b4b0d3255bfef95601890afd80709</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/DoorgangBoiler-50.95850-5.35542-anon">
+                <rdfs:label>DoorgangBoiler-50.95850-5.35542-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >608776</dc:extent>
+                <foaf:sha1>d4de5c4fe080b476d8613cb740f644701c9c3010</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Castello-50.95753-5.35504-anon">
+                <rdfs:label>Castello-50.95753-5.35504-anon</rdfs:label>
+                <dc:format>application/octet-stream</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >0</dc:extent>
+                <foaf:sha1>da39a3ee5e6b4b0d3255bfef95601890afd80709</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <rdfs:label>day3</rdfs:label>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Shelter-50.95903-5.35801-anon">
+                <rdfs:label>Shelter-50.95903-5.35801-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >472816</dc:extent>
+                <foaf:sha1>cafd5be6ae43718a6a69c99d0eafd9035aa1de11</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Boiler_schedule.txt">
+                <rdfs:label>Boiler_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >109</dc:extent>
+                <foaf:sha1>086a77b079902385f45db7badd5c0b650ce2d3f6</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Ingang-50.95948-5.35390-anon">
+                <rdfs:label>Ingang-50.95948-5.35390-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >759959</dc:extent>
+                <foaf:sha1>d2f717194392a31eb93219f69f93bdbc65e2e4cf</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Wablief-50.96019-5.35431-ANTENNE_LOS-anon">
+                <rdfs:label>Wablief-50.96019-5.35431-ANTENNE_LOS-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >45268</dc:extent>
+                <foaf:sha1>42b1912234daf56ad166986295e27887c5fbd1ed</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Wablief_schedule.txt">
+                <rdfs:label>Wablief_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >379</dc:extent>
+                <foaf:sha1>a692059fca347f08bef19542f87d3b0779e3027f</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Main-50.96094-5.35693-anon">
+                <rdfs:label>Main-50.96094-5.35693-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >736179</dc:extent>
+                <foaf:sha1>0fbf14be2aa548dd1c9cb77379808cb581242202</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Club_schedule.txt">
+                <rdfs:label>Club_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >334</dc:extent>
+                <foaf:sha1>7a6ad533613dd6afe35bed46fdd08ce254ea041c</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Boiler-50.95820-5.35763-anon">
+                <rdfs:label>Boiler-50.95820-5.35763-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >617300</dc:extent>
+                <foaf:sha1>5a769c66d7713fb913455562204bd3690a4817b6</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon">
+                <rdfs:label>Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >737971</dc:extent>
+                <foaf:sha1>970748459869612f877f3d7cd52d96d1a0fea1c2</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Dance_schedule.txt">
+                <rdfs:label>Dance_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >379</dc:extent>
+                <foaf:sha1>8849fece7e020bc0bfe07c6efe0a124a4810be54</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/DoorgangMain-50.96048-5.35568-anon">
+                <rdfs:label>DoorgangMain-50.96048-5.35568-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >724672</dc:extent>
+                <foaf:sha1>9bb8bda67b8bb8700a04d800c8d9fc766ff3a00f</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Shelter_schedule.txt">
+                <rdfs:label>Shelter_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>b8bc381aa8158f0e0a129939fac4a96b0eef9603</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Dance-50.95761-5.35816-anon">
+                <rdfs:label>Dance-50.95761-5.35816-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >567637</dc:extent>
+                <foaf:sha1>b2ef20eca39b8dab41bd70cd07876beaf1ffc3c3</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon">
+                <rdfs:label>DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >419705</dc:extent>
+                <foaf:sha1>9a64f2fc5027ed2ef90e6d631af791e01f67d6c0</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Club-50.96218-5.35555-anon">
+                <rdfs:label>Club-50.96218-5.35555-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >462631</dc:extent>
+                <foaf:sha1>0103675278cd6fcccf961b9f5140992717f779ff</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Marquee-50.95948-5.35673-anon">
+                <rdfs:label>Marquee-50.95948-5.35673-anon</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >572399</dc:extent>
+                <foaf:sha1>e4b724bdcb2c1c1a784a16c34b6eba1dd449c71b</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Marquee_schedule.txt">
+                <rdfs:label>Marquee_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >424</dc:extent>
+                <foaf:sha1>85f31050c627a96030aa2b6fffcfdff9904416a8</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+            <dc:hasPart>
+              <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Main_schedule.txt">
+                <rdfs:label>Main_schedule.txt</rdfs:label>
+                <dc:format>text/plain; charset=windows-1252</dc:format>
+                <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+                >381</dc:extent>
+                <foaf:sha1>bf5f406e5df8f345829c611e53850c726cdcc586</foaf:sha1>
+              </rdf:Description>
+            </dc:hasPart>
+          </dctypes:Collection>
+        </dc:hasPart>
+        <dc:hasPart>
+          <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/Raw/TimetablePP12Day3.pdf">
+            <rdfs:label>TimetablePP12Day3.pdf</rdfs:label>
+            <dc:format>application/pdf</dc:format>
+            <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+            >12251</dc:extent>
+            <foaf:sha1>12d07480c7cfafcb23cc379d1df8b4a245fef32b</foaf:sha1>
+            <dc:modified>2021-07-27T13:43:05Z</dc:modified>
+          </rdf:Description>
+        </dc:hasPart>
+      </dctypes:Collection>
+    </dc:hasPart>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:01.158Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.EnsurePublicPermissions</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T11:20:01.458Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:source>RDSF3/projects/Pedestrian_dynamics/export/Data-Bris/wifi_localisations_festival</dc:source>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:26.865Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.StateChanger</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-07T10:04:26.896Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <opmv:wasGeneratedBy rdf:parseType="Resource">
+      <opmv:wasStartedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:38.13Z</opmv:wasStartedAt>
+      <opmv:used>uk.ac.bristol.dundry.tasks.GenerateApacheIndexes</opmv:used>
+      <opmv:wasEndedAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+      >2022-11-23T10:12:38.406Z</opmv:wasEndedAt>
+    </opmv:wasGeneratedBy>
+    <dc:hasPart>
+      <rdf:Description rdf:about="https://data.bris.ac.uk/datasets/7ob8ukji8iwp2n0l94n4ykc08/LICENSE.txt">
+        <rdfs:label>LICENSE.txt</rdfs:label>
+        <dc:format>text/plain; charset=ISO-8859-1</dc:format>
+        <dc:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >20138</dc:extent>
+        <foaf:sha1>b5235802028a16812655505716a0a569d1a21c4d</foaf:sha1>
+      </rdf:Description>
+    </dc:hasPart>
+  </rdf:Description>
+</rdf:RDF>

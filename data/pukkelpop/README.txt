@@ -1,0 +1,9 @@
+This repository contains both the data used to generate the results of the case study described in King and Bode 2022, "Towards a Reference Database for Pedestrian Destination Choice Model Development" (Section 3).  This repository also contains the raw data collected by Bonné et. al 2013 (10.1109/WoWMoM.2013.6583443).  This repository has three folders:
+
+1.	'Raw' - contains the data from Bonné et al. 2013 that was provided by the authors.  This is the 'Bonné data' described in King and Bode 2022. This data is published here for the first time with permissions from the authors of Bonné et al. 2013 (Bonné , B., Barzan, A., Quax, P., Lamotte, W.: WiFiPi: Involuntary tracking of visitors at mass events. In: 2013 IEEE 14th International Symposium on ”A World of Wireless, Mobile and Multimedia Networks” (WoWMoM), pp. 1–6. IEEE, Madrid, Spain (2013). doi:10.1109/WoWMoM.2013.6583443). The Creative Commons license CC-BY-SA should apply.
+
+2.	'Processed' - contains the data generated using the analysis described in King and Bode 2022 (Section 3.1 and the second Appendix) from the data provided in the 'Raw' folder.  This data contains the choices made by individuals, along with the occupancies, distances, and desirabilities of all destinations at the time the choice was made.  This data can be used to calibrate a pedestrian destination choice model.  The data from Day 2 is used to generate the results in Section 3.2 in King and Bode 2022.
+
+3.	'Code' - contains all the necessary code (written in R) to produce the processed data contained in the 'Processed' folder from the raw data in the 'Raw' folder and to obtain the results described in Section 3.2 and the second Appendix of the accompanying paper.
+
+All parts of this dataset are published under the Creative Commons CC-BY-SA 4.0 licence.
