@@ -138,6 +138,7 @@ judge:
   context_s: 10
   max_calls_per_set: 40       # budget cap (candidates sent)
   workers: 4                  # parallel Gemini calls
+  rank_model: gemini-3.8-flash  # side-by-side craziness ranking, one call per set (2.5-pro is retired for new keys)
   max_overlays: 3             # on-screen caption moments per clip
   max_usd_per_set: 1.00      # budget cap (estimated spend); remaining candidates use the fallback
   usd_per_m_input: 0.30

@@ -40,3 +40,7 @@ Also high at the same moment: singalong (+2.5)
 ## Source
 
 AAP ROCKY performance Beach Please 8K 60 FPS.mp4, 00:49:05.22 to 00:49:22.57 (2945.2 s to 2962.6 s)
+
+## Craziness ranking
+
+**8.2 / 10** compared with the set's other clips. A hard-hitting drop triggers bursts of real stage flames as Rocky energetically bounds across the deck.

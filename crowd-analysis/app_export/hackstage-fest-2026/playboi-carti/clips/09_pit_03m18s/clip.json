@@ -1,0 +1,63 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-playboi-carti-00198",
+  "rank": 9,
+  "folder": "09_pit_03m18s",
+  "source": {
+    "file": "Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4",
+    "in_s": 198.43,
+    "out_s": 221.82
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Playboi Carti",
+    "song": null
+  },
+  "category": "pit",
+  "scores": {
+    "detector": 0.494,
+    "judge": 0.95,
+    "final": 0.97,
+    "final_before_rank": 0.722
+  },
+  "why": "singalong: tag_singing z=+7.0, tag_crowd z=-0.5; extended to include the drop at 00:03:25",
+  "judge_reason": "The hypeman instructs the colossal crowd to open up the moshpit before the track drops into total frenzy with flares and wild energy.",
+  "detector_signals": {
+    "tag_singing": 6.99,
+    "tag_crowd": -0.53
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Moshpit uriaș la concertul lui Playboi Carti 🔥",
+    "ro": "Mulțimea uriașă deschide moshpit-ul chiar înainte de un drop nebun la concertul lui Playboi Carti! 🔥 #hackstagefest #playboicarti #moshpit #live",
+    "en": "The massive crowd opens up wild moshpits right before an explosive drop at Playboi Carti! 🔥 #hackstagefest #playboicarti #moshpit #festival"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#playboicarti",
+    "#moshpit",
+    "#festival"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "artist_shout",
+      "text": "OPEN IT UP",
+      "at_s": 0.0,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "09_pit_03m18s/clip.mp4",
+    "thumb": "09_pit_03m18s/thumbnail.jpg"
+  },
+  "craziness": 9.7,
+  "craziness_why": "Massive circle pits open across the field before a red flare ignites into complete mosh pit pandemonium.",
+  "wrapped_pick": true
+}

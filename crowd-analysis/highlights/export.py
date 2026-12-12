@@ -21,10 +21,17 @@ def _profane(c: dict) -> bool:
     return any(_bare(w) in SWEAR | SLURS for w in words)
 
 
-def _pick(clips: list[dict], top: int, per_category: int) -> list[dict]:
-    """Best clips by final score, at most per_category of one kind; clean captions first, then
-    captioned clips first on ties. Clips with profane captions are used only if nothing else is left."""
-    order = sorted(clips, key=lambda c: (_profane(c), -(c["scores"].get("final") or 0), not c.get("on_screen_captions")))
+def _score(c: dict) -> float:
+    """Side-by-side craziness (0-10) when the set was ranked, else the judge's final score x 10."""
+    return c["craziness"] if c.get("craziness") is not None else (c["scores"].get("final") or 0) * 10
+
+
+def _pick(clips: list[dict], top: int, per_category: int, min_craziness: float) -> list[dict]:
+    """Only the craziest: clips at or above min_craziness (the single best if none is), best first,
+    at most per_category of one kind; clips with profane captions only if nothing else is left."""
+    ranked = any(c.get("craziness") is not None for c in clips)
+    pool = [c for c in clips if not ranked or _score(c) >= min_craziness] or [max(clips, key=_score)]
+    order = sorted(pool, key=lambda c: (_profane(c), -_score(c), not c.get("on_screen_captions")))
     out, per = [], {}
     for c in order:
         if per.get(c["category"], 0) >= per_category:
@@ -38,17 +45,17 @@ def _pick(clips: list[dict], top: int, per_category: int) -> list[dict]:
             break
         if c not in out:
             out.append(c)
-    return sorted(out, key=lambda c: c["rank"])
+    return sorted(out, key=lambda c: -_score(c))
 
 
-def export(data_root: Path, set_dirs: list[str], out_root: Path, top: int = 5, per_category: int = 2,
-           force: bool = False) -> None:
+def export(data_root: Path, set_dirs: list[str], out_root: Path, top: int = 3, per_category: int = 2,
+           force: bool = False, min_craziness: float = 8.0) -> None:
     out_root.mkdir(parents=True, exist_ok=True)
     total = 0
     for sd in set_dirs:
         src = data_root / sd
         clips = read_json(src / "clips.json")
-        sel = _pick(clips, top, per_category)
+        sel = _pick(clips, top, per_category, min_craziness)
         dst = out_root / sd
         if dst.exists() and force:
             shutil.rmtree(dst)
@@ -68,5 +75,6 @@ def export(data_root: Path, set_dirs: list[str], out_root: Path, top: int = 5, p
         write_json(dst / "clips.json", sel)
         mb = sum(f.stat().st_size for f in dst.rglob("*") if f.is_file()) / 1e6
         total += mb
-        print(f"[export] {sd}: {len(sel)} of {len(clips)} clips, {mb:.1f} MB -> {dst}")
+        print(f"[export] {sd}: {len(sel)} of {len(clips)} clips ("
+              + ", ".join(f"{c['folder']} {_score(c):.1f}" for c in sel) + f"), {mb:.1f} MB")
     print(f"[export] total {total:.1f} MB in {out_root}")

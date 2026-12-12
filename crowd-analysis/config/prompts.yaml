@@ -38,6 +38,17 @@ judge: |
   Timing: the app's story card plays only the first 12 seconds of a clip, so pick best_in_s at most
   8 seconds before hook_s (the payoff), and put the strongest overlay inside that first 12 seconds.
 
+rank: |
+  You are picking the craziest moments of {artist}'s festival set for a highlights reel and an
+  end-of-festival story card. Below are {n} clips from the same set, each labelled "Clip N".
+  Watch and listen to all of them, then score each one's CRAZINESS from 0 to 10 relative to the
+  others: how wild the crowd and the moment are - mass jumping, mosh pits, a whole field screaming
+  or singing, a huge drop, pyro, flames or confetti, the artist whipping the crowd up.
+  Calm, repetitive, distant or mostly-stage-only footage scores low. Use the full range: the
+  single craziest clip gets 9-10, ordinary ones 4-6, and there are no ties at the top.
+  why: one short sentence on what makes it crazy (or not), only what you can see and hear.
+  wrapped_picks: the 1-2 clip numbers that should headline the set.
+
 # Used when no judge is run: plain, factual template captions.
 # {crowd} is the official crowd size from meta.yaml ("11.200 de oameni") or "Mii de oameni".
 fallback_captions:

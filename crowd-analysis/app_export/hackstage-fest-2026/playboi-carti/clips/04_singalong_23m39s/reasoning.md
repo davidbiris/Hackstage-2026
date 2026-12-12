@@ -40,3 +40,7 @@ Also high at the same moment: unusual moment (+2.5)
 ## Source
 
 Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4, 00:23:39.22 to 00:24:10.08 (1419.2 s to 1450.1 s)
+
+## Craziness ranking
+
+**8.8 / 10** compared with the set's other clips (headline pick). An immense sea of tens of thousands of fans screams the lyrics in unison beneath towering stage flames.
