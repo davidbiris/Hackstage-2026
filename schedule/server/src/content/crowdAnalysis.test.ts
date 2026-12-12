@@ -112,18 +112,19 @@ describe('measured counts per artist over time (counts_file)', () => {
     assert.equal(pts.some((p) => p.artist === 'Nobody'), false)
   })
 
-  test("the repo's map reads Marius's main_stage_audience.json for the three filmed sets", () => {
+  test("the repo's map reads Marius's main_stage_audience.json for the sets his cameras counted; the others keep the forecast", () => {
     const real = new ContentData(ds)
     const file = real.caCountsFile()
     assert.ok(file && fs.existsSync(file), 'counts_file exists')
     const audience = JSON.parse(fs.readFileSync(file!, 'utf8')) as { sets: { artist_id: string; at_start: number; at_end: number }[] }
     const camera = real.moments().filter((m) => m.source === 'camera')
     assert.ok(camera.length > 0)
+    assert.ok(camera.some((m) => audience.sets.some((x) => x.artist_id === m.artist_id)), 'at least one counted set has clips')
     for (const m of camera) {
       const s = audience.sets.find((x) => x.artist_id === m.artist_id)
-      assert.ok(s, `${m.artist_id} has an audience`)
+      if (!s) { assert.equal(m.count_source, 'forecast', `${m.id}: not counted by the cameras`); continue }
       assert.equal(m.count_source, 'measured')
-      assert.ok(m.count >= Math.min(s!.at_start, s!.at_end) && m.count <= Math.max(s!.at_start, s!.at_end), `${m.id}: ${m.count}`)
+      assert.ok(m.count >= Math.min(s.at_start, s.at_end) && m.count <= Math.max(s.at_start, s.at_end), `${m.id}: ${m.count}`)
     }
   })
 

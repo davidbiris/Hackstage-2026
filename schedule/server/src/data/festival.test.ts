@@ -6,11 +6,11 @@ import { after, before, describe, test } from 'node:test'
 import type { DatabaseSync } from 'node:sqlite'
 import fs from 'node:fs'
 import { attendanceWrap, resetDemo } from '../admin.ts'
-import { confirmedSets, nightAnswered } from '../content/attendance.ts'
+import { confirmedSets, nightAnswered, setSetAttendance } from '../content/attendance.ts'
 import { buildFestivalWrapped, buildTonight } from '../content/build.ts'
 import { ContentData, DEFAULT_ROOT } from '../content/data.ts'
 import { openDb } from '../db.ts'
-import { seed, seedSimAttendance } from '../seed.ts'
+import { seed, seedSimAttendance, syncSimUsers } from '../seed.ts'
 import { FestivalDataSource } from './festival.ts'
 
 let ds: FestivalDataSource
@@ -54,10 +54,11 @@ describe('runtime data: simulations only', () => {
     }
   })
 
-  test('no invented moments or content: only clips, each with a measured count', () => {
+  test("no invented moments or content: only clips, counted by Marius's cameras or by David's forecast", () => {
     const moments = cd.moments()
     assert.ok(moments.length > 0)
-    assert.ok(moments.every((m) => m.source === 'camera' && m.count_source === 'measured'), 'every moment comes from a clip and a counted set')
+    assert.ok(moments.every((m) => m.source === 'camera' && (m.count_source === 'measured' || m.count_source === 'forecast')), 'every moment comes from a clip, with a simulated count')
+    assert.ok(moments.some((m) => m.count_source === 'measured'))
     assert.ok(cd.contentBase().every((c) => c.id.startsWith('c_ca_')))
     assert.deepEqual(cd.footage().filter((f) => !f.id.startsWith('f_ca_')), [])
   })
@@ -124,5 +125,29 @@ describe('runtime data: simulations only', () => {
     assert.ok(a.post_ro.startsWith(`${f.name}, seara în cifre.`) && a.post_ro.endsWith(`#${f.hashtag}`))
     assert.ok(a.post_ro.includes(best.artist) && !/\d,\d{3}/.test(a.post_ro))
     assert.ok(a.camera!.sets.every((s) => !a.post_ro.includes(s.artist) || a.sets.slice(0, 1).some((x) => x.artist === s.artist)), 'camera numbers stay out of the post')
+  })
+
+  test('rebuilt profiles: simulated attendees follow, everything else stays', () => {
+    assert.equal(syncSimUsers(db, ds), null, 'nothing changed since the seed')
+    const [gone, changed, same, ...rest] = ds.getSeedUsers()
+    const night = ds.getWorld().night
+    // Things that must survive: an app-made profile, a Creators approval, an answer of an attendee whose simulation did not change.
+    db.prepare('INSERT INTO users (id, name, avatar_seed, created_at) VALUES (?,?,?,?)').run('u_app', 'Om Nou', 'u_app', new Date().toISOString())
+    db.prepare('INSERT INTO content_overrides (content_id, captions, status, updated_at) VALUES (?,?,?,?)').run('c_test', null, 'approved', new Date().toISOString())
+    setSetAttendance(db, cd, same.id, night, same.sim!.chosen_slots[0], false)
+
+    const fresh = { id: 'u_p_day2_999999', name: 'Participant 999999', avatar_seed: 'p-day2-999999', sim: { ...gone.sim!, profile_id: 'p-day2-999999' } }
+    const shorter = { ...changed, sim: { ...changed.sim!, chosen_slots: changed.sim!.chosen_slots.slice(0, -1) } }
+    const rebuilt = Object.assign(Object.create(ds), { getSeedUsers: () => [shorter, same, ...rest, fresh] }) as FestivalDataSource
+
+    assert.deepEqual(syncSimUsers(db, rebuilt), { added: 1, removed: 1, updated: 1 })
+    const has = (id: string) => !!db.prepare('SELECT 1 FROM users WHERE id = ?').get(id)
+    assert.deepEqual([has(gone.id), has(fresh.id), has('u_app')], [false, true, true])
+    assert.equal((db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE user_id = ?').get(gone.id) as { n: number }).n, 0, 'their rows went with them')
+    assert.deepEqual(confirmedSets(db, cd, changed.id).map((r) => r.slot_id).sort(), [...shorter.sim.chosen_slots].sort())
+    assert.deepEqual(confirmedSets(db, cd, fresh.id).map((r) => r.slot_id).sort(), [...fresh.sim.chosen_slots].sort())
+    assert.equal(confirmedSets(db, cd, same.id).some((r) => r.slot_id === same.sim!.chosen_slots[0]), false, 'an unchanged attendee keeps their own answers')
+    assert.equal((db.prepare("SELECT status FROM content_overrides WHERE content_id = 'c_test'").get() as { status: string }).status, 'approved')
+    assert.equal(syncSimUsers(db, rebuilt), null, 'in step now')
   })
 })

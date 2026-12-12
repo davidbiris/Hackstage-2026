@@ -66,6 +66,70 @@ export function seedSimAttendance(db: DatabaseSync, ds: DataSource): number {
   return n
 }
 
+const simSignature = (users: SeedUser[]) => JSON.stringify(Object.fromEntries(users.filter((u) => u.sim).map((u) => [u.id, [...u.sim!.chosen_slots].sort()])))
+const SIM_KEY = 'sim_users'
+const storeSignature = (db: DatabaseSync, sig: string) =>
+  db.prepare('INSERT INTO admin_settings (key, value) VALUES (?,?) ON CONFLICT (key) DO UPDATE SET value = excluded.value').run(SIM_KEY, sig)
+
+/** One simulated attendee's rows: the user, their lineup (the chosen sets) and their profile. */
+function putSimUser(db: DatabaseSync, u: SeedUser, slotIds: Set<string>, genreMap: Record<string, string[]>, now: string) {
+  db.prepare('INSERT OR IGNORE INTO users (id, name, avatar_seed, created_at) VALUES (?,?,?,?)').run(u.id, u.name, u.avatar_seed ?? u.id, now)
+  db.prepare('DELETE FROM favorites WHERE user_id = ?').run(u.id)
+  const addFav = db.prepare('INSERT OR IGNORE INTO favorites (user_id, slot_id) VALUES (?,?)')
+  for (const id of u.sim!.chosen_slots) if (slotIds.has(id)) addFav.run(u.id, id)
+  db.prepare('INSERT OR REPLACE INTO profiles (user_id, json) VALUES (?,?)').run(u.id, JSON.stringify(simProfile(u, genreMap)))
+}
+const readGenreMap = () => readJson<{ map?: Record<string, string[]> }>(path.resolve(here, '../../contracts/genre_map.json'), {}).map ?? {}
+
+/**
+ * Keeps the simulated attendees in step with David's profiles, which he rebuilds whenever the lineup
+ * changes. Attendees no longer picked are removed, new ones are added, and one whose chosen sets changed
+ * gets the new lineup and the new simulated night. Everything else stays: people who made a profile in
+ * the app, friendships among the remaining users, Creators approvals. Returns what changed, or null when
+ * the DataSource gives no simulated users or nothing changed.
+ */
+export function syncSimUsers(db: DatabaseSync, ds: DataSource): { added: number; removed: number; updated: number } | null {
+  const users = ds.getSeedUsers().filter((u) => u.sim)
+  if (!users.length) return null
+  const sig = simSignature(users)
+  const stored = (db.prepare('SELECT value FROM admin_settings WHERE key = ?').get(SIM_KEY) as { value: string } | undefined)?.value
+  if (stored === sig) return null
+  // First run on a database seeded before signatures existed: take the lineups stored for those users.
+  const before: Record<string, string[]> = stored ? JSON.parse(stored) : Object.fromEntries(
+    (db.prepare("SELECT id FROM users WHERE id LIKE 'u_p\\_%' ESCAPE '\\'").all() as { id: string }[])
+      .map((r) => [r.id, (db.prepare('SELECT slot_id FROM favorites WHERE user_id = ? ORDER BY slot_id').all(r.id) as { slot_id: string }[]).map((x) => x.slot_id)]))
+  const night = ds.getWorld().night
+  const slotIds = new Set(ds.getWorld().slots.map((s) => s.id))
+  const genreMap = readGenreMap()
+  const now = new Date().toISOString()
+  const wanted = new Set(users.map((u) => u.id))
+  let added = 0, removed = 0, updated = 0
+  db.exec('BEGIN')
+  try {
+    for (const id of Object.keys(before)) {
+      if (wanted.has(id)) continue
+      removed += Number(db.prepare('DELETE FROM users WHERE id = ?').run(id).changes) // rows of theirs go with them (ON DELETE CASCADE)
+    }
+    for (const u of users) {
+      const had = before[u.id]
+      const chosen = [...u.sim!.chosen_slots].sort()
+      if (had && JSON.stringify(had) === JSON.stringify(chosen)) continue
+      putSimUser(db, u, slotIds, genreMap, now)
+      db.prepare('DELETE FROM attendance WHERE user_id = ? AND night = ?').run(u.id, night)
+      db.prepare('DELETE FROM attendance_nights WHERE user_id = ? AND night = ?').run(u.id, night)
+      if (had) updated++; else added++
+    }
+    seedSimAttendance(db, ds)
+    storeSignature(db, sig)
+    db.exec('COMMIT')
+  } catch (e) {
+    db.exec('ROLLBACK')
+    throw e
+  }
+  if (added || removed || updated) console.log(`[seed] simulated attendees follow the rebuilt profiles: ${added} added, ${removed} removed, ${updated} with a new lineup`)
+  return { added, removed, updated }
+}
+
 export function seed(db: DatabaseSync, ds: DataSource, fixturesDir: string | null = process.env.FIXTURES_DIR ?? null): void {
   const version = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version
   const n = (db.prepare('SELECT COUNT(*) AS n FROM users').get() as { n: number }).n
@@ -105,12 +169,9 @@ export function seed(db: DatabaseSync, ds: DataSource, fixturesDir: string | nul
 
   // Simulated attendees (David's profiles): their lineup is the sets they chose, their profile what he says about them.
   const slotIds = new Set(world.slots.map((s) => s.id))
-  const genreMap = readJson<{ map?: Record<string, string[]> }>(path.resolve(here, '../../contracts/genre_map.json'), {}).map ?? {}
-  for (const u of users) {
-    if (!u.sim) continue
-    for (const id of u.sim.chosen_slots) if (slotIds.has(id)) addFav.run(u.id, id)
-    addProfile.run(u.id, JSON.stringify(simProfile(u, genreMap)))
-  }
+  const genreMap = readGenreMap()
+  for (const u of users) if (u.sim) putSimUser(db, u, slotIds, genreMap, now)
+  if (users.some((u) => u.sim)) storeSignature(db, simSignature(users))
   const simNights = seedSimAttendance(db, ds)
 
   // Test fixtures (only with a fixtures folder): favorites.json lists artist ids (a user's schedule = the demo
