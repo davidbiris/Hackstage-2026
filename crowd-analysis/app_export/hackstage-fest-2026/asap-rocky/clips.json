@@ -1,0 +1,330 @@
+[
+  {
+    "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-03258",
+    "rank": 2,
+    "folder": "02_drop_54m18s",
+    "source": {
+      "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+      "in_s": 3258.68,
+      "out_s": 3280.03
+    },
+    "set": {
+      "festival": "Hackstage Fest 2026",
+      "stage": "",
+      "artist": "A$AP Rocky",
+      "song": null
+    },
+    "category": "drop",
+    "scores": {
+      "detector": 0.704,
+      "judge": 0.85,
+      "final": 0.777
+    },
+    "why": "drop: drop_raw z=+10.0, low_db z=+0.7, onset_density z=+0.0",
+    "judge_reason": "A$AP Rocky builds intense anticipation with high-energy call-and-response chants before a massive drop over the festival crowd at sunrise.",
+    "detector_signals": {
+      "drop_raw": 10.0,
+      "low_db": 0.67,
+      "onset_density": 0.0
+    },
+    "quality_flags": [
+      "camera_cut"
+    ],
+    "captions": {
+      "social_ro": "Când pică drop-ul la A$AP Rocky 🔥",
+      "ro": "A$AP Rocky aprinde atmosfera la răsărit înainte de un drop nebun la scenă. #hackstagefest #asaprocky #festival #drop",
+      "en": "A$AP Rocky hypes up the crowd at sunrise before an epic festival drop. #hackstagefest #asaprocky #festival #drop"
+    },
+    "hashtags": [
+      "#hackstagefest",
+      "#asaprocky",
+      "#festival",
+      "#drop"
+    ],
+    "on_screen_captions": [
+      {
+        "kind": "artist_shout",
+        "text": "YEAH",
+        "at_s": 0.88,
+        "synced_to_audio": false
+      },
+      {
+        "kind": "artist_shout",
+        "text": "YEAH",
+        "at_s": 3.38,
+        "synced_to_audio": false
+      }
+    ],
+    "render": {
+      "reframe": "blur_fallback",
+      "lufs": -14,
+      "size": "1080x1920",
+      "burned_captions": true
+    },
+    "status": "blocked_rights",
+    "files": {
+      "mp4": "02_drop_54m18s/clip.mp4",
+      "thumb": "02_drop_54m18s/thumbnail.jpg"
+    }
+  },
+  {
+    "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-03546",
+    "rank": 4,
+    "folder": "04_spectacle_59m06s",
+    "source": {
+      "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+      "in_s": 3546.6,
+      "out_s": 3570.4
+    },
+    "set": {
+      "festival": "Hackstage Fest 2026",
+      "stage": "",
+      "artist": "A$AP Rocky",
+      "song": null
+    },
+    "category": "spectacle",
+    "scores": {
+      "detector": 0.639,
+      "judge": 0.85,
+      "final": 0.744
+    },
+    "why": "cheer: tag_cheer z=+8.8, tag_applause z=+7.4, flatness z=-0.1",
+    "judge_reason": "Massive fireworks illuminate the sky over the main stage as A$AP Rocky signs off with an emotional farewell to the cheering crowd.",
+    "detector_signals": {
+      "tag_cheer": 8.78,
+      "tag_applause": 7.42,
+      "loud_db": -0.33,
+      "flatness": -0.12
+    },
+    "quality_flags": [],
+    "captions": {
+      "social_ro": "A$AP Rocky își ia rămas bun de la festival 🔥",
+      "ro": "Focuri spectaculoase de artificii și mesajul de final al lui A$AP Rocky pentru fani. #hackstagefest #asaprocky #festival #live",
+      "en": "Spectacular fireworks and A$AP Rocky's final farewell to the crowd. #hackstagefest #asaprocky #festival #live"
+    },
+    "hashtags": [
+      "#hackstagefest",
+      "#asaprocky",
+      "#festival",
+      "#fireworks",
+      "#livemusic"
+    ],
+    "on_screen_captions": [
+      {
+        "kind": "artist_shout",
+        "text": "THANK YOU ALL",
+        "at_s": 12.3,
+        "synced_to_audio": false
+      },
+      {
+        "kind": "artist_shout",
+        "text": "ASAP FOREVER",
+        "at_s": 17.8,
+        "synced_to_audio": false
+      },
+      {
+        "kind": "artist_shout",
+        "text": "PEACE",
+        "at_s": 19.8,
+        "synced_to_audio": false
+      }
+    ],
+    "render": {
+      "reframe": "blur_fallback",
+      "lufs": -14,
+      "size": "1080x1920",
+      "burned_captions": true
+    },
+    "status": "blocked_rights",
+    "files": {
+      "mp4": "04_spectacle_59m06s/clip.mp4",
+      "thumb": "04_spectacle_59m06s/thumbnail.jpg"
+    }
+  },
+  {
+    "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-01403",
+    "rank": 5,
+    "folder": "05_drop_23m23s",
+    "source": {
+      "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+      "in_s": 1403.1,
+      "out_s": 1423.05
+    },
+    "set": {
+      "festival": "Hackstage Fest 2026",
+      "stage": "",
+      "artist": "A$AP Rocky",
+      "song": null
+    },
+    "category": "drop",
+    "scores": {
+      "detector": 0.588,
+      "judge": 0.9,
+      "final": 0.744
+    },
+    "why": "spectacle: bright_jump z=+10.0, color_jump z=+9.2, tag_explosion z=+0.5",
+    "judge_reason": "A$AP Rocky hypes the crowd with a countdown before unleashing an explosive drop with intense lights and energy.",
+    "detector_signals": {
+      "bright_jump": 10.0,
+      "color_jump": 9.16,
+      "tag_explosion": 0.5
+    },
+    "quality_flags": [],
+    "captions": {
+      "social_ro": "Momentul când pică drop-ul la A$AP Rocky 🔥",
+      "ro": "A$AP Rocky pregătește mulțimea pentru un drop masiv la Hackstage Fest 2026. #hackstagefest #asaprocky #festival #moshpit",
+      "en": "A$AP Rocky counts down and unleashes a massive drop at Hackstage Fest 2026. #hackstagefest #asaprocky #festival #moshpit"
+    },
+    "hashtags": [
+      "#hackstagefest",
+      "#asaprocky",
+      "#festival",
+      "#moshpit",
+      "#livemusic"
+    ],
+    "on_screen_captions": [
+      {
+        "kind": "artist_shout",
+        "text": "Y'ALL READY?",
+        "at_s": 2.9,
+        "synced_to_audio": false
+      },
+      {
+        "kind": "artist_shout",
+        "text": "3 2 1 LET'S GO",
+        "at_s": 4.9,
+        "synced_to_audio": false
+      }
+    ],
+    "render": {
+      "reframe": "blur_fallback",
+      "lufs": -14,
+      "size": "1080x1920",
+      "burned_captions": true
+    },
+    "status": "blocked_rights",
+    "files": {
+      "mp4": "05_drop_23m23s/clip.mp4",
+      "thumb": "05_drop_23m23s/thumbnail.jpg"
+    }
+  },
+  {
+    "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-01807",
+    "rank": 6,
+    "folder": "06_cheer_30m07s",
+    "source": {
+      "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+      "in_s": 1807.6,
+      "out_s": 1824.25
+    },
+    "set": {
+      "festival": "Hackstage Fest 2026",
+      "stage": "",
+      "artist": "A$AP Rocky",
+      "song": null
+    },
+    "category": "cheer",
+    "scores": {
+      "detector": 0.621,
+      "judge": 0.85,
+      "final": 0.736
+    },
+    "why": "spectacle: tag_explosion z=+8.0, bright_jump z=+6.3, color_jump z=+0.7",
+    "judge_reason": "The crowd unites in a rhythmic chant of Rocky's name across the festival grounds, answered by a pyro explosion and artist shoutout.",
+    "detector_signals": {
+      "bright_jump": 6.31,
+      "color_jump": 0.65,
+      "tag_explosion": 7.99
+    },
+    "quality_flags": [],
+    "captions": {
+      "social_ro": "Mulțimea îi strigă numele lui A$AP Rocky! 🙌",
+      "ro": "Mulțimea îi scandează numele lui A$AP Rocky la Hackstage Fest, iar atmosfera explodează la propriu. #hackstagefest #asaprocky #festival #live",
+      "en": "The crowd chants A$AP Rocky's name in unison at Hackstage Fest before a sudden burst of stage pyrotechnics. #hackstagefest #asaprocky #festival #live"
+    },
+    "hashtags": [
+      "#hackstagefest",
+      "#asaprocky",
+      "#festival",
+      "#live"
+    ],
+    "on_screen_captions": [
+      {
+        "kind": "crowd_singalong",
+        "text": "ASCULTĂ MULȚIMEA",
+        "at_s": 2.57,
+        "synced_to_audio": false
+      }
+    ],
+    "render": {
+      "reframe": "blur_fallback",
+      "lufs": -14,
+      "size": "1080x1920",
+      "burned_captions": true
+    },
+    "status": "blocked_rights",
+    "files": {
+      "mp4": "06_cheer_30m07s/clip.mp4",
+      "thumb": "06_cheer_30m07s/thumbnail.jpg"
+    }
+  },
+  {
+    "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-00191",
+    "rank": 7,
+    "folder": "07_spectacle_03m11s",
+    "source": {
+      "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+      "in_s": 191.3,
+      "out_s": 219.05
+    },
+    "set": {
+      "festival": "Hackstage Fest 2026",
+      "stage": "",
+      "artist": "A$AP Rocky",
+      "song": null
+    },
+    "category": "spectacle",
+    "scores": {
+      "detector": 0.621,
+      "judge": 0.85,
+      "final": 0.736
+    },
+    "why": "singalong: tag_crowd z=+10.0, tag_singing z=-0.4",
+    "judge_reason": "A suspended helicopter hanging above the festival stage creates an epic visual spectacle as A$AP Rocky energizes the crowd.",
+    "detector_signals": {
+      "tag_singing": -0.38,
+      "tag_crowd": 10.0
+    },
+    "quality_flags": [],
+    "captions": {
+      "social_ro": "Show total la A$AP Rocky cu elicopter pe scenă! 🚁",
+      "ro": "Show incredibil la Hackstage Fest cu un elicopter suspendat pe scenă în timpul concertului A$AP Rocky! 🚁🔥 #hackstagefest #asaprocky #festival #spectacol",
+      "en": "Insane stage production at Hackstage Fest with a suspended helicopter during A$AP Rocky's set! 🚁🔥 #hackstagefest #asaprocky #festival #spectacle"
+    },
+    "hashtags": [
+      "#hackstagefest",
+      "#asaprocky",
+      "#festival",
+      "#spectacol"
+    ],
+    "on_screen_captions": [
+      {
+        "kind": "artist_shout",
+        "text": "A$AP",
+        "at_s": 7.8,
+        "synced_to_audio": false
+      }
+    ],
+    "render": {
+      "reframe": "blur_fallback",
+      "lufs": -14,
+      "size": "1080x1920",
+      "burned_captions": true
+    },
+    "status": "blocked_rights",
+    "files": {
+      "mp4": "07_spectacle_03m11s/clip.mp4",
+      "thumb": "07_spectacle_03m11s/thumbnail.jpg"
+    }
+  }
+]

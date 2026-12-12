@@ -1,0 +1,59 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-00191",
+  "rank": 7,
+  "folder": "07_spectacle_03m11s",
+  "source": {
+    "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+    "in_s": 191.3,
+    "out_s": 219.05
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "A$AP Rocky",
+    "song": null
+  },
+  "category": "spectacle",
+  "scores": {
+    "detector": 0.621,
+    "judge": 0.85,
+    "final": 0.736
+  },
+  "why": "singalong: tag_crowd z=+10.0, tag_singing z=-0.4",
+  "judge_reason": "A suspended helicopter hanging above the festival stage creates an epic visual spectacle as A$AP Rocky energizes the crowd.",
+  "detector_signals": {
+    "tag_singing": -0.38,
+    "tag_crowd": 10.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Show total la A$AP Rocky cu elicopter pe scenă! 🚁",
+    "ro": "Show incredibil la Hackstage Fest cu un elicopter suspendat pe scenă în timpul concertului A$AP Rocky! 🚁🔥 #hackstagefest #asaprocky #festival #spectacol",
+    "en": "Insane stage production at Hackstage Fest with a suspended helicopter during A$AP Rocky's set! 🚁🔥 #hackstagefest #asaprocky #festival #spectacle"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#asaprocky",
+    "#festival",
+    "#spectacol"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "artist_shout",
+      "text": "A$AP",
+      "at_s": 7.8,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "07_spectacle_03m11s/clip.mp4",
+    "thumb": "07_spectacle_03m11s/thumbnail.jpg"
+  }
+}

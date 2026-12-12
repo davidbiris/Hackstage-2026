@@ -1,0 +1,53 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-nusha-01859",
+  "rank": 1,
+  "folder": "01_drop_30m59s",
+  "source": {
+    "file": "NUSHA - LIVE  NebulaX Festival NIBIRU - NIBIRU (720p, h264).mp4",
+    "in_s": 1859.67,
+    "out_s": 1883.83
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "NUSHA",
+    "song": null
+  },
+  "category": "drop",
+  "scores": {
+    "detector": 0.751,
+    "judge": 0.85,
+    "final": 0.8
+  },
+  "why": "singalong: tag_crowd z=+10.0, tag_singing z=+8.2; extended to include the drop at 00:31:09",
+  "judge_reason": "A dramatic buildup with atmospheric lighting leads directly into a hard-hitting techno drop with blinding strobes and NUSHA hyping up the crowd.",
+  "detector_signals": {
+    "tag_singing": 8.18,
+    "tag_crowd": 10.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Când pică drop-ul la NUSHA 🔥",
+    "ro": "NUSHA dezlănțuie un drop intens de techno, aprinzând întreaga scenă la Hackstage Fest! #hackstagefest #nusha #techno #rave #festival",
+    "en": "NUSHA delivers a massive techno drop, electrifying the crowd at Hackstage Fest! #hackstagefest #nusha #techno #rave #festival"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#nusha",
+    "#techno",
+    "#rave",
+    "#festival"
+  ],
+  "on_screen_captions": [],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": false
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "01_drop_30m59s/clip.mp4",
+    "thumb": "01_drop_30m59s/thumbnail.jpg"
+  }
+}
