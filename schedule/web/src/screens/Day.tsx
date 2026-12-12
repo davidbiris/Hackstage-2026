@@ -1,4 +1,4 @@
-import { Fragment, useRef } from 'react'
+import { Fragment } from 'react'
 import { AlertTriangle, Shuffle } from 'lucide-react'
 import { api, errMsg } from '../api/client'
 import { invalidate, setQueryData, useQuery } from '../api/query'
@@ -7,12 +7,13 @@ import { poiIcon } from '../components/poi'
 import { Button, Card, Choice, Pill } from '../components/ui'
 import TimelineItem from '../components/TimelineItem'
 import WalkSegment from '../components/WalkSegment'
-import { clashCurrent, clashSwitch, leaveAdvice, phases, stopsOnTheWay, type Clash, type ClashSwitch, type LeaveAdvice, type Phase, type Stop } from '../lib/advice'
-import { levelLabel, useCrowdNow } from '../lib/crowd'
-import { buildEntries, type Entry } from '../lib/plan'
+import { clashCurrent, stopsOnTheWay, type ClashSwitch, type LeaveAdvice, type Phase, type Stop } from '../lib/advice'
+import { levelLabel } from '../lib/crowd'
+import type { Entry } from '../lib/plan'
 import { byTime, fmtMin, hhmm, toMin } from '../lib/time'
+import { Advice, usePlan } from '../lib/usePlan'
 import { useApp, useGo, useWorld } from '../state/AppContext'
-import { useLiveClock, useNow } from '../state/LiveClock'
+import { useNow } from '../state/LiveClock'
 import { FESTIVAL } from '../theme'
 
 /** "Am fost" / "N-am fost" for one set: the same answer as the night card (Confirmă seara), which the Wrapped is built from. */
@@ -28,25 +29,9 @@ export default function MyLineup() {
   const W = useWorld()
   const go = useGo()
   const { favs, favsReady, userId, toast } = useApp()
-  const entries = buildEntries([...favs], W)
-  // The plan follows the festival clock and what Live ops counts now. Offline there is no clock (it
-  // stands at the first set), so nothing is over, on or next: the timeline is the plain plan.
-  const { now, online } = useLiveClock()
-  const crowd = useCrowdNow()
-  const ph: Phase[] = online ? phases(entries, W, now) : entries.map(() => 'later')
-  // The switch time of a clash that is on. Once the switch has happened it is kept, so a stage that
-  // gets calmer afterwards does not send the person back.
-  const switched = useRef(new Map<string, number>()).current
-  const switchOf = (e: Clash): ClashSwitch => {
-    const key = e.slot_ids.join('+')
-    const kept = switched.get(key)
-    if (kept !== undefined) return { at: kept, earlierMin: 0, level: null }
-    const sw = clashSwitch(e, W, now, crowd.at)
-    if (toMin(now) >= sw.at) switched.set(key, sw.at)
-    return sw
-  }
-  const advice = leaveAdvice(entries, ph, W, now, crowd.at, (e) => switchOf(e).at)
-  const stops = stopsOnTheWay(advice, W, crowd.at)
+  // The same live plan as the "Urmează" card on Home.
+  const { entries, phases: ph, advice, crowdAt, switchOf } = usePlan()
+  const stops = stopsOnTheWay(advice, W, crowdAt)
 
   // The night card of the lineup's night: which sets are answered "Am fost". Same data as Confirmă seara.
   const night = FESTIVAL.demoNight
@@ -156,34 +141,13 @@ function StopLine({ type, lead, stop }: { type: 'bar' | 'toilet'; lead: string; 
   )
 }
 
-/** When to leave for the next set and why, then the stops there is time for. */
-function Advice({ a, stops }: { a: LeaveAdvice; stops: { bar: Stop | null; toilet: Stop | null } }) {
-  const W = useWorld()
-  const word = a.level ? levelLabel[a.level].toLowerCase() : null
-  let head: string, why: string | null = null
-  if (a.walkMin === null || a.fromId === null) {
-    // Before their first set the lineup does not say where the person is, so there is no walk to count:
-    // only the live crowd can ask them to come earlier.
-    if (a.marginMin === 0) return null
-    head = `Fii la scenă la ${fmtMin(a.leaveAt)}`
-    why = `La scenă e ${word} acum, așa că vii cu ${a.marginMin} min mai devreme.`
-  } else if (a.walkMin === 0) {
-    head = 'Următorul set e tot aici'
-  } else {
-    head = a.minutesLeft <= 0 ? 'Pleacă acum' : `Pleacă la ${fmtMin(a.leaveAt)}`
-    why = `${a.walkMin} min de mers de la ${W.poiById(a.fromId).name}.`
-    if (word) why += a.marginMin > 0 ? ` La scenă e ${word} acum, așa că pleci cu ${a.marginMin} min mai devreme.` : ` La scenă e ${word} acum.`
-  }
+/** The stops there is time for before the next set, under its advice. */
+function Stops({ stops }: { stops: { bar: Stop | null; toilet: Stop | null } }) {
+  if (!stops.bar && !stops.toilet) return null
   return (
-    <div className="mt-4">
-      <div className="text-[22px] font-bold leading-tight tabular-nums">{head}</div>
-      {why && <p className="m-0 mt-1 text-[14px] tabular-nums" style={{ color: 'var(--text-2)' }}>{why}</p>}
-      {(stops.bar || stops.toilet) && (
-        <div className="mt-3 flex flex-col gap-2">
-          {stops.bar && <StopLine type="bar" lead="Ai timp de un bar" stop={stops.bar} />}
-          {stops.toilet && <StopLine type="toilet" lead="Ai timp de toaletă" stop={stops.toilet} />}
-        </div>
-      )}
+    <div className="mt-3 flex flex-col gap-2">
+      {stops.bar && <StopLine type="bar" lead="Ai timp de un bar" stop={stops.bar} />}
+      {stops.toilet && <StopLine type="toilet" lead="Ai timp de toaletă" stop={stops.toilet} />}
     </div>
   )
 }
@@ -201,7 +165,7 @@ function EntryCard({ e, phase, at, sw, advice, stops }: { e: Entry; phase: Phase
           <PhaseLabel phase={phase} />
           <div className="font-head text-[20px] leading-tight">{W.artistById(sl.artist_id).name}</div>
           <div className="mt-3 flex gap-2 flex-wrap"><Pill>{W.poiById(sl.stage_id).name}</Pill></div>
-          {advice && <Advice a={advice} stops={stops} />}
+          {advice && <Advice a={advice}><Stops stops={stops} /></Advice>}
           <div className="mt-3"><AttendedChoice slotId={sl.id} at={at} /></div>
         </Card>
       </TimelineItem>
@@ -233,7 +197,7 @@ function EntryCard({ e, phase, at, sw, advice, stops }: { e: Entry; phase: Phase
             </div>
           ))}
         </div>
-        {advice && <Advice a={advice} stops={stops} />}
+        {advice && <Advice a={advice}><Stops stops={stops} /></Advice>}
         <div className="mt-3 flex items-start gap-2 text-[15px]"><Shuffle size={18} className="shrink-0 mt-0.5" color="var(--accent-text)" />
           {current
             ? <span>Ești la <b>{W.artistById(current.artist_id).name}</b></span>

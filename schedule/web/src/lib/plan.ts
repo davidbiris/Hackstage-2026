@@ -10,8 +10,6 @@ export const spansOf = (slotIds: string[], W: World): Span[] =>
 const playing = (s: Span, at: string) => toMin(s.start) <= toMin(at) && toMin(at) < toMin(s.end)
 /** Where someone is at festival time `at` ("HH:MM", the live clock): the favorite slot playing then, else null. */
 export const whereAt = (slotIds: string[], W: World, at: string): Span | null => spansOf(slotIds, W).find((s) => playing(s, at)) ?? null
-/** The next favorite slot starting after `at`. */
-export const nextShow = (slotIds: string[], W: World, at: string): Span | null => spansOf(slotIds, W).find((s) => toMin(s.start) > toMin(at)) ?? null
 
 export type Entry =
   | { kind: 'show'; slot_id: string }
