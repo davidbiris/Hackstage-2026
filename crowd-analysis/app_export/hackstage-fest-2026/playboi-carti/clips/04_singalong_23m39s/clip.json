@@ -17,7 +17,8 @@
   "scores": {
     "detector": 0.668,
     "judge": 0.9,
-    "final": 0.784
+    "final": 0.88,
+    "final_before_rank": 0.784
   },
   "why": "singalong: tag_crowd z=+10.0, tag_singing z=+2.4",
   "judge_reason": "An impressive aerial view captures the immense festival crowd chanting along with Playboi Carti, amplified by spectacular stage pyrotechnics.",
@@ -55,5 +56,8 @@
   "files": {
     "mp4": "04_singalong_23m39s/clip.mp4",
     "thumb": "04_singalong_23m39s/thumbnail.jpg"
-  }
+  },
+  "craziness": 8.8,
+  "craziness_why": "An immense sea of tens of thousands of fans screams the lyrics in unison beneath towering stage flames.",
+  "wrapped_pick": true
 }

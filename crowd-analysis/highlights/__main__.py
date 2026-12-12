@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .common import ROOT, load_config, load_yaml
 
-STAGES = ["ingest", "audio", "stems", "voice", "visual", "fuse", "judge", "render", "review"]
+STAGES = ["ingest", "audio", "stems", "voice", "visual", "fuse", "judge", "render", "rank", "review"]
 
 
 def main() -> None:
@@ -33,13 +33,23 @@ def main() -> None:
     e.add_argument("--sets", required=True, help="comma-separated set dirs, e.g. hackstage-fest-2026/nusha")
     e.add_argument("--data", type=Path, default=ROOT / "data")
     e.add_argument("--out", type=Path, default=ROOT / "app_export")
-    e.add_argument("--top", type=int, default=5, help="clips per set")
+    e.add_argument("--top", type=int, default=3, help="at most this many clips per set")
+    e.add_argument("--min-craziness", type=float, default=8.0,
+                   help="only clips at or above this side-by-side craziness score (0-10)")
     e.add_argument("--force", action="store_true", help="re-encode and replace existing exports")
+    s = sub.add_parser("serve", help="upload service for the organizer dashboard (Creators > Surse video)")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8790)
     a = ap.parse_args()
 
+    if a.cmd == "serve":
+        from .service import serve
+        serve(a.host, a.port)
+        return
     if a.cmd == "export":
         from .export import export
-        export(a.data, [s.strip() for s in a.sets.split(",") if s.strip()], a.out, a.top, force=a.force)
+        export(a.data, [s.strip() for s in a.sets.split(",") if s.strip()], a.out, a.top, force=a.force,
+               min_craziness=a.min_craziness)
         return
 
     from . import audio, fuse, ingest, judge, render, review
@@ -82,6 +92,10 @@ def main() -> None:
             judge.judge(d, cfg, a.clips, use_judge=a.judge, force="judge" in forced)
         if go("render"):
             render.render(d, cfg, force="render" in forced)
+        if go("rank"):
+            from . import rank
+            # Re-ranks only when asked by name or when the set's clips changed (one paid call per set).
+            rank.rank(d, cfg, use_api=a.judge, force="rank" in named)
         if go("review"):
             review.build_review(d)
     print(f"\ndone in {(time.time() - t0) / 60:.1f} min")

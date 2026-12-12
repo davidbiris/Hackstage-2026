@@ -1,12 +1,12 @@
 [
   {
-    "clip_id": "hackstage-fest-2026-stage-playboi-carti-01711",
-    "rank": 1,
-    "folder": "01_drop_28m31s",
+    "clip_id": "hackstage-fest-2026-stage-playboi-carti-00198",
+    "rank": 9,
+    "folder": "09_pit_03m18s",
     "source": {
       "file": "Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4",
-      "in_s": 1711.53,
-      "out_s": 1732.33
+      "in_s": 198.43,
+      "out_s": 221.82
     },
     "set": {
       "festival": "Hackstage Fest 2026",
@@ -14,92 +14,36 @@
       "artist": "Playboi Carti",
       "song": null
     },
-    "category": "drop",
+    "category": "pit",
     "scores": {
-      "detector": 0.692,
+      "detector": 0.494,
       "judge": 0.95,
-      "final": 0.821
+      "final": 0.97,
+      "final_before_rank": 0.722
     },
-    "why": "drop: drop_raw z=+10.0, low_db z=+0.7, onset_density z=+0.0",
-    "judge_reason": "Playboi Carti builds up the anticipation before a massive bass drop explodes with pyro and huge crowd energy.",
+    "why": "singalong: tag_singing z=+7.0, tag_crowd z=-0.5; extended to include the drop at 00:03:25",
+    "judge_reason": "The hypeman instructs the colossal crowd to open up the moshpit before the track drops into total frenzy with flares and wild energy.",
     "detector_signals": {
-      "drop_raw": 10.0,
-      "low_db": 0.68,
-      "onset_density": 0.0
+      "tag_singing": 6.99,
+      "tag_crowd": -0.53
     },
     "quality_flags": [],
     "captions": {
-      "social_ro": "Când pică drop-ul la Playboi Carti și explodează scena 🔥",
-      "ro": "Drop exploziv la show-ul lui Playboi Carti de la Hackstage Fest, iar mulțimea se dezlănțuie! #hackstagefest #playboicarti #energy #livemusic",
-      "en": "Explosive beat drop during Playboi Carti's set at Hackstage Fest as the massive crowd goes wild! #hackstagefest #playboicarti #live #festival"
-    },
-    "hashtags": [
-      "#hackstagefest",
-      "#playboicarti",
-      "#festivaldrop",
-      "#livemusic",
-      "#hypemoment"
-    ],
-    "on_screen_captions": [],
-    "render": {
-      "reframe": "blur_fallback",
-      "lufs": -14,
-      "size": "1080x1920",
-      "burned_captions": false
-    },
-    "status": "blocked_rights",
-    "files": {
-      "mp4": "01_drop_28m31s/clip.mp4",
-      "thumb": "01_drop_28m31s/thumbnail.jpg"
-    }
-  },
-  {
-    "clip_id": "hackstage-fest-2026-stage-playboi-carti-02341",
-    "rank": 2,
-    "folder": "02_drop_39m01s",
-    "source": {
-      "file": "Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4",
-      "in_s": 2341.1,
-      "out_s": 2362.05
-    },
-    "set": {
-      "festival": "Hackstage Fest 2026",
-      "stage": "",
-      "artist": "Playboi Carti",
-      "song": null
-    },
-    "category": "drop",
-    "scores": {
-      "detector": 0.691,
-      "judge": 0.95,
-      "final": 0.821
-    },
-    "why": "drop: drop_raw z=+10.0, low_db z=+1.1, onset_density z=-1.4",
-    "judge_reason": "An intense countdown builds immense tension before an explosive pyro drop triggers a massive mosh pit in the crowd.",
-    "detector_signals": {
-      "drop_raw": 10.0,
-      "low_db": 1.09,
-      "onset_density": -1.35
-    },
-    "quality_flags": [
-      "burned_in_text"
-    ],
-    "captions": {
-      "social_ro": "Mosh pit nebun când pică drop-ul la Playboi Carti 🔥",
-      "ro": "Playboi Carti dezlănțuie haosul total cu un drop exploziv și flăcări uriașe pe scenă! #hackstagefest #playboicarti #moshpit #drop",
-      "en": "Playboi Carti unleashes pure chaos with a massive pyro drop and an intense mosh pit! #hackstagefest #playboicarti #moshpit #drop"
+      "social_ro": "Moshpit uriaș la concertul lui Playboi Carti 🔥",
+      "ro": "Mulțimea uriașă deschide moshpit-ul chiar înainte de un drop nebun la concertul lui Playboi Carti! 🔥 #hackstagefest #playboicarti #moshpit #live",
+      "en": "The massive crowd opens up wild moshpits right before an explosive drop at Playboi Carti! 🔥 #hackstagefest #playboicarti #moshpit #festival"
     },
     "hashtags": [
       "#hackstagefest",
       "#playboicarti",
       "#moshpit",
-      "#drop"
+      "#festival"
     ],
     "on_screen_captions": [
       {
         "kind": "artist_shout",
-        "text": "ONE TWO THREE",
-        "at_s": 1.5,
+        "text": "OPEN IT UP",
+        "at_s": 0.0,
         "synced_to_audio": false
       }
     ],
@@ -111,9 +55,12 @@
     },
     "status": "blocked_rights",
     "files": {
-      "mp4": "02_drop_39m01s/clip.mp4",
-      "thumb": "02_drop_39m01s/thumbnail.jpg"
-    }
+      "mp4": "09_pit_03m18s/clip.mp4",
+      "thumb": "09_pit_03m18s/thumbnail.jpg"
+    },
+    "craziness": 9.7,
+    "craziness_why": "Massive circle pits open across the field before a red flare ignites into complete mosh pit pandemonium.",
+    "wrapped_pick": true
   },
   {
     "clip_id": "hackstage-fest-2026-stage-playboi-carti-01419",
@@ -134,7 +81,8 @@
     "scores": {
       "detector": 0.668,
       "judge": 0.9,
-      "final": 0.784
+      "final": 0.88,
+      "final_before_rank": 0.784
     },
     "why": "singalong: tag_crowd z=+10.0, tag_singing z=+2.4",
     "judge_reason": "An impressive aerial view captures the immense festival crowd chanting along with Playboi Carti, amplified by spectacular stage pyrotechnics.",
@@ -172,73 +120,10 @@
     "files": {
       "mp4": "04_singalong_23m39s/clip.mp4",
       "thumb": "04_singalong_23m39s/thumbnail.jpg"
-    }
-  },
-  {
-    "clip_id": "hackstage-fest-2026-stage-playboi-carti-01781",
-    "rank": 5,
-    "folder": "05_call-response_29m41s",
-    "source": {
-      "file": "Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4",
-      "in_s": 1781.95,
-      "out_s": 1803.33
     },
-    "set": {
-      "festival": "Hackstage Fest 2026",
-      "stage": "",
-      "artist": "Playboi Carti",
-      "song": null
-    },
-    "category": "call_response",
-    "scores": {
-      "detector": 0.608,
-      "judge": 0.95,
-      "final": 0.779
-    },
-    "why": "singalong: tag_crowd z=+5.9, tag_singing z=+3.6; extended to include the drop at 00:29:57",
-    "judge_reason": "Playboi Carti challenges the massive festival audience with a powerful call-and-response chant, matched with an epic aerial drone shot of the roaring crowd.",
-    "detector_signals": {
-      "tag_singing": 3.56,
-      "tag_crowd": 5.93
-    },
-    "quality_flags": [],
-    "captions": {
-      "social_ro": "O mare de oameni strigă la unison cu Playboi Carti 🔥",
-      "ro": "Playboi Carti testează energia fanilor și primește un răspuns asurzitor de la o mare de oameni! #hackstagefest #playboicarti #festival #livemusic",
-      "en": "Playboi Carti tests the crowd's energy and gets a deafening response from the massive audience! #hackstagefest #playboicarti #festival #livemusic"
-    },
-    "hashtags": [
-      "#hackstagefest",
-      "#playboicarti",
-      "#festival",
-      "#livemusic",
-      "#crowdenergy"
-    ],
-    "on_screen_captions": [
-      {
-        "kind": "crowd_singalong",
-        "text": "TOATĂ LUMEA STRIGĂ ÎMPREUNĂ",
-        "at_s": 2.2,
-        "synced_to_audio": false
-      },
-      {
-        "kind": "crowd_singalong",
-        "text": "ASCULTĂ CUM SUNĂ MULȚIMEA",
-        "at_s": 5.9,
-        "synced_to_audio": false
-      }
-    ],
-    "render": {
-      "reframe": "blur_fallback",
-      "lufs": -14,
-      "size": "1080x1920",
-      "burned_captions": true
-    },
-    "status": "blocked_rights",
-    "files": {
-      "mp4": "05_call-response_29m41s/clip.mp4",
-      "thumb": "05_call-response_29m41s/thumbnail.jpg"
-    }
+    "craziness": 8.8,
+    "craziness_why": "An immense sea of tens of thousands of fans screams the lyrics in unison beneath towering stage flames.",
+    "wrapped_pick": true
   },
   {
     "clip_id": "hackstage-fest-2026-stage-playboi-carti-03355",
@@ -259,7 +144,8 @@
     "scores": {
       "detector": 0.61,
       "judge": 0.88,
-      "final": 0.745
+      "final": 0.82,
+      "final_before_rank": 0.745
     },
     "why": "spectacle: bright_jump z=+10.0, color_jump z=+3.5, tag_explosion z=+2.4",
     "judge_reason": "Intense pyro flames burst across the stage as the beat hits, driving the massive crowd into a wild frenzy.",
@@ -293,6 +179,9 @@
     "files": {
       "mp4": "06_spectacle_55m55s/clip.mp4",
       "thumb": "06_spectacle_55m55s/thumbnail.jpg"
-    }
+    },
+    "craziness": 8.2,
+    "craziness_why": "Intense fireballs erupt across the entire stage rig while mosh pits churn violently throughout the field.",
+    "wrapped_pick": false
   }
 ]

@@ -40,3 +40,7 @@ Also high at the same moment: singalong (+5.0), crowd roar (+4.8), unusual momen
 ## Source
 
 NUSHA - LIVE  NebulaX Festival NIBIRU - NIBIRU (720p, h264).mp4, 00:13:17.12 to 00:13:35.70 (797.1 s to 815.7 s)
+
+## Craziness ranking
+
+**8.5 / 10** compared with the set's other clips (headline pick). A booming 'hands up' vocal call triggers an explosive bass drop with plumes of CO2 and massive crowd bouncing.

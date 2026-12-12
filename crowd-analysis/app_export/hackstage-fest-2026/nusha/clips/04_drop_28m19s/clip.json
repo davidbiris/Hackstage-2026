@@ -1,0 +1,57 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-nusha-01699",
+  "rank": 4,
+  "folder": "04_drop_28m19s",
+  "source": {
+    "file": "NUSHA - LIVE  NebulaX Festival NIBIRU - NIBIRU (720p, h264).mp4",
+    "in_s": 1699.8,
+    "out_s": 1737.33
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "NUSHA",
+    "song": null
+  },
+  "category": "drop",
+  "scores": {
+    "detector": 0.682,
+    "judge": 0.88,
+    "final": 0.95,
+    "final_before_rank": 0.781
+  },
+  "why": "singalong: tag_crowd z=+7.9, tag_singing z=+5.2",
+  "judge_reason": "NUSHA electrifies the festival crowd with a hard-hitting techno remix featuring traditional Romanian folklore vocals, building up to an explosive visual and musical drop.",
+  "detector_signals": {
+    "tag_singing": 5.16,
+    "tag_crowd": 7.89
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Când NUSHA bagă folclor pe beat de techno 🔥",
+    "ro": "NUSHA a cucerit scena de la Hackstage Fest cu un remix electrizant de folclor românesc! 🔥🇷🇴 #hackstagefest #nusha #techno #festival #rave",
+    "en": "NUSHA electrifies Hackstage Fest with a hard-hitting Romanian folklore remix! 🔥🇷🇴 #hackstagefest #nusha #techno #festival #rave"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#nusha",
+    "#techno",
+    "#festival",
+    "#rave"
+  ],
+  "on_screen_captions": [],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": false
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "04_drop_28m19s/clip.mp4",
+    "thumb": "04_drop_28m19s/thumbnail.jpg"
+  },
+  "craziness": 9.5,
+  "craziness_why": "The entire festival field sings along passionately to a Romanian vocal before erupting into a hard-hitting drop.",
+  "wrapped_pick": true
+}

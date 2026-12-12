@@ -17,7 +17,8 @@
   "scores": {
     "detector": 0.61,
     "judge": 0.88,
-    "final": 0.745
+    "final": 0.82,
+    "final_before_rank": 0.745
   },
   "why": "spectacle: bright_jump z=+10.0, color_jump z=+3.5, tag_explosion z=+2.4",
   "judge_reason": "Intense pyro flames burst across the stage as the beat hits, driving the massive crowd into a wild frenzy.",
@@ -51,5 +52,8 @@
   "files": {
     "mp4": "06_spectacle_55m55s/clip.mp4",
     "thumb": "06_spectacle_55m55s/thumbnail.jpg"
-  }
+  },
+  "craziness": 8.2,
+  "craziness_why": "Intense fireballs erupt across the entire stage rig while mosh pits churn violently throughout the field.",
+  "wrapped_pick": false
 }

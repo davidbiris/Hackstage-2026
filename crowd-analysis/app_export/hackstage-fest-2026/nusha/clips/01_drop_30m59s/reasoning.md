@@ -42,3 +42,7 @@ Also high at the same moment: crowd roar (+4.8), unusual moment (+2.6), call and
 ## Source
 
 NUSHA - LIVE  NebulaX Festival NIBIRU - NIBIRU (720p, h264).mp4, 00:30:59.67 to 00:31:23.83 (1859.7 s to 1883.8 s)
+
+## Craziness ranking
+
+**8.0 / 10** compared with the set's other clips. A blinding light flash erupts into a punchy drop as the camera pulls back across a sea of jumping festivalgoers.
