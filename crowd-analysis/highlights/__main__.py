@@ -1,0 +1,72 @@
+"""CLI: python -m highlights run <video> --meta meta.yaml [--judge] [--clips 10]
+
+Each stage caches its output in data/<festival>/<set_id>/ and is skipped when present.
+--force <stage>[,<stage>] reruns the named stages (and you usually want the later ones too).
+"""
+from __future__ import annotations
+
+import argparse
+import time
+from pathlib import Path
+
+from .common import ROOT, load_config, load_yaml
+
+STAGES = ["ingest", "audio", "visual", "fuse", "judge", "render", "review"]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="highlights")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="run the pipeline on one recording")
+    r.add_argument("video", type=Path)
+    r.add_argument("--meta", type=Path, help="meta.yaml (festival, stage, sets, setlist)")
+    r.add_argument("--data", type=Path, default=ROOT / "data")
+    r.add_argument("--clips", type=int, default=10, help="clips wanted per set")
+    r.add_argument("--judge", action="store_true", help="send shortlisted candidates to Gemini (needs GEMINI_API_KEY)")
+    r.add_argument("--no-tagger", action="store_true", help="skip the AudioSet tagger (faster, weaker)")
+    r.add_argument("--no-visual", action="store_true", help="audio-only scoring")
+    r.add_argument("--until", choices=STAGES, default="review", help="stop after this stage")
+    r.add_argument("--force", default="", help="comma-separated stages to recompute, or 'all'")
+    a = ap.parse_args()
+
+    from . import audio, fuse, ingest, judge, render, review
+
+    cfg = load_config()
+    meta = load_yaml(a.meta) if a.meta else {}
+    named = set(STAGES) if a.force == "all" else set(filter(None, a.force.split(",")))
+    # Forcing a stage also recomputes everything downstream of it.
+    first = min((STAGES.index(s) for s in named if s in STAGES), default=len(STAGES))
+    forced = set(STAGES[first:])
+    stop = STAGES.index(a.until)
+    t0 = time.time()
+
+    last = [time.time()]
+
+    def go(stage: str) -> bool:
+        now = time.time()
+        if STAGES.index(stage) > 1:
+            print(f"  ({now - last[0]:.1f}s)")
+        last[0] = now
+        return STAGES.index(stage) <= stop
+
+    set_dirs = ingest.ingest(a.video, meta, a.data, force="ingest" in forced)
+    for d in set_dirs:
+        print(f"\n=== {d} ===")
+        if go("audio"):
+            audio.analyse_audio(d, cfg, use_tagger=not a.no_tagger, force="audio" in forced)
+        if go("visual") and not a.no_visual:
+            from . import visual
+            visual.analyse_visual(d, force="visual" in forced)
+        if go("fuse"):
+            fuse.fuse(d, cfg, a.clips, force="fuse" in forced)
+        if go("judge"):
+            judge.judge(d, cfg, a.clips, use_judge=a.judge, force="judge" in forced)
+        if go("render"):
+            render.render(d, cfg, force="render" in forced)
+        if go("review"):
+            review.build_review(d)
+    print(f"\ndone in {(time.time() - t0) / 60:.1f} min")
+
+
+if __name__ == "__main__":
+    main()

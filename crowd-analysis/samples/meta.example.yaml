@@ -1,0 +1,19 @@
+# Copy next to your recording and edit. Only `festival` is really needed;
+# without `sets` the whole recording is treated as one set.
+festival: "Beach, Please! 2026"
+festival_tag: "#beachplease"
+stage: Main
+date: 2026-07-10
+language: ro
+# logo: D:/path/to/logo.png        # optional, overlaid top-right
+
+sets:
+  - id: artistx
+    artist: Artist X
+    start: "00:00:00"              # within the recording; omit for the start
+    end: "01:00:00"                # omit for the end
+    clips_allowed: true            # false = clips rendered but blocked in review
+    crowd_size: 11200              # optional, OFFICIAL figure only; used in captions as "11.200 de oameni"
+    setlist:                       # optional, song start times within the recording
+      - {title: Song Y, start: "00:03:10"}
+      - {title: Song Z, start: "00:07:45"}
