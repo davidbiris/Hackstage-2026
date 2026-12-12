@@ -3,4 +3,6 @@
 data/
 __pycache__/
 *.mp4
+# app-sized exports for the attendee app are committed on purpose (python -m highlights export)
+!app_export/**/*.mp4
 *.wav

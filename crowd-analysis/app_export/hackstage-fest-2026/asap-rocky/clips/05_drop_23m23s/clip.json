@@ -1,0 +1,67 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-a-ap-rocky-01403",
+  "rank": 5,
+  "folder": "05_drop_23m23s",
+  "source": {
+    "file": "AAP ROCKY performance Beach Please 8K 60 FPS.mp4",
+    "in_s": 1403.1,
+    "out_s": 1423.05
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "A$AP Rocky",
+    "song": null
+  },
+  "category": "drop",
+  "scores": {
+    "detector": 0.588,
+    "judge": 0.9,
+    "final": 0.744
+  },
+  "why": "spectacle: bright_jump z=+10.0, color_jump z=+9.2, tag_explosion z=+0.5",
+  "judge_reason": "A$AP Rocky hypes the crowd with a countdown before unleashing an explosive drop with intense lights and energy.",
+  "detector_signals": {
+    "bright_jump": 10.0,
+    "color_jump": 9.16,
+    "tag_explosion": 0.5
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Momentul când pică drop-ul la A$AP Rocky 🔥",
+    "ro": "A$AP Rocky pregătește mulțimea pentru un drop masiv la Hackstage Fest 2026. #hackstagefest #asaprocky #festival #moshpit",
+    "en": "A$AP Rocky counts down and unleashes a massive drop at Hackstage Fest 2026. #hackstagefest #asaprocky #festival #moshpit"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#asaprocky",
+    "#festival",
+    "#moshpit",
+    "#livemusic"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "artist_shout",
+      "text": "Y'ALL READY?",
+      "at_s": 2.9,
+      "synced_to_audio": false
+    },
+    {
+      "kind": "artist_shout",
+      "text": "3 2 1 LET'S GO",
+      "at_s": 4.9,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "05_drop_23m23s/clip.mp4",
+    "thumb": "05_drop_23m23s/thumbnail.jpg"
+  }
+}

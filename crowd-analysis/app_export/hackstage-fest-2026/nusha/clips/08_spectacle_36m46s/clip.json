@@ -1,0 +1,53 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-nusha-02206",
+  "rank": 8,
+  "folder": "08_spectacle_36m46s",
+  "source": {
+    "file": "NUSHA - LIVE  NebulaX Festival NIBIRU - NIBIRU (720p, h264).mp4",
+    "in_s": 2206.03,
+    "out_s": 2227.03
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "NUSHA",
+    "song": null
+  },
+  "category": "spectacle",
+  "scores": {
+    "detector": 0.544,
+    "judge": 0.75,
+    "final": 0.647
+  },
+  "why": "spectacle: tag_explosion z=+10.0, bright_jump z=-0.4, color_jump z=-0.9",
+  "judge_reason": "NUSHA delivers high-octane energy behind the decks while the festival crowd dances enthusiastically against the massive LED stage visuals.",
+  "detector_signals": {
+    "bright_jump": -0.44,
+    "color_jump": -0.91,
+    "tag_explosion": 10.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Energie pură la show-ul lui NUSHA! 🔥",
+    "ro": "Atmosferă incendiară și energie pură pe scenă alături de NUSHA la Hackstage Fest! ⚡ #hackstagefest #nusha #techno #festivalvibes",
+    "en": "Pure energy on stage with NUSHA lighting up the crowd at Hackstage Fest! ⚡ #hackstagefest #nusha #techno #festivalvibes"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#nusha",
+    "#techno",
+    "#festivalvibes"
+  ],
+  "on_screen_captions": [],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": false
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "08_spectacle_36m46s/clip.mp4",
+    "thumb": "08_spectacle_36m46s/thumbnail.jpg"
+  }
+}
