@@ -46,7 +46,53 @@ def _bright_spots(gray: np.ndarray) -> int:
     return int(((areas >= 1) & (areas <= 25)).sum())
 
 
-def analyse_visual(set_dir: Path, force: bool = False) -> None:
+class ShotTyper:
+    """Zero-shot shot type with SigLIP (Apache-2.0): crowd, aerial, stage, artist, graphics, black."""
+
+    def __init__(self, vcfg: dict):
+        import torch
+        from transformers import AutoModel, AutoProcessor
+
+        self.torch = torch
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.names = list(vcfg["shot_prompts"])
+        local = not vcfg.get("download", False)
+        self.proc = AutoProcessor.from_pretrained(vcfg["shot_model"], local_files_only=local)
+        self.model = AutoModel.from_pretrained(vcfg["shot_model"], local_files_only=local).to(self.device).eval()
+        with torch.no_grad():
+            t = self.proc(text=[vcfg["shot_prompts"][n] for n in self.names], padding="max_length",
+                          return_tensors="pt").to(self.device)
+            e = self.model.get_text_features(**t)
+            self.temb = e / e.norm(dim=-1, keepdim=True)
+        self.buf: list[tuple[int, np.ndarray]] = []
+        self.labels: dict[int, tuple[str, float]] = {}
+
+    def add(self, row_idx: int, frame_bgr: np.ndarray) -> None:
+        self.buf.append((row_idx, cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)))
+        if len(self.buf) >= 64:
+            self.flush()
+
+    def flush(self) -> None:
+        if not self.buf:
+            return
+        with self.torch.no_grad():
+            x = self.proc(images=[f for _, f in self.buf], return_tensors="pt").to(self.device)
+            e = self.model.get_image_features(**x)
+            e = e / e.norm(dim=-1, keepdim=True)
+            p = (100.0 * e @ self.temb.T).softmax(dim=-1).cpu().numpy()
+        for (i, _), row in zip(self.buf, p):
+            k = int(row.argmax())
+            self.labels[i] = (self.names[k], float(row[k]))
+        self.buf = []
+
+    def close(self) -> None:
+        self.flush()
+        del self.model
+        if self.device == "cuda":
+            self.torch.cuda.empty_cache()
+
+
+def analyse_visual(set_dir: Path, cfg: dict | None = None, force: bool = False) -> None:
     out = set_dir / "visual_features.parquet"
     if out.exists() and not force:
         print(f"[visual] {set_dir.name}: cached")
@@ -56,6 +102,15 @@ def analyse_visual(set_dir: Path, force: bool = False) -> None:
     if not p.get("width"):
         print("[visual] no video stream; skipping")
         return
+    vcfg = (cfg or {}).get("weights", {}).get("visual", {})
+    typer = None
+    if vcfg.get("shot_model"):
+        try:
+            typer = ShotTyper(vcfg)
+            print(f"[visual] shot types with {vcfg['shot_model']} on {typer.device}")
+        except Exception as e:
+            print(f"[visual] shot typing skipped ({type(e).__name__}: {str(e)[:120]})")
+    every = int(vcfg.get("shot_every_n_frames", 2))
     rows = []
     prev_gray, prev_hist, prev_b, prev_sat = None, None, None, None
     for t, frame in _frames(info["source"], info["start"], info["end"] - info["start"], p["width"], p["height"]):
@@ -80,11 +135,22 @@ def analyse_visual(set_dir: Path, force: bool = False) -> None:
                 r["cam_motion"] = float(np.linalg.norm(cam))
                 r["residual_motion"] = float(mag.mean())
                 r["vertical_ratio"] = float(np.abs(res[..., 1]).mean() / (np.abs(res).mean() * 2 + 1e-6))
+        if typer is not None and (len(rows) % every == 0 or r["cut"]):
+            typer.add(len(rows), frame)
         rows.append(r)
         prev_gray, prev_hist, prev_b, prev_sat = gray, hist, b, sat
         if len(rows) % 600 == 0:
             print(f"[visual] {set_dir.name}: {t / 60:.1f} min")
     df = pd.DataFrame(rows)
     df["black"] = (df["brightness"] < 12).astype(int)
+    if typer is not None:
+        typer.close()
+        # Carry each label forward until the next labelled frame (labels are taken at every cut too).
+        shot = pd.Series([typer.labels.get(i, (None, 0.0))[0] for i in range(len(df))]).ffill().bfill()
+        df["shot"] = shot.fillna("unknown")
+        crowd, dead = set(vcfg.get("crowd_shots", [])), set(vcfg.get("dead_shots", []))
+        df["crowd_shot"] = df["shot"].isin(crowd).astype(int)
+        df["dead_shot"] = (df["shot"].isin(dead) | (df["black"] > 0)).astype(int)
+        print(f"[visual] shots: " + ", ".join(f"{k} {v:.0%}" for k, v in df["shot"].value_counts(normalize=True).items()))
     df.to_parquet(out)
     print(f"[visual] {set_dir.name}: {len(df)} frames, {int(df['cut'].sum())} cuts")

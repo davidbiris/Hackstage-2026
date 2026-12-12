@@ -269,6 +269,7 @@ def main():
             on_site[i0:i1] += 1
             if k == K["walk"]:
                 walking[i0:i1] += 1
+    lineup_version = max((s.get("lineup_version", 1) for s in day["slots"]), default=1)
     rows = []
     for poi in sorted(occ):
         for i, b in enumerate(bins):
@@ -276,12 +277,12 @@ def main():
             if c or inflow[poi][i] or outflow[poi][i]:
                 rows.append({"poi_id": poi, "ts": clock(b), "count": int(round(c)),
                              "inflow": int(round(inflow[poi][i] * scale)), "outflow": int(round(outflow[poi][i] * scale)),
-                             "kind": "forecast", "lineup_version": 1})
+                             "kind": "forecast", "lineup_version": lineup_version})
     caps = {pid: W.pois[pid].get("capacity") for pid in occ}
     peaks = sorted(((occ[p].max() * scale, p) for p in occ), reverse=True)
     forecast = {
         "about": "Forecast people per POI every 5 minutes for the demo day, from the agent simulation.",
-        "day": day["label"], "lineup_version": 1, "bin_minutes": BIN,
+        "day": day["label"], "lineup_version": lineup_version, "bin_minutes": BIN,
         "people_through_gates": a.people, "agents": len(agents), "people_per_agent": round(scale, 3),
         "source_pukkelpop_day": a.day, "assumptions": ASSUMPTIONS,
         "totals": {"ts": [clock(b) for b in bins], "on_site": (on_site * scale).round().astype(int).tolist(),

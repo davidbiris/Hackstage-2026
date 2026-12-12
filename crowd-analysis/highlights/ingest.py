@@ -49,6 +49,8 @@ def ingest(video: Path, meta: dict, data_root: Path, force: bool = False) -> lis
             "date": str(meta.get("date", "")),
             "language": meta.get("language", "ro"),
             "logo": meta.get("logo"),
+            # Names that must never be burned into a clip (real festival / venue / sponsor names).
+            "brand_words": meta.get("brand_words", []),
             **s,
         }
         write_json(d / "set.json", set_info)
@@ -58,6 +60,12 @@ def ingest(video: Path, meta: dict, data_root: Path, force: bool = False) -> lis
             run_ffmpeg([
                 "-ss", f"{s['start']:.3f}", "-t", f"{s['end'] - s['start']:.3f}", "-i", str(video),
                 "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav),
+            ])
+        wav44 = d / "audio44k.wav"  # stereo, for vocal separation (Demucs)
+        if force or not wav44.exists():
+            run_ffmpeg([
+                "-ss", f"{s['start']:.3f}", "-t", f"{s['end'] - s['start']:.3f}", "-i", str(video),
+                "-vn", "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", str(wav44),
             ])
         set_dirs.append(d)
     return set_dirs

@@ -8,6 +8,10 @@
 | `artists.json` | One row per artist: genre, venue, Spotify numbers, Romanian listeners. |
 | `nibiru_day.json` | The demo day: a GALAXIA night with real artists at real venues. **Set times are invented**, since no per-day running order was published. |
 
+## Demo additions
+
+NUSHA, A$AP Rocky and Playboi Carti are **not** in the announced 2026 lineup. They were added (`DEMO_ARTISTS` and `DEMO_SLOTS` in `build_lineup.py`) because the highlight clipper (`crowd-analysis/`) has footage of their sets for the attendee-app demo. They carry `demo_addition: true` in both outputs, and their night-3 slots (slot-18 to slot-20) have `lineup_version: 2`. Existing slots are unchanged.
+
 ## Romanian listeners
 
 Spotify does not publish listeners by country. It only shows an artist's top 5 cities.

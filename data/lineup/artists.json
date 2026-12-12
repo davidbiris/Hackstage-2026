@@ -5146,5 +5146,143 @@
   "spotify": null,
   "ro_listeners": 20000,
   "ro_listeners_source": "guess (not on Spotify)"
+ },
+ {
+  "id": "artist-nusha",
+  "name": "NUSHA",
+  "blocks": [],
+  "venues": [
+   "stage-D"
+  ],
+  "genre": "techno_house",
+  "demo_addition": true,
+  "demo_note": "clipper demo footage: NUSHA live at a NEBULA X night",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5jsGnMw1mnU4FfhhcXUR6Q",
+   "matched_name": "Nusha",
+   "monthly_listeners": 84092,
+   "followers": 36034,
+   "top_cities": [
+    {
+     "city": "Berlin",
+     "country": "DE",
+     "listeners": 2919
+    },
+    {
+     "city": "Munich",
+     "country": "DE",
+     "listeners": 1989
+    },
+    {
+     "city": "Frankfurt am Main",
+     "country": "DE",
+     "listeners": 1923
+    },
+    {
+     "city": "Hamburg",
+     "country": "DE",
+     "listeners": 1735
+    },
+    {
+     "city": "Stuttgart",
+     "country": "DE",
+     "listeners": 1383
+    }
+   ]
+  },
+  "ro_listeners": 2766,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-a-ap-rocky",
+  "name": "A$AP Rocky",
+  "blocks": [],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "demo_addition": true,
+  "demo_note": "clipper demo footage; not announced for 2026",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/13ubrt8QOOCPljQ2FL1Kca",
+   "matched_name": "A$AP Rocky",
+   "monthly_listeners": 39368072,
+   "followers": 19646267,
+   "top_cities": [
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 549230
+    },
+    {
+     "city": "Los Angeles",
+     "country": "US",
+     "listeners": 540704
+    },
+    {
+     "city": "New York City",
+     "country": "US",
+     "listeners": 516250
+    },
+    {
+     "city": "Chicago",
+     "country": "US",
+     "listeners": 514069
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 513379
+    }
+   ]
+  },
+  "ro_listeners": 236208,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-playboi-carti",
+  "name": "Playboi Carti",
+  "blocks": [],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "demo_addition": true,
+  "demo_note": "clipper demo footage; not announced for 2026",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/699OTQXzgjhIYAHMy9RyPD",
+   "matched_name": "Playboi Carti",
+   "monthly_listeners": 43144219,
+   "followers": 17239171,
+   "top_cities": [
+    {
+     "city": "New York City",
+     "country": "US",
+     "listeners": 524182
+    },
+    {
+     "city": "Chicago",
+     "country": "US",
+     "listeners": 500306
+    },
+    {
+     "city": "Los Angeles",
+     "country": "US",
+     "listeners": 497950
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 481539
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 451522
+    }
+   ]
+  },
+  "ro_listeners": 258865,
+  "ro_listeners_source": "estimate"
  }
 ]

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .common import ROOT, load_config, load_yaml
 
-STAGES = ["ingest", "audio", "visual", "fuse", "judge", "render", "review"]
+STAGES = ["ingest", "audio", "stems", "voice", "visual", "fuse", "judge", "render", "review"]
 
 
 def main() -> None:
@@ -25,6 +25,8 @@ def main() -> None:
     r.add_argument("--judge", action="store_true", help="send shortlisted candidates to Gemini (needs GEMINI_API_KEY)")
     r.add_argument("--no-tagger", action="store_true", help="skip the AudioSet tagger (faster, weaker)")
     r.add_argument("--no-visual", action="store_true", help="audio-only scoring")
+    r.add_argument("--no-voice", action="store_true",
+                   help="skip Demucs vocal stem, CLAP and Whisper (no MC cues, no shout captions)")
     r.add_argument("--until", choices=STAGES, default="review", help="stop after this stage")
     r.add_argument("--force", default="", help="comma-separated stages to recompute, or 'all'")
     a = ap.parse_args()
@@ -54,9 +56,15 @@ def main() -> None:
         print(f"\n=== {d} ===")
         if go("audio"):
             audio.analyse_audio(d, cfg, use_tagger=not a.no_tagger, force="audio" in forced)
+        if go("stems") and not a.no_voice:
+            from . import stems
+            stems.separate(d, cfg, force="stems" in forced)
+        if go("voice") and not a.no_voice:
+            from . import voice
+            voice.analyse_voice(d, cfg, force="voice" in forced)
         if go("visual") and not a.no_visual:
             from . import visual
-            visual.analyse_visual(d, force="visual" in forced)
+            visual.analyse_visual(d, cfg, force="visual" in forced)
         if go("fuse"):
             fuse.fuse(d, cfg, a.clips, force="fuse" in forced)
         if go("judge"):

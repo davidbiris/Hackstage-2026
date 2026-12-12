@@ -16,13 +16,22 @@ from .common import HOP_S, fmt_time, read_json, robust_z, smooth, write_json
 
 def build_scores(set_dir: Path, w: dict) -> tuple[pd.DataFrame, dict]:
     df = pd.read_parquet(set_dir / "audio_features.parquet")
+    vopath = set_dir / "voice_features.parquet"
+    if vopath.exists():  # CLAP prompts, talk-vs-sing on the vocal stem, cue hits
+        vo = pd.read_parquet(vopath)
+        n = min(len(df), len(vo))
+        df = df.iloc[:n].copy()
+        for c in vo.columns:
+            if c != "t":
+                df[c] = vo[c].to_numpy()[:n]
     vpath = set_dir / "visual_features.parquet"
     has_visual = vpath.exists()
     if has_visual:
         vf = pd.read_parquet(vpath)
         t = df["t"].to_numpy() + HOP_S / 2
-        for c in ["brightness", "flash_spots", "bright_jump", "color_jump", "residual_motion",
-                  "vertical_ratio", "cam_motion", "black"]:
+        cols = ["brightness", "flash_spots", "bright_jump", "color_jump", "residual_motion",
+                "vertical_ratio", "cam_motion", "black"]
+        for c in cols + [c for c in ("crowd_shot", "dead_shot") if c in vf]:
             df[c] = np.interp(t, vf["t"], vf[c])
         cuts = np.interp(t, vf["t"], vf["cut"].rolling(20, center=True, min_periods=1).sum())  # cuts per 10 s
         df["cut_rate"] = cuts
@@ -33,12 +42,20 @@ def build_scores(set_dir: Path, w: dict) -> tuple[pd.DataFrame, dict]:
         if c != "t":
             z[c] = robust_z(df[c].to_numpy(), win)
 
-    # Gate visual features: zero on black frames; flashlights only in dark frames.
+    # Gate visual features: zero on black frames / graphics; crowd detectors only on crowd shots;
+    # flashlights only in dark frames.
     if has_visual:
-        black = df["black"].to_numpy() > 0.5
+        dead = df["black"].to_numpy() > 0.5
+        if "dead_shot" in df:
+            dead |= df["dead_shot"].to_numpy() > 0.5
         for c in w.get("visual_features", []):
             if c in z:
-                z.loc[black, c] = 0.0
+                z.loc[dead, c] = 0.0
+        if "crowd_shot" in df:
+            not_crowd = df["crowd_shot"].to_numpy() < 0.5
+            for c in w.get("crowd_only_features", []):
+                if c in z:
+                    z.loc[not_crowd, c] = 0.0
         # Phone lights only count in genuinely dark frames (night, dark stage), never
         # in frames that are merely darker than this set's average (dust, shade, daylight).
         dark = df["brightness"] < w.get("flashlight_max_brightness", 55)
@@ -54,7 +71,7 @@ def build_scores(set_dir: Path, w: dict) -> tuple[pd.DataFrame, dict]:
         s = sum(wt * z[f].clip(lower=-2) for f, wt in avail.items()) / pos
         cats[cat] = smooth(s.to_numpy(), w["smooth_s"]) * float(scale.get(cat, 1.0))
 
-    feat_cols = [c for c in z.columns if c not in ("t", "black", "brightness")]
+    feat_cols = [c for c in z.columns if c not in ("t", "black", "brightness", "crowd_shot", "dead_shot")]
     X = z[feat_cols].to_numpy()
     iso = IsolationForest(n_estimators=200, random_state=0).fit(X)
     outlier = robust_z(-iso.score_samples(X), win)

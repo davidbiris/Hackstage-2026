@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .captions import write_ass
 from .common import fmt_time, read_json, run_ffmpeg, slug, write_json
 
 # Plain-language names for the detector features shown in reasoning.md.
@@ -38,6 +39,13 @@ FEATURE_NAMES = {
     "tag_speech": "speech",
     "tag_music": "music",
     "tag_explosion": "bangs / explosions",
+    "clap_singalong": "sounds like a crowd singing along (CLAP)",
+    "clap_cheer": "sounds like a crowd cheering (CLAP)",
+    "clap_chant": "sounds like a crowd chanting (CLAP)",
+    "clap_drop": "sounds like a bass drop (CLAP)",
+    "mc_talk": "artist talking or shouting, not singing (vocal stem)",
+    "vocal_db": "artist vocal level (vocal stem)",
+    "cue_hit": "MC cue heard, e.g. 'make some noise' (Whisper)",
 }
 CATEGORY_NAMES = {
     "drop": "drop", "cheer": "crowd roar", "singalong": "singalong", "speech": "artist speaking",
@@ -116,6 +124,14 @@ def _reasoning(rank: int, n_kept: int, n_cands: int | None, c: dict, j: dict, me
                   + (f" from {n_cands} candidates judged." if n_cands else ".")]
     else:
         lines += [f"**Ranking:** detector score {s['detector']:.2f}. Rank {rank} of {n_kept}."]
+    caps = meta.get("on_screen_captions", [])
+    lines += ["", "## On-screen captions", ""]
+    if caps:
+        lines += [f"- {o['at_s']:.1f} s into the clip: **{o['text']}** "
+                  f"({'artist shout, timed to the words' if o['kind'] == 'artist_shout' and o['synced_to_audio'] else o['kind'].replace('_', ' ')})"
+                  for o in caps]
+    else:
+        lines += ["- none: no shout or singalong worth highlighting in this clip"]
     lines += ["", f"**Quality flags:** {', '.join(meta['quality_flags']) or 'none'}"]
     if meta["status"] == "blocked_rights":
         lines += ["", "**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only."]
@@ -150,6 +166,10 @@ def render(set_dir: Path, cfg: dict, force: bool = False) -> list[dict]:
         j = c["judge"]
         a = _snap(max(0.0, j["best_in_s"]), downbeats, w["snap_tolerance_s"], "back")
         b = _snap(min(set_dur, j["best_out_s"]), downbeats, w["snap_tolerance_s"], "fwd")
+        # The attendee app's story card plays only the first 12 s: the payoff must land early.
+        max_hook = w.get("captions", {}).get("max_hook_offset_s", 8)
+        if j["hook_s"] - a > max_hook:
+            a = max(0.0, j["hook_s"] - max_hook)
         if b - a < w["clip_min_s"]:
             b = min(set_dur, a + w["clip_min_s"])
         b = min(b, a + w["clip_max_s"])
@@ -159,6 +179,9 @@ def render(set_dir: Path, cfg: dict, force: bool = False) -> list[dict]:
         folder = clips_dir / f"{i:02d}_{slug(category)}_{_mmss(info['start'] + a)}"
         folder.mkdir(exist_ok=True)
         mp4, jpg = folder / "clip.mp4", folder / "thumbnail.jpg"
+        overlays = [o for o in j.get("overlays", []) if o.get("words")]
+        has_ass = w.get("captions", {}).get("burn", True) and write_ass(
+            folder / "captions.ass", overlays, a, dur, w.get("captions", {}))
         if force or not mp4.exists():
             fc = ("[0:v]split[a][b];"
                   # Blur at quarter resolution, then upscale: same look, ~15x cheaper.
@@ -167,16 +190,19 @@ def render(set_dir: Path, cfg: dict, force: bool = False) -> list[dict]:
                   "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v0]")
             inputs = ["-ss", f"{info['start'] + a:.3f}", "-t", f"{dur:.3f}", "-i", info["source"]]
             if logo and Path(logo).exists():
-                inputs += ["-i", logo]
-                fc += ";[1:v]scale=220:-1[lg];[v0][lg]overlay=W-w-40:60[v]"
+                inputs += ["-i", str(Path(logo).resolve())]
+                fc += ";[1:v]scale=220:-1[lg];[v0][lg]overlay=W-w-40:60[v1]"
             else:
-                fc += ";[v0]null[v]"
+                fc += ";[v0]null[v1]"
+            # Burned-in key-moment captions; ffmpeg runs inside the clip folder so the path needs no escaping.
+            fc += ";[v1]subtitles=captions.ass[v]" if has_ass else ";[v1]null[v]"
             af = (f"afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 0.3):.2f}:d=0.3,"
                   "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000")
             print(f"[render] {i}/{len(judged)} {folder.name} ({dur:.1f}s)")
             run_ffmpeg([*inputs, "-filter_complex", fc, "-map", "[v]", "-map", "0:a:0", "-af", af,
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                        "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(mp4)])
+                        "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4.name],
+                       cwd=folder)
             hook = min(max(0.0, j["hook_s"] - a), dur - 0.1)
             run_ffmpeg(["-ss", f"{hook:.2f}", "-i", str(mp4), "-frames:v", "1", "-q:v", "3", str(jpg)])
         social = j.get("caption_social_ro") or j["caption_ro"]
@@ -196,7 +222,11 @@ def render(set_dir: Path, cfg: dict, force: bool = False) -> list[dict]:
             "quality_flags": j.get("quality_flags", []),
             "captions": {"social_ro": social, "ro": j["caption_ro"], "en": j["caption_en"]},
             "hashtags": j.get("hashtags", []),
-            "render": {"reframe": "blur_fallback", "lufs": -14, "size": "1080x1920"},
+            "on_screen_captions": [
+                {"kind": o["kind"], "text": o["text"], "at_s": round(o["words"][0]["t0"] - a, 2),
+                 "synced_to_audio": o.get("synced_to_audio", False)} for o in overlays],
+            "render": {"reframe": "blur_fallback", "lufs": -14, "size": "1080x1920",
+                       "burned_captions": bool(has_ass)},
             "status": "pending_review" if info.get("clips_allowed", True) else "blocked_rights",
             "files": {"mp4": f"{folder.name}/clip.mp4", "thumb": f"{folder.name}/thumbnail.jpg"},
         }

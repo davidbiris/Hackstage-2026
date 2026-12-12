@@ -15,17 +15,91 @@ tagger:                       # AudioSet tagger (AST, BSD-3 licence)
     music: [Music]
     explosion: [Explosion, Fireworks, "Burst, pop", Boom]
 
+stems:
+  model: htdemucs             # Demucs (MIT); vocal stem for speech / Whisper / talk-vs-sing
+
+voice:
+  vocal_tagger_groups:        # AudioSet tagger on the Demucs vocal stem: is the artist talking or singing?
+    talk: [Speech, "Male speech, man speaking", "Female speech, woman speaking", Shout, Yell, "Narration, monologue"]
+    sing: [Singing, "Male singing", "Female singing", Rapping, Choir]
+  # The models below are big (0.6-1.6 GB). With download: false they are used only when already in the
+  # Hugging Face cache, and skipped otherwise, so a slow connection never blocks a run.
+  clap:                       # LAION CLAP (Apache-2.0); raw cosine similarity, z-scored per set later
+    download: false
+    model: laion/clap-htsat-unfused
+    chunk_s: 5
+    mix_prompts:
+      singalong: "a large crowd of people singing along loudly together"
+      cheer: "a huge crowd cheering and screaming"
+      chant: "a crowd chanting in rhythm"
+      drop: "a heavy bass drop at a rave"
+    vocal_prompts:            # on the separated vocal stem
+      talk: "a man talking or shouting to the audience through a microphone"
+      sing: "a person singing a melody"
+  whisper:
+    download: false
+    model: openai/whisper-large-v3-turbo   # MIT; switch to openai/whisper-large-v3 for max accuracy
+    batch_size: 8
+    language: null            # null = meta.yaml language
+  cues:                       # MC phrases that make call-and-response moments and on-screen captions
+    - make some noise
+    - make noise
+    - hands up
+    - put your hands
+    - hands in the air
+    - let me see
+    - let me hear
+    - i can't hear you
+    - are you ready
+    - come on
+    - let's go
+    - jump
+    - scream
+    - louder
+    - everybody
+    - sing it
+    - sing with me
+    - one more time
+    - put your lighters
+    - phones up
+    - three two one
+    - faceți gălăgie
+    - sus mâinile
+    - toată lumea
+    - cântați
+    - săriți
+    - mai tare
+    - hai
+
 # Category score = weighted sum of feature z-scores / sum of positive weights.
+# Features missing for a run (e.g. --no-voice) are skipped.
 categories:
-  drop:         {drop_raw: 1.0, low_db: 0.3, onset_density: 0.2}
-  cheer:        {tag_cheer: 0.6, tag_applause: 0.3, loud_db: 0.4, flatness: 0.2}
-  singalong:    {tag_singing: 0.5, tag_crowd: 0.4, tag_cheer: 0.2, loud_db: 0.2}
-  speech:       {tag_speech: 0.8, tag_music: -0.5}
-  flashlights:  {flash_spots: 1.0}                       # only counted when the frame is dark
-  spectacle:    {bright_jump: 0.6, color_jump: 0.3, tag_explosion: 0.5}
-  crowd_motion: {residual_motion: 0.8, vertical_ratio: 0.2, onset_density: 0.2}
+  drop:          {drop_raw: 1.0, low_db: 0.3, onset_density: 0.2, clap_drop: 0.2}
+  cheer:         {tag_cheer: 0.5, clap_cheer: 0.4, tag_applause: 0.2, loud_db: 0.3, flatness: 0.1}
+  singalong:     {clap_singalong: 0.6, clap_chant: 0.3, tag_singing: 0.2, tag_crowd: 0.2}
+  call_response: {cue_hit: 1.0, mc_talk: 0.4, tag_cheer: 0.3, clap_cheer: 0.2}
+  speech:        {mc_talk: 0.8, vocal_db: 0.3, tag_music: -0.5}
+  flashlights:   {flash_spots: 1.0}                      # only dark frames on crowd/aerial shots
+  spectacle:     {bright_jump: 0.6, color_jump: 0.3, tag_explosion: 0.5}
+  crowd_motion:  {residual_motion: 0.8, vertical_ratio: 0.2, onset_density: 0.2}
+
+visual:
+  shot_model: google/siglip-base-patch16-224   # Apache-2.0; null disables shot typing
+  download: false             # use SigLIP only if already cached (0.8 GB)
+  shot_every_n_frames: 2      # frames are sampled at 2 fps, so 2 = one shot label per second
+  shot_prompts:
+    crowd_wide: "a wide shot of a big festival crowd"
+    crowd_close: "a close-up of people dancing in a crowd"
+    aerial: "an aerial drone view over a festival"
+    stage_wide: "a wide shot of a festival stage with lights and screens"
+    artist: "a close-up of a DJ or musician performing on stage"
+    graphics: "a screen with text, a logo or an advertisement"
+    black: "a black screen"
+  crowd_shots: [crowd_wide, crowd_close, aerial]   # crowd-only detectors count only on these
+  dead_shots: [graphics, black]                    # all visual scores are zeroed on these
 
 visual_features: [flash_spots, bright_jump, color_jump, residual_motion, vertical_ratio]
+crowd_only_features: [flash_spots, residual_motion, vertical_ratio]
 flashlight_max_brightness: 55 # mean frame brightness (0-255) above which phone lights are ignored
 drop_lookahead_s: 12          # extend a window to include a drop that lands this soon after it ends
 drop_tail_s: 8                # keep this much after such a drop
@@ -44,12 +118,21 @@ snap_tolerance_s: 3
 per_category_cap: 3
 shortlist_factor: 3
 
+captions:                     # burned-in key-moment captions (one word at a time)
+  burn: true
+  font: Arial Black
+  size: 132
+  y: 1430                     # just under the video strip in the 9:16 frame
+  hold_s: 0.7                 # how long the last word of a phrase stays
+  max_hook_offset_s: 8        # the payoff lands within the first 8 s (the app's story card plays 12 s)
+
 judge:
   model: gemini-3.8-flash     # any model from the key's list; gemini-2.5-pro etc. also work
   key_file: ../../gemini_api_key.txt   # relative to crowd-analysis/; outside the repo on purpose
   context_s: 10
   max_calls_per_set: 40       # budget cap (candidates sent)
   workers: 4                  # parallel Gemini calls
+  max_overlays: 3             # on-screen caption moments per clip
   max_usd_per_set: 1.00      # budget cap (estimated spend); remaining candidates use the fallback
   usd_per_m_input: 0.30
   usd_per_m_output: 2.50

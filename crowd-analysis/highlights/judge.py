@@ -18,6 +18,14 @@ Category = Literal["drop", "singalong", "cheer", "boo", "flashlights", "pit", "j
                    "call_response", "rewind", "spectacle", "speech", "other"]
 
 
+class Overlay(BaseModel):
+    """One on-screen caption moment inside the clip (times in seconds from the start of the clip sent)."""
+    kind: Literal["artist_shout", "crowd_singalong"]
+    start_s: float
+    end_s: float
+    text: str
+
+
 class Verdict(BaseModel):
     keep: bool
     category: Category
@@ -33,6 +41,102 @@ class Verdict(BaseModel):
     caption_social_ro: str
     hashtags: list[str]
     on_screen_text: str
+    overlays: list[Overlay]
+
+
+def _load_words(set_dir: Path) -> list[dict]:
+    p = set_dir / "transcript.json"
+    return read_json(p)["words"] if p.exists() else []
+
+
+def _transcript_for(words: list[dict], a: float, b: float) -> str:
+    """Words between a and b (set time) as lines with clip-relative times, split on pauses."""
+    lines, cur, cur_t, last = [], [], None, None
+    for w in words:
+        if w["t0"] < a or w["t0"] > b:
+            continue
+        if cur and (w["t0"] - last > 0.8 or len(cur) >= 12):
+            lines.append(f"[{cur_t - a:.1f}s] {' '.join(cur)}")
+            cur = []
+        if not cur:
+            cur_t = w["t0"]
+        cur.append(w["w"])
+        last = w["t1"]
+    if cur:
+        lines.append(f"[{cur_t - a:.1f}s] {' '.join(cur)}")
+    text = "\n".join(lines)
+    return text[:1500] if text else "(no words detected on the vocal stem)"
+
+
+GENERIC = {"festival", "fest", "live", "stage", "main", "the", "and"}
+
+
+def banned_words(info: dict) -> set[str]:
+    """Festival and brand words that must never be burned into a clip (they can't be removed later)."""
+    words = {_tok(x) for x in str(info.get("festival", "")).split()}
+    words |= {_tok(b) for b in info.get("brand_words", []) or []}
+    return {w for w in words if len(w) >= 3 and not w.isdigit() and w not in GENERIC}
+
+
+def clean_overlays(overlays: list[dict], banned: set[str]) -> list[dict]:
+    out = []
+    for o in overlays:
+        kept = [t for t in o["text"].split() if _tok(t) and _tok(t) not in banned]
+        if kept:
+            out.append({**o, "text": " ".join(kept)})
+    return out
+
+
+def cue_overlays(cues: list[dict], a: float, b: float) -> list[dict]:
+    """Without the judge: one shout overlay per detected MC cue inside [a, b]."""
+    return [{"kind": "artist_shout", "start_s": h["t"], "end_s": h["t_end"], "text": h["text"].upper()}
+            for h in cues if a <= h["t"] <= b][:3]
+
+
+def _tok(s: str) -> str:
+    import re
+    return re.sub(r"[^\w']", "", s.lower())
+
+
+def time_overlays(overlays: list[dict], words: list[dict]) -> list[dict]:
+    """Give every overlay per-word timings (set time).
+
+    Artist shouts are matched to Whisper's word timestamps so each word pops exactly when it is
+    said; anything unmatched (singalong hype text) is spread evenly over the overlay's span.
+    """
+    out = []
+    for o in overlays:
+        toks = [t for t in o["text"].split() if _tok(t)]
+        if not toks:
+            continue
+        timed = [None] * len(toks)
+        if o["kind"] == "artist_shout":
+            pool = [w for w in words if o["start_s"] - 3 <= w["t0"] <= o["end_s"] + 3]
+            j = 0
+            for i, t in enumerate(toks):
+                for k in range(j, len(pool)):
+                    if _tok(pool[k]["w"]) == _tok(t):
+                        timed[i] = (pool[k]["t0"], pool[k]["t1"])
+                        j = k + 1
+                        break
+        matched = sum(x is not None for x in timed)
+        if matched >= max(1, len(toks) // 2):
+            # Fill gaps between matched words by interpolation.
+            for i in range(len(toks)):
+                if timed[i] is None:
+                    prev = next((timed[k][1] for k in range(i - 1, -1, -1) if timed[k]), None)
+                    nxt = next((timed[k][0] for k in range(i + 1, len(toks)) if timed[k]), None)
+                    t0 = prev if prev is not None else (nxt - 0.3 if nxt is not None else o["start_s"])
+                    timed[i] = (t0, t0 + 0.3)
+            synced = True
+        else:
+            span = max(o["end_s"] - o["start_s"], 0.35 * len(toks))
+            step = span / len(toks)
+            timed = [(o["start_s"] + i * step, o["start_s"] + (i + 1) * step) for i in range(len(toks))]
+            synced = False
+        out.append({**o, "synced_to_audio": synced,
+                    "words": [{"w": t, "t0": round(a, 2), "t1": round(b, 2)} for t, (a, b) in zip(toks, timed)]})
+    return out
 
 
 def _key_from_files(key_file: str | None) -> str | None:
@@ -94,8 +198,9 @@ def _cut_context(info: dict, cand: dict, ctx_s: float, out: Path) -> tuple[float
     b = min(info["end"] - info["start"], cand["end"] + ctx_s)
     run_ffmpeg([
         "-ss", f"{info['start'] + a:.3f}", "-t", f"{b - a:.3f}", "-i", info["source"],
-        "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
-        "-c:a", "aac", "-b:a", "128k", str(out),
+        # 480p is plenty for the judge (it samples ~1 frame/s) and uploads ~3x faster than 720p.
+        "-vf", "scale=-2:480", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30",
+        "-c:a", "aac", "-b:a", "96k", str(out),
     ])
     return a, b - a
 
@@ -111,12 +216,17 @@ def judge(set_dir: Path, cfg: dict, n_clips: int, use_judge: bool, force: bool =
     key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
            or _key_from_files(jcfg.get("key_file")))
 
+    words = _load_words(set_dir)
+    banned = banned_words(info)
+    cues =read_json(set_dir / "transcript.json")["cues"] if (set_dir / "transcript.json").exists() else []
     results = []
     if not use_judge or not key:
         if use_judge:
             print("[judge] no GEMINI_API_KEY set - using detector ranking + template captions")
         for c in cands[:n_clips]:
-            results.append({**c, "judge": fallback(c, info, prompts), "final_score": c["detector_score"]})
+            j = fallback(c, info, prompts)
+            j["overlays"] = time_overlays(clean_overlays(cue_overlays(cues, c["start"], c["end"]), banned), words)
+            results.append({**c, "judge": j, "final_score": c["detector_score"]})
         write_json(out, results)
         return results
 
@@ -135,6 +245,18 @@ def judge(set_dir: Path, cfg: dict, n_clips: int, use_judge: bool, force: bool =
     lock = Lock()
 
     def judge_one(c: dict) -> dict:
+        """Judge one candidate; retry dropped connections, then fall back instead of crashing the run."""
+        for attempt in range(3):
+            try:
+                return _judge_once(c)
+            except Exception as e:  # network errors (API errors are handled inside _judge_once)
+                print(f"[judge] cand {c['rank']}: {type(e).__name__}: {str(e)[:100]} (attempt {attempt + 1}/3)")
+                time.sleep(5 * (attempt + 1))
+        j = {**fallback(c, info, prompts), "judged_by": "fallback_after_network_errors", "cost_usd": 0.0}
+        j["overlays"] = time_overlays(clean_overlays(cue_overlays(cues, c["start"], c["end"]), banned), words)
+        return {**c, "judge": j, "final_score": c["detector_score"]}
+
+    def _judge_once(c: dict) -> dict:
         verdict, usage, f = None, None, None
         clip_a = max(0.0, c["start"] - jcfg["context_s"])
         with lock:
@@ -144,8 +266,9 @@ def judge(set_dir: Path, cfg: dict, n_clips: int, use_judge: bool, force: bool =
             api_dead = state["dead"]
         if api_dead is None:
             clip = tmp / f"cand_{c['rank']:02d}.mp4"
-            clip_a, _ = _cut_context(info, c, jcfg["context_s"], clip)
+            clip_a, clip_dur = _cut_context(info, c, jcfg["context_s"], clip)
             prompt = prompts["judge"].format(
+                transcript=_transcript_for(words, clip_a, clip_a + clip_dur),
                 festival=info["festival"], stage=info["stage"], date=info["date"], artist=info["artist"],
                 song=song_at(info, c["peak_s"]), feature_summary=c["why"], festival_tag=info["festival_tag"],
                 cand_in=c["start"] - clip_a, cand_out=c["end"] - clip_a,
@@ -193,11 +316,15 @@ def judge(set_dir: Path, cfg: dict, n_clips: int, use_judge: bool, force: bool =
             state["cost"] += cost
         if verdict is None:
             j = {**fallback(c, info, prompts), "judged_by": "fallback_after_error"}
+            j["overlays"] = time_overlays(clean_overlays(cue_overlays(cues, c["start"], c["end"]), banned), words)
         else:
             j = verdict.model_dump()
             # Convert clip-relative times back to set time.
             for k in ("best_in_s", "best_out_s", "hook_s"):
                 j[k] = round(clip_a + j[k], 2)
+            for o in j["overlays"]:
+                o["start_s"], o["end_s"] = round(clip_a + o["start_s"], 2), round(clip_a + o["end_s"], 2)
+            j["overlays"] = time_overlays(clean_overlays(j["overlays"], banned)[: jcfg.get("max_overlays", 3)], words)
             j["judged_by"] = jcfg["model"]
         j["cost_usd"] = round(cost, 5)
         dw = jcfg["detector_weight"]

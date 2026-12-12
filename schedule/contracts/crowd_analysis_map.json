@@ -11,7 +11,35 @@
     "crowd_size": "Official crowd figure for the set (the number shown in Creators and Wrapped). null = use David's forecast count (forecast/model/crowd_forecast.json) for that stage at the nearest 5-minute step of each clip."
   },
   "data_dir": "crowd-analysis/data",
-  "sets": [],
+  "sets": [
+    {
+      "set_dir": "hackstage-fest-2026/nusha",
+      "night": 3,
+      "poi_id": "stage-D",
+      "slot_id": "slot-20",
+      "artist_id": "artist-nusha",
+      "recording_start_ts": "23:30:00",
+      "crowd_size": null
+    },
+    {
+      "set_dir": "hackstage-fest-2026/asap-rocky",
+      "night": 3,
+      "poi_id": "stage-B",
+      "slot_id": "slot-18",
+      "artist_id": "artist-a-ap-rocky",
+      "recording_start_ts": "00:45:00",
+      "crowd_size": null
+    },
+    {
+      "set_dir": "hackstage-fest-2026/playboi-carti",
+      "night": 3,
+      "poi_id": "stage-B",
+      "slot_id": "slot-19",
+      "artist_id": "artist-playboi-carti",
+      "recording_start_ts": "02:00:00",
+      "crowd_size": null
+    }
+  ],
   "example": {
     "set_dir": "hackstage-fest-2026/ozuna",
     "night": 3,
