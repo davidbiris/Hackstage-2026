@@ -29,8 +29,6 @@ Strongest signals at the peak:
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Moment spectaculos cu INNA pe scenă, când beat-ul explodează cu artificii și efecte pirotehnice! 💥 #hackstagefest #inna #livemusic #festival

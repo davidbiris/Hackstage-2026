@@ -1,4 +1,4 @@
-"""Stage 9 - render: snap to downbeats, 9:16 reframe (blurred-background fallback), -14 LUFS, export.
+"""Stage 9 - render: snap to downbeats, 9:16 reframe (tracked crop, see reframe.py), -14 LUFS, export.
 
 Each clip gets its own folder, clips/NN_<category>_<MMmSSs>/:
   clip.mp4        1080x1920 H.264, -14 LUFS
@@ -6,7 +6,8 @@ Each clip gets its own folder, clips/NN_<category>_<MMmSSs>/:
   caption_ro.txt  ready-to-paste Romanian social caption + hashtags
   reasoning.md    why this clip was chosen (judge + detector signals, in plain words)
   clip.json       full metadata
-MVP: only the 'full frame over blurred background' reframe; no caption burn-in.
+The picture is a full-height 9:16 crop that follows the subject (reframe.py); if that fails, or with
+reframe.mode: blur in weights.yaml, the whole frame is shown over a blurred copy of itself instead.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import reframe
 from .captions import write_ass
 from .common import fmt_time, read_json, run_ffmpeg, slug, write_json
 
@@ -148,6 +150,29 @@ def _reasoning(rank: int, n_kept: int, n_cands: int | None, c: dict, j: dict, me
     return "\n".join(lines)
 
 
+def _render_blur(info: dict, a: float, dur: float, folder: Path, has_ass: bool, logo: str | None) -> None:
+    """The fallback reframe: the whole frame, full width, over a blurred copy of itself."""
+    fc = ("[0:v]split[a][b];"
+          # Blur at quarter resolution, then upscale: same look, ~15x cheaper.
+          "[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=10:2,"
+          "eq=brightness=-0.08,scale=1080:1920[bg];"
+          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v0]")
+    inputs = ["-ss", f"{info['start'] + a:.3f}", "-t", f"{dur:.3f}", "-i", info["source"]]
+    if logo and Path(logo).exists():
+        inputs += ["-i", str(Path(logo).resolve())]
+        fc += ";[1:v]scale=220:-1[lg];[v0][lg]overlay=W-w-40:60[v1]"
+    else:
+        fc += ";[v0]null[v1]"
+    # Burned-in key-moment captions; ffmpeg runs inside the clip folder so the path needs no escaping.
+    fc += ";[v1]subtitles=captions.ass[v]" if has_ass else ";[v1]null[v]"
+    af = (f"afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 0.3):.2f}:d=0.3,"
+          "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000")
+    run_ffmpeg([*inputs, "-filter_complex", fc, "-map", "[v]", "-map", "0:a:0", "-af", af,
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "clip.mp4"],
+               cwd=folder)
+
+
 def render(set_dir: Path, cfg: dict, force: bool = False) -> list[dict]:
     w = cfg["weights"]
     info = read_json(set_dir / "set.json")
@@ -182,27 +207,21 @@ def render(set_dir: Path, cfg: dict, force: bool = False) -> list[dict]:
         overlays = [o for o in j.get("overlays", []) if o.get("words")]
         has_ass = w.get("captions", {}).get("burn", True) and write_ass(
             folder / "captions.ass", overlays, a, dur, w.get("captions", {}))
+        prev = folder / "clip.json"
+        how = read_json(prev).get("render") if prev.exists() else None
         if force or not mp4.exists():
-            fc = ("[0:v]split[a][b];"
-                  # Blur at quarter resolution, then upscale: same look, ~15x cheaper.
-                  "[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=10:2,"
-                  "eq=brightness=-0.08,scale=1080:1920[bg];"
-                  "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v0]")
-            inputs = ["-ss", f"{info['start'] + a:.3f}", "-t", f"{dur:.3f}", "-i", info["source"]]
-            if logo and Path(logo).exists():
-                inputs += ["-i", str(Path(logo).resolve())]
-                fc += ";[1:v]scale=220:-1[lg];[v0][lg]overlay=W-w-40:60[v1]"
-            else:
-                fc += ";[v0]null[v1]"
-            # Burned-in key-moment captions; ffmpeg runs inside the clip folder so the path needs no escaping.
-            fc += ";[v1]subtitles=captions.ass[v]" if has_ass else ";[v1]null[v]"
-            af = (f"afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 0.3):.2f}:d=0.3,"
-                  "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000")
             print(f"[render] {i}/{len(judged)} {folder.name} ({dur:.1f}s)")
-            run_ffmpeg([*inputs, "-filter_complex", fc, "-map", "[v]", "-map", "0:a:0", "-af", af,
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                        "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4.name],
-                       cwd=folder)
+            how = None
+            if reframe.settings(w)["mode"] == "crop":
+                # True 9:16: a crop that follows the subject. Any failure falls back to the blurred background.
+                try:
+                    how = reframe.reframe_clip(info["source"], info["start"] + a, dur, folder, bool(has_ass), w,
+                                               logo, force=True)
+                except Exception as e:
+                    print(f"[render] reframe failed ({type(e).__name__}: {str(e)[:200]}); blurred background instead")
+            if how is None:
+                _render_blur(info, a, dur, folder, bool(has_ass), logo)
+                how = {"reframe": "blur_fallback", "lufs": -14, "size": "1080x1920", "burned_captions": bool(has_ass)}
             hook = min(max(0.0, j["hook_s"] - a), dur - 0.1)
             run_ffmpeg(["-ss", f"{hook:.2f}", "-i", str(mp4), "-frames:v", "1", "-q:v", "3", str(jpg)])
         social = j.get("caption_social_ro") or j["caption_ro"]
@@ -225,8 +244,8 @@ def render(set_dir: Path, cfg: dict, force: bool = False) -> list[dict]:
             "on_screen_captions": [
                 {"kind": o["kind"], "text": o["text"], "at_s": round(o["words"][0]["t0"] - a, 2),
                  "synced_to_audio": o.get("synced_to_audio", False)} for o in overlays],
-            "render": {"reframe": "blur_fallback", "lufs": -14, "size": "1080x1920",
-                       "burned_captions": bool(has_ass)},
+            "render": how or {"reframe": "blur_fallback", "lufs": -14, "size": "1080x1920",
+                              "burned_captions": bool(has_ass)},
             "status": "pending_review" if info.get("clips_allowed", True) else "blocked_rights",
             "files": {"mp4": f"{folder.name}/clip.mp4", "thumb": f"{folder.name}/thumbnail.jpg"},
         }

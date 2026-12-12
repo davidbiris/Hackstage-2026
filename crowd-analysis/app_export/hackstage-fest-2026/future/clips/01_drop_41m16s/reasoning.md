@@ -29,8 +29,6 @@ Strongest signals at the peak:
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: O mare impresionantă de lumini și un drop exploziv la show-ul lui Future! 💥 #hackstagefest #future #festival #crowd

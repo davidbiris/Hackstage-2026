@@ -42,12 +42,13 @@
     ],
     "on_screen_captions": [],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": false
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "04_drop_28m19s/clip.mp4",
       "thumb": "04_drop_28m19s/thumbnail.jpg"
@@ -100,12 +101,13 @@
     ],
     "on_screen_captions": [],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": false
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "03_drop_13m17s/clip.mp4",
       "thumb": "03_drop_13m17s/thumbnail.jpg"
@@ -157,12 +159,13 @@
     ],
     "on_screen_captions": [],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": false
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "01_drop_30m59s/clip.mp4",
       "thumb": "01_drop_30m59s/thumbnail.jpg"

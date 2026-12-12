@@ -33,7 +33,7 @@ folder per clip, `clips/NN_<category>_<MMmSSs>/`:
 
 | File | Contents |
 |---|---|
-| `clip.mp4` | 1080x1920 H.264, -14 LUFS, with burned-in key-moment captions |
+| `clip.mp4` | 1080x1920 H.264, -14 LUFS, a full-screen 9:16 crop that follows the subject (see 'True 9:16'), with burned-in key-moment captions |
 | `captions.ass` | the key-moment captions: artist shouts word by word (yellow, timed by Whisper), crowd singalongs as a Romanian hype line (white). Only the 0-3 moments Gemini picked, never the whole clip, and each at least 3 words (`captions.min_words`); swear words masked, slurs dropped. Absent when the clip has none. |
 | `thumbnail.jpg` | frame at the hook point |
 | `caption_ro.txt` | ready-to-paste Romanian social caption + hashtags |
@@ -55,6 +55,37 @@ Needs `ffmpeg` and `ffprobe` on PATH. The Gemini key is read from `GEMINI_API_KE
 
 Crowd numbers in captions ("11.200 de oameni sar la ...") come only from `crowd_size` in meta.yaml, the official
 figure. Without it, captions say "mii de oameni" / "o mare de oameni"; Gemini is told never to estimate a number.
+
+## True 9:16 (reframe)
+
+A clip fills the whole phone screen: a full-height 9:16 window is cut out of the widescreen source and enlarged
+to 1080x1920 (`highlights/reframe.py`). The window never moves across a cut. Inside a shot it sits on the one
+person who dominates the frame (DETR person detection) and pans slowly if they walk; shots without a clear
+subject (crowd, wide stage, fireworks) get one fixed window, near the centre. If anything fails, or with
+`reframe.mode: blur` in `config/weights.yaml`, the old look is used: the whole frame over a blurred copy.
+
+What it costs: about two thirds of the picture's width is cut away, and the window (405x720 from a 720p source,
+270x480 from 480p) is enlarged 2.7x to 4x. Real-ESRGAN (`highlights/upscale.py`) hides most of that; with no
+upscaler configured the crop is enlarged with Lanczos, which is softer. A 1080p or 4K source needs far less
+enlarging: with a better file, re-run the set with `--force render`.
+
+Existing clips are converted in place (picture only; captions, scores and ranking are kept):
+
+```powershell
+.\.venv\Scripts\python.exe -m highlights reframe --sets hackstage-fest-2026/inna,hackstage-fest-2026/future --exported
+```
+
+`--exported` limits it to the clips already in `app_export/` and refreshes those app copies. The AI upscale runs
+on this machine when `reframe.upscale_model` points at `realesr-general-x4v3.pth` and `spandrel` is installed.
+To run it on a GPU server instead (what was done for the current exports):
+
+1. `python -m highlights reframe --sets ... --exported --steps track,pack` writes
+   `data/<festival>/<set>/reframe/<clip>.seg.mkv` and `.map.json` (a few MB per clip).
+2. Copy those to `IN/<set>/` on the server, with `highlights/upscale.py`, and run
+   `python upscale.py --model realesr-general-x4v3.pth IN OUT` (needs torch, spandrel, numpy, ffmpeg; about 40
+   frames/s on an RTX 4090).
+3. Copy `OUT/<set>/<clip>.up.mkv` back into `data/<festival>/<set>/reframe/`, then
+   `python -m highlights reframe --sets ... --exported --steps finish`.
 
 ## Upload from the organizer dashboard
 
@@ -87,7 +118,7 @@ The clips feed the attendee app's Creators tab, Highlights and the Wrapped story
   than `captions.max_hook_offset_s` (8 s) before its hook.
 - **No logo** option for app clips.
 - **Export for the app.** `data/` stays out of git, so the app reads `app_export/` instead (the map's
-  `data_dir`): the top 5 clips per set at 540x960, preferring clips whose burned-in captions are clean.
+  `data_dir`): the top clips per set at 540x960, preferring clips whose burned-in captions are clean.
   Refresh it after a run with
   `.\.venv\Scripts\python.exe -m highlights export --sets hackstage-fest-2026/nusha,hackstage-fest-2026/asap-rocky --force`.
 - **Map entry.** Each set needs one entry in `schedule/contracts/crowd_analysis_map.json` (night, stage, slot,
@@ -104,7 +135,7 @@ The clips feed the attendee app's Creators tab, Highlights and the Wrapped story
 | Visual | Residual crowd motion (Farneback flow minus median camera motion), vertical-motion share, flashlight blob count in dark frames, brightness/colour spikes. |
 | Fusion | Rolling 10-minute median/MAD z-scores, rule-based category scores, Isolation Forest outlier, excitement curve, peaks 45 s apart, downbeat-snapped windows, per-category cap, 3x shortlist. As specified. |
 | Judge | Gemini via the File API with the plan's prompt and JSON schema, validated with one retry, cost logged, budget cap. Opt-in with `--judge`. |
-| Render | Downbeat snap, 0.3 s fades, -14 LUFS, optional logo, 1080x1920 H.264, one folder per clip with reasoning and a Romanian social caption. Fast-paced burned-in captions for the 0-3 key moments Gemini picks (artist shouts timed word by word to Whisper; crowd singalongs as a Romanian hype line, never lyrics). Only the blurred-background reframe; no motion/person-tracking crop. |
+| Render | Downbeat snap, 0.3 s fades, -14 LUFS, optional logo, 1080x1920 H.264, one folder per clip with reasoning and a Romanian social caption. Fast-paced burned-in captions for the 0-3 key moments Gemini picks (artist shouts timed word by word to Whisper; crowd singalongs as a Romanian hype line, never lyrics). Reframe: a 9:16 crop that follows the dominant person per shot, AI-upscaled when configured; the blurred-background frame is the fallback. |
 | Review | Static HTML: approve / reject with reason / edit captions, saved in the browser, export `labels.json`. No SQLite store, ranker or retention importers yet. |
 
 ## Licences of components
@@ -112,5 +143,6 @@ The clips feed the attendee app's Creators tab, Highlights and the Wrapped story
 ffmpeg (LGPL/GPL build-dependent), librosa (ISC), OpenCV (Apache-2.0), scikit-learn (BSD-3), scipy/numpy/pandas (BSD),
 PyTorch (BSD-3), transformers (Apache-2.0), AST AudioSet checkpoint `MIT/ast-finetuned-audioset-10-10-0.4593` (BSD-3),
 Demucs `htdemucs` (MIT), Whisper `openai/whisper-large-v3-turbo` (MIT), LAION CLAP `laion/clap-htsat-unfused` (Apache-2.0),
-SigLIP `google/siglip-base-patch16-224` (Apache-2.0),
+SigLIP `google/siglip-base-patch16-224` (Apache-2.0), DETR `facebook/detr-resnet-50` (Apache-2.0), Real-ESRGAN
+`realesr-general-x4v3` (BSD-3) loaded with spandrel (MIT),
 google-genai SDK (Apache-2.0). Nothing AGPL or non-commercial.

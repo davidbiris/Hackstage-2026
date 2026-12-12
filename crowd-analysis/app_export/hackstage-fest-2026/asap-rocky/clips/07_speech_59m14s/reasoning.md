@@ -31,8 +31,6 @@ Also high at the same moment: singalong (+2.7), artist speaking (+2.2)
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: A$AP Rocky își ia rămas bun de la scenă după un spectacol exploziv de artificii și aplauze furtunoase. #hackstagefest #asaprocky #festival

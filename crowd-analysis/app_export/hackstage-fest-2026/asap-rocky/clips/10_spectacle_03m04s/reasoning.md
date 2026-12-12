@@ -27,8 +27,6 @@ Strongest signals at the peak:
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: A$AP Rocky a urcat deasupra scenei într-un elicopter la Hackstage Fest! 🚁🔥 #hackstagefest #asaprocky #festival #livemusic #hiphop

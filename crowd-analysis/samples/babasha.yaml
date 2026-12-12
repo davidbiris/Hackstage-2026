@@ -1,4 +1,4 @@
-# Babasha live (third-party footage, internal testing only).
+# Babasha live.
 # Output lands in data/hackstage-fest-2026/babasha/, mapped to night 3, stage-C, slot-12.
 festival: "Hackstage Fest 2026"
 festival_tag: "#hackstagefest"
@@ -9,4 +9,4 @@ brand_words: [Beach, BeachPlease, Nibiru]   # never burned into a clip
 sets:
   - id: babasha
     artist: Babasha
-    clips_allowed: false
+    clips_allowed: true

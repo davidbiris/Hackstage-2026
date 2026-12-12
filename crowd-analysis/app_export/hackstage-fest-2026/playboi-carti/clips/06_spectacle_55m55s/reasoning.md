@@ -27,8 +27,6 @@ Strongest signals at the peak:
 
 **Quality flags:** abrupt_cuts
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Flăcările și energia explodează pe scenă la concertul lui Playboi Carti la Hackstage Fest! 🔥 #hackstagefest #playboicarti #festival #live

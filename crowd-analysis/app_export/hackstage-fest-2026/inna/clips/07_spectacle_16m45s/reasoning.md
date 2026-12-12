@@ -27,8 +27,6 @@ Strongest signals at the peak:
 
 **Quality flags:** broadcast_graphics
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Foc de artificii spectaculos la finalul concertului INNA! 🎆 #hackstagefest #inna #spectacol #festival

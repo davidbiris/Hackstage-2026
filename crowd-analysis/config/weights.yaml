@@ -123,11 +123,17 @@ service:                      # python -m highlights serve (uploads from the org
   min_craziness: 8.0          # only clips at least this crazy (side-by-side ranking, 0-10)
   brand_words: [Nibiru, NebulaX, Beach, BeachPlease, Boomtown]   # never burned into a clip
 
+reframe:                      # how a widescreen recording becomes 9:16 (highlights/reframe.py)
+  mode: crop                  # crop: full-height window that follows the subject; blur: whole frame over a blurred copy
+  # upscale_model: D:/models/realesr-general-x4v3.pth   # enlarge with Real-ESRGAN on this machine (pip install
+  #                                                     # spandrel); without it the crop is enlarged with Lanczos
+  # Tracking knobs and their defaults are in reframe.py (DEFAULTS).
+
 captions:                     # burned-in key-moment captions (one word at a time)
   burn: true
   font: Arial Black
   size: 132
-  y: 1430                     # just under the video strip in the 9:16 frame
+  y: 1430                     # lower third of the 9:16 frame
   hold_s: 0.7                 # how long the last word of a phrase stays
   min_words: 3                # shorter on-screen captions are dropped
   # Captions not timed to the artist's actual words (crowd lines, or shouts when Whisper is

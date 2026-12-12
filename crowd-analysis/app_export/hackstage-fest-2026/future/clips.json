@@ -55,12 +55,13 @@
       }
     ],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": true
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "02_call-response_49m28s/clip.mp4",
       "thumb": "02_call-response_49m28s/thumbnail.jpg"
@@ -117,12 +118,13 @@
       }
     ],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": true
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "01_drop_41m16s/clip.mp4",
       "thumb": "01_drop_41m16s/thumbnail.jpg"

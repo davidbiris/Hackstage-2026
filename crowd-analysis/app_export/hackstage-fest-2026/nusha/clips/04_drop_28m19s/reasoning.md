@@ -31,8 +31,6 @@ Also high at the same moment: crowd roar (+3.6), unusual moment (+2.1)
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: NUSHA a cucerit scena de la Hackstage Fest cu un remix electrizant de folclor românesc! 🔥🇷🇴 #hackstagefest #nusha #techno #festival #rave

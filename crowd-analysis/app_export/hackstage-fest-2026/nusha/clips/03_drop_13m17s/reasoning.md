@@ -29,8 +29,6 @@ Also high at the same moment: singalong (+5.0), crowd roar (+4.8), unusual momen
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Drop intens și energie explozivă la setul lui NUSHA de la Hackstage Fest! #hackstagefest #nusha #techno #festival #rave
