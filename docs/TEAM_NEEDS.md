@@ -9,7 +9,6 @@ Kept up to date by Iarina's workstream. Each item says who it's for, what we use
 | `GET /live/moments?night=&poi_id=` (moment shape) | Wrapped "Momentul tău", night-card clip unlocks, Creators timeline | `contracts/fixtures/moments.json` (replay moments on headliner sets) |
 | Creators backend: footage upload and sync, clip cutter and reel builder, captions (`/creators/*`) | Drafts in the Creators tab and clips in Wrapped and Highlights | `contracts/fixtures/footage.json`, `content.json` and silent-ish placeholder clips in `contracts/fixtures/clips/` |
 | `PATCH /creators/content/{id}` (captions, status) | Approving a clip publishes it to Highlights and Wrapped | A stand-in endpoint in `schedule/server` that writes the status to our SQLite. Drop it when the real one exists. |
-| Real clips with live audio, 9:16 | Every Wrapped card is meant to play the festival's own sound | Generated abstract clips with a synthetic audio bed |
 | The alert / nudge path the night-card push should reuse | B3 says the end-of-night card is pushed through the existing nudge path | The app's own nudge screen, triggered from Profil |
 | Observed `crowd_point` and alerts from the replay | Breaks at quiet POIs, redirect nudges | David's forecast as the crowd level; alerts mocked with real POI ids |
 
@@ -17,6 +16,7 @@ Kept up to date by Iarina's workstream. Each item says who it's for, what we use
 
 | Need | Why | Stand-in until then |
 | --- | --- | --- |
+| **The final video** (in progress, David). We wire it in as soon as it lands: tell us the file, its night, stage and start time, so `footage.json` can map video seconds to the festival clock and the moment clips can be cut from it. | Moment cards, Highlights and the Creators drafts play it, with its live audio | Generated abstract placeholder clips in `contracts/fixtures/clips/`. Every screen reads clips only through `content.video_path`, so swapping the files needs no screen changes. |
 | Check the two fixture nights (`contracts/fixtures/lineup_n1.json`, `lineup_n2.json`) | Wrapped covers 3 nights; only night 3 is your real night | Built from your artists at venues listed in their `venues`, set times invented, marked `"source": "fixture"` |
 | Check `contracts/genre_map.json` | Persona twist compares onboarding genres with your genre ids | Our first mapping; unmapped genres listed in the file |
 | `GET /forecast/actuals?night=` (C1) and queues dodged (C2) | Daily Wrapped line "cozi evitate" (P1) | Card hidden until it exists |
