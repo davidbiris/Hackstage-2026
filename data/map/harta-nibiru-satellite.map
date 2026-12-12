@@ -1,0 +1,56 @@
+OziExplorer Map Data File Version 2.2
+harta-nibiru-satellite.png
+harta-nibiru-satellite.png
+1 ,Map Code,
+WGS 84,,   0.0000,   0.0000,WGS 84
+Reserved 1
+Reserved 2
+Magnetic Variation,,,E
+Map Projection,Mercator,PolyCal,No,AutoCalOnly,No,BSBUseWPX,No
+Point01,xy,    0, 0,in, deg, 43, 58.0506,N, 28, 38.1596,E, grid,   ,           ,           ,N
+Point02,xy,    11376, 0,in, deg, 43, 58.0506,N, 28, 38.6174,E, grid,   ,           ,           ,N
+Point03,xy,    22753, 0,in, deg, 43, 58.0506,N, 28, 39.0750,E, grid,   ,           ,           ,N
+Point04,xy,    0, 7776,in, deg, 43, 57.8254,N, 28, 38.1596,E, grid,   ,           ,           ,N
+Point05,xy,    11376, 7776,in, deg, 43, 57.8254,N, 28, 38.6174,E, grid,   ,           ,           ,N
+Point06,xy,    22753, 7776,in, deg, 43, 57.8254,N, 28, 39.0750,E, grid,   ,           ,           ,N
+Point07,xy,    0, 15553,in, deg, 43, 57.6002,N, 28, 38.1596,E, grid,   ,           ,           ,N
+Point08,xy,    11376, 15553,in, deg, 43, 57.6002,N, 28, 38.6174,E, grid,   ,           ,           ,N
+Point09,xy,    22753, 15553,in, deg, 43, 57.6002,N, 28, 39.0750,E, grid,   ,           ,           ,N
+Point10,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point11,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point12,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point13,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point14,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point15,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point16,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point17,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point18,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point19,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point20,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point21,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point22,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point23,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point24,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point25,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point26,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point27,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point28,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point29,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Point30,xy,     ,     ,in, deg,    ,        ,N,    ,        ,W, grid,   ,           ,           ,N
+Projection Setup,,,,,,,,,,
+Map Feature = MF ; Map Comment = MC     These follow if they exist
+Track File = TF      These follow if they exist
+Moving Map Parameters = MM?    These follow if they exist
+MM0,Yes
+MMPNUM,4
+MMPXY,1,0,0
+MMPXY,2,22753,0
+MMPXY,3,22753,15553
+MMPXY,4,0,15553
+MMPLL,1, 28.635994, 43.967510
+MMPLL,2, 28.651251, 43.967510
+MMPLL,3, 28.651251, 43.960004
+MMPLL,4, 28.635994, 43.960004
+MM1B,0.053728
+MOP,Map Open Position,0,0
+IWH,Map Image Width/Height,22753,15553

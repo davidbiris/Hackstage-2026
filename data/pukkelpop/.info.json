@@ -1,0 +1,1928 @@
+{
+  "id" : "7ob8ukji8iwp2n0l94n4ykc08",
+  "available" : "2022-07-08",
+  "date" : {
+    "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "@value" : "2022-11-23T11:24:52.861Z"
+  },
+  "dateSubmitted" : {
+    "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "@value" : "2022-06-24T09:11:45.45Z"
+  },
+  "description" : "Deposit contains anonymous WiFi localisation data of festival visitors indicating if WiFi enabled devices are within the range of a detector (from: doi:10.1109/WoWMoM.2013.6583443) and derived from this sequences of locations visited by devices alongside properties of the locations.\r\n\r\nThis dataset is published under the Creative Commons Attribution-ShareAlike CC BY SA license.",
+  "extent" : {
+    "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+    "@value" : "157267719"
+  },
+  "hasFormat" : {
+    "id" : "7ob8ukji8iwp2n0l94n4ykc08/7ob8ukji8iwp2n0l94n4ykc08.zip",
+    "format" : "application/zip"
+  },
+  "hasPart" : [ {
+    "id" : "7ob8ukji8iwp2n0l94n4ykc08/README.txt",
+    "extent" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+      "@value" : "1826"
+    },
+    "format" : "text/plain; charset=UTF-8",
+    "label" : "README.txt",
+    "sha1" : "77c6c8f7949275ca99c292e504a471e10a05dc6c"
+  }, {
+    "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed",
+    "hasPart" : [ {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/README.txt",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "2121"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "README.txt",
+      "sha1" : "a18b2cf67bb99054f0d0120940cea2619296de5a"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/dayminus1",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+        "id" : "http://purl.org/dc/dcmitype/Collection"
+      },
+      "label" : "dayminus1"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1",
+      "hasPart" : [ {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=3600_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3297850"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=3600_confl_all_choice_data.csv",
+        "sha1" : "7544ddc3ff7d3630dce9dc340a037beb14a2015b"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=9000_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3293983"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=9000_confl_all_choice_data.csv",
+        "sha1" : "bbe43ab474534491a556cf3f7ae9e138afaf9cfe"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=3600_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "2256764"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=3600_all_choice_data.csv",
+        "sha1" : "7a71bf4bca01662b5fc4d2371f1f5fddc1acfe7d"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=7200_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "2254224"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=7200_all_choice_data.csv",
+        "sha1" : "9d0f407f71168647b21ec2ca0ff025a8ce1ee988"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=5400_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3295775"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=5400_confl_all_choice_data.csv",
+        "sha1" : "e551a87a35796dc9e491e71e351feca9ea291b4c"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=10800_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "2252917"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=10800_all_choice_data.csv",
+        "sha1" : "3d076c596fded57a79455c1e9dbf99e1655238b5"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3295775"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_confl_all_choice_data.csv",
+        "sha1" : "e551a87a35796dc9e491e71e351feca9ea291b4c"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=5400_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "2255239"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=5400_all_choice_data.csv",
+        "sha1" : "3af3702fe47e9ed70d11a93e588b3b49a6cf4f67"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=10800_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3292191"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=10800_confl_all_choice_data.csv",
+        "sha1" : "cf286276cba398421217da0de58c8188eab68ccf"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=9000_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "2254070"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=9000_all_choice_data.csv",
+        "sha1" : "18a84f5dadc5e80f11d404494fcd5a45ea728d48"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=1800_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3298219"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=1800_confl_all_choice_data.csv",
+        "sha1" : "ac343862e2ab98f998bfeb4794b1e825187d7815"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=7200_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3294258"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=7200_confl_all_choice_data.csv",
+        "sha1" : "dd9e2d6c9d415d4ca52d6aa20f6de77eb982afaf"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "2255239"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_all_choice_data.csv",
+        "sha1" : "3af3702fe47e9ed70d11a93e588b3b49a6cf4f67"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day1/day1_win=1800_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "2256955"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day1_win=1800_all_choice_data.csv",
+        "sha1" : "823f1eb6412434a6965b1897af8af280ecc39443"
+      } ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+        "id" : "http://purl.org/dc/dcmitype/Collection"
+      },
+      "label" : "day1"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2",
+      "hasPart" : [ {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=7200_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1798546"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=7200_confl_all_choice_data.csv",
+        "sha1" : "a205128ef24c02b36a6a0baed7218784583db6f2"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=3600_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1798457"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=3600_confl_all_choice_data.csv",
+        "sha1" : "5be79cc9c4b779a96d6c154396198b3951cec88c"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=9000_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1798916"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=9000_confl_all_choice_data.csv",
+        "sha1" : "109ab0309319b641b47dd63700d0de71e4ccbd26"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=3600_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1169816"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=3600_all_choice_data.csv",
+        "sha1" : "389e9d2c26f5e379947fdce246f4d1872bd992ee"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=10800_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1168946"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=10800_all_choice_data.csv",
+        "sha1" : "b4e59a8f77d8f26e52309f296413dcebe82d713c"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1797224"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_confl_all_choice_data.csv",
+        "sha1" : "d63e0eefbbea706ba422efb6bd0ea599e6f6846b"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=1800_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1169858"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=1800_all_choice_data.csv",
+        "sha1" : "771fbe988b87bb9467a86fc784c9f5867a97134b"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=9000_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1170232"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=9000_all_choice_data.csv",
+        "sha1" : "694882e54c8656705097cc170f8e7294818b0ebc"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=7200_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1169933"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=7200_all_choice_data.csv",
+        "sha1" : "bd96132cc6bfb1a8275204220e7f49d0442fe551"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=5400_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1797224"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=5400_confl_all_choice_data.csv",
+        "sha1" : "d63e0eefbbea706ba422efb6bd0ea599e6f6846b"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=1800_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1798352"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=1800_confl_all_choice_data.csv",
+        "sha1" : "a9750099ab3f070c17feb0f00b7ec961c5261366"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=5400_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1169082"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=5400_all_choice_data.csv",
+        "sha1" : "9d8a14a8e747f2e03bfee8a71f0762b254b4f2a6"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1169082"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_all_choice_data.csv",
+        "sha1" : "9d8a14a8e747f2e03bfee8a71f0762b254b4f2a6"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day2/day2_win=10800_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "1797122"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day2_win=10800_confl_all_choice_data.csv",
+        "sha1" : "8394722972647265cafa33075d45a1514f3a3b20"
+      } ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+        "id" : "http://purl.org/dc/dcmitype/Collection"
+      },
+      "label" : "day2"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3",
+      "hasPart" : [ {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=9000_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3890335"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=9000_all_choice_data.csv",
+        "sha1" : "65ed8f553c3b650ebb3b4c0412c9dc3f57e5eb49"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=7200_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3919917"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=7200_all_choice_data.csv",
+        "sha1" : "1381b68c9ca2650718354730aeafa913373b24cb"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "6401610"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_confl_all_choice_data.csv",
+        "sha1" : "26ace0ae92ebc238e5ab71a8e4a16665c69f90fc"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=7200_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "6377751"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=7200_confl_all_choice_data.csv",
+        "sha1" : "ced1dbff12cb07eefdc70fa48b472b08f3a80e48"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=1800_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "6431674"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=1800_confl_all_choice_data.csv",
+        "sha1" : "00cf10962535597a364dfc88218798f8a9b5bf44"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=5400_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "5836214"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=5400_confl_all_choice_data.csv",
+        "sha1" : "62a2be094e7ceaa8064f0ea395faad05e5c29c13"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=9000_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "6324336"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=9000_confl_all_choice_data.csv",
+        "sha1" : "704073003ac1cae2c9aa259cbb1eb521b1adcd66"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=10800_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "6240054"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=10800_confl_all_choice_data.csv",
+        "sha1" : "c4a48b88f5f9e3b067914c7077ee0013e14d1bc7"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=5400_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3565667"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=5400_all_choice_data.csv",
+        "sha1" : "7dd06928d62ec68c15238b7799e9d0e2f1e17b7d"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=10800_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3831645"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=10800_all_choice_data.csv",
+        "sha1" : "2e29c6505309bc93bfc4bbb1b3c2c35d77f0b146"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=1800_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3951568"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=1800_all_choice_data.csv",
+        "sha1" : "e1e1de93763db01f066a657b6207bf46c435e133"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=3600_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3945575"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=3600_all_choice_data.csv",
+        "sha1" : "09f871370029a3203b997e9f196045fbdde3ed55"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_win=3600_confl_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "6420141"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_win=3600_confl_all_choice_data.csv",
+        "sha1" : "38fba6772ebb08c4153976c482cf377a7e9307ee"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Processed/day3/day3_all_choice_data.csv",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "3934258"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "day3_all_choice_data.csv",
+        "sha1" : "bb1a878f1346acbc136a76a37dd5a67ca551906a"
+      } ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+        "id" : "http://purl.org/dc/dcmitype/Collection"
+      },
+      "label" : "day3"
+    } ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+      "id" : "http://purl.org/dc/dcmitype/Collection"
+    },
+    "label" : "Processed"
+  }, {
+    "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code",
+    "hasPart" : [ {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/confl_mod_cal_vs_win_size.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "18465"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "confl_mod_cal_vs_win_size.R",
+      "sha1" : "492780ab0f41538106771e3cdba4114d5ecb7b9f"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/data_collation_vs_occ_win_size.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "15647"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "data_collation_vs_occ_win_size.R",
+      "sha1" : "afd9c71e2940ceac2f993f50581fae4c7edef498"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/distance_extractor.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "3065"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "distance_extractor.R",
+      "sha1" : "a6c7ee3c416e1754195824776badf98ab6d19cd7"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/occupancy_extractor.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "41005"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "occupancy_extractor.R",
+      "sha1" : "2a8b2d376547846eba67704d36f81d3b93ad4356"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/dest_seq_extractor.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "36441"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "dest_seq_extractor.R",
+      "sha1" : "6fe1536ce1f1cf2113574a0c9b8c2b1072023f3d"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/stay_time_extractor.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "19889"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "stay_time_extractor.R",
+      "sha1" : "d636dc1333cef32246ddbab886459e4eb8850413"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/model_calibration.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "13524"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "model_calibration.R",
+      "sha1" : "36184e117c3cf1e748396a1487bdba37ebf9be7b"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/choice_data_collation.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "16494"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "choice_data_collation.R",
+      "sha1" : "68bfbe203940ec809e6816f83a94e1e1e04b373c"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/clean_mod_cal_vs_win_size.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "17937"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "clean_mod_cal_vs_win_size.R",
+      "sha1" : "6054f36852edc0cb56d4fc643f7198f55e76313c"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/confl_data_bootstrap.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "14224"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "confl_data_bootstrap.R",
+      "sha1" : "cb8a22937aa64ae36609f723c84244613c958e85"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/data_explore.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "21874"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "data_explore.R",
+      "sha1" : "c4ff9161d10af29931a225c4645d576a17d3d2df"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/README.txt",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "7896"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "README.txt",
+      "sha1" : "b1dfe192e2c44f2af7ed4c8776850f5af0ed188a"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Code/desirability_extractor.R",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "11967"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "desirability_extractor.R",
+      "sha1" : "dd7e7911bd13a3996aad0ae60b0eeb8d06034ca2"
+    } ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+      "id" : "http://purl.org/dc/dcmitype/Collection"
+    },
+    "label" : "Code"
+  }, {
+    "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw",
+    "hasPart" : [ {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/map.png",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "353081"
+      },
+      "format" : "image/png",
+      "label" : "map.png",
+      "sha1" : "ff7e33261a20704679b799ddb2ea17da84d6f118"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1",
+      "hasPart" : [ {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Boiler_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "64"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Boiler_schedule.txt",
+        "sha1" : "5b6028ba033943eec820c13b121509612303d3bd"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Castello-50.95753-5.35504-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "522089"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Castello-50.95753-5.35504-anon",
+        "sha1" : "d768bb49fd0f00e25513da82d6d29c9ac3624674"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Wablief_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Wablief_schedule.txt",
+        "sha1" : "5670c04edf668a2213f32c0c635fad13fc162847"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Boiler-50.95820-5.35763-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "859022"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Boiler-50.95820-5.35763-anon",
+        "sha1" : "3ca0ef08b875fbab2584fa580a75eebcc00c4f93"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/DoorgangMain-50.96048-5.35568-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "998681"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangMain-50.96048-5.35568-anon",
+        "sha1" : "ac6c3c446d5d9a997fe75e024af80d346b5b2fbb"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/DoorgangBoiler-50.95850-5.35542-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "703016"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangBoiler-50.95850-5.35542-anon",
+        "sha1" : "c2be548578f7cc04f31f48809eac7db17ee128aa"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Marquee_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Marquee_schedule.txt",
+        "sha1" : "e3868a5195f29aad310933a8bda66a9645aefaa0"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "998251"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon",
+        "sha1" : "c98d72d216fb674967f771ca52e5d5286c7d54a5"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Wablief-50.96019-5.35431-ANTENNE_LOS-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "60023"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Wablief-50.96019-5.35431-ANTENNE_LOS-anon",
+        "sha1" : "8d3398b2f98d1b25aa51eb6096b9021b411d6b41"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Marquee-50.95948-5.35673-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "847312"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Marquee-50.95948-5.35673-anon",
+        "sha1" : "15f22fc8b8c3a3f4f058e5d97f3fdc6b826ed359"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Club_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Club_schedule.txt",
+        "sha1" : "d67622ee0b369bb8e997b03d733f6d0fc0073d38"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Castello_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "379"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Castello_schedule.txt",
+        "sha1" : "be0e3431c09db448b6c221ff48d78dd96b34d4a2"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Ingang-50.95948-5.35390-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "879061"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Ingang-50.95948-5.35390-anon",
+        "sha1" : "505c4d3be02dd9aa531527ac8f3a6d1c31b94dd1"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Eettent-50.96101-5.35452-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "876297"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Eettent-50.96101-5.35452-anon",
+        "sha1" : "0a70ac465a9282d87b0cbeeb7e0310bc6246dba4"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "526974"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon",
+        "sha1" : "14f736a8928b428ff711178fc17046d53c0ea001"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Shelter-50.95903-5.35801-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "74137"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Shelter-50.95903-5.35801-anon",
+        "sha1" : "ee7c9a43afc94a9fbc86e82099bed6695c9499cc"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Club-50.96218-5.35555-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "467968"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Club-50.96218-5.35555-anon",
+        "sha1" : "0e17a231a6bf75609e7fbc24c8d54fb4c88e7520"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Dance_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Dance_schedule.txt",
+        "sha1" : "8c78970de857f20e0220423f627afa9e373e39f5"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Main_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "379"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Main_schedule.txt",
+        "sha1" : "bd1ffe2e4b303aae768a63436e828f51ea86d169"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Main-50.96094-5.35693-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "279671"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Main-50.96094-5.35693-anon",
+        "sha1" : "c104aeca0d47bb87163f09066fd5974ce8a68164"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Dance-50.95761-5.35816-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "766795"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Dance-50.95761-5.35816-anon",
+        "sha1" : "6f5e06f4449f9078fa8738408e69a75b27b575f0"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day1/Shelter_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Shelter_schedule.txt",
+        "sha1" : "c7e5229fba16d463cfa2b880af7dbb34027f7df3"
+      } ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+        "id" : "http://purl.org/dc/dcmitype/Collection"
+      },
+      "label" : "day1"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/map.kml",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "5710"
+      },
+      "format" : "application/xml",
+      "label" : "map.kml",
+      "sha1" : "1454ab8d336a52ae18a1b1829863cf991291292b"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2",
+      "hasPart" : [ {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Wablief-50.96019-5.35431-ANTENNE_LOS-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "57962"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Wablief-50.96019-5.35431-ANTENNE_LOS-anon",
+        "sha1" : "8298e1f7ba8cb3c09771ab10d98245cf8651309b"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Castello-50.95753-5.35504-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "720482"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Castello-50.95753-5.35504-anon",
+        "sha1" : "20c9b8d91910592107bac7b3cd237c89f35496ab"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Marquee_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "469"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Marquee_schedule.txt",
+        "sha1" : "5826918f9a7c9891b39ac8d129e99dabf0e5962a"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/DoorgangBoiler-50.95850-5.35542-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "808703"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangBoiler-50.95850-5.35542-anon",
+        "sha1" : "1a38c29ccfc51e3c5ba6aa791d221ad8d7a1c361"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Club_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Club_schedule.txt",
+        "sha1" : "8669c3223263a6a5a966a61ed02126e66f9a8cc8"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Castello_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "334"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Castello_schedule.txt",
+        "sha1" : "eaddfbb41834f319452abfb39d50391c9923a82a"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/DoorgangMain-50.96048-5.35568-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "923224"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangMain-50.96048-5.35568-anon",
+        "sha1" : "e08484f4893975d7396ded3b2325fb9726fade9e"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Shelter-50.95903-5.35801-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "412164"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Shelter-50.95903-5.35801-anon",
+        "sha1" : "edf039f6c1c289d19b5eba7de05f732297f7a644"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Club-50.96218-5.35555-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "308406"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Club-50.96218-5.35555-anon",
+        "sha1" : "9b883ecb0bb310bcfd4257639417312cfe2f8e87"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Eettent-50.96101-5.35452-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "0"
+        },
+        "format" : "application/octet-stream",
+        "label" : "Eettent-50.96101-5.35452-anon",
+        "sha1" : "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Dance_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Dance_schedule.txt",
+        "sha1" : "be999614d1072d07ad23b88d2170a642b2674f6f"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Boiler-50.95820-5.35763-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "881945"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Boiler-50.95820-5.35763-anon",
+        "sha1" : "1936746f2376c6a258ce0d075d3ff1d3cc0edbe7"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Wablief_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "379"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Wablief_schedule.txt",
+        "sha1" : "c6bb87197444570b7efe578a38835c84649d505f"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Marquee-50.95948-5.35673-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "799479"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Marquee-50.95948-5.35673-anon",
+        "sha1" : "ccad2f8ba7436bcc682a510dc09614717d95a8b9"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Boiler_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "64"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Boiler_schedule.txt",
+        "sha1" : "f13ac78e922a7eb00cb04fd075d59d2ae50b0d25"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "976378"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon",
+        "sha1" : "372a400d0df1f774a87aec9d0cdb2084af9f26f5"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Shelter_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Shelter_schedule.txt",
+        "sha1" : "580c8f2e7df104f2fd0a2c2c5eebd5d965d0975a"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "566163"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon",
+        "sha1" : "bcb6a5ed6d75c3365d0f8973117817df7018a8c8"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Dance-50.95761-5.35816-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "765508"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Dance-50.95761-5.35816-anon",
+        "sha1" : "a21dc60b32ab1365458b7ec5792070f22725de06"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Ingang-50.95948-5.35390-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "637978"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Ingang-50.95948-5.35390-anon",
+        "sha1" : "bc119d56817607d11b2c31288ac08c203adebf54"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day2/Main-50.96094-5.35693-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "0"
+        },
+        "format" : "application/octet-stream",
+        "label" : "Main-50.96094-5.35693-anon",
+        "sha1" : "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      } ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+        "id" : "http://purl.org/dc/dcmitype/Collection"
+      },
+      "label" : "day2"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/README.txt",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "2653"
+      },
+      "format" : "text/plain; charset=windows-1252",
+      "label" : "README.txt",
+      "sha1" : "cca4e1a5e18344a1c0ff5181ce0c891f5f8e18a9"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1",
+      "hasPart" : [ {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Boiler-50.95820-5.35763-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "491833"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Boiler-50.95820-5.35763-anon",
+        "sha1" : "fbd4ddefe9dd77f9ab95d942f335fd46969c8057"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "484903"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon",
+        "sha1" : "c286516280dfefe232774d9ec81149ca4b800c53"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Main-50.96094-5.35693-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "377642"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Main-50.96094-5.35693-anon",
+        "sha1" : "6462cac8ca739c06b0ceec1b73a4c299f061dbff"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "93776"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon",
+        "sha1" : "eab96635b51609589d7ec2a72cba61d16fca0121"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Shelter-50.95903-5.35801-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "0"
+        },
+        "format" : "application/octet-stream",
+        "label" : "Shelter-50.95903-5.35801-anon",
+        "sha1" : "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Marquee-50.95948-5.35673-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "0"
+        },
+        "format" : "application/octet-stream",
+        "label" : "Marquee-50.95948-5.35673-anon",
+        "sha1" : "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Dance-50.95761-5.35816-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "427374"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Dance-50.95761-5.35816-anon",
+        "sha1" : "be3d31aeeb3d220e6b19c27fb2ffbb3caff0111c"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Wablief-50.96019-5.35431-ANTENNE_LOS-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "9452"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Wablief-50.96019-5.35431-ANTENNE_LOS-anon",
+        "sha1" : "1e08653fd51089a644dc869c8b6a2c6183f87c5a"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Club-50.96218-5.35555-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "0"
+        },
+        "format" : "application/octet-stream",
+        "label" : "Club-50.96218-5.35555-anon",
+        "sha1" : "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/DoorgangMain-50.96048-5.35568-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "463288"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangMain-50.96048-5.35568-anon",
+        "sha1" : "f4cbf17cab2b2ad50f21e2539e5a6e2e5afcbb90"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/DoorgangBoiler-50.95850-5.35542-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "60945"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangBoiler-50.95850-5.35542-anon",
+        "sha1" : "7cae8f29f1ace452012497e07e7820248b3a4d64"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Eettent-50.96101-5.35452-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "9618"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Eettent-50.96101-5.35452-anon",
+        "sha1" : "ab01058953b13b143771e8afb14c5b89bc3b23cb"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Castello-50.95753-5.35504-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "0"
+        },
+        "format" : "application/octet-stream",
+        "label" : "Castello-50.95753-5.35504-anon",
+        "sha1" : "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/dayminus1/Ingang-50.95948-5.35390-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "39506"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Ingang-50.95948-5.35390-anon",
+        "sha1" : "0757427b291caa346c233fb8eaaa8d285b3d2a57"
+      } ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+        "id" : "http://purl.org/dc/dcmitype/Collection"
+      },
+      "label" : "dayminus1"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/TimetablePP12Day2.pdf",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "12697"
+      },
+      "format" : "application/pdf",
+      "http://purl.org/dc/terms/modified" : "2021-07-27T13:38:01Z",
+      "label" : "TimetablePP12Day2.pdf",
+      "sha1" : "aa285ec18144a32c695c08107565b8f9a4d9d0ac"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/TimetablePP12Day1.pdf",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "12591"
+      },
+      "format" : "application/pdf",
+      "http://purl.org/dc/terms/modified" : "2021-07-27T13:35:54Z",
+      "label" : "TimetablePP12Day1.pdf",
+      "sha1" : "d7f6e74d021a4a9c2a86106128d29e4983308340"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3",
+      "hasPart" : [ {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Eettent-50.96101-5.35452-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "0"
+        },
+        "format" : "application/octet-stream",
+        "label" : "Eettent-50.96101-5.35452-anon",
+        "sha1" : "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/DoorgangBoiler-50.95850-5.35542-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "608776"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangBoiler-50.95850-5.35542-anon",
+        "sha1" : "d4de5c4fe080b476d8613cb740f644701c9c3010"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Castello-50.95753-5.35504-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "0"
+        },
+        "format" : "application/octet-stream",
+        "label" : "Castello-50.95753-5.35504-anon",
+        "sha1" : "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Shelter-50.95903-5.35801-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "472816"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Shelter-50.95903-5.35801-anon",
+        "sha1" : "cafd5be6ae43718a6a69c99d0eafd9035aa1de11"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Boiler_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "109"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Boiler_schedule.txt",
+        "sha1" : "086a77b079902385f45db7badd5c0b650ce2d3f6"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Ingang-50.95948-5.35390-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "759959"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Ingang-50.95948-5.35390-anon",
+        "sha1" : "d2f717194392a31eb93219f69f93bdbc65e2e4cf"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Wablief-50.96019-5.35431-ANTENNE_LOS-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "45268"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Wablief-50.96019-5.35431-ANTENNE_LOS-anon",
+        "sha1" : "42b1912234daf56ad166986295e27887c5fbd1ed"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Wablief_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "379"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Wablief_schedule.txt",
+        "sha1" : "a692059fca347f08bef19542f87d3b0779e3027f"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Main-50.96094-5.35693-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "736179"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Main-50.96094-5.35693-anon",
+        "sha1" : "0fbf14be2aa548dd1c9cb77379808cb581242202"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Club_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "334"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Club_schedule.txt",
+        "sha1" : "7a6ad533613dd6afe35bed46fdd08ce254ea041c"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Boiler-50.95820-5.35763-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "617300"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Boiler-50.95820-5.35763-anon",
+        "sha1" : "5a769c66d7713fb913455562204bd3690a4817b6"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "737971"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Doorgang1-50.95934-5.35536-ANTENNE_VRAAGTEKEN-anon",
+        "sha1" : "970748459869612f877f3d7cd52d96d1a0fea1c2"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Dance_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "379"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Dance_schedule.txt",
+        "sha1" : "8849fece7e020bc0bfe07c6efe0a124a4810be54"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/DoorgangMain-50.96048-5.35568-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "724672"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangMain-50.96048-5.35568-anon",
+        "sha1" : "9bb8bda67b8bb8700a04d800c8d9fc766ff3a00f"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Shelter_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Shelter_schedule.txt",
+        "sha1" : "b8bc381aa8158f0e0a129939fac4a96b0eef9603"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Dance-50.95761-5.35816-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "567637"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Dance-50.95761-5.35816-anon",
+        "sha1" : "b2ef20eca39b8dab41bd70cd07876beaf1ffc3c3"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "419705"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "DoorgangShelter-50.95877-5.35677-VRAAGTEKEN-anon",
+        "sha1" : "9a64f2fc5027ed2ef90e6d631af791e01f67d6c0"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Club-50.96218-5.35555-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "462631"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Club-50.96218-5.35555-anon",
+        "sha1" : "0103675278cd6fcccf961b9f5140992717f779ff"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Marquee-50.95948-5.35673-anon",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "572399"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Marquee-50.95948-5.35673-anon",
+        "sha1" : "e4b724bdcb2c1c1a784a16c34b6eba1dd449c71b"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Marquee_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "424"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Marquee_schedule.txt",
+        "sha1" : "85f31050c627a96030aa2b6fffcfdff9904416a8"
+      }, {
+        "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/day3/Main_schedule.txt",
+        "extent" : {
+          "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+          "@value" : "381"
+        },
+        "format" : "text/plain; charset=windows-1252",
+        "label" : "Main_schedule.txt",
+        "sha1" : "bf5f406e5df8f345829c611e53850c726cdcc586"
+      } ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+        "id" : "http://purl.org/dc/dcmitype/Collection"
+      },
+      "label" : "day3"
+    }, {
+      "id" : "7ob8ukji8iwp2n0l94n4ykc08/Raw/TimetablePP12Day3.pdf",
+      "extent" : {
+        "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+        "@value" : "12251"
+      },
+      "format" : "application/pdf",
+      "http://purl.org/dc/terms/modified" : "2021-07-27T13:43:05Z",
+      "label" : "TimetablePP12Day3.pdf",
+      "sha1" : "12d07480c7cfafcb23cc379d1df8b4a245fef32b"
+    } ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : {
+      "id" : "http://purl.org/dc/dcmitype/Collection"
+    },
+    "label" : "Raw"
+  }, {
+    "id" : "7ob8ukji8iwp2n0l94n4ykc08/LICENSE.txt",
+    "extent" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+      "@value" : "20138"
+    },
+    "format" : "text/plain; charset=ISO-8859-1",
+    "label" : "LICENSE.txt",
+    "sha1" : "b5235802028a16812655505716a0a569d1a21c4d"
+  } ],
+  "isReferencedBy" : [ {
+    "id" : "https://doi.org/10.1109/WoWMoM.2013.6583443",
+    "label" : "WiFiPi: Involuntary tracking of visitors at mass events"
+  } ],
+  "issued" : "2022",
+  "language" : "eng",
+  "license" : {
+    "id" : "http://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/non-commercial-government-licence.htm"
+  },
+  "publisher" : "University of Bristol",
+  "source" : "RDSF3/projects/Pedestrian_dynamics/export/Data-Bris/wifi_localisations_festival",
+  "title" : "WiFi localisation of festival visitors",
+  "type" : {
+    "id" : "http://purl.org/dc/dcmitype/Dataset"
+  },
+  "wasGeneratedBy" : [ {
+    "used" : "uk.ac.bristol.dundry.tasks.IndexDepositTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:24:59.613Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:24:53.172Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:55.708Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:55.603Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:37.972Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:36.959Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:55.592Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:55.586Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:21.899Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:21.871Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:26.437Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:25.415Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:32.358Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:32.107Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PublishSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:25:10.149Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:25:10.089Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.331Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:18.317Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:38.699Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:38.447Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.878Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.632Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:55.572Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:48.554Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:21.807Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:20.771Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:32.085Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:31.977Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:31.956Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:31.95Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:01.547Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:01.509Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.872Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.493Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.RemovePreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:24:53.117Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:24:53.053Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:22.364Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:22.115Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:01.11Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:00.953Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:27.005Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:26.969Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.376Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.368Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:22.085Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:21.927Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.DataCiteSubmit",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:25:09.945Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:25:08.502Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.973Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.935Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.427Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.367Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:56.088Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:56.073Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:17.945Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:17.895Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:16.873Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:16.86Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:26.941Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:26.686Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:00.834Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:00.305Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.MDExtractTika",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:25:08.22Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:25:04.144Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:26.666Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:26.52Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.908Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.902Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.577Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:07:19.448Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:17.849Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:17.587Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:31.928Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:31.405Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:38.07Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:38.059Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:38.796Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:38.754Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:56.059Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-10-28T13:12:55.719Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:17.53Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:16.974Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:32.404Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:10:32.382Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.ZipPreTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:25:10.297Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:25:10.259Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:16.782Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-16T14:22:15.736Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:26.497Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-11T11:07:26.468Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.945Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.922Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.SyncTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:18.289Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-06-24T09:20:17.731Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.PreviewSymLinkTask",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:00.897Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:00.885Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.EnsurePublicPermissions",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:01.458Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T11:20:01.158Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.StateChanger",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:26.896Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-07T10:04:26.865Z"
+    }
+  }, {
+    "used" : "uk.ac.bristol.dundry.tasks.GenerateApacheIndexes",
+    "wasEndedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:38.406Z"
+    },
+    "wasStartedAt" : {
+      "@type" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "@value" : "2022-11-23T10:12:38.13Z"
+    }
+  } ],
+  "doi" : "10.5523/bris.7ob8ukji8iwp2n0l94n4ykc08",
+  "base_directory" : "/RDSF3/projects/Pedestrian_dynamics",
+  "data_steward" : {
+    "id" : "http://data.bris.ac.uk/people/337697",
+    "label" : "Nikolai Bode"
+  },
+  "depositor" : "nb14397",
+  "includes_third_party_data" : "1",
+  "organisation" : {
+    "id" : "http://data.bris.ac.uk/orgs/FENG"
+  },
+  "other_licences" : "1",
+  "project" : "Pedestrian_dynamics",
+  "state" : "Publishing",
+  "creators" : [ {
+    "id" : "http://data.bris.ac.uk/people/337697",
+    "label" : "Nikolai Bode"
+  }, {
+    "id" : "http://data.bris.ac.uk/people/468778",
+    "label" : "Christopher King"
+  } ],
+  "@context" : "http://vocab.bris.ac.uk/datasets.json",
+  "@base" : "https://data.bris.ac.uk/datasets/"
+}
