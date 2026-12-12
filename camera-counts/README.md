@@ -71,7 +71,7 @@ A counter can feed a camera in two ways:
 ..\.venv\Scripts\python -m gatecount.run clip.mp4 --weights weights\yolo11m_merged.torchscript --post http://127.0.0.1:8000/live --camera cam-live --realtime
 ```
 
-- **From a clip counted beforehand.** This is what the demo uses. `feeds/` holds, for five benchmark clips, the people in and out so far at every second (counts only, in git). The matching videos, cropped to the gate with the band and the followed heads drawn, are in `data/demo/` (not in git). `cameras.json` replays each clip in a loop on the festival clock, optionally slowed down and with a pause between two plays, and the dashboard plays the video in step with the counts as that camera's live picture.
+- **From a clip counted beforehand.** This is what the demo uses. `feeds/` holds, for five benchmark clips, the people in and out so far at every second (counts only, in git). The matching videos, cropped to the gate with the band and the followed heads drawn, are in `data/demo/` (75 MB, in git). `cameras.json` replays each clip in a loop on the festival clock, optionally slowed down and with a pause between two plays, and the dashboard plays the video in step with the counts as that camera's live picture.
 
 | Feed and video | Clip | Head model | Counted |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ A counter can feed a camera in two ways:
 
 Each camera has its own clip, and no place has the same recording going in and coming out: south-east gate `gate-crowd`, main stage entrance `corridor-a` and exit `turnstiles-b`, toilets entrance `corridor-b` and exit `turnstiles-a`.
 
-A machine without `data/demo/` still gets every number; only the picture is missing.
+The clips are cut from public benchmark footage and keep its licences: `gate-crowd.mp4` is from MOT20-03 (MOTChallenge, non-commercial use only), the other four are from the Jülich pedestrian experiments, entrance corridor (Forschungszentrum Jülich, CC BY 4.0). They are for the demo in this private repository only; they must not go into a public repository or a commercial product.
 
 ## Data and weights on this machine
 

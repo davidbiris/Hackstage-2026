@@ -35,7 +35,7 @@ from .sim import Obs
 _HERE = Path(__file__).resolve().parents[1]          # anomaly-detection/
 _REPO = _HERE.parent
 CONFIG_FILE = _HERE / "cameras.json"
-CLIPS_DIR = _REPO / "camera-counts" / "data" / "demo"     # the clips' videos; footage is not in git
+CLIPS_DIR = _REPO / "camera-counts" / "data" / "demo"     # the clips' videos
 RATE_MINUTES = 5                                     # flow rates are averaged over this many minutes
 
 
