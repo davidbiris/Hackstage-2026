@@ -73,12 +73,12 @@
  "checks": {
   "chosen_outside_presence_window": 0,
   "chosen_overlapping": 0,
-  "corr_real_stage_stops_vs_chosen_sets": 0.778
+  "corr_real_stage_stops_vs_chosen_sets": 0.782
  },
  "chosen_sets_per_profile": 2.52,
  "ticket_shares": {
   "stage-A": 0.425,
-  "stage-C": 0.216,
+  "stage-C": 0.21,
   "stage-D": 0.03
  },
  "demand_note": "Counts below are over all three Pukkelpop days (~11k profiles each); one simulated day uses one day's profiles.",
@@ -87,203 +87,209 @@
    "artist": "DJ Faby",
    "stage": "stage-A",
    "start": "18:00",
-   "profiles": 1920
+   "profiles": 1893
   },
   "slot-02": {
    "artist": "DJ Asto",
    "stage": "stage-A",
    "start": "19:15",
-   "profiles": 2344
+   "profiles": 2348
   },
   "slot-03": {
    "artist": "Clean Bandit",
    "stage": "stage-A",
    "start": "20:30",
-   "profiles": 7089
+   "profiles": 7071
   },
   "slot-04": {
    "artist": "INNA",
    "stage": "stage-A",
    "start": "21:55",
-   "profiles": 8380
+   "profiles": 8260
   },
   "slot-05": {
    "artist": "Ozuna",
    "stage": "stage-A",
    "start": "23:20",
-   "profiles": 6482
+   "profiles": 6480
   },
   "slot-06": {
    "artist": "HUGEL",
    "stage": "stage-A",
    "start": "01:05",
-   "profiles": 2151
+   "profiles": 2070
   },
   "slot-07": {
    "artist": "Emaa",
    "stage": "stage-B",
    "start": "19:00",
-   "profiles": 7356
+   "profiles": 7354
   },
   "slot-08": {
    "artist": "Andrei Bănuță",
    "stage": "stage-B",
    "start": "20:00",
-   "profiles": 5287
+   "profiles": 5394
   },
   "slot-09": {
    "artist": "Theo Rose",
    "stage": "stage-B",
    "start": "21:00",
-   "profiles": 9437
+   "profiles": 9611
   },
   "slot-10": {
    "artist": "Carla's Dreams",
    "stage": "stage-B",
    "start": "22:15",
-   "profiles": 8546
+   "profiles": 8629
   },
   "slot-11": {
    "artist": "Puya",
    "stage": "stage-B",
    "start": "23:30",
-   "profiles": 7822
+   "profiles": 7893
   },
   "slot-12": {
    "artist": "Babasha",
    "stage": "stage-C",
    "start": "20:00",
-   "profiles": 3587
+   "profiles": 3487
   },
   "slot-13": {
    "artist": "Jador",
    "stage": "stage-C",
    "start": "21:15",
-   "profiles": 2112
+   "profiles": 2046
   },
   "slot-14": {
    "artist": "Tzancă Uraganu",
    "stage": "stage-C",
    "start": "22:30",
-   "profiles": 4574
+   "profiles": 4478
   },
   "slot-15": {
    "artist": "Luis Gabriel",
    "stage": "stage-C",
    "start": "00:00",
-   "profiles": 1969
+   "profiles": 1885
   },
   "slot-16": {
    "artist": "Micuțu",
    "stage": "stage-D",
    "start": "20:00",
-   "profiles": 420
+   "profiles": 345
   },
   "slot-17": {
    "artist": "Bordea",
    "stage": "stage-D",
    "start": "22:00",
-   "profiles": 300
+   "profiles": 202
   },
   "slot-18": {
    "artist": "A$AP Rocky",
    "stage": "stage-B",
    "start": "00:45",
-   "profiles": 2245
+   "profiles": 2409
   },
   "slot-19": {
    "artist": "Playboi Carti",
    "stage": "stage-B",
    "start": "02:00",
-   "profiles": 1064
+   "profiles": 1095
   },
   "slot-20": {
    "artist": "NUSHA",
    "stage": "stage-D",
    "start": "23:30",
-   "profiles": 221
+   "profiles": 95
+  },
+  "slot-21": {
+   "artist": "Future",
+   "stage": "stage-D",
+   "start": "00:45",
+   "profiles": 321
   }
  },
  "top_favourites": [
   [
    "Lazy Ed",
-   5638
+   5542
   ],
   [
    "Puya",
-   5474
+   5404
   ],
   [
    "Rareș",
-   5367
+   5296
   ],
   [
    "Smiley",
-   4893
+   4813
   ],
   [
    "INNA",
-   4863
+   4802
   ],
   [
    "Irina Rimes",
-   4804
+   4657
   ],
   [
    "Alina Eremia",
-   4729
+   4606
   ],
   [
    "Theo Rose",
-   4507
+   4468
   ],
   [
    "Tzancă Uraganu",
-   4443
-  ],
-  [
-   "Carla's Dreams",
-   4238
-  ],
-  [
-   "Delia",
-   4232
+   4226
   ],
   [
    "Mario",
-   4113
+   4161
+  ],
+  [
+   "Delia",
+   4121
+  ],
+  [
+   "Carla's Dreams",
+   4032
   ],
   [
    "Babasha",
-   4073
+   3923
   ],
   [
    "AMI",
-   3930
+   3771
   ],
   [
    "BDLP",
-   3702
-  ],
-  [
-   "The Motans",
    3572
   ],
   [
    "Costel Biju",
-   3559
+   3494
+  ],
+  [
+   "The Motans",
+   3484
   ],
   [
    "Liviu Teodorescu",
-   3271
+   3259
+  ],
+  [
+   "Alessandra",
+   3104
   ],
   [
    "Alex Botea",
-   3238
-  ],
-  [
-   "Luis Gabriel",
-   3177
+   3101
   ]
  ]
 }

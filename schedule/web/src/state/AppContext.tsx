@@ -47,12 +47,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // ?user= only sets the id for embeds, and is not persisted.
   const [embedUser] = useState(() => (window.location.pathname.startsWith('/embed') ? new URLSearchParams(window.location.search).get('user') : null))
   const [stored, setStored] = useState(() => localStorage.getItem(USER_KEY))
-  const userId = embedUser ?? stored
+  // The organizer pages are not an attendee's: with no profile picked on this device they run as the first
+  // user there is (not saved), instead of asking the organizer to pick an attendee.
+  const { pathname } = useLocation()
+  const organizer = /^\/(embed\/)?(admin|ops)(\/|$)/.test(pathname)
+  const [fallback, setFallback] = useState<string | null | undefined>(undefined)
+  const needFallback = organizer && !embedUser && !stored
+  useEffect(() => {
+    if (!needFallback || fallback !== undefined) return
+    let alive = true
+    api.users().then((u) => { if (alive) setFallback(u[0]?.id ?? null) }, () => { if (alive) setFallback(null) })
+    return () => { alive = false }
+  }, [needFallback, fallback])
+  const userId = embedUser ?? stored ?? (needFallback ? fallback ?? null : null)
   setApiUser(userId)
   useEffect(() => {
     setUnauthorizedHandler(embedUser ? null : () => { localStorage.removeItem(USER_KEY); setStored(null) })
     return () => setUnauthorizedHandler(null)
   }, [embedUser])
+  if (!userId && needFallback && fallback === undefined) return <div className="p-8 text-[14px]" style={{ color: 'var(--text-2)' }}>Se încarcă</div>
   if (!userId) {
     return (
       <div className="phone">

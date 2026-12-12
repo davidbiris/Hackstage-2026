@@ -49,6 +49,11 @@ Optional, used automatically once downloaded (they were too slow to fetch today)
 | NUSHA (night 3, slot-20) | 10: 7 drops, 3 stage spectacles | none: a techno DJ set with no MC or crowd singing | $0.068 | ~13 min |
 | A$AP Rocky (night 3, slot-18) | 10 | 6 clips, e.g. "3 2 1 LET'S GO", "EVERYBODY GET HOME SAFE" | $0.071 | ~16 min |
 | Playboi Carti (night 3, slot-19) | 10 | 5 clips, e.g. "MII DE VOCI ÎMPREUNĂ", "OPEN IT UP" | $0.069 | ~11 min |
+| INNA (night 3, slot-04; a 17-minute excerpt) | 10 | firework finale, pyro drops | $0.044 | ~7 min |
+| Future (night 3, slot-21, demo addition) | 10 | "THREE TWO ONE GO", "TOATĂ LUMEA CÂNTĂ" | $0.081 | ~12 min |
+| Babasha (night 3, slot-12) | 10 | "LA TREI TOATĂ LUMEA GĂLĂGIE", "DIN PARTEA STÂNGĂ" | $0.065 | ~9 min |
+
+Creators gets only the craziest of these (craziness ≥ 8, at most 3 per set): 16 clips across the 6 sets.
 
 On-screen captions are at least 3 words. Captions not timed to the artist's actual words (all of them until Whisper is downloaded) show the whole phrase at once. Only Whisper-timed shouts appear word by word. The top 5 clips of NUSHA, A$AP Rocky and Playboi Carti are exported at 540×960 to `crowd-analysis/app_export/`, which is what the Creators tab reads.
 

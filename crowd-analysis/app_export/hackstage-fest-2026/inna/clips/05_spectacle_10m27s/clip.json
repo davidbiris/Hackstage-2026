@@ -1,0 +1,60 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-inna-00627",
+  "rank": 5,
+  "folder": "05_spectacle_10m27s",
+  "source": {
+    "file": "INNA live at Beach, Please! festival 2026.mp4",
+    "in_s": 627.67,
+    "out_s": 644.35
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "INNA",
+    "song": null
+  },
+  "category": "spectacle",
+  "scores": {
+    "detector": 0.663,
+    "judge": 0.78,
+    "final": 0.8,
+    "final_before_rank": 0.722
+  },
+  "why": "cheer: tag_cheer z=+10.0, tag_applause z=+10.0, flatness z=-0.7",
+  "judge_reason": "High-octane festival spectacle featuring massive pyrotechnics, stage dancers, live drumming, and an energetic jumping crowd before the lights fade.",
+  "detector_signals": {
+    "tag_cheer": 10.0,
+    "tag_applause": 9.96,
+    "loud_db": -1.93,
+    "flatness": -0.71
+  },
+  "quality_flags": [
+    "broadcast_graphics"
+  ],
+  "captions": {
+    "social_ro": "Show incendiar cu INNA pe scenă 🔥",
+    "ro": "Show exploziv și efecte pirotehnice spectaculoase alături de INNA la Hackstage Fest! 🔥 #hackstagefest #inna #festival #livemusic",
+    "en": "Explosive stage production and incredible pyrotechnics with INNA at Hackstage Fest! 🔥 #hackstagefest #inna #festival #livemusic"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#inna",
+    "#festival",
+    "#pyro"
+  ],
+  "on_screen_captions": [],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": false
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "05_spectacle_10m27s/clip.mp4",
+    "thumb": "05_spectacle_10m27s/thumbnail.jpg"
+  },
+  "craziness": 8.0,
+  "craziness_why": "Massive fire blasts erupt across the stage alongside pounding live drums and roaring crowd cheers.",
+  "wrapped_pick": false
+}

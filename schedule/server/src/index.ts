@@ -7,7 +7,7 @@ import { FestivalDataSource } from './data/festival.ts'
 import type { DataSource } from './data/source.ts'
 import { openDb } from './db.ts'
 import { Hub } from './events.ts'
-import { seed } from './seed.ts'
+import { seed, syncSimUsers } from './seed.ts'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const PORT = Number(process.env.PORT ?? 8787)
@@ -23,9 +23,15 @@ const fixturesDir = process.env.FIXTURES_DIR ?? null
 const ds: DataSource = new FestivalDataSource(rootDir, festivalFile, usersFile)
 const db = openDb(dbFile)
 seed(db, ds, fixturesDir)
+syncSimUsers(db, ds)
 
 const hub = new Hub()
-ds.onChange((w) => hub.broadcast('lineup_changed', { lineup_version: w.lineup_version }))
+ds.onChange((w) => {
+  // David's profiles are rebuilt with the lineup: the simulated attendees follow.
+  const changed = syncSimUsers(db, ds)
+  if (changed && (changed.added || changed.removed || changed.updated)) hub.broadcast('wrapped_updated', { user_id: null, night: w.night })
+  hub.broadcast('lineup_changed', { lineup_version: w.lineup_version })
+})
 
 serve({ fetch: createApp(db, ds, hub, { rootDir, fixturesDir }).fetch, port: PORT, hostname: '0.0.0.0' }, () => {
   console.log(`API  http://localhost:${PORT}`)

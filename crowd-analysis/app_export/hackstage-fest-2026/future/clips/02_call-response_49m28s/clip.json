@@ -1,0 +1,70 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-future-02968",
+  "rank": 2,
+  "folder": "02_call-response_49m28s",
+  "source": {
+    "file": "Future - LIVE @ Beach, Please! 2026 (FULL).mp4",
+    "in_s": 2968.9,
+    "out_s": 2985.3
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Future",
+    "song": null
+  },
+  "category": "call_response",
+  "scores": {
+    "detector": 0.688,
+    "judge": 0.95,
+    "final": 0.96,
+    "final_before_rank": 0.819
+  },
+  "why": "drop: drop_raw z=+10.0, low_db z=+0.9, onset_density z=+0.0",
+  "judge_reason": "Future leads a massive call-and-response chant with the crowd right before the iconic beat drops amid explosive pyrotechnics.",
+  "detector_signals": {
+    "drop_raw": 10.0,
+    "low_db": 0.86,
+    "onset_density": 0.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Mii de oameni răspund în cor la Future 🔥",
+    "ro": "Moment spectaculos când Future conduce mulțimea la unison înainte de drop! 🔥 #hackstagefest #future #maskoff #festivalvibes",
+    "en": "Epic call-and-response moment as Future hypes up the massive festival crowd! 🔥 #hackstagefest #future #maskoff #festivalvibes"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#future",
+    "#maskoff",
+    "#festivalvibes"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "crowd_singalong",
+      "text": "MII DE VOCI LA UNISON",
+      "at_s": 1.0,
+      "synced_to_audio": false
+    },
+    {
+      "kind": "crowd_singalong",
+      "text": "TOATĂ LUMEA CÂNTĂ",
+      "at_s": 7.0,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "02_call-response_49m28s/clip.mp4",
+    "thumb": "02_call-response_49m28s/thumbnail.jpg"
+  },
+  "craziness": 9.6,
+  "craziness_why": "Huge bursts of flame pyro shoot into the sky as the massive crowd screams the iconic call-and-response chant in unison.",
+  "wrapped_pick": true
+}

@@ -1,0 +1,62 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-future-02476",
+  "rank": 1,
+  "folder": "01_drop_41m16s",
+  "source": {
+    "file": "Future - LIVE @ Beach, Please! 2026 (FULL).mp4",
+    "in_s": 2476.75,
+    "out_s": 2494.32
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Future",
+    "song": null
+  },
+  "category": "drop",
+  "scores": {
+    "detector": 0.765,
+    "judge": 0.95,
+    "final": 0.88,
+    "final_before_rank": 0.857
+  },
+  "why": "flashlights: flash_spots z=+10.0",
+  "judge_reason": "A massive sea of flashlights blankets the crowd as a hype countdown triggers an explosive drop and intense crowd energy.",
+  "detector_signals": {
+    "flash_spots": 10.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Momentul când explodează drop-ul la Future 💥",
+    "ro": "O mare impresionantă de lumini și un drop exploziv la show-ul lui Future! 💥 #hackstagefest #future #festival #crowd",
+    "en": "A breathtaking sea of flashlights right before a massive drop during Future's set! 💥 #hackstagefest #future #festival #crowd"
+  },
+  "hashtags": [
+    "#hackstagefest",
+    "#future",
+    "#festival",
+    "#crowd"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "artist_shout",
+      "text": "THREE TWO ONE GO",
+      "at_s": 4.7,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "01_drop_41m16s/clip.mp4",
+    "thumb": "01_drop_41m16s/thumbnail.jpg"
+  },
+  "craziness": 8.8,
+  "craziness_why": "A countdown explodes into a massive beat drop with intense mosh pit energy and an entire bouncing field of phone lights.",
+  "wrapped_pick": true
+}
