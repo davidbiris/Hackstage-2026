@@ -30,7 +30,8 @@ judge: |
     the lyrics.
   start_s / end_s = when it happens, seconds from the start of THIS clip. Uppercase text, no emoji.
   Overlays are burned into the video, so they must never contain a festival, venue, sponsor or
-  brand name, even if the artist says one.
+  brand name, even if the artist says one. The app has under-18 users: skip shouts that are mostly
+  profanity or contain slurs, and prefer real crowd calls ("hands up", countdowns) over filler like "yeah".
   Timing: the app's story card plays only the first 12 seconds of a clip, so pick best_in_s at most
   8 seconds before hook_s (the payoff), and put the strongest overlay inside that first 12 seconds.
 

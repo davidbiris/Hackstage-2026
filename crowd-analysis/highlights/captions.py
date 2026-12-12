@@ -25,6 +25,31 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 POP = r"{\pos(540,%d)\fscx65\fscy65\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}"
 
+# Burned-in text can't be removed later and the attendee app has minors, so swear words are
+# masked ("SH*T") and a caption containing a slur is dropped entirely.
+SWEAR = {"fuck", "fucking", "fucked", "fucker", "motherfucker", "motherfuckers", "motherfucking", "shit",
+         "bullshit", "bitch", "bitches", "pussy", "dick", "cock", "cunt", "ass", "asshole", "hoe", "hoes",
+         "pula", "pizda", "muie", "futu", "căcat", "cacat"}
+SLURS = {"nigga", "niggas", "nigger", "niggers", "faggot", "fag", "retard", "țigan", "tigan"}
+
+
+def _bare(w: str) -> str:
+    return "".join(ch for ch in w.lower() if ch.isalnum() or ch in "ăâîșțşţ")
+
+
+def mask_word(w: str) -> str:
+    b = _bare(w)
+    if b in SWEAR and len(b) >= 3:
+        letters = [i for i, ch in enumerate(w) if ch.isalpha()]
+        if len(letters) >= 3:
+            keep = {letters[0], letters[-1]}
+            return "".join(ch if (i in keep or not ch.isalpha()) else "*" for i, ch in enumerate(w))
+    return w
+
+
+def is_clean(overlay: dict) -> bool:
+    return not any(_bare(x["w"]) in SLURS for x in overlay.get("words", []))
+
 
 def _ts(t: float) -> str:
     t = max(0.0, t)
@@ -38,8 +63,10 @@ def build_ass(overlays: list[dict], clip_in: float, clip_dur: float, cfg: dict) 
     min_word, max_word, hold = 0.18, 0.9, float(cfg.get("hold_s", 0.7))
     items = []  # (t0, t1, style, text) in clip time
     for o in overlays:
+        if not is_clean(o):
+            continue
         style = "Shout" if o["kind"] == "artist_shout" else "Crowd"
-        ws = [w for w in o.get("words", []) if w["w"].strip()]
+        ws = [{**w, "w": mask_word(w["w"])} for w in o.get("words", []) if w["w"].strip()]
         for i, w in enumerate(ws):
             t0 = w["t0"] - clip_in
             if i + 1 < len(ws):
