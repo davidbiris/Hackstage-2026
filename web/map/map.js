@@ -134,6 +134,9 @@
     buildPanel();
     setView({ x: 330, y: 70, w: 600, h: 440 });
     bindView();
+    // small API for pages layered on top of the map (e.g. the crowd simulation)
+    window.NibiruMap = { data: D, get view() { return vb; }, svg, extraRows: null };
+    window.dispatchEvent(new CustomEvent('mapready'));
   }
 
   function drawPoi(p, parent) {
@@ -204,6 +207,7 @@
         if (b) rows.push(['Nearest bar', `${fmtMin(b.t)} · ${esc(b.q.name.replace('Bar – ', ''))}`]);
       }
     }
+    if (window.NibiruMap?.extraRows) rows.unshift(...window.NibiruMap.extraRows(p));
     rows.push(['Position', `${p.x.toFixed(0)} m, ${p.y.toFixed(0)} m · ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}`]);
     const badge = p.code || (STYLE[p.category].text ?? '');
     card.innerHTML = `
@@ -312,6 +316,7 @@
     svg.style.setProperty('--k', k);
     svg.classList.toggle('zoomed', k < 0.42);
     if (selected) placeAtPoi(selected);
+    window.dispatchEvent(new CustomEvent('mapview', { detail: vb }));
   }
   function toMap(cx, cy) {
     const r = svg.getBoundingClientRect();

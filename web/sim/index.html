@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nibiru 2026 – crowd simulation</title>
+<link rel="stylesheet" href="../map/map.css">
+<link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<aside id="panel">
+  <header>
+    <h1>NIBIRU <span>2026</span></h1>
+    <p class="sub" id="sim-day">Crowd simulation</p>
+  </header>
+  <section id="simbox">
+    <div class="clockrow">
+      <button id="play" title="Play / pause (space)">▶</button>
+      <div id="clock">15:00</div>
+      <select id="speed" title="Simulated minutes per second">
+        <option value="1">1 min/s</option>
+        <option value="5" selected>5 min/s</option>
+        <option value="15">15 min/s</option>
+        <option value="30">30 min/s</option>
+      </select>
+    </div>
+    <input type="range" id="scrub" min="0" max="1" step="0.1" value="0">
+    <div id="onsite"></div>
+    <div id="stages"></div>
+    <div id="legend"></div>
+  </section>
+  <input id="search" type="search" placeholder="Search a stage, stand, bar…" autocomplete="off">
+  <ul id="results"></ul>
+  <section>
+    <h2>Show</h2>
+    <div id="filters"></div>
+  </section>
+  <section>
+    <h2>Layers</h2>
+    <label class="toggle"><input type="checkbox" id="t-walk"> Walkway graph</label>
+    <label class="toggle"><input type="checkbox" id="t-cap"> Stage audience areas</label>
+    <label class="toggle"><input type="checkbox" id="t-labels" checked> Place names</label>
+    <label class="toggle"><input type="checkbox" id="t-overlay"> Official map underneath</label>
+    <input type="range" id="overlay-op" min="0" max="100" value="45" disabled>
+  </section>
+  <footer id="meta"></footer>
+</aside>
+<main id="stage">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+  <canvas id="dots"></canvas>
+  <div id="card" hidden></div>
+  <div id="hud">
+    <button data-zoom="in" title="Zoom in">+</button>
+    <button data-zoom="out" title="Zoom out">−</button>
+    <button data-zoom="reset" title="Fit map">⤢</button>
+  </div>
+  <div id="coords"></div>
+</main>
+<script src="../../data/map/nibiru_map.js"></script>
+<script src="../../forecast/sim/out/sim_day.js"></script>
+<script src="../map/map.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>

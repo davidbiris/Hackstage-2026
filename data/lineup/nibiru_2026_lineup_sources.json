@@ -1,0 +1,51 @@
+{
+ "about": "Artists announced for NIBIRU 2026 (Costinești, 16 Jul - 30 Aug 2026), grouped by festival/venue as announced. Real names; no official per-day running order was published, so day and time slots are built separately.",
+ "sources": [
+  "https://www.ciulea.ro/nibiru-costinesti-2026-lineup-artisti-noi/",
+  "https://traiestemuzica.ro/timp-liber/90-de-artisti-si-festivaluri-noi-la-costinesti-in-cel-mai-mare-anunt-de-pana-acum-dezvaluit-intr-un-live-maraton-de-5-ore/",
+  "https://www.infomusic.ro/agenda/nibiru-costinesti-2026/",
+  "https://www.iconcert.ro/event/nebula-x-festival-2026",
+  "https://nibiru.net/"
+ ],
+ "venues": {
+  "stage-A": "NIBIRU Arena: ticketed festivals",
+  "stage-B": "NIBIRU Center Stage: free daily live shows on the promenade",
+  "stage-C": "Berăria NIBIRU powered by URSUS: nightly concerts",
+  "stage-D": "The Fool: stand-up comedy"
+ },
+ "blocks": [
+  {"name": "GALAXIA", "venue": "stage-A", "dates": "17-19 Jul 2026", "style": "latin / reggaeton / global pop",
+   "artists": ["Ozuna", "Nicky Jam", "HUGEL", "INNA", "Clean Bandit", "DJ Asto", "DJ Faby"]},
+  {"name": "NEBULA X", "venue": "stage-A", "dates": "24-26 Jul 2026", "style": "techno / house",
+   "artists": ["Black Coffee", "Marco Carola", "The Martinez Brothers", "Charlotte de Witte", "John Summit", "Shimza", "Mahony"]},
+  {"name": "RETROGRADE", "venue": "stage-A", "dates": "28-30 Aug 2026", "style": "2000s hip-hop / R&B",
+   "artists": ["Timbaland", "Fat Joe", "Busta Rhymes", "Ja Rule", "Keri Hilson", "Eve", "Byron"]},
+  {"name": "ROCK DAYS", "venue": "stage-A", "dates": null, "style": "Romanian rock",
+   "artists": ["Phoenix", "Iris", "Vița de Vie", "Subcarpați", "The Mono Jacks", "Vama", "Zdob și Zdub", "Bosquito",
+               "Direcția 5", "Robin and The Backstabbers", "HVNDS", "Jurjak", "Lupii lui Calancea", "Killa Fonic",
+               "Irina Rimes", "The Motans", "Byron"]},
+  {"name": "STARDUST", "venue": "stage-A", "dates": null, "style": "90s-00s dance / disco",
+   "artists": ["Haddaway", "Nana", "Corona", "ATC", "The Mad Stuntman", "Garcia", "Technotronic"]},
+  {"name": "K-POP DAYS", "venue": "stage-A", "dates": null, "style": "k-pop",
+   "artists": ["TAEMIN", "JEON SOMI", "XENITH"]},
+  {"name": "HOT BOYZ SUMMER", "venue": "stage-A", "dates": null, "style": "Romanian urban",
+   "artists": ["Alex Velea", "Petre Ștefan", "Madatoricelli"]},
+  {"name": "ASTRAL NIGHT", "venue": "stage-A", "dates": null, "style": "electronic / clubbing",
+   "artists": ["Dirty Nano", "DJ Deny", "Ozlmek", "Pado & Belu"]},
+  {"name": "GREEK SPIRIT & BALKAN FIRE", "venue": "stage-A", "dates": null, "style": "greek / balkan",
+   "artists": ["Gipsy Kings", "Ionuț Galani", "Elli Kokkinou", "Iwanna Strigga"]},
+  {"name": "BEACH, PLEASE! PARTY", "venue": "stage-A", "dates": null, "style": "Romanian hip-hop / trap",
+   "artists": ["Vescan", "Noua Unspe", "Killa Fonic", "Rava", "Erika Isac", "Albert NBN", "Bobby Shmurda", "DJ Tay James", "DJ Spade", "Iorga"]},
+  {"name": "NIBIRU CENTER STAGE", "venue": "stage-B", "dates": "daily", "style": "Romanian pop",
+   "artists": ["Adi Istrate", "Alex Velea", "Alina Eremia", "Antonia", "Andrei Bănuță", "Carla's Dreams", "Delia", "Emaa",
+               "Florian Rus", "Holy Molly", "INNA", "Irina Rimes", "Mario", "Minelli", "Puya", "Rareș", "Smiley", "The Motans",
+               "Theo Rose", "Lazy Ed", "Liviu Teodorescu", "Andrei Ursu", "Iraida", "AMI", "Alessandra", "Misha Miller", "Lidia Buble"]},
+  {"name": "BERĂRIA NIBIRU", "venue": "stage-C", "dates": "nightly", "style": "manele / lăutari / party / pop",
+   "artists": ["Pepe", "Adrian Minune", "Alex Botea", "Babasha", "Andrei Bănuță", "BDLP", "Bere Gratis", "Costel Biju",
+               "Cristina Pucean", "Denis Rămniceanu", "Iuly Neamțu", "Jador", "Jean de la Craiova", "Luis Gabriel",
+               "Tzancă Uraganu", "Vunk", "Vali Vijelie", "Emeric Imre", "Georgiana Lobonț", "Holograf", "Johny Romano",
+               "Jackson One", "Om la Lună", "Pindu", "Kavalla", "Speak Floyd", "Ioana Pia"]},
+  {"name": "THE FOOL", "venue": "stage-D", "dates": "weekly", "style": "stand-up comedy",
+   "artists": ["Micuțu", "Drăcea", "Bordea", "Frînculescu"]}
+ ]
+}

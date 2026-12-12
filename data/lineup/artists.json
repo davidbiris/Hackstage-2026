@@ -1,0 +1,5150 @@
+[
+ {
+  "id": "artist-ozuna",
+  "name": "Ozuna",
+  "blocks": [
+   "GALAXIA"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "latin_global_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1i8SpTcr7yvPOmcqrbnVXY",
+   "matched_name": "Ozuna",
+   "monthly_listeners": 53165396,
+   "followers": 42676174,
+   "top_cities": [
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 2408453
+    },
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 2120337
+    },
+    {
+     "city": "Bogotá",
+     "country": "CO",
+     "listeners": 1877435
+    },
+    {
+     "city": "Lima",
+     "country": "PE",
+     "listeners": 1588078
+    },
+    {
+     "city": "Buenos Aires",
+     "country": "AR",
+     "listeners": 1234720
+    }
+   ]
+  },
+  "ro_listeners": 318992,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-nicky-jam",
+  "name": "Nicky Jam",
+  "blocks": [
+   "GALAXIA"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "latin_global_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1SupJlEpv7RS2tPNRaHViT",
+   "matched_name": "Nicky Jam",
+   "monthly_listeners": 36693892,
+   "followers": 22323218,
+   "top_cities": [
+    {
+     "city": "Bogotá",
+     "country": "CO",
+     "listeners": 1669716
+    },
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 1616611
+    },
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 1430120
+    },
+    {
+     "city": "Lima",
+     "country": "PE",
+     "listeners": 1158294
+    },
+    {
+     "city": "Buenos Aires",
+     "country": "AR",
+     "listeners": 694922
+    }
+   ]
+  },
+  "ro_listeners": 220163,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-hugel",
+  "name": "HUGEL",
+  "blocks": [
+   "GALAXIA"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "latin_global_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5PlfkPxwCpRRWQJBxCa0By",
+   "matched_name": "HUGEL",
+   "monthly_listeners": 34215642,
+   "followers": 1227345,
+   "top_cities": [
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 665103
+    },
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 477333
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 409344
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 349924
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 344240
+    }
+   ]
+  },
+  "ro_listeners": 205293,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-inna",
+  "name": "INNA",
+  "blocks": [
+   "GALAXIA",
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-A",
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2w9zwq3AktTeYYMuhMjju8",
+   "matched_name": "INNA",
+   "monthly_listeners": 9942100,
+   "followers": 1849596,
+   "top_cities": [
+    {
+     "city": "Istanbul",
+     "country": "TR",
+     "listeners": 354408
+    },
+    {
+     "city": "Warsaw",
+     "country": "PL",
+     "listeners": 156071
+    },
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 143758
+    },
+    {
+     "city": "Ankara",
+     "country": "TR",
+     "listeners": 142495
+    },
+    {
+     "city": "Frankfurt am Main",
+     "country": "DE",
+     "listeners": 116699
+    }
+   ]
+  },
+  "ro_listeners": 233398,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-clean-bandit",
+  "name": "Clean Bandit",
+  "blocks": [
+   "GALAXIA"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "latin_global_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6MDME20pz9RveH9rEXvrOM",
+   "matched_name": "Clean Bandit",
+   "monthly_listeners": 30792964,
+   "followers": 6522338,
+   "top_cities": [
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 402181
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 340795
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 336095
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 323956
+    },
+    {
+     "city": "Brisbane",
+     "country": "AU",
+     "listeners": 271221
+    }
+   ]
+  },
+  "ro_listeners": 184757,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-dj-asto",
+  "name": "DJ Asto",
+  "blocks": [
+   "GALAXIA"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "latin_global_pop",
+  "spotify": null,
+  "ro_listeners": null,
+  "ro_listeners_source": "missing"
+ },
+ {
+  "id": "artist-dj-faby",
+  "name": "DJ Faby",
+  "blocks": [
+   "GALAXIA"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "latin_global_pop",
+  "spotify": null,
+  "ro_listeners": null,
+  "ro_listeners_source": "missing"
+ },
+ {
+  "id": "artist-black-coffee",
+  "name": "Black Coffee",
+  "blocks": [
+   "NEBULA X"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6wMr4zKPrrR0UVz08WtUWc",
+   "matched_name": "Black Coffee",
+   "monthly_listeners": 3213335,
+   "followers": 1793123,
+   "top_cities": [
+    {
+     "city": "Johannesburg",
+     "country": "ZA",
+     "listeners": 156494
+    },
+    {
+     "city": "Cape Town",
+     "country": "ZA",
+     "listeners": 78296
+    },
+    {
+     "city": "Pretoria",
+     "country": "ZA",
+     "listeners": 76688
+    },
+    {
+     "city": "Durban",
+     "country": "ZA",
+     "listeners": 69391
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 64511
+    }
+   ]
+  },
+  "ro_listeners": 19280,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-marco-carola",
+  "name": "Marco Carola",
+  "blocks": [
+   "NEBULA X"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2p8O7NCyfWf1sIZamrU9N1",
+   "matched_name": "Marco Carola",
+   "monthly_listeners": 145042,
+   "followers": 309389,
+   "top_cities": [
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 3798
+    },
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 2953
+    },
+    {
+     "city": "Lima",
+     "country": "PE",
+     "listeners": 2546
+    },
+    {
+     "city": "Madrid",
+     "country": "ES",
+     "listeners": 2415
+    },
+    {
+     "city": "Buenos Aires",
+     "country": "AR",
+     "listeners": 2347
+    }
+   ]
+  },
+  "ro_listeners": 870,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-the-martinez-brothers",
+  "name": "The Martinez Brothers",
+  "blocks": [
+   "NEBULA X"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/7B1LLuCQk13H4Mb6CFBftU",
+   "matched_name": "The Martinez Brothers",
+   "monthly_listeners": 781453,
+   "followers": 262877,
+   "top_cities": [
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 17828
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 13426
+    },
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 11363
+    },
+    {
+     "city": "New York City",
+     "country": "US",
+     "listeners": 9623
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 9467
+    }
+   ]
+  },
+  "ro_listeners": 4688,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-charlotte-de-witte",
+  "name": "Charlotte de Witte",
+  "blocks": [
+   "NEBULA X"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1lJhME1ZpzsEa5M0wW6Mso",
+   "matched_name": "Charlotte de Witte",
+   "monthly_listeners": 1761002,
+   "followers": 1500202,
+   "top_cities": [
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 40957
+    },
+    {
+     "city": "Berlin",
+     "country": "DE",
+     "listeners": 37087
+    },
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 29163
+    },
+    {
+     "city": "Frankfurt am Main",
+     "country": "DE",
+     "listeners": 28978
+    },
+    {
+     "city": "Munich",
+     "country": "DE",
+     "listeners": 26900
+    }
+   ]
+  },
+  "ro_listeners": 10566,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-john-summit",
+  "name": "John Summit",
+  "blocks": [
+   "NEBULA X"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/7kNqXtgeIwFtelmRjWv205",
+   "matched_name": "John Summit",
+   "monthly_listeners": 13672035,
+   "followers": 896686,
+   "top_cities": [
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 255758
+    },
+    {
+     "city": "New York City",
+     "country": "US",
+     "listeners": 251741
+    },
+    {
+     "city": "Los Angeles",
+     "country": "US",
+     "listeners": 241965
+    },
+    {
+     "city": "Chicago",
+     "country": "US",
+     "listeners": 235647
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 207823
+    }
+   ]
+  },
+  "ro_listeners": 82032,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-shimza",
+  "name": "Shimza",
+  "blocks": [
+   "NEBULA X"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0WHbjg8hVel1R9kq5794HX",
+   "matched_name": "Shimza",
+   "monthly_listeners": 4969132,
+   "followers": 281866,
+   "top_cities": [
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 59475
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 58090
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 57623
+    },
+    {
+     "city": "Johannesburg",
+     "country": "ZA",
+     "listeners": 56432
+    },
+    {
+     "city": "Istanbul",
+     "country": "TR",
+     "listeners": 46903
+    }
+   ]
+  },
+  "ro_listeners": 29814,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-mahony",
+  "name": "Mahony",
+  "blocks": [
+   "NEBULA X"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0IM6etys8CAJAph5dOoGBp",
+   "matched_name": "Mahony",
+   "monthly_listeners": 26824,
+   "followers": 6151,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 1237
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 406
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 379
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 341
+    },
+    {
+     "city": "Los Angeles",
+     "country": "US",
+     "listeners": 322
+    }
+   ]
+  },
+  "ro_listeners": 1616,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-timbaland",
+  "name": "Timbaland",
+  "blocks": [
+   "RETROGRADE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5Y5TRrQiqgUO4S36tzjIRZ",
+   "matched_name": "Timbaland",
+   "monthly_listeners": 29165377,
+   "followers": 4331634,
+   "top_cities": [
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 384180
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 381870
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 375499
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 316412
+    },
+    {
+     "city": "Brisbane",
+     "country": "AU",
+     "listeners": 274925
+    }
+   ]
+  },
+  "ro_listeners": 174992,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-fat-joe",
+  "name": "Fat Joe",
+  "blocks": [
+   "RETROGRADE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/3ScY9CQxNLQei8Umvpx5g6",
+   "matched_name": "Fat Joe",
+   "monthly_listeners": 11049472,
+   "followers": 2492311,
+   "top_cities": [
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 248309
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 194649
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 142759
+    },
+    {
+     "city": "Brisbane",
+     "country": "AU",
+     "listeners": 133544
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 133475
+    }
+   ]
+  },
+  "ro_listeners": 66296,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-busta-rhymes",
+  "name": "Busta Rhymes",
+  "blocks": [
+   "RETROGRADE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1YfEcTuGvBQ8xSD1f53UnK",
+   "matched_name": "Busta Rhymes",
+   "monthly_listeners": 14011897,
+   "followers": 3609726,
+   "top_cities": [
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 310881
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 181639
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 174949
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 144379
+    },
+    {
+     "city": "Brisbane",
+     "country": "AU",
+     "listeners": 130806
+    }
+   ]
+  },
+  "ro_listeners": 84071,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-ja-rule",
+  "name": "Ja Rule",
+  "blocks": [
+   "RETROGRADE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1J2VVASYAamtQ3Bt8wGgA6",
+   "matched_name": "Ja Rule",
+   "monthly_listeners": 8872419,
+   "followers": 2421637,
+   "top_cities": [
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 351915
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 166814
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 148494
+    },
+    {
+     "city": "Rio de Janeiro",
+     "country": "BR",
+     "listeners": 139765
+    },
+    {
+     "city": "Brisbane",
+     "country": "AU",
+     "listeners": 115735
+    }
+   ]
+  },
+  "ro_listeners": 53234,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-keri-hilson",
+  "name": "Keri Hilson",
+  "blocks": [
+   "RETROGRADE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/63wjoROpeh5f11Qm93UiJ1",
+   "matched_name": "Keri Hilson",
+   "monthly_listeners": 5753055,
+   "followers": 2273716,
+   "top_cities": [
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 90709
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 82617
+    },
+    {
+     "city": "Johannesburg",
+     "country": "ZA",
+     "listeners": 74622
+    },
+    {
+     "city": "Quezon City",
+     "country": "PH",
+     "listeners": 74216
+    },
+    {
+     "city": "Chicago",
+     "country": "US",
+     "listeners": 61829
+    }
+   ]
+  },
+  "ro_listeners": 34518,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-eve",
+  "name": "Eve",
+  "blocks": [
+   "RETROGRADE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/4d3yvTptO48nOYTPBcPFZC",
+   "matched_name": "Eve",
+   "monthly_listeners": 8630212,
+   "followers": 1833614,
+   "top_cities": [
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 164240
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 141825
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 129251
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 110823
+    },
+    {
+     "city": "Brisbane",
+     "country": "AU",
+     "listeners": 106018
+    }
+   ]
+  },
+  "ro_listeners": 51781,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-byron",
+  "name": "Byron",
+  "blocks": [
+   "RETROGRADE",
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1YDwNmov6wNvjmtTPdbbID",
+   "matched_name": "byron",
+   "monthly_listeners": 36832,
+   "followers": 27734,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 12438
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 5341
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2933
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 2632
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 2516
+    }
+   ]
+  },
+  "ro_listeners": 25860,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-phoenix",
+  "name": "Phoenix",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/53Thxvlr6imD5y3lxouOu4",
+   "matched_name": "Phoenix",
+   "monthly_listeners": 41331,
+   "followers": 30469,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 11599
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 5422
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 2778
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 2685
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2119
+    }
+   ]
+  },
+  "ro_listeners": 24603,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-iris",
+  "name": "Iris",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0nEWi3xFqvXJgG6lLBVDNk",
+   "matched_name": "Iris",
+   "monthly_listeners": 34001,
+   "followers": 19203,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 9964
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 4382
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 2209
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 2007
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 1854
+    }
+   ]
+  },
+  "ro_listeners": 20416,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-vita-de-vie",
+  "name": "Vița de Vie",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5k3WNPoEUg6Z4YNC0DfVNT",
+   "matched_name": "Vita de Vie",
+   "monthly_listeners": 64813,
+   "followers": 44422,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 20123
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 9397
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 4621
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 4612
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 4583
+    }
+   ]
+  },
+  "ro_listeners": 43336,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-subcarpati",
+  "name": "Subcarpați",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0i0rwrrIFDx2i2bI23GwVG",
+   "matched_name": "Subcarpaţi",
+   "monthly_listeners": 84864,
+   "followers": 123771,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 17857
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 7977
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 5162
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 4142
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 3901
+    }
+   ]
+  },
+  "ro_listeners": 33877,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-the-mono-jacks",
+  "name": "The Mono Jacks",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/28oQSgNZXIuCrcZXXJ2KXO",
+   "matched_name": "The Mono Jacks",
+   "monthly_listeners": 18386,
+   "followers": 21492,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 6579
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 2556
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 1314
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 1314
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 1173
+    }
+   ]
+  },
+  "ro_listeners": 12936,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-vama",
+  "name": "Vama",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/7zup4xIPjtv50lM7x3n4qW",
+   "matched_name": "Vama",
+   "monthly_listeners": 93896,
+   "followers": 100392,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 25024
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 11000
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 5758
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 5550
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 5439
+    }
+   ]
+  },
+  "ro_listeners": 52771,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-zdob-si-zdub",
+  "name": "Zdob și Zdub",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/21fmCv0mg9Xwnv3WE4mFKu",
+   "matched_name": "Zdob si Zdub",
+   "monthly_listeners": 89924,
+   "followers": 45014,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 10959
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 7341
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 4413
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 2450
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2288
+    }
+   ]
+  },
+  "ro_listeners": 20110,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-bosquito",
+  "name": "Bosquito",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1Y9row3Tp5bSKkcDSj1LJ9",
+   "matched_name": "Bosquito",
+   "monthly_listeners": 92742,
+   "followers": 42904,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 27054
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 13676
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 7108
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 6769
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 6628
+    }
+   ]
+  },
+  "ro_listeners": 61235,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-directia-5",
+  "name": "Direcția 5",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1zri4C0HGYImN6SHbPJ5AC",
+   "matched_name": "Directia 5",
+   "monthly_listeners": 27557,
+   "followers": 17459,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 6400
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 3006
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 1576
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 1365
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 1328
+    }
+   ]
+  },
+  "ro_listeners": 13675,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-robin-and-the-backstabbers",
+  "name": "Robin and The Backstabbers",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/7y2DXdRackYULQq4qsCxpL",
+   "matched_name": "Robin and the Backstabbers",
+   "monthly_listeners": 54225,
+   "followers": 47580,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 15665
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 7596
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 4124
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 3903
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 3533
+    }
+   ]
+  },
+  "ro_listeners": 34821,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-hvnds",
+  "name": "HVNDS",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/46N42YdqniE8UPy3fODQRt",
+   "matched_name": "HVNDS",
+   "monthly_listeners": 28736,
+   "followers": 10883,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 8222
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 3571
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 1957
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 1826
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 1547
+    }
+   ]
+  },
+  "ro_listeners": 17123,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-jurjak",
+  "name": "Jurjak",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1I4LbpsQvyH3eDSnBiGRzB",
+   "matched_name": "Jurjak",
+   "monthly_listeners": 14816,
+   "followers": 14352,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 4517
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 1579
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 859
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 801
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 769
+    }
+   ]
+  },
+  "ro_listeners": 8525,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-lupii-lui-calancea",
+  "name": "Lupii lui Calancea",
+  "blocks": [
+   "ROCK DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/3gqvez1Ri5FrRwqtMDsRQe",
+   "matched_name": "LUPII lui Calancea",
+   "monthly_listeners": 62898,
+   "followers": 18445,
+   "top_cities": [
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 11223
+    },
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 8723
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 3929
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2378
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 2090
+    }
+   ]
+  },
+  "ro_listeners": 17120,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-killa-fonic",
+  "name": "Killa Fonic",
+  "blocks": [
+   "ROCK DAYS",
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/20SBqzpuFoymhieHTNHUgl",
+   "matched_name": "Killa Fonic",
+   "monthly_listeners": 314454,
+   "followers": 296408,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 72692
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 35845
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 21816
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 20070
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 19214
+    }
+   ]
+  },
+  "ro_listeners": 150423,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-irina-rimes",
+  "name": "Irina Rimes",
+  "blocks": [
+   "ROCK DAYS",
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-A",
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1OQa8VMULlbmbFmDcdfBZj",
+   "matched_name": "Irina Rimes",
+   "monthly_listeners": 683867,
+   "followers": 956085,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 106053
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 57181
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 55619
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 33618
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 29233
+    }
+   ]
+  },
+  "ro_listeners": 224523,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-the-motans",
+  "name": "The Motans",
+  "blocks": [
+   "ROCK DAYS",
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-A",
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/05qpk4JDcLSFNJSsPIZ8Ye",
+   "matched_name": "The Motans",
+   "monthly_listeners": 353609,
+   "followers": 519910,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 66659
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 36841
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 30286
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 20367
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 18967
+    }
+   ]
+  },
+  "ro_listeners": 142834,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-haddaway",
+  "name": "Haddaway",
+  "blocks": [
+   "STARDUST"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "dance_90s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0Suv0tRrNrUlRzAy8aXjma",
+   "matched_name": "Haddaway",
+   "monthly_listeners": 12575285,
+   "followers": 618531,
+   "top_cities": [
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 289785
+    },
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 254306
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 252888
+    },
+    {
+     "city": "Lima",
+     "country": "PE",
+     "listeners": 161790
+    },
+    {
+     "city": "Bogotá",
+     "country": "CO",
+     "listeners": 113965
+    }
+   ]
+  },
+  "ro_listeners": 75451,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-nana",
+  "name": "Nana",
+  "blocks": [
+   "STARDUST"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "dance_90s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5kY05o87kyOUC0Z0xdkB3e",
+   "matched_name": "Nana",
+   "monthly_listeners": 341458,
+   "followers": 18198,
+   "top_cities": [
+    {
+     "city": "Warsaw",
+     "country": "PL",
+     "listeners": 14873
+    },
+    {
+     "city": "Frankfurt am Main",
+     "country": "DE",
+     "listeners": 9512
+    },
+    {
+     "city": "Berlin",
+     "country": "DE",
+     "listeners": 8753
+    },
+    {
+     "city": "Munich",
+     "country": "DE",
+     "listeners": 8377
+    },
+    {
+     "city": "Hamburg",
+     "country": "DE",
+     "listeners": 7615
+    }
+   ]
+  },
+  "ro_listeners": 2048,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-corona",
+  "name": "Corona",
+  "blocks": [
+   "STARDUST"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "dance_90s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/26T6b8maqEVltcmE4kSDUl",
+   "matched_name": "Corona",
+   "monthly_listeners": 7142486,
+   "followers": 329287,
+   "top_cities": [
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 133810
+    },
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 109357
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 98243
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 84739
+    },
+    {
+     "city": "Lima",
+     "country": "PE",
+     "listeners": 79197
+    }
+   ]
+  },
+  "ro_listeners": 42854,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-atc",
+  "name": "ATC",
+  "blocks": [
+   "STARDUST"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "dance_90s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5wTdspmxzb8V4ZjvDodpBo",
+   "matched_name": "A Touch Of Class",
+   "monthly_listeners": 7448993,
+   "followers": 131221,
+   "top_cities": [
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 79336
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 76647
+    },
+    {
+     "city": "Berlin",
+     "country": "DE",
+     "listeners": 74500
+    },
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 64977
+    },
+    {
+     "city": "Warsaw",
+     "country": "PL",
+     "listeners": 64222
+    }
+   ]
+  },
+  "ro_listeners": 44693,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-the-mad-stuntman",
+  "name": "The Mad Stuntman",
+  "blocks": [
+   "STARDUST"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "dance_90s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2rC7eyIFrDIYnFsxsbSxF5",
+   "matched_name": "The Mad Stuntman",
+   "monthly_listeners": 18268,
+   "followers": 4823,
+   "top_cities": [
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 236
+    },
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 221
+    },
+    {
+     "city": "Bogotá",
+     "country": "CO",
+     "listeners": 184
+    },
+    {
+     "city": "Madrid",
+     "country": "ES",
+     "listeners": 161
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 154
+    }
+   ]
+  },
+  "ro_listeners": 109,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-garcia",
+  "name": "Garcia",
+  "blocks": [
+   "STARDUST"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "dance_90s",
+  "spotify": null,
+  "ro_listeners": null,
+  "ro_listeners_source": "missing"
+ },
+ {
+  "id": "artist-technotronic",
+  "name": "Technotronic",
+  "blocks": [
+   "STARDUST"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "dance_90s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2Cd98zHVdZeOCisc6Gi2sB",
+   "matched_name": "Technotronic",
+   "monthly_listeners": 4859289,
+   "followers": 423774,
+   "top_cities": [
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 123147
+    },
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 97052
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 79209
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 59299
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 59022
+    }
+   ]
+  },
+  "ro_listeners": 29155,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-taemin",
+  "name": "TAEMIN",
+  "blocks": [
+   "K-POP DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "kpop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/13rF01aOogvnkuQXOlgTW8",
+   "matched_name": "TAEMIN",
+   "monthly_listeners": 1357751,
+   "followers": 3243782,
+   "top_cities": [
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 22600
+    },
+    {
+     "city": "Istanbul",
+     "country": "TR",
+     "listeners": 20477
+    },
+    {
+     "city": "São Paulo",
+     "country": "BR",
+     "listeners": 19169
+    },
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 18897
+    },
+    {
+     "city": "Singapore",
+     "country": "SG",
+     "listeners": 17225
+    }
+   ]
+  },
+  "ro_listeners": 8146,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-jeon-somi",
+  "name": "JEON SOMI",
+  "blocks": [
+   "K-POP DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "kpop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/7zYj9S9SdIunYCfSm7vzAR",
+   "matched_name": "JEON SOMI",
+   "monthly_listeners": 1642985,
+   "followers": 3323153,
+   "top_cities": [
+    {
+     "city": "Kuala Lumpur",
+     "country": "MY",
+     "listeners": 38380
+    },
+    {
+     "city": "Taipei",
+     "country": "TW",
+     "listeners": 36034
+    },
+    {
+     "city": "Singapore",
+     "country": "SG",
+     "listeners": 35656
+    },
+    {
+     "city": "Bangkok",
+     "country": "TH",
+     "listeners": 23184
+    },
+    {
+     "city": "Quezon City",
+     "country": "PH",
+     "listeners": 17856
+    }
+   ]
+  },
+  "ro_listeners": 9857,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-xenith",
+  "name": "XENITH",
+  "blocks": [
+   "K-POP DAYS"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "kpop",
+  "spotify": null,
+  "ro_listeners": null,
+  "ro_listeners_source": "missing"
+ },
+ {
+  "id": "artist-alex-velea",
+  "name": "Alex Velea",
+  "blocks": [
+   "HOT BOYZ SUMMER",
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-A",
+   "stage-B"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1V4elwsLx3Lz43ma61eySA",
+   "matched_name": "Alex Velea",
+   "monthly_listeners": 671189,
+   "followers": 296151,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 126968
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 65466
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 37746
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 35863
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 33755
+    }
+   ]
+  },
+  "ro_listeners": 299798,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-petre-stefan",
+  "name": "Petre Ștefan",
+  "blocks": [
+   "HOT BOYZ SUMMER"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0yjc2FN5zju7xyuJsTfGkh",
+   "matched_name": "Petre Stefan",
+   "monthly_listeners": 455297,
+   "followers": 387597,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 106895
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 58030
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 34230
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 32328
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 30411
+    }
+   ]
+  },
+  "ro_listeners": 261894,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-madatoricelli",
+  "name": "Madatoricelli",
+  "blocks": [
+   "HOT BOYZ SUMMER"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/4y2uMVYqHq7SlTTfBQpdsJ",
+   "matched_name": "MADATORRICELLI",
+   "monthly_listeners": 521642,
+   "followers": 120137,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 105973
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 58925
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 35582
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 31235
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 31191
+    }
+   ]
+  },
+  "ro_listeners": 262906,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-dirty-nano",
+  "name": "Dirty Nano",
+  "blocks": [
+   "ASTRAL NIGHT"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0YeBK2Xpnx9UuwvOHpcxoJ",
+   "matched_name": "Dirty Nano",
+   "monthly_listeners": 143658,
+   "followers": 21583,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 17776
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 9485
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 4873
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 4804
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 4421
+    }
+   ]
+  },
+  "ro_listeners": 36938,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-dj-deny",
+  "name": "DJ Deny",
+  "blocks": [
+   "ASTRAL NIGHT"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6JgR62Hn12bNkaMXWAFNKP",
+   "matched_name": "Deny",
+   "monthly_listeners": 73656,
+   "followers": 3584,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 2398
+    },
+    {
+     "city": "Madrid",
+     "country": "ES",
+     "listeners": 1145
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 1042
+    },
+    {
+     "city": "Lisbon",
+     "country": "PT",
+     "listeners": 870
+    },
+    {
+     "city": "Sofia",
+     "country": "BG",
+     "listeners": 819
+    }
+   ]
+  },
+  "ro_listeners": 3440,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-ozlmek",
+  "name": "Ozlmek",
+  "blocks": [
+   "ASTRAL NIGHT"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": null,
+  "ro_listeners": null,
+  "ro_listeners_source": "missing"
+ },
+ {
+  "id": "artist-pado-belu",
+  "name": "Pado & Belu",
+  "blocks": [
+   "ASTRAL NIGHT"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "techno_house",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/4IpKDXQQSXsQxybCHnPRrm",
+   "matched_name": "Pado&Belu",
+   "monthly_listeners": 113928,
+   "followers": 1864,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 11113
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 5390
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 3024
+    },
+    {
+     "city": "Sofia",
+     "country": "BG",
+     "listeners": 3012
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2916
+    }
+   ]
+  },
+  "ro_listeners": 19419,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-gipsy-kings",
+  "name": "Gipsy Kings",
+  "blocks": [
+   "GREEK SPIRIT & BALKAN FIRE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "greek_balkan",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/3jc496ljiyrS3ECrD7QiqL",
+   "matched_name": "Gipsy Kings",
+   "monthly_listeners": 5381050,
+   "followers": 1210115,
+   "top_cities": [
+    {
+     "city": "Madrid",
+     "country": "ES",
+     "listeners": 162213
+    },
+    {
+     "city": "Santiago",
+     "country": "CL",
+     "listeners": 158257
+    },
+    {
+     "city": "Mexico City",
+     "country": "MX",
+     "listeners": 108923
+    },
+    {
+     "city": "Barcelona",
+     "country": "ES",
+     "listeners": 106706
+    },
+    {
+     "city": "Bogotá",
+     "country": "CO",
+     "listeners": 64223
+    }
+   ]
+  },
+  "ro_listeners": 32286,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-ionut-galani",
+  "name": "Ionuț Galani",
+  "blocks": [
+   "GREEK SPIRIT & BALKAN FIRE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "greek_balkan",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/23hF3h2tFMWFMfNo7ou6ln",
+   "matched_name": "Ionut Galani",
+   "monthly_listeners": 10411,
+   "followers": 1724,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 1220
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 487
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 366
+    },
+    {
+     "city": "Sofia",
+     "country": "BG",
+     "listeners": 348
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 324
+    }
+   ]
+  },
+  "ro_listeners": 1544,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-elli-kokkinou",
+  "name": "Elli Kokkinou",
+  "blocks": [
+   "GREEK SPIRIT & BALKAN FIRE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "greek_balkan",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/3dHMnH9LXTSuhfdcWfjnoc",
+   "matched_name": "Elli Kokkinou",
+   "monthly_listeners": 365496,
+   "followers": 140623,
+   "top_cities": [
+    {
+     "city": "Athens",
+     "country": "GR",
+     "listeners": 132616
+    },
+    {
+     "city": "Thessaloniki",
+     "country": "GR",
+     "listeners": 60897
+    },
+    {
+     "city": "Nicosia",
+     "country": "CY",
+     "listeners": 14717
+    },
+    {
+     "city": "Limassol",
+     "country": "CY",
+     "listeners": 12558
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 7762
+    }
+   ]
+  },
+  "ro_listeners": 2192,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-iwanna-strigga",
+  "name": "Iwanna Strigga",
+  "blocks": [
+   "GREEK SPIRIT & BALKAN FIRE"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "greek_balkan",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5cYdB6p2hF00TTep8Grahj",
+   "matched_name": "Iwanna Strigga",
+   "monthly_listeners": 860,
+   "followers": 464,
+   "top_cities": [
+    {
+     "city": "Athens",
+     "country": "GR",
+     "listeners": 231
+    },
+    {
+     "city": "Thessaloniki",
+     "country": "GR",
+     "listeners": 68
+    },
+    {
+     "city": "Melbourne",
+     "country": "AU",
+     "listeners": 36
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 35
+    },
+    {
+     "city": "Stuttgart",
+     "country": "DE",
+     "listeners": 19
+    }
+   ]
+  },
+  "ro_listeners": 5,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-vescan",
+  "name": "Vescan",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5V5qYIV17KGvP5vSMaoY4Y",
+   "matched_name": "Vescan",
+   "monthly_listeners": 398612,
+   "followers": 243422,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 70173
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 38875
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 23692
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 21183
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 20020
+    }
+   ]
+  },
+  "ro_listeners": 150251,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-noua-unspe",
+  "name": "Noua Unspe",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1fYKCWegShlSGe4yATnpdp",
+   "matched_name": "NOUA UNSPE",
+   "monthly_listeners": 277471,
+   "followers": 123323,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 74475
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 37539
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 21672
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 20693
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 19175
+    }
+   ]
+  },
+  "ro_listeners": 173554,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-rava",
+  "name": "Rava",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6ocuMBOl5OFS3AViv3DnG6",
+   "matched_name": "RAVA",
+   "monthly_listeners": 384619,
+   "followers": 721725,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 102633
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 53722
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 30727
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 29992
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 28664
+    }
+   ]
+  },
+  "ro_listeners": 245738,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-erika-isac",
+  "name": "Erika Isac",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5ZBJ4rLeQx0IEN3ut3O1fC",
+   "matched_name": "Erika Isac",
+   "monthly_listeners": 221497,
+   "followers": 76441,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 44409
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 21976
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 13760
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 12254
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 11250
+    }
+   ]
+  },
+  "ro_listeners": 103649,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-albert-nbn",
+  "name": "Albert NBN",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/33CSqdyro89aOFiZb5fU5U",
+   "matched_name": "AlbertNbn",
+   "monthly_listeners": 417236,
+   "followers": 702348,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 97126
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 51344
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 30598
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 28910
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 27813
+    }
+   ]
+  },
+  "ro_listeners": 235791,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-bobby-shmurda",
+  "name": "Bobby Shmurda",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "hiphop_rnb_2000s",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/34Y0ldeyUv7jBvukWOGASO",
+   "matched_name": "Bobby Shmurda",
+   "monthly_listeners": 3014112,
+   "followers": 1691894,
+   "top_cities": [
+    {
+     "city": "Athens",
+     "country": "GR",
+     "listeners": 140672
+    },
+    {
+     "city": "Thessaloniki",
+     "country": "GR",
+     "listeners": 77565
+    },
+    {
+     "city": "Chicago",
+     "country": "US",
+     "listeners": 41854
+    },
+    {
+     "city": "Sydney",
+     "country": "AU",
+     "listeners": 41016
+    },
+    {
+     "city": "New York City",
+     "country": "US",
+     "listeners": 37978
+    }
+   ]
+  },
+  "ro_listeners": 18084,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-dj-tay-james",
+  "name": "DJ Tay James",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": null,
+  "ro_listeners": null,
+  "ro_listeners_source": "missing"
+ },
+ {
+  "id": "artist-dj-spade",
+  "name": "DJ Spade",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2dhmmWskkjPNDFnDQKiyH8",
+   "matched_name": "DJ Spade",
+   "monthly_listeners": 77340,
+   "followers": 434,
+   "top_cities": [
+    {
+     "city": "Athens",
+     "country": "GR",
+     "listeners": 1574
+    },
+    {
+     "city": "Istanbul",
+     "country": "TR",
+     "listeners": 1217
+    },
+    {
+     "city": "London",
+     "country": "GB",
+     "listeners": 1115
+    },
+    {
+     "city": "Casablanca",
+     "country": "MA",
+     "listeners": 919
+    },
+    {
+     "city": "Dubai",
+     "country": "AE",
+     "listeners": 881
+    }
+   ]
+  },
+  "ro_listeners": 464,
+  "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-iorga",
+  "name": "Iorga",
+  "blocks": [
+   "BEACH, PLEASE! PARTY"
+  ],
+  "venues": [
+   "stage-A"
+  ],
+  "genre": "ro_urban",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6NHF18P6q2KzXJOwQtSKZh",
+   "matched_name": "IORGA",
+   "monthly_listeners": 378,
+   "followers": 182,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 154
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 37
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 31
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 16
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 15
+    }
+   ]
+  },
+  "ro_listeners": 253,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-adi-istrate",
+  "name": "Adi Istrate",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6xFS0ejCf4Zjy7tD08PJ9m",
+   "matched_name": "ADI Istrate",
+   "monthly_listeners": 125736,
+   "followers": 26157,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 22404
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 11290
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 8823
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 7241
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 5943
+    }
+   ]
+  },
+  "ro_listeners": 46878,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-alina-eremia",
+  "name": "Alina Eremia",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6cpj6MeLF0pLx34Un9Bpj3",
+   "matched_name": "Alina Eremia",
+   "monthly_listeners": 546678,
+   "followers": 294350,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 93956
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 50290
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 28401
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 26710
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 25260
+    }
+   ]
+  },
+  "ro_listeners": 224617,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-antonia",
+  "name": "Antonia",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/4TLzMoEaUDkcAfIlY3Xhxn",
+   "matched_name": "Antonia",
+   "monthly_listeners": 729819,
+   "followers": 147306,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 55572
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 28956
+    },
+    {
+     "city": "Warsaw",
+     "country": "PL",
+     "listeners": 20132
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 16083
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 14664
+    }
+   ]
+  },
+  "ro_listeners": 115275,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-andrei-banuta",
+  "name": "Andrei Bănuță",
+  "blocks": [
+   "NIBIRU CENTER STAGE",
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-B",
+   "stage-C"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/7rtpTWA4CYQOAvg9GD2Xr2",
+   "matched_name": "Andrei Banuta",
+   "monthly_listeners": 278743,
+   "followers": 78197,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 48076
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 24019
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 14407
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 12601
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 12400
+    }
+   ]
+  },
+  "ro_listeners": 111503,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-carla-s-dreams",
+  "name": "Carla's Dreams",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1n5LD9Ar3D6RK2X2ewGvXb",
+   "matched_name": "Carla's Dreams",
+   "monthly_listeners": 658280,
+   "followers": 589474,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 85955
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 52561
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 47607
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 27523
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 24194
+    }
+   ]
+  },
+  "ro_listeners": 185279,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-delia",
+  "name": "Delia",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6YomcUxZXNftP5OyuHoVmB",
+   "matched_name": "Delia",
+   "monthly_listeners": 439939,
+   "followers": 511694,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 91503
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 46073
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 27516
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 25967
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 23877
+    }
+   ]
+  },
+  "ro_listeners": 187420,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-emaa",
+  "name": "Emaa",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/4j4xD0oanPaJMB0BVqsRGE",
+   "matched_name": "EMAA",
+   "monthly_listeners": 231347,
+   "followers": 57866,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 41726
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 21059
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 16562
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 11558
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 10677
+    }
+   ]
+  },
+  "ro_listeners": 85020,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-florian-rus",
+  "name": "Florian Rus",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0UPJKLFhLR0GuiBZBLNAsd",
+   "matched_name": "Florian Rus",
+   "monthly_listeners": 309240,
+   "followers": 46775,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 49335
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 26076
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 15750
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 14668
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 13252
+    }
+   ]
+  },
+  "ro_listeners": 103331,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-holy-molly",
+  "name": "Holy Molly",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/4ljZpmnnnA1ezEdylZuNLK",
+   "matched_name": "Holy Molly",
+   "monthly_listeners": 491978,
+   "followers": 45034,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 40246
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 20934
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 13510
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 11997
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 10814
+    }
+   ]
+  },
+  "ro_listeners": 83991,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-mario",
+  "name": "Mario",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2vMjgLGSb1lKiHySf3l9lF",
+   "matched_name": "Mario",
+   "monthly_listeners": 393811,
+   "followers": 145470,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 82263
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 39654
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 23743
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 21332
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 21022
+    }
+   ]
+  },
+  "ro_listeners": 188014,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-minelli",
+  "name": "Minelli",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5T0j6On1EthT2QVNXh8vqc",
+   "matched_name": "Minelli",
+   "monthly_listeners": 767166,
+   "followers": 179512,
+   "top_cities": [
+    {
+     "city": "Warsaw",
+     "country": "PL",
+     "listeners": 18774
+    },
+    {
+     "city": "Budapest",
+     "country": "HU",
+     "listeners": 18177
+    },
+    {
+     "city": "Istanbul",
+     "country": "TR",
+     "listeners": 13429
+    },
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 13034
+    },
+    {
+     "city": "Prague",
+     "country": "CZ",
+     "listeners": 10279
+    }
+   ]
+  },
+  "ro_listeners": 13034,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-puya",
+  "name": "Puya",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0Dn3AfYwq9cWRhDqtfelNE",
+   "matched_name": "Puya",
+   "monthly_listeners": 578721,
+   "followers": 370276,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 121467
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 63062
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 34948
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 34594
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 32516
+    }
+   ]
+  },
+  "ro_listeners": 286587,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-rares",
+  "name": "Rareș",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6Lovpq3UamSOdAbcQAqbz9",
+   "matched_name": "rares",
+   "monthly_listeners": 588060,
+   "followers": 149788,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 113907
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 60565
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 35106
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 31807
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 30295
+    }
+   ]
+  },
+  "ro_listeners": 271680,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-smiley",
+  "name": "Smiley",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/3gvNMbcnvmnjGaG6hvJfSH",
+   "matched_name": "Smiley",
+   "monthly_listeners": 524126,
+   "followers": 683378,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 102230
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 51216
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 28578
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 26532
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 26470
+    }
+   ]
+  },
+  "ro_listeners": 235026,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-theo-rose",
+  "name": "Theo Rose",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/264Be2Waq137vybMlFYCnu",
+   "matched_name": "Theo Rose",
+   "monthly_listeners": 489806,
+   "followers": 390857,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 85586
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 45735
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 28026
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 24252
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 23390
+    }
+   ]
+  },
+  "ro_listeners": 206989,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-lazy-ed",
+  "name": "Lazy Ed",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/23l5vFzRRC5iUKVCH2eb4T",
+   "matched_name": "Lazy Ed",
+   "monthly_listeners": 567333,
+   "followers": 20597,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 124312
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 63465
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 38574
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 34715
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 33893
+    }
+   ]
+  },
+  "ro_listeners": 294959,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-liviu-teodorescu",
+  "name": "Liviu Teodorescu",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/7Ml36YHsejaW7jVjJAhW4a",
+   "matched_name": "Liviu Teodorescu",
+   "monthly_listeners": 252564,
+   "followers": 188897,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 54787
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 26873
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 17030
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 14923
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 13966
+    }
+   ]
+  },
+  "ro_listeners": 127579,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-andrei-ursu",
+  "name": "Andrei Ursu",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2ej9sGNpApicrgDhJkcPeW",
+   "matched_name": "Andrei Ursu",
+   "monthly_listeners": 88087,
+   "followers": 29039,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 14333
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 6170
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 4945
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 3942
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 3351
+    }
+   ]
+  },
+  "ro_listeners": 27796,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-iraida",
+  "name": "Iraida",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/4vlWcKDxlW0shCIXLuBuov",
+   "matched_name": "IRAIDA",
+   "monthly_listeners": 240190,
+   "followers": 14035,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 24502
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 11884
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 10283
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 6521
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 6116
+    }
+   ]
+  },
+  "ro_listeners": 49023,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-ami",
+  "name": "AMI",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6ZQhxROkDyYGsijIBDBrhF",
+   "matched_name": "AMI",
+   "monthly_listeners": 402559,
+   "followers": 113162,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 74676
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 42804
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 24729
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 22927
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 22267
+    }
+   ]
+  },
+  "ro_listeners": 164476,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-alessandra",
+  "name": "Alessandra",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/70vx3HiFmZozTbVXsBoOiV",
+   "matched_name": "Alessandra",
+   "monthly_listeners": 266597,
+   "followers": 32716,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 50271
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 24970
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 17835
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 13875
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 13281
+    }
+   ]
+  },
+  "ro_listeners": 120232,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-misha-miller",
+  "name": "Misha Miller",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/3RyCLaPoUBr14rFufZ7Gnp",
+   "matched_name": "Misha Miller",
+   "monthly_listeners": 427767,
+   "followers": 31735,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 21651
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 14290
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 9532
+    },
+    {
+     "city": "Warsaw",
+     "country": "PL",
+     "listeners": 7515
+    },
+    {
+     "city": "Istanbul",
+     "country": "TR",
+     "listeners": 6509
+    }
+   ]
+  },
+  "ro_listeners": 31183,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-lidia-buble",
+  "name": "Lidia Buble",
+  "blocks": [
+   "NIBIRU CENTER STAGE"
+  ],
+  "venues": [
+   "stage-B"
+  ],
+  "genre": "ro_pop",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/69JOH9w7UtJrKnbUpcW2gH",
+   "matched_name": "Lidia Buble",
+   "monthly_listeners": 226258,
+   "followers": 243390,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 41698
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 22714
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 11916
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 11659
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 11240
+    }
+   ]
+  },
+  "ro_listeners": 99227,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-pepe",
+  "name": "Pepe",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/3QtQodeeFo2I83QcSavVpf",
+   "matched_name": "Pepe",
+   "monthly_listeners": 25301,
+   "followers": 10354,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 5457
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 2208
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 2034
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 1315
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 1074
+    }
+   ]
+  },
+  "ro_listeners": 9880,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-adrian-minune",
+  "name": "Adrian Minune",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6nU9Rg6157nS2p7zUfZJ6p",
+   "matched_name": "Adrian Minune",
+   "monthly_listeners": 414842,
+   "followers": 207454,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 67180
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 38242
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 21669
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 20660
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 19040
+    }
+   ]
+  },
+  "ro_listeners": 166791,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-alex-botea",
+  "name": "Alex Botea",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0P8GOB6ZytMhZX8fd1OUsz",
+   "matched_name": "Alex Botea",
+   "monthly_listeners": 533132,
+   "followers": 372597,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 114323
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 57678
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 36133
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 33048
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 31748
+    }
+   ]
+  },
+  "ro_listeners": 272930,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-babasha",
+  "name": "Babasha",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1Iq14y98EVmnXUah4ldJnl",
+   "matched_name": "Babasha",
+   "monthly_listeners": 745537,
+   "followers": 629678,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 145138
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 85615
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 50355
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 47177
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 43260
+    }
+   ]
+  },
+  "ro_listeners": 371545,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-bdlp",
+  "name": "BDLP",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2MiJmNQKPgwLZMr35cVqtq",
+   "matched_name": "Bogdan DLP",
+   "monthly_listeners": 650764,
+   "followers": 1064605,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 129844
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 74880
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 43914
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 41880
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 39105
+    }
+   ]
+  },
+  "ro_listeners": 329623,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-bere-gratis",
+  "name": "Bere Gratis",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/62Mgms9ZOLG7ZqYlJYrbO5",
+   "matched_name": "Bere Gratis",
+   "monthly_listeners": 45536,
+   "followers": 18788,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 11247
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 5198
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2797
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 2601
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 2492
+    }
+   ]
+  },
+  "ro_listeners": 24335,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-costel-biju",
+  "name": "Costel Biju",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1XDujSZXKFYhL3lb9HLHHY",
+   "matched_name": "Costel Biju",
+   "monthly_listeners": 609779,
+   "followers": 857930,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 129780
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 69438
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 40893
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 37973
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 36419
+    }
+   ]
+  },
+  "ro_listeners": 314503,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-cristina-pucean",
+  "name": "Cristina Pucean",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2KqNGJVeLw5RqpyHEw7lGZ",
+   "matched_name": "Cristina Pucean",
+   "monthly_listeners": 38522,
+   "followers": 2064,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 6509
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 3537
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2139
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 1788
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 1784
+    }
+   ]
+  },
+  "ro_listeners": 15757,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-denis-ramniceanu",
+  "name": "Denis Rămniceanu",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/66Q5nZGMgEDpcjm6Q1ZC64",
+   "matched_name": "Denis Ramniceanu",
+   "monthly_listeners": 482374,
+   "followers": 152987,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 91326
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 55446
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 32858
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 30154
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 27550
+    }
+   ]
+  },
+  "ro_listeners": 237334,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-iuly-neamtu",
+  "name": "Iuly Neamțu",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5d3bc9MSib3NPeIDxYIIWD",
+   "matched_name": "Iuly Neamtu",
+   "monthly_listeners": 519284,
+   "followers": 670549,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 96575
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 62724
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 34786
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 33957
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 30226
+    }
+   ]
+  },
+  "ro_listeners": 258268,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-jador",
+  "name": "Jador",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6o6jMpcBBv4jMOEE1Z4tlJ",
+   "matched_name": "Jador",
+   "monthly_listeners": 361624,
+   "followers": 609665,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 58943
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 35540
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 20803
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 19061
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 17064
+    }
+   ]
+  },
+  "ro_listeners": 151411,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-jean-de-la-craiova",
+  "name": "Jean de la Craiova",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0LRizmzjNKAjWlmkYBJi8V",
+   "matched_name": "Jean de la Craiova",
+   "monthly_listeners": 98172,
+   "followers": 121316,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 13823
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 9889
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 5321
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 5288
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 4242
+    }
+   ]
+  },
+  "ro_listeners": 38563,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-luis-gabriel",
+  "name": "Luis Gabriel",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0lD0cnzSrUjThgH9YxBF82",
+   "matched_name": "Luis Gabriel",
+   "monthly_listeners": 547523,
+   "followers": 481261,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 105639
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 57132
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 34161
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 31325
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 30400
+    }
+   ]
+  },
+  "ro_listeners": 258657,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-tzanca-uraganu",
+  "name": "Tzancă Uraganu",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5h0wBmd25qPcGSInl3dp66",
+   "matched_name": "Tzanca Uraganu",
+   "monthly_listeners": 913043,
+   "followers": 2049041,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 168103
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 99621
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 56386
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 54284
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 50534
+    }
+   ]
+  },
+  "ro_listeners": 428928,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-vunk",
+  "name": "Vunk",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1PMRWTda28Ufeyk8rIBEnf",
+   "matched_name": "VUNK",
+   "monthly_listeners": 87965,
+   "followers": 24257,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 20713
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 9425
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 5178
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 4908
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 4758
+    }
+   ]
+  },
+  "ro_listeners": 40074,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-vali-vijelie",
+  "name": "Vali Vijelie",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/36Pv4nrbKXaEZHJinKrGDx",
+   "matched_name": "Vali Vijelie",
+   "monthly_listeners": 250819,
+   "followers": 274974,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 40540
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 24347
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 13045
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 12410
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 11726
+    }
+   ]
+  },
+  "ro_listeners": 102068,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-emeric-imre",
+  "name": "Emeric Imre",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5hnkZQLPd5mvtKNI7aQcCc",
+   "matched_name": "Emeric Imre",
+   "monthly_listeners": 43173,
+   "followers": 22212,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 10595
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 5291
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 3287
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2765
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 2566
+    }
+   ]
+  },
+  "ro_listeners": 21217,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-georgiana-lobont",
+  "name": "Georgiana Lobonț",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/1FHKBoPii3GZjpukDoDs3W",
+   "matched_name": "Georgiana Lobont",
+   "monthly_listeners": 177506,
+   "followers": 73043,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 22651
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 17646
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 8629
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 7657
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 6978
+    }
+   ]
+  },
+  "ro_listeners": 63561,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-holograf",
+  "name": "Holograf",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/364CkGlYfdaN7YH16EYwqo",
+   "matched_name": "Holograf",
+   "monthly_listeners": 78014,
+   "followers": 62462,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 18988
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 9161
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 4530
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 4336
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 4127
+    }
+   ]
+  },
+  "ro_listeners": 41142,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-johny-romano",
+  "name": "Johny Romano",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/049DlsIPXRROSgnc8mJeWd",
+   "matched_name": "Johny Romano",
+   "monthly_listeners": 343701,
+   "followers": 69231,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 68273
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 32241
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 20033
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 17995
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 16881
+    }
+   ]
+  },
+  "ro_listeners": 155423,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-jackson-one",
+  "name": "Jackson One",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": null,
+  "ro_listeners": null,
+  "ro_listeners_source": "missing"
+ },
+ {
+  "id": "artist-om-la-luna",
+  "name": "Om la Lună",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "ro_rock",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/5J94Bk05Jkmul9Ptgpz7iz",
+   "matched_name": "om la luna",
+   "monthly_listeners": 41808,
+   "followers": 24502,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 13891
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 6221
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 3543
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 3095
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 3017
+    }
+   ]
+  },
+  "ro_listeners": 29767,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-pindu",
+  "name": "Pindu",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/6xtbhnChfjmqA4f72j8pqQ",
+   "matched_name": "Pindu",
+   "monthly_listeners": 59324,
+   "followers": 5863,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 9630
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 4981
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 2908
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 2786
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 2525
+    }
+   ]
+  },
+  "ro_listeners": 22830,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-kavalla",
+  "name": "Kavalla",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/2DUfgFWakHjHCbQ3cOACFw",
+   "matched_name": "Kavalla",
+   "monthly_listeners": 184,
+   "followers": 143,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 69
+    },
+    {
+     "city": "Constanța",
+     "country": "RO",
+     "listeners": 58
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 28
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 11
+    },
+    {
+     "city": "Ploieşti",
+     "country": "RO",
+     "listeners": 8
+    }
+   ]
+  },
+  "ro_listeners": 174,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-speak-floyd",
+  "name": "Speak Floyd",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "ro_rock",
+  "spotify": null,
+  "ro_listeners": null,
+  "ro_listeners_source": "missing"
+ },
+ {
+  "id": "artist-ioana-pia",
+  "name": "Ioana Pia",
+  "blocks": [
+   "BERĂRIA NIBIRU"
+  ],
+  "venues": [
+   "stage-C"
+  ],
+  "genre": "manele_party",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/40Z9QCPZ3HmGwbZu27Kd5M",
+   "matched_name": "Pia Ioana",
+   "monthly_listeners": 24198,
+   "followers": 2328,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 2810
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 1413
+    },
+    {
+     "city": "Chisinau",
+     "country": "MD",
+     "listeners": 971
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 895
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 728
+    }
+   ]
+  },
+  "ro_listeners": 5846,
+  "ro_listeners_source": "top_cities"
+ },
+ {
+  "id": "artist-micutu",
+  "name": "Micuțu",
+  "blocks": [
+   "THE FOOL"
+  ],
+  "venues": [
+   "stage-D"
+  ],
+  "genre": "comedy",
+  "spotify": null,
+  "ro_listeners": 40000,
+  "ro_listeners_source": "guess (not on Spotify)"
+ },
+ {
+  "id": "artist-dracea",
+  "name": "Drăcea",
+  "blocks": [
+   "THE FOOL"
+  ],
+  "venues": [
+   "stage-D"
+  ],
+  "genre": "comedy",
+  "spotify": null,
+  "ro_listeners": 25000,
+  "ro_listeners_source": "guess (not on Spotify)"
+ },
+ {
+  "id": "artist-bordea",
+  "name": "Bordea",
+  "blocks": [
+   "THE FOOL"
+  ],
+  "venues": [
+   "stage-D"
+  ],
+  "genre": "comedy",
+  "spotify": null,
+  "ro_listeners": 35000,
+  "ro_listeners_source": "guess (not on Spotify)"
+ },
+ {
+  "id": "artist-frinculescu",
+  "name": "Frînculescu",
+  "blocks": [
+   "THE FOOL"
+  ],
+  "venues": [
+   "stage-D"
+  ],
+  "genre": "comedy",
+  "spotify": null,
+  "ro_listeners": 20000,
+  "ro_listeners_source": "guess (not on Spotify)"
+ }
+]
