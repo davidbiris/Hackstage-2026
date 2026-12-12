@@ -37,16 +37,6 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 
 const e = encodeURIComponent
 
-type Fallback = typeof import('./devFallback')
-/** Dev only: while schedule/server has no such endpoint (404), answer from schedule/contracts/fixtures. Production builds always use the API. */
-async function orFixture<T>(p: Promise<T>, fb: (f: Fallback, user: string) => T | Promise<T>): Promise<T> {
-  try { return await p } catch (err) {
-    if (!import.meta.env.DEV || !(err instanceof ApiError) || err.status !== 404) throw err
-    const f = await import('./devFallback')
-    console.info('[dev] endpoint missing on the server, using schedule/contracts/fixtures')
-    return fb(f, apiUser ?? '')
-  }
-}
 const list = <T,>(r: T[] | { items: T[] }) => (Array.isArray(r) ? r : r.items)
 export const api = {
   world: () => call<WorldData>('GET', '/world'),
@@ -77,16 +67,19 @@ export const api = {
   removeMember: (id: string, userId: string) => call<Group>('DELETE', `/me/groups/${e(id)}/members/${e(userId)}`),
   groupLineup: (id: string) => call<GroupLineup>('GET', `/me/groups/${e(id)}/lineup`),
 
-  wrapped: () => orFixture(call<WrappedPayload>('GET', '/me/wrapped'), (f, u) => f.wrapped(u)),
+  wrapped: () => call<WrappedPayload>('GET', '/me/wrapped'),
   /** Wrapped usage for the organizer stats ("shared" is reserved until sharing exists). */
   wrappedEvent: (type: 'opened' | 'shared') => call<{ ok: boolean }>('POST', '/me/wrapped/event', { type }),
-  /** Organizer demo switches (no user needed); Home hides the Wrapped card while wrapped_released is false. */
-  demo: () => call<{ wrapped_released: boolean }>('GET', '/admin/demo'),
-  tonight: (night: number) => orFixture(call<TonightPayload>('GET', `/me/tonight?night=${night}`), (f, u) => f.tonight(u, night)),
-  confirmNight: (body: ConfirmBody) => orFixture(call<ConfirmResult>('POST', '/me/attendance/confirm', body), (f, u) => f.confirm(u, body)),
+  /** Organizer demo switches (no user needed); Home hides the Wrapped card while wrapped_released is false;
+   *  Creators can approve clips without cleared rights only while test_clips is true. */
+  demo: () => call<{ wrapped_released: boolean; test_clips?: boolean }>('GET', '/admin/demo'),
+  tonight: (night: number) => call<TonightPayload>('GET', `/me/tonight?night=${night}`),
+  /** One set answered on its own ("Am fost" / "N-am fost" in Lineup-ul meu); returns the night card. */
+  setAttended: (night: number, slotId: string, confirmed: boolean) => call<TonightPayload>('PUT', `/me/attendance/${night}/${e(slotId)}`, { confirmed }),
+  confirmNight: (body: ConfirmBody) => call<ConfirmResult>('POST', '/me/attendance/confirm', body),
   creatorsContent: (night: number) =>
-    orFixture(call<{ items: ContentItem[] }>('GET', `/creators/content?night=${night}`), (f) => f.content(night)).then((r) => r.items),
+    call<{ items: ContentItem[] }>('GET', `/creators/content?night=${night}`).then((r) => r.items),
   patchContent: (id: string, patch: Partial<Pick<ContentItem, 'captions' | 'status'>>) =>
-    orFixture(call<ContentItem>('PATCH', `/creators/content/${e(id)}`, patch), (f) => f.patchContent(id, patch)),
-  highlights: () => orFixture(call<HighlightItem[] | { items: HighlightItem[] }>('GET', '/highlights'), (f, u) => f.highlights(u)).then(list),
+    call<ContentItem>('PATCH', `/creators/content/${e(id)}`, patch),
+  highlights: () => call<HighlightItem[] | { items: HighlightItem[] }>('GET', '/highlights').then(list),
 }

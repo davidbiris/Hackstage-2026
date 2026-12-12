@@ -1,5 +1,5 @@
 import type { World } from './world'
-import { byTime, FESTIVAL_NOW, fmtMin, hhmm, toMin } from './time'
+import { byTime, fmtMin, hhmm, toMin } from './time'
 
 export interface Span { start: string; end: string; poi_id: string; label: string; slot_id: string; day: string }
 
@@ -8,9 +8,10 @@ export const spansOf = (slotIds: string[], W: World): Span[] =>
     .map((s) => ({ start: hhmm(s!.start), end: hhmm(s!.end), poi_id: s!.stage_id, label: W.artistById(s!.artist_id).name, slot_id: s!.id, day: W.date }))
 
 const playing = (s: Span, at: string) => toMin(s.start) <= toMin(at) && toMin(at) < toMin(s.end)
-/** Where someone is at the demo festival time: the favorite slot playing now, else null. */
-export const whereAt = (slotIds: string[], W: World, at = FESTIVAL_NOW): Span | null => spansOf(slotIds, W).find((s) => playing(s, at)) ?? null
-export const nextShow = (slotIds: string[], W: World, at = FESTIVAL_NOW): Span | null => spansOf(slotIds, W).find((s) => toMin(s.start) > toMin(at)) ?? null
+/** Where someone is at festival time `at` ("HH:MM", the live clock): the favorite slot playing then, else null. */
+export const whereAt = (slotIds: string[], W: World, at: string): Span | null => spansOf(slotIds, W).find((s) => playing(s, at)) ?? null
+/** The next favorite slot starting after `at`. */
+export const nextShow = (slotIds: string[], W: World, at: string): Span | null => spansOf(slotIds, W).find((s) => toMin(s.start) > toMin(at)) ?? null
 
 export type Entry =
   | { kind: 'show'; slot_id: string }

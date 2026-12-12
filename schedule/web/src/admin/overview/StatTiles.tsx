@@ -68,8 +68,10 @@ export default function StatTiles({ d }: { d: OverviewData }) {
   // Confirmations: the last night before the demo night (the demo night is still running).
   const demo = festival.data?.demo_night
   const rows = stats.data?.confirmations ?? []
-  const last = rows.filter((r) => demo === undefined || r.night < demo).sort((a, b) => b.night - a.night)[0]
-  const tonight = rows.find((r) => r.night === demo)
+  const before = rows.filter((r) => demo === undefined || r.night < demo).sort((a, b) => b.night - a.night)[0]
+  // A one-night festival has no earlier night: show the night itself.
+  const last = before ?? rows.find((r) => r.night === demo)
+  const tonight = before ? rows.find((r) => r.night === demo) : undefined
   const conf = (
     <Tile label={last ? `Au confirmat noaptea ${last.night}` : 'Confirmări'} value={last ? `${Math.round(last.rate * 100)}%` : dash}>
       {last ? <>{last.confirmed_users} din {last.inferred_users} participanți{tonight && <><br />Noaptea {tonight.night} până acum: {tonight.confirmed_users} din {tonight.inferred_users}</>}</> : 'Nicio noapte încheiată'}

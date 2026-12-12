@@ -1,16 +1,17 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import { useQuery } from '../api/query'
 import type { Poi, PoiType } from '../api/types'
-import { useCrowdAt } from '../lib/crowd'
+import { useCrowdNow } from '../lib/crowd'
 import { whereAt } from '../lib/plan'
-import { FESTIVAL_NOW, toMin } from '../lib/time'
+import { toMin } from '../lib/time'
 import { Walk } from '../components/WalkSegment'
 import { Avatar, Card, Pill, Screen } from '../components/ui'
 import { CrowdPill, poiIcon, typeLabel } from '../components/poi'
 import Sheet from '../components/Sheet'
 import { useApp, useEmbed, useFriendFavs, useWorld } from '../state/AppContext'
+import { useNow } from '../state/LiveClock'
 
 /** Drawn and tappable; the other on-site types are faint dots; transport points outside are left out. */
 const SHOWN: PoiType[] = ['stage', 'gate', 'bar', 'food', 'toilet']
@@ -28,12 +29,15 @@ export default function MapScreen() {
   const { favs, friendsQ } = useApp()
   const { byId } = useFriendFavs()
   const mapQ = useQuery('map', api.map)
-  const crowd = useCrowdAt()
+  const now = useNow()
+  const crowd = useCrowdNow()
   const shown = W.pois.filter((p) => SHOWN.includes(p.type))
   const faint = W.pois.filter((p) => FAINT.includes(p.type))
   const [q] = useSearchParams()
   const focus = q.get('focus')
   const [sel, setSel] = useState<string | null>(focus && shown.some((p) => p.id === focus) ? focus : null)
+  // A nudge can send someone here while the map is already open: follow the new ?focus= too.
+  useEffect(() => { if (focus && W.pois.some((p) => p.id === focus && SHOWN.includes(p.type))) setSel(focus) }, [focus, W])
 
   // Fit the shown places (David's metre coordinates) into the box.
   const xs = shown.map((p) => p.x), ys = shown.map((p) => p.y)
@@ -41,13 +45,13 @@ export default function MapScreen() {
   const vw = Math.max(...xs) + PAD - vx, vh = Math.max(...ys) + PAD - vy
   const pct = (x: number, y: number) => ({ left: `${((x - vx) / vw) * 100}%`, top: `${((y - vy) / vh) * 100}%` })
 
-  // me: the stage my schedule puts me at FESTIVAL_NOW, else the first gate (arrival point). No location tracking.
-  const meAt = whereAt([...favs], W)?.poi_id ?? (W.pois.find((p) => p.type === 'gate') ?? W.pois[0])?.id
-  const friends = (friendsQ.data?.friends ?? []).flatMap((f) => { const at = whereAt(byId[f.id] ?? [], W); return at ? [{ f, at: at.poi_id }] : [] })
+  // me: the stage my schedule puts me at the festival clock's now, else the first gate (arrival point). No location tracking.
+  const meAt = whereAt([...favs], W, now)?.poi_id ?? (W.pois.find((p) => p.type === 'gate') ?? W.pois[0])?.id
+  const friends = (friendsQ.data?.friends ?? []).flatMap((f) => { const at = whereAt(byId[f.id] ?? [], W, now); return at ? [{ f, at: at.poi_id }] : [] })
   const poi = sel ? W.poiById(sel) : null
   const w = poi && meAt ? W.walk(meAt, poi.id) : null
   const c = poi ? crowd.at(poi.id) : null
-  const liveOn = (stageId: string) => W.slots.find((s) => s.stage_id === stageId && toMin(s.start) <= toMin(FESTIVAL_NOW) && toMin(FESTIVAL_NOW) < toMin(s.end))
+  const liveOn = (stageId: string) => W.slots.find((s) => s.stage_id === stageId && toMin(s.start) <= toMin(now) && toMin(now) < toMin(s.end))
   const live = poi?.type === 'stage' ? liveOn(poi.id) : undefined
   const stages = shown.filter((p) => p.type === 'stage')
 
@@ -127,6 +131,7 @@ export default function MapScreen() {
               <Row k="De la tine" v={meAt === poi.id ? 'Ești aici' : w ? <Walk minutes={w.minutes} meters={w.meters} /> : '-'} />
               <Row k="Aglomerație" v={c?.level ? <CrowdPill level={c.level} /> : '-'} />
               {c && <Row k="Oameni acum" v={`~${roundCount(c.count)}`} />}
+              {c && c.queueMin !== null && <Row k="Coadă acum" v={c.queueMin >= 1 ? `~${Math.round(c.queueMin)} min` : 'Fără coadă'} />}
             </div>
           </div>
         )}

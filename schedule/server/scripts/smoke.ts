@@ -1,5 +1,8 @@
-// Run against a live server: node scripts/smoke.ts  (BASE=http://localhost:8787 to override)
-const BASE = process.env.BASE ?? 'http://localhost:8787'
+// Run against a THROWAWAY server on the test data, never the demo one (it creates users and rewrites answers):
+//   PORT=8799 DB_FILE=/tmp/smoke.db FIXTURES_DIR=../contracts/fixtures FESTIVAL_FILE=../contracts/fixtures/festival.json USERS_FILE=../contracts/fixtures/users.json node src/index.ts
+//   BASE=http://localhost:8799 node scripts/smoke.ts
+const BASE = process.env.BASE
+if (!BASE) { console.error('Set BASE to a throwaway server (see the top of this file).'); process.exit(1) }
 let failed = 0
 const ok = (cond: unknown, msg: string) => {
   if (cond) console.log('  ok  ', msg)

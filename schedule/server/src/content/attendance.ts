@@ -172,6 +172,43 @@ export function confirmAttendance(db: DatabaseSync, cd: ContentData, userId: str
   return nightAttendance(db, cd, userId, body.night)
 }
 
+/**
+ * One set of one night, answered on its own ("Am fost" / "N-am fost" in Lineup-ul meu). The rest of the
+ * night's card stays as it is. The first answer for a night keeps what was in effect until then (the
+ * fixture answers on the fixture nights). "N-am fost" on a set that is not in the user's schedule
+ * removes it from the night; "Am fost" on such a set adds it as an unplanned set.
+ */
+export function setSetAttendance(db: DatabaseSync, cd: ContentData, userId: string, night: number, slotId: string, confirmed: boolean, stayed: Stayed | null = null): AttendanceRow[] {
+  if (!cd.nights().includes(night)) throw new ConfirmError('Noaptea nu există')
+  if (!cd.slots(night).some((s) => s.slot_id === slotId)) throw new ConfirmError(`Setul ${slotId} nu este în noaptea ${night}`)
+  const planned = inferAttendance(db, cd, userId, night).some((r) => r.slot_id === slotId)
+  const ins = () => db.prepare(`INSERT INTO attendance (user_id, night, slot_id, inferred, confirmed, stayed, confirmed_at) VALUES (?,?,?,?,?,?,?)
+    ON CONFLICT (user_id, night, slot_id) DO UPDATE SET inferred = excluded.inferred, confirmed = excluded.confirmed, stayed = excluded.stayed, confirmed_at = excluded.confirmed_at`)
+  db.exec('BEGIN')
+  try {
+    if (!storedNight(db, userId, night)) {
+      for (const r of nightAttendance(db, cd, userId, night)) {
+        if (r.confirmed !== null) ins().run(userId, night, r.slot_id, r.inferred ? 1 : 0, fromBool(r.confirmed), r.stayed, r.confirmed_at)
+      }
+      const n = nightAnswers(db, cd, userId).find((x) => x.night === night)
+      db.prepare('INSERT INTO attendance_nights (user_id, night, stayed_after_last_set, between_sets, unplanned_slot_ids, answered_at) VALUES (?,?,?,?,?,?)')
+        .run(userId, night, fromBool(n?.stayed_after_last_set ?? null), n?.between_sets ?? null, JSON.stringify(n?.unplanned_slot_ids ?? []), new Date().toISOString())
+    }
+    if (!confirmed && !planned) db.prepare('DELETE FROM attendance WHERE user_id = ? AND night = ? AND slot_id = ?').run(userId, night, slotId)
+    else ins().run(userId, night, slotId, planned ? 1 : 0, fromBool(confirmed), confirmed ? (stayed ?? 'full') : null, nowHHMM())
+    if (!planned) {
+      const cur = JSON.parse(storedNight(db, userId, night)!.unplanned_slot_ids) as string[]
+      const next = confirmed ? [...new Set([...cur, slotId])] : cur.filter((id) => id !== slotId)
+      db.prepare('UPDATE attendance_nights SET unplanned_slot_ids = ? WHERE user_id = ? AND night = ?').run(JSON.stringify(next), userId, night)
+    }
+    db.exec('COMMIT')
+  } catch (e) {
+    db.exec('ROLLBACK')
+    throw e
+  }
+  return nightAttendance(db, cd, userId, night)
+}
+
 /** Slot display fields for the night card. */
 export const slotFields = (s: NightSlot) => ({
   slot_id: s.slot_id, artist_id: s.artist_id, artist: s.artist, stage_id: s.stage_id, stage_name: s.stage_name, start: s.start, end: s.end,

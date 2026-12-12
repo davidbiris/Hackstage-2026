@@ -65,7 +65,10 @@ function Item({ item, sound, onToggle }: { item: HighlightItem; sound: boolean; 
       <video ref={ref} src={mediaUrl(item.video ?? item.video_path) ?? undefined} poster={mediaUrl(item.thumbnail_path) ?? undefined} loop playsInline muted preload="metadata"
         className="absolute inset-0 w-full h-full object-cover" />
       <div className="absolute inset-x-0 bottom-0 px-5 pb-8 pt-24" style={{ background: 'linear-gradient(to bottom, transparent, var(--page))' }}>
-        {item.been_here && <Pill tone="accent" className="mb-3">Ai fost aici</Pill>}
+        <div className="flex flex-wrap gap-2 mb-3 empty:hidden">
+          {item.been_here && <Pill tone="accent">Ai fost aici</Pill>}
+          {item.test_only && <Pill tone="amber">Clip de test</Pill>}
+        </div>
         {artists.length > 0 && <div className="font-head text-[24px] leading-tight">{artists.join(', ')}</div>}
         <p className="m-0 mt-2 text-[15px] leading-snug" style={{ color: 'var(--text-sub)' }}>{caption}</p>
         <div className="mt-2 text-[13px]" style={{ color: 'var(--text-2)' }}>Noaptea {item.night}</div>

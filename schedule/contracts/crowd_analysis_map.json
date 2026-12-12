@@ -4,18 +4,20 @@
     "data_dir": "Folder that holds David's outputs, relative to the repo root. Read only; served at /media/ca/. Set to crowd-analysis/app_export: the top 5 clips per set at 540x960, committed to git (python -m highlights export). His full outputs in crowd-analysis/data/ stay out of git.",
     "set_dir": "<slug(festival)>/<set_id> inside data_dir, exactly as the clipper wrote it: slug() lowercases the festival name from meta.yaml and turns every run of other characters into '-' (\"Hackstage Fest 2026\" -> \"hackstage-fest-2026\"); set_id is the set's `id` in meta.yaml (else slug(artist)).",
     "night": "Our festival night (1..n in schedule/contracts/festival.json).",
-    "poi_id": "Our stage id (stage-A..stage-D) where the set was filmed.",
+    "poi_id": "Our stage id (stage-A..stage-D) where the set was filmed and counted. The three camera-counted sets are on stage-A (Nibiru Arena), where Marius's main-stage zone stands; David's lineup (data/lineup/nibiru_day.json) still lists them on stage-D and stage-B, so the app's lineup screens show those until his file follows.",
     "slot_id": "Our slot id for that set in that night's lineup (night 3 is David's real lineup, slot-01..slot-17).",
     "artist_id": "Our artist id (data/lineup/artists.json).",
     "recording_start_ts": "Festival-clock time at second 0 of the RECORDING (the source file, not the set), HH:MM:SS or HH:MM. Clip times in clips.json are seconds in the recording, so moment time = recording_start_ts + clip middle; times after midnight roll over (23:20:00 + 50 min = 00:10).",
-    "crowd_size": "Official crowd figure for the set (the number shown in Creators and Wrapped). null = use David's forecast count (forecast/model/crowd_forecast.json) for that stage at the nearest 5-minute step of each clip."
+    "crowd_size": "Official crowd figure for the whole set (the number shown in Creators and Wrapped for every clip of it). null = each clip takes the measured count at its own time from counts_file; when that has nothing within 10 minutes, David's forecast count (forecast/model/crowd_forecast.json) for that stage at the nearest 5-minute step.",
+    "counts_file": "Measured crowd numbers per artist, relative to the repo root. Set to Marius's anomaly-detection/wrapped/main_stage_audience.json: the people his cameras counted at the main stage during each set (written by `python -m live.zones`). Each clip takes the number at its own time, on a straight line from the set's at_start to its at_end. Other accepted layouts (a series per artist, a flat list): schedule/contracts/artist_crowd.example.json. If the file is missing, clips use the forecast; they switch by themselves when it appears or changes (re-read within 2 seconds)."
   },
   "data_dir": "crowd-analysis/app_export",
+  "counts_file": "anomaly-detection/wrapped/main_stage_audience.json",
   "sets": [
     {
       "set_dir": "hackstage-fest-2026/nusha",
       "night": 3,
-      "poi_id": "stage-D",
+      "poi_id": "stage-A",
       "slot_id": "slot-20",
       "artist_id": "artist-nusha",
       "recording_start_ts": "23:30:00",
@@ -24,7 +26,7 @@
     {
       "set_dir": "hackstage-fest-2026/asap-rocky",
       "night": 3,
-      "poi_id": "stage-B",
+      "poi_id": "stage-A",
       "slot_id": "slot-18",
       "artist_id": "artist-a-ap-rocky",
       "recording_start_ts": "00:45:00",
@@ -33,7 +35,7 @@
     {
       "set_dir": "hackstage-fest-2026/playboi-carti",
       "night": 3,
-      "poi_id": "stage-B",
+      "poi_id": "stage-A",
       "slot_id": "slot-19",
       "artist_id": "artist-playboi-carti",
       "recording_start_ts": "02:00:00",

@@ -51,6 +51,8 @@ export interface ConfirmResult { ok: boolean; unlocked: UnlockedMoment[] }
 export interface Moment {
   id: string; night: number; ts: string; poi_id: string; slot_id: string; artist_id: string; type: string; count: number
   energy?: number; duration_s?: number; artist?: string; stage_name?: string
+  /** Real clips only: where `count` came from (the set's official figure, the measured counts per artist, the forecast). */
+  count_source?: 'official' | 'measured' | 'forecast'
 }
 export type CaptionKey = 'tiktok_ro' | 'instagram_ro' | 'instagram_en' | 'story_ro'
 export type Captions = Record<CaptionKey, string>
@@ -58,7 +60,12 @@ export type ContentStatus = 'draft' | 'approved' | 'rejected'
 export interface ContentItem {
   id: string; night: number; kind: string; moment_ids: string[]; video_path: string | null; thumbnail_path: string | null
   captions: Captions; status: ContentStatus; moments: Moment[]
-  /** Creators API only: a crowd-analysis clip without cleared rights (internal testing, cannot be approved). */
+  /** Creators API only: a crowd-analysis clip without cleared rights (internal testing). It can be approved
+   *  only while the organizer's "test clips" demo switch is on, and never published. */
   rights_blocked?: boolean
 }
-export interface HighlightItem extends ContentItem { been_here: boolean; video?: string | null; caption?: string; artists?: string[] }
+export interface HighlightItem extends ContentItem {
+  been_here: boolean; video?: string | null; caption?: string; artists?: string[]
+  /** a clip without cleared rights, shown only while the organizer's "test clips" demo switch is on */
+  test_only?: boolean
+}

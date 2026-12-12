@@ -6,13 +6,16 @@ import type { DatabaseSync } from 'node:sqlite'
 import { FestivalDataSource } from '../data/festival.ts'
 import { openDb } from '../db.ts'
 import { seed } from '../seed.ts'
-import { confirmAttendance, confirmedSets, inferAttendance } from './attendance.ts'
+import { confirmAttendance, confirmedSets, inferAttendance, nightAnswers, setSetAttendance } from './attendance.ts'
 import { buildFestivalWrapped, personaFor, personaInputFor } from './build.ts'
 import { nopti, oameni, ore, roNum, seturi } from './copy.ts'
 import { patchContent } from './creators.ts'
 import { ContentData, DEFAULT_ROOT } from './data.ts'
 import { computePersona, topGenre } from './persona.ts'
 import type { PersonaInput, PersonaSet } from './persona.ts'
+
+// Tests run on the test data in schedule/contracts/fixtures (three nights, four users); the server itself loads none of it.
+process.env.FIXTURES_DIR ??= path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures')
 
 let ds: FestivalDataSource
 let cd: ContentData
@@ -32,7 +35,7 @@ const confirmDefaults = (db: DatabaseSync, userId: string, night: number, extra:
   })
 
 before(() => {
-  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
+  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/festival.json'), path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/users.json'))
   cd = new ContentData(ds)
 })
 after(() => ds.close())
@@ -125,6 +128,23 @@ describe('Wrapped builder', () => {
     assert.equal(moment.duration_ms, 12000)
   })
 
+  test('an approved clip from another confirmed set follows the main moment (at most two more)', () => {
+    const db = fresh()
+    confirmDefaults(db, 'u_ana', 3)
+    patchContent(db, cd, 'c_m_n3_0004', { status: 'approved' })
+    const moments = () => buildFestivalWrapped(db, cd, { id: 'u_ana', name: 'Ana Popescu' }).cards.filter((c) => c.type === 'moment')
+    // Her night-1 and night-2 moments have no approved clip: only the main moment.
+    assert.deepEqual(moments().map((c) => c.props.moment_id), ['m_n3_0004'])
+    patchContent(db, cd, 'c_m_n1_0003', { status: 'approved' })
+    const two = moments()
+    assert.deepEqual(two.map((c) => c.props.moment_id), ['m_n3_0004', 'm_n1_0003'])
+    assert.equal(two[1].props.video, 'media/clips/m_n1_0003.mp4')
+    assert.equal(two[1].props.artist, 'Nicky Jam')
+    // Back to draft: the extra card goes away, the main moment stays.
+    patchContent(db, cd, 'c_m_n1_0003', { status: 'draft' })
+    assert.deepEqual(moments().map((c) => c.props.moment_id), ['m_n3_0004'])
+  })
+
   test('minor: the summary card has no set times', () => {
     const db = fresh()
     const w = buildFestivalWrapped(db, cd, { id: 'u_ioana', name: 'Ioana Barbu' })
@@ -206,5 +226,50 @@ describe('Romanian plurals', () => {
     assert.equal(oameni(10400), '10.400 de oameni')
     assert.equal(oameni(101), '101 oameni')
     assert.equal(roNum(1234567), '1.234.567')
+  })
+})
+
+describe('one set answered on its own (Lineup-ul meu)', () => {
+  const slots = (db: DatabaseSync, user: string, night: number) => confirmedSets(db, cd, user).filter((r) => r.night === night).map((r) => r.slot_id).sort()
+
+  test('demo night: tick and untick a planned set, add and remove one that is not planned', () => {
+    const db = fresh()
+    const planned = inferAttendance(db, cd, 'u_ana', 3).map((r) => r.slot_id)
+    assert.ok(planned.length >= 2)
+    const other = cd.slots(3).find((s) => !planned.includes(s.slot_id))!.slot_id
+    assert.deepEqual(slots(db, 'u_ana', 3), [])
+    setSetAttendance(db, cd, 'u_ana', 3, planned[0], true)
+    assert.deepEqual(slots(db, 'u_ana', 3), [planned[0]])
+    // The other planned sets stay unanswered, and the set counts as the whole set.
+    const rows = setSetAttendance(db, cd, 'u_ana', 3, other, true)
+    assert.equal(rows.find((r) => r.slot_id === planned[1])!.confirmed, null)
+    assert.deepEqual([rows.find((r) => r.slot_id === other)!.inferred, rows.find((r) => r.slot_id === other)!.stayed], [false, 'full'])
+    assert.deepEqual(nightAnswers(db, cd, 'u_ana').find((n) => n.night === 3)!.unplanned_slot_ids, [other])
+    // "N-am fost": a planned set stays on the card as not attended, an unplanned one leaves it.
+    setSetAttendance(db, cd, 'u_ana', 3, planned[0], false)
+    const after = setSetAttendance(db, cd, 'u_ana', 3, other, false)
+    assert.equal(after.find((r) => r.slot_id === planned[0])!.confirmed, false)
+    assert.equal(after.some((r) => r.slot_id === other), false)
+    assert.deepEqual(slots(db, 'u_ana', 3), [])
+    assert.deepEqual(nightAnswers(db, cd, 'u_ana').find((n) => n.night === 3)!.unplanned_slot_ids, [])
+  })
+
+  test('it keeps the rest of an answered card and the fixture answers of a fixture night', () => {
+    const db = fresh()
+    confirmDefaults(db, 'u_ana', 3, { between_sets: 'bar', stayed_after_last_set: true })
+    const before = slots(db, 'u_ana', 3)
+    setSetAttendance(db, cd, 'u_ana', 3, before[0], false)
+    assert.deepEqual(slots(db, 'u_ana', 3), before.slice(1))
+    const n3 = nightAnswers(db, cd, 'u_ana').find((n) => n.night === 3)!
+    assert.deepEqual([n3.between_sets, n3.stayed_after_last_set], ['bar', true])
+    // Night 1 comes from the fixture: unticking one set leaves the others and the night answers.
+    const n1 = slots(db, 'u_ana', 1), ans1 = nightAnswers(db, cd, 'u_ana').find((n) => n.night === 1)
+    assert.ok(n1.length >= 2)
+    setSetAttendance(db, cd, 'u_ana', 1, n1[0], false)
+    assert.deepEqual(slots(db, 'u_ana', 1), n1.slice(1))
+    const now1 = nightAnswers(db, cd, 'u_ana').find((n) => n.night === 1)
+    assert.deepEqual([now1?.between_sets, now1?.stayed_after_last_set], [ans1?.between_sets ?? null, ans1?.stayed_after_last_set ?? null])
+    assert.throws(() => setSetAttendance(db, cd, 'u_ana', 3, 'nope', true), /nu este în noaptea/)
+    assert.throws(() => setSetAttendance(db, cd, 'u_ana', 9, before[0], true), /Noaptea nu există/)
   })
 })

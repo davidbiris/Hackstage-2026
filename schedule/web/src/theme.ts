@@ -3,7 +3,8 @@
 // Named imports, so the bundle carries only these fields.
 import { name, hashtag, nights, demo_night, theme } from '../../contracts/festival.json'
 
-export const FESTIVAL = { name, hashtag, nights: nights.length, demoNight: demo_night }
+/** `nightIds`: the festival's night numbers (one today: David's night). */
+export const FESTIVAL = { name, hashtag, nights: nights.length, nightIds: nights.map((n) => n.night), demoNight: demo_night }
 export { theme }
 
 const kebab = (k: string) => k.replace(/_/g, '-')

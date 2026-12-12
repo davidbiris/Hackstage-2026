@@ -2,6 +2,7 @@
 // shapes, on the sample in schedule/contracts/fixtures/crowd-analysis-sample/ (his exact format).
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { after, before, describe, test } from 'node:test'
 import type { DatabaseSync } from 'node:sqlite'
@@ -9,12 +10,16 @@ import { Hono } from 'hono'
 import { FestivalDataSource } from '../data/festival.ts'
 import { openDb } from '../db.ts'
 import { seed } from '../seed.ts'
+import { clipSources, setDemo } from '../admin.ts'
 import { buildHighlights } from './build.ts'
 import { approvedClipVideo, contentItems, creatorsItem, PatchError, patchContent } from './creators.ts'
-import { cleanCaption, forecastCount, hhmm, momentType } from './crowdAnalysis.ts'
+import { cleanCaption, clockSeconds, forecastCount, hhmm, measuredCount, momentType, parseCounts } from './crowdAnalysis.ts'
 import type { CaSet } from './crowdAnalysis.ts'
 import { ContentData, DEFAULT_ROOT } from './data.ts'
 import { serveTree } from './media.ts'
+
+// Tests run on the test data in schedule/contracts/fixtures (three nights, four users); the server itself loads none of it.
+process.env.FIXTURES_DIR ??= path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures')
 
 const SAMPLE_DIR = path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/crowd-analysis-sample')
 const SET: CaSet = {
@@ -38,7 +43,7 @@ const forecastAt = (poi: string, ts: string) => {
 }
 
 before(() => {
-  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
+  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/festival.json'), path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/users.json'))
   cd = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [SET] }, dataDir: SAMPLE_DIR })
 })
 after(() => ds.close())
@@ -59,7 +64,7 @@ describe('mapping David\'s clips.json', () => {
     assert.deepEqual(m1, {
       id: `m_ca_${CLIP1}`, night: 3, ts: '00:05', poi_id: 'stage-A', slot_id: 'slot-05', artist_id: 'artist-ozuna',
       type: 'jump', count: forecastAt('stage-A', '00:05'), energy: 3.42, duration_s: 31.5,
-      footage_id: 'f_ca_ozuna', clip_start: 2700, clip_end: 2731.5, source: 'camera',
+      footage_id: 'f_ca_ozuna', clip_start: 2700, clip_end: 2731.5, source: 'camera', count_source: 'forecast',
     })
     assert.equal(m2.ts, '23:40')
     assert.equal(m2.type, 'surge')
@@ -70,6 +75,95 @@ describe('mapping David\'s clips.json', () => {
   test('an official crowd_size wins over the forecast', () => {
     const cd2 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, crowd_size: 12000 }] }, dataDir: SAMPLE_DIR })
     assert.deepEqual(cd2.moments().filter((m) => m.source === 'camera').map((m) => m.count), [12000, 12000])
+    assert.ok(cd2.moments().filter((m) => m.source === 'camera').every((m) => m.count_source === 'official'))
+  })
+})
+
+describe('measured counts per artist over time (counts_file)', () => {
+  const at = (ts: string) => clockSeconds(ts)!
+
+  test('parseCounts reads the three layouts and drops unusable rows', () => {
+    const flat = parseCounts([{ artist_id: 'artist-ozuna', ts: '23:40', count: 9000 }, { artist_id: 'artist-ozuna', ts: 'soon', count: 1 }, { ts: '23:40', count: 5 }, { poi_id: 'stage-A', ts: '23:40' }])
+    assert.deepEqual(flat, [{ slot_id: undefined, artist_id: 'artist-ozuna', artist: undefined, poi_id: undefined, sec: at('23:40'), count: 9000 }])
+    const wrapped = parseCounts({ night: 3, crowd_points: [{ poi_id: 'stage-A', ts: '2026-07-19T00:05:00', count: 10500, kind: 'observed' }] })
+    assert.deepEqual(wrapped.map((p) => [p.poi_id, p.night, p.sec, p.count]), [['stage-A', 3, at('00:05'), 10500]])
+    const nested = parseCounts({ artists: [{ artist: 'Ozuna', points: [{ ts: '23:30', total: 8000 }, { ts: '23:45', count: 9500 }] }, { slot_id: 'slot-05', night: 3, points: [{ ts: '00:00', count: 11000 }] }] })
+    assert.deepEqual(nested.map((p) => [p.artist ?? p.slot_id, p.night, p.sec, p.count]), [['Ozuna', undefined, at('23:30'), 8000], ['Ozuna', undefined, at('23:45'), 9500], ['slot-05', 3, at('00:00'), 11000]])
+    assert.deepEqual(parseCounts(null), [])
+    assert.deepEqual(parseCounts({ points: 'x' }), [])
+  })
+
+  test("Marius's per-set audience layout: one point per minute, a straight line from at_start to at_end", () => {
+    const pts = parseCounts({ night: 3, sets: [
+      { zone_id: 'main-stage', place: 'stage-B', artist: 'Ozuna', artist_id: 'artist-ozuna', start: '23:30', end: '00:30', people: 9000, at_start: 6000, at_end: 9000 },
+      { artist: 'INNA', artist_id: 'artist-inna', start: '22:00', end: '22:10', people: 5000 },
+      { artist: 'Nobody', start: '21:00', end: '21:10', people: null, at_start: null },
+    ] })
+    const ozuna = pts.filter((p) => p.artist_id === 'artist-ozuna')
+    assert.equal(ozuna.length, 61)
+    assert.deepEqual([ozuna[0].sec, ozuna[0].count, ozuna[60].sec, ozuna[60].count, ozuna[0].night], [at('23:30'), 6000, at('00:30'), 9000, 3])
+    assert.ok(ozuna.every((p) => p.poi_id === undefined), 'his `place` is not a key')
+    // The set is found by artist even though his place (stage-B) is not our stage (stage-A).
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:00')), 7500)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('23:45:20')), 6750)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:38')), 9000, 'just after the set: its last number')
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:45')), null)
+    assert.deepEqual([...new Set(pts.filter((p) => p.artist_id === 'artist-inna').map((p) => p.count))], [5000], 'no at_start/at_end: the peak for the whole set')
+    assert.equal(pts.some((p) => p.artist === 'Nobody'), false)
+  })
+
+  test("the repo's map reads Marius's main_stage_audience.json for the three filmed sets", () => {
+    const real = new ContentData(ds)
+    const file = real.caCountsFile()
+    assert.ok(file && fs.existsSync(file), 'counts_file exists')
+    const audience = JSON.parse(fs.readFileSync(file!, 'utf8')) as { sets: { artist_id: string; at_start: number; at_end: number }[] }
+    const camera = real.moments().filter((m) => m.source === 'camera')
+    assert.ok(camera.length > 0)
+    for (const m of camera) {
+      const s = audience.sets.find((x) => x.artist_id === m.artist_id)
+      assert.ok(s, `${m.artist_id} has an audience`)
+      assert.equal(m.count_source, 'measured')
+      assert.ok(m.count >= Math.min(s!.at_start, s!.at_end) && m.count <= Math.max(s!.at_start, s!.at_end), `${m.id}: ${m.count}`)
+    }
+  })
+
+  test('measuredCount: nearest point across midnight, most specific key, none past 10 minutes or on another night', () => {
+    const pts = parseCounts({ artists: [
+      { artist: 'OZUNA!', points: [{ ts: '23:40', count: 9000 }, { ts: '23:55', count: 10000 }, { ts: '00:05', count: 10800 }] },
+      { poi_id: 'stage-A', points: [{ ts: '23:40', count: 1 }] },
+    ] })
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('23:46')), 9000)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('23:58:30')), 10000)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:05:15')), 10800)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:20')), null, 'nothing within 10 minutes')
+    assert.equal(measuredCount(pts, SET, 'INNA', at('23:41')), 1, 'no rows for the artist: the stage rows')
+    assert.equal(measuredCount(pts, { ...SET, poi_id: 'stage-B' }, 'INNA', at('23:41')), null)
+    const slot = parseCounts([{ slot_id: 'slot-05', ts: '23:40', count: 7777 }, { artist_id: 'artist-ozuna', ts: '23:40', count: 1 }])
+    assert.equal(measuredCount(slot, SET, 'Ozuna', at('23:40')), 7777, 'slot rows win over artist rows')
+    assert.equal(measuredCount(parseCounts({ night: 2, points: [{ artist_id: 'artist-ozuna', ts: '23:40', count: 5 }] }), SET, 'Ozuna', at('23:40')), null)
+  })
+
+  test('a counts file links itself: each clip takes the count at its own time, the rest stay on the forecast', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-counts-'))
+    const file = path.join(dir, 'artist_crowd.json')
+    try {
+      const cd3 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [SET], counts_file: file }, dataDir: SAMPLE_DIR })
+      const camera = () => new Map(cd3.moments().filter((m) => m.source === 'camera').map((m) => [m.id, m]))
+      // No file yet: the forecast.
+      const sig0 = cd3.caSignature()
+      assert.equal(camera().get(`m_ca_${CLIP1}`)!.count_source, 'forecast')
+      // The file appears: CLIP2 (23:40) has a point 2 minutes away, CLIP1 (00:05) has none within 10.
+      fs.writeFileSync(file, JSON.stringify({ artists: [{ artist: 'Ozuna', points: [{ ts: '23:30', count: 8100 }, { ts: '23:42', count: 9350 }] }] }))
+      assert.notEqual(cd3.caSignature(), sig0, 'the change detector sees the new file')
+      const m = camera()
+      assert.deepEqual([m.get(`m_ca_${CLIP2}`)!.count, m.get(`m_ca_${CLIP2}`)!.count_source], [9350, 'measured'])
+      assert.deepEqual([m.get(`m_ca_${CLIP1}`)!.count, m.get(`m_ca_${CLIP1}`)!.count_source], [forecastAt('stage-A', '00:05'), 'forecast'])
+      // The sources list reports how many clips of the set have a measured number.
+      assert.equal(clipSources(cd3)[0].measured, 1)
+      // An official crowd_size still wins.
+      const cd4 = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, crowd_size: 12000 }], counts_file: file }, dataDir: SAMPLE_DIR })
+      assert.ok(cd4.moments().filter((x) => x.source === 'camera').every((x) => x.count === 12000 && x.count_source === 'official'))
+    } finally { fs.rmSync(dir, { recursive: true, force: true }) }
   })
 
   test('category → type, clock helpers, nearest forecast step', () => {
@@ -125,9 +219,10 @@ describe('real moments replace fixture moments of the same slot', () => {
 
   test('an empty map changes nothing', () => {
     const empty = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [] }, dataDir: SAMPLE_DIR })
-    assert.deepEqual(empty.moments(), new ContentData(ds).moments())
+    // Fixtures only. Not `new ContentData(ds)`: the repo's own map now has David's exported sets.
+    assert.deepEqual(empty.moments(), empty.fixture('moments.json', []))
     const missing = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [{ ...SET, set_dir: 'nope/nope' }] }, dataDir: SAMPLE_DIR })
-    assert.deepEqual(missing.contentBase().map((c) => c.id), new ContentData(ds).contentBase().map((c) => c.id))
+    assert.deepEqual(missing.contentBase().map((c) => c.id), empty.contentBase().map((c) => c.id))
   })
 })
 
@@ -148,6 +243,25 @@ describe('rights', () => {
     assert.equal(approvedClipVideo(contentItems(db, cd), `m_ca_${CLIP1}`), 'media/ca/valea-sunetului-2026/ozuna/clips/01_drop_45m00s/clip.mp4')
     assert.ok(buildHighlights(db, cd, 'u_mihai').items.some((i) => i.id === `c_ca_${CLIP1}`))
     assert.ok(!buildHighlights(db, cd, 'u_mihai').items.some((i) => i.id === blocked))
+  })
+
+  test('the "test clips" demo switch lets a blocked clip into the app, never published', () => {
+    const db = fresh()
+    const blocked = `c_ca_${CLIP2}`
+    setDemo(db, { test_clips: true })
+    assert.throws(() => patchContent(db, cd, blocked, { status: 'published' }), (e: unknown) => e instanceof PatchError && e.status === 409 && /publicat/.test(e.message))
+    assert.equal(patchContent(db, cd, blocked, { status: 'approved' }).status, 'approved')
+    assert.ok(approvedClipVideo(contentItems(db, cd), `m_ca_${CLIP2}`))
+    const hl = buildHighlights(db, cd, 'u_mihai').items
+    assert.equal(hl.find((i) => i.id === blocked)?.test_only, true)
+    assert.ok(hl.filter((i) => i.id !== blocked).every((i) => i.test_only === false))
+    // Switch off: served as a draft again and gone from the app, without touching what was stored.
+    setDemo(db, { test_clips: false })
+    assert.equal(contentItems(db, cd).find((c) => c.id === blocked)!.status, 'draft')
+    assert.equal(approvedClipVideo(contentItems(db, cd), `m_ca_${CLIP2}`), null)
+    assert.ok(!buildHighlights(db, cd, 'u_mihai').items.some((i) => i.id === blocked))
+    setDemo(db, { test_clips: true })
+    assert.equal(contentItems(db, cd).find((c) => c.id === blocked)!.status, 'approved')
   })
 })
 

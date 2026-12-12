@@ -20,6 +20,8 @@ const CHILL = new Set(['bar', 'food', 'experience'])
 const DATA_MS = 6000
 const PERSONA_MS = 7000
 const VIDEO_MAX_MS = 12000
+/** Moment cards after the main one: clips from other sets the person was at. */
+const MORE_CLIPS = 2
 
 const userName = (db: DatabaseSync, id: string) =>
   (db.prepare('SELECT name FROM users WHERE id = ?').get(id) as { name: string } | undefined)?.name ?? id
@@ -112,10 +114,28 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
   // The user's confirmed moment with the highest count.
   const confirmedSlots = new Set(confirmed.map((r) => r.slot_id))
   const moments = cd.moments()
-  const top = moments.filter((m) => confirmedSlots.has(m.slot_id))
-    .sort((a, b) => b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts))[0] as Moment | undefined
   const items = contentItems(db, cd)
+  const byCrowd = (a: Moment, b: Moment) => b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts)
+  const biggest = moments.filter((m) => confirmedSlots.has(m.slot_id)).sort(byCrowd)[0] as Moment | undefined
+  // A set with several moments (real clips): when its biggest one has no approved clip but another does, show that one.
+  const top = biggest && !approvedClipVideo(items, biggest.id)
+    ? moments.filter((m) => m.slot_id === biggest.slot_id && approvedClipVideo(items, m.id)).sort(byCrowd)[0] ?? biggest
+    : biggest
   const when = (m: Moment) => (multiNight ? `Noaptea ${m.night}, ${m.ts}` : m.ts)
+  // After "the" moment: up to MORE_CLIPS more, one per other confirmed set that has an approved clip
+  // (that set's biggest moment with a clip). Real footage (source "camera") goes before replay
+  // placeholders, then biggest crowd first.
+  const moreClips: Moment[] = []
+  if (top) {
+    const bySlot = new Map<string, Moment>()
+    for (const m of moments) {
+      if (m.slot_id === top.slot_id || !confirmedSlots.has(m.slot_id) || !approvedClipVideo(items, m.id)) continue
+      const cur = bySlot.get(m.slot_id)
+      if (!cur || m.count > cur.count || (m.count === cur.count && clock(m.ts) < clock(cur.ts))) bySlot.set(m.slot_id, m)
+    }
+    const real = (m: Moment) => (m.source === 'camera' ? 0 : 1)
+    moreClips.push(...[...bySlot.values()].sort((a, b) => real(a) - real(b) || b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts)).slice(0, MORE_CLIPS))
+  }
 
   // Top artists: confirmed minutes, then moments, then first seen.
   const byArtist = new Map<string, { name: string; mins: number; moments: number; order: number }>()
@@ -139,14 +159,14 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
     })
   }
 
-  if (top) {
-    const video = approvedClipVideo(items, top.id)
-    const clipMs = top.clip_end !== null ? (top.clip_end - (top.clip_start ?? 0)) * 1000 : VIDEO_MAX_MS
+  for (const m of top ? [top, ...moreClips] : []) {
+    const video = approvedClipVideo(items, m.id)
+    const clipMs = m.clip_end !== null ? (m.clip_end - (m.clip_start ?? 0)) * 1000 : VIDEO_MAX_MS
     cards.push({
       type: 'moment', duration_ms: video ? Math.min(VIDEO_MAX_MS, clipMs || VIDEO_MAX_MS) : DATA_MS, palette: 'moment',
       props: {
-        moment_id: top.id, count: top.count, count_text: oameni(top.count), artist: cd.artist(top.artist_id).name,
-        verb: momentVerb(top.type), when: when(top), video, badge: 'Ai fost acolo.',
+        moment_id: m.id, count: m.count, count_text: oameni(m.count), artist: cd.artist(m.artist_id).name,
+        verb: momentVerb(m.type), when: when(m), video, badge: 'Ai fost acolo.',
       },
     })
   }
@@ -265,6 +285,8 @@ export function buildHighlights(db: DatabaseSync, cd: ContentData, userId: strin
         caption: c.captions.instagram_ro,
         artists: [...new Set(full.moments.map((m) => cd.artist(m.artist_id).name))],
         been_here: full.moments.some((m) => mine.has(m.slot_id)),
+        // One of David's clips without cleared rights, shown only while the "test clips" demo switch is on.
+        test_only: cd.rightsBlocked(c.id),
       }
     })
   return { items }

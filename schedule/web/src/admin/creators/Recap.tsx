@@ -1,16 +1,40 @@
-// "În cifre" (spec section 10, drop day): the public festival recap as GET /api/admin/recap computes it.
+// "În cifre" (spec section 10, drop day): the night's attendance (Attendance.tsx), then the public festival
+// recap as GET /api/admin/recap computes it from the moments.
 // Every number here is read from the server, never recomputed, so it matches the in-app festival lists.
 import { useRef, useState } from 'react'
-import { recap, type Recap as RecapData, type RecapMoment } from '../api'
+import { recap, type RecapMoment } from '../api'
 import { Btn, Notice, Panel, usePoll } from '../overview/common'
 import { HBars, Tile, shortDate } from '../public/Bars'
 import { useApp } from '../../state/AppContext'
 import { count, fmtNum } from '../../lib/ro'
 import { hhmm } from '../../lib/time'
+import Attendance from './Attendance'
 
 const dash = <span style={{ color: 'var(--text-2)' }}>–</span>
 
+const heading = (title: string, sub: string) => (
+  <div>
+    <h2 className="font-head text-[18px] m-0">{title}</h2>
+    <p className="m-0 mt-1 text-[13px]" style={{ color: 'var(--text-2)' }}>{sub}</p>
+  </div>
+)
+
 export default function Recap() {
+  return (
+    <div className="flex flex-col gap-10">
+      <section className="flex flex-col gap-4">
+        {heading('Prezența serii', 'Cifrele de la finalul serii, adunate din simularea zilei și din camerele de la scena principală.')}
+        <Attendance />
+      </section>
+      <section className="flex flex-col gap-4">
+        {heading('Momentele serii', 'Momentele din clipurile filmate, cu totalul de oameni de la ora fiecăruia.')}
+        <Moments />
+      </section>
+    </div>
+  )
+}
+
+function Moments() {
   const q = usePoll(recap, 30000)
   const r = q.data
   if (!r) {
@@ -37,7 +61,7 @@ export default function Recap() {
       <div className="grid gap-5 grid-cols-1 min-[1200px]:grid-cols-2 items-start">
         <div className="flex flex-col gap-5 min-w-0">
           <TopMoments rows={r.top_moments} />
-          <Post r={r} />
+          <PostText title="Textul postării" note={`„${r.festival_name} în cifre”, generat de server din aceleași cifre.`} text={r.post_ro} />
         </div>
         <Panel title="Artiștii cu cel mai mare public" note="Cel mai mare număr de oameni prinși într-un moment al fiecărui artist, primii 10.">
           <HBars empty="Niciun moment detectat încă."
@@ -80,13 +104,14 @@ function TopMoments({ rows }: { rows: RecapMoment[] }) {
   )
 }
 
-function Post({ r }: { r: RecapData }) {
+/** A read-only post text with a copy button. */
+export function PostText({ title, note, text }: { title: string; note: string; text: string }) {
   const { toast } = useApp()
   const [copied, setCopied] = useState(false)
   const area = useRef<HTMLTextAreaElement>(null)
   const copy = async () => {
     let ok = false
-    try { await navigator.clipboard.writeText(r.post_ro); ok = true } catch {
+    try { await navigator.clipboard.writeText(text); ok = true } catch {
       // Clipboard API refused (no focus or not a secure context): copy from the selected textarea instead.
       area.current?.select()
       try { ok = document.execCommand('copy') } catch { ok = false }
@@ -95,9 +120,9 @@ function Post({ r }: { r: RecapData }) {
     else toast('Nu am putut copia. Textul e selectat: copiază-l cu Ctrl+C.', 'error')
   }
   return (
-    <Panel title="Textul postării" note={`„${r.festival_name} în cifre”, generat de server din aceleași cifre.`}
-      right={<Btn onClick={() => void copy()} disabled={!r.post_ro}>{copied ? 'Copiat' : 'Copiază'}</Btn>}>
-      <textarea ref={area} readOnly value={r.post_ro} rows={Math.min(14, Math.max(5, r.post_ro.split('\n').length + 1))}
+    <Panel title={title} note={note}
+      right={<Btn onClick={() => void copy()} disabled={!text}>{copied ? 'Copiat' : 'Copiază'}</Btn>}>
+      <textarea ref={area} readOnly value={text} rows={Math.min(14, Math.max(5, text.split('\n').length + 1))}
         aria-label="Textul postării" onFocus={(e) => e.currentTarget.select()}
         className="w-full px-3 py-2 text-[14px] leading-snug outline-none resize-y"
         style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 10 }} />

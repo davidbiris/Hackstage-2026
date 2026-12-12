@@ -15,9 +15,12 @@ import { openDb } from './db.ts'
 import { Hub } from './events.ts'
 import { seed } from './seed.ts'
 
+// Tests run on the test data in schedule/contracts/fixtures (three nights, four users); the server itself loads none of it.
+process.env.FIXTURES_DIR ??= path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures')
+
 let ds: FestivalDataSource
 before(() => {
-  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
+  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/festival.json'), path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/users.json'))
 })
 after(() => ds.close())
 
@@ -88,10 +91,12 @@ describe('POST /api/me/wrapped/event', () => {
 describe('demo controls', () => {
   test('Wrapped is released by default; locking it returns 403 and tells everyone', async () => {
     const { req, events } = setup()
-    assert.deepEqual(await (await req('GET', '/api/admin/demo')).json(), { wrapped_released: true })
+    assert.deepEqual(await (await req('GET', '/api/admin/demo')).json(), { wrapped_released: true, test_clips: false })
     assert.equal((await req('GET', '/api/me/wrapped', undefined, 'u_ana')).status, 200)
     assert.equal((await req('POST', '/api/admin/demo', { wrapped_released: 'nu' })).status, 400)
-    assert.deepEqual(await (await req('POST', '/api/admin/demo', { wrapped_released: false })).json(), { wrapped_released: false })
+    assert.equal((await req('POST', '/api/admin/demo', { test_clips: 1 })).status, 400)
+    assert.equal((await req('POST', '/api/admin/demo', {})).status, 400)
+    assert.deepEqual(await (await req('POST', '/api/admin/demo', { wrapped_released: false })).json(), { wrapped_released: false, test_clips: false })
     const locked = await req('GET', '/api/me/wrapped', undefined, 'u_ana')
     assert.equal(locked.status, 403)
     assert.match((await locked.json()).error, /lansat/)
@@ -250,7 +255,8 @@ describe('GET /api/admin/recap', () => {
   })
 
   test('no moments → empty numbers, still a post', () => {
-    const cd = new ContentData(ds, DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/no-such-fixtures'))
+    // No fixtures and no mapped clips (the repo's own map now has David's exported sets).
+    const cd = new ContentData(ds, DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/no-such-fixtures'), { map: { sets: [] } })
     const x = festivalRecap(cd)
     assert.equal(x.total_moments, 0)
     assert.equal(x.biggest_moment, null)

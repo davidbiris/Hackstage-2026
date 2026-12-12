@@ -4,7 +4,7 @@ import type { DatabaseSync } from 'node:sqlite'
 import type { Context, Hono } from 'hono'
 import { getDemo, WRAPPED_LOCKED_MSG } from '../admin.ts'
 import type { Hub } from '../events.ts'
-import { ConfirmError, confirmAttendance, parseConfirmBody } from './attendance.ts'
+import { ConfirmError, confirmAttendance, parseConfirmBody, setSetAttendance } from './attendance.ts'
 import { buildFestivalWrapped, buildHighlights, buildTonight, personaFor, unlockedMoments } from './build.ts'
 import { contentItems, creatorsItem, PatchError, patchContent } from './creators.ts'
 import type { ContentData } from './data.ts'
@@ -58,6 +58,21 @@ export function registerContentRoutes(app: Hono, { db, cd, hub, caller, body, fa
     return c.json({ ok: true, unlocked: unlockedMoments(db, cd, rows) })
   })
 
+  // One set answered on its own, from Lineup-ul meu. Returns the night card as GET /api/me/tonight does.
+  app.put('/api/me/attendance/:night/:slotId', async (c) => {
+    const me = caller(c)
+    const b = await body(c)
+    const night = Number(c.req.param('night'))
+    if (typeof b.confirmed !== 'boolean') fail(400, 'confirmed trebuie să fie true sau false')
+    if (b.stayed !== undefined && b.stayed !== null && b.stayed !== 'full' && b.stayed !== 'part') fail(400, 'stayed trebuie să fie "full", "part" sau null')
+    try { setSetAttendance(db, cd, me.id, night, c.req.param('slotId'), b.confirmed as boolean, (b.stayed as 'full' | 'part' | null | undefined) ?? null) } catch (e) {
+      if (e instanceof ConfirmError) fail(400, e.message)
+      throw e
+    }
+    hub.emit([me.id], 'wrapped_updated', { user_id: me.id, night })
+    return c.json(buildTonight(db, cd, me.id, night))
+  })
+
   app.get('/api/highlights', (c) => c.json(buildHighlights(db, cd, caller(c).id)))
 
   // STAND-IN for Marius's /creators/content endpoints (see content/creators.ts).
@@ -79,7 +94,7 @@ export function registerContentRoutes(app: Hono, { db, cd, hub, caller, body, fa
   })
 
   // Placeholder clips and thumbnails (content JSON paths are "media/clips/<file>").
-  app.get('/media/clips/*', serveDir(path.join(cd.fixturesDir, 'clips'), '/media/clips/'))
+  if (cd.fixturesDir) app.get('/media/clips/*', serveDir(path.join(cd.fixturesDir, 'clips'), '/media/clips/'))
   // David's rendered clips (content paths "media/ca/<set_dir>/clips/<folder>/clip.mp4"), read only.
   app.get('/media/ca/*', (c) => serveTree(cd.caDataDir(), '/media/ca/')(c))
 

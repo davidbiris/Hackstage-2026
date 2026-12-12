@@ -69,6 +69,7 @@ Cards in order. Each card has a background style, an animation, an optional soun
 Card rules:
 - **One idea per card.** At most one big number and two short lines.
 - A tease card lasts 2.5 s. A data card lasts 6 s. A video card lasts the length of its clip (max 12 s).
+- Built so far (Dec 12): card 10 can repeat. After "Momentul tău" come up to two more `moment` cards, one per other confirmed set that has an approved clip, real footage before placeholders, then biggest crowd first.
 - Hide a card when its data is missing (no moments → skip 10; under 3 confirmed sets → card 12 uses the declared persona without the twist; no friends → 14 uses `vs_festival`).
 - Numbers in copy must equal the numbers in the data. The LLM only writes the lines marked "copy", from the numbers passed in.
 

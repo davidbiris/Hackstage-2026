@@ -1,13 +1,14 @@
 // Read-only access to everything the content layer needs: the festival config and every night's lineup
-// (David's data through the DataSource, fixture nights from their files), the genre map, and the
-// Wrapped fixtures in schedule/contracts/fixtures/, plus David's real clips mapped in
+// (David's data through the DataSource), the genre map, and David's real clips mapped in
 // schedule/contracts/crowd_analysis_map.json (see crowdAnalysis.ts). Files are re-read when their mtime changes.
+// The fixtures in schedule/contracts/fixtures/ (invented nights, moments, attendance) are TEST DATA: they
+// are read only when a fixtures folder is given (FIXTURES_DIR, or the constructor argument).
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { CrowdPoint, DataSource } from '../data/source.ts'
-import { caSignature, EMPTY_CA, loadCrowdAnalysis } from './crowdAnalysis.ts'
-import type { CaMap, CaResult, Footage } from './crowdAnalysis.ts'
+import { caSignature, EMPTY_CA, loadCrowdAnalysis, parseCounts } from './crowdAnalysis.ts'
+import type { CaMap, CaResult, CountPoint, CountSource, Footage } from './crowdAnalysis.ts'
 
 export type Stayed = 'full' | 'part'
 export type AttendanceRow = {
@@ -22,6 +23,8 @@ export type Moment = {
   id: string; night: number; ts: string; poi_id: string; slot_id: string; artist_id: string
   type: string; count: number; energy: number; duration_s: number
   footage_id: string | null; clip_start: number | null; clip_end: number | null; source: string
+  /** David's clips only: where `count` came from (official crowd_size, the measured-counts file, the forecast). */
+  count_source?: CountSource
 }
 export type Captions = { tiktok_ro: string; instagram_ro: string; instagram_en: string; story_ro: string }
 export type ContentStatus = 'draft' | 'approved' | 'published'
@@ -59,12 +62,13 @@ export type CrowdAnalysisOpts = { map?: CaMap; mapFile?: string; dataDir?: strin
 export class ContentData {
   readonly ds: DataSource
   readonly root: string
-  readonly fixturesDir: string
+  /** Test fixtures folder, or null: only the teammates' data. */
+  readonly fixturesDir: string | null
   private cache = new Map<string, { mtime: number; data: unknown }>()
   private caOpts: CrowdAnalysisOpts
   private caCache: { sig: string; crowd: CrowdPoint[]; nights: string; res: CaResult } | null = null
 
-  constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir = process.env.FIXTURES_DIR ?? path.join(root, 'schedule', 'contracts', 'fixtures'), crowdAnalysis: CrowdAnalysisOpts = {}) {
+  constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir: string | null = process.env.FIXTURES_DIR ?? null, crowdAnalysis: CrowdAnalysisOpts = {}) {
     this.ds = ds
     this.root = root
     this.fixturesDir = fixturesDir
@@ -82,7 +86,7 @@ export class ContentData {
     this.cache.set(abs, { mtime, data })
     return data
   }
-  fixture<T>(name: string, fallback: T): T { return this.json(path.join(this.fixturesDir, name), fallback) }
+  fixture<T>(name: string, fallback: T): T { return this.fixturesDir ? this.json(path.join(this.fixturesDir, name), fallback) : fallback }
 
   festival() { return this.ds.getFestival() }
   festivalName() { return this.festival().name }
@@ -141,10 +145,24 @@ export class ContentData {
   caDataDir(): string {
     return this.caOpts.dataDir ?? process.env.CROWD_ANALYSIS_DIR ?? path.resolve(this.root, this.caMap().data_dir ?? 'crowd-analysis/data')
   }
-  /** Changes whenever the map or a mapped clips.json changes (polled by routes.ts for the SSE). */
+  /** The measured crowd numbers per artist over time (the map's `counts_file`, repo-relative), or null when the map names none. */
+  caCountsFile(): string | null {
+    const f = this.caMap().counts_file
+    return typeof f === 'string' && f ? path.resolve(this.root, f) : null
+  }
+  /** Its points; [] while the file does not exist yet or cannot be read (moments then use the forecast). */
+  caCounts(): CountPoint[] {
+    const f = this.caCountsFile()
+    if (!f) return []
+    try { return parseCounts(this.json<unknown>(f, null)) } catch (e) {
+      console.warn('[crowd-analysis] counts file unreadable:', (e as Error).message)
+      return []
+    }
+  }
+  /** Changes whenever the map, the counts file or a mapped clips.json changes (polled by routes.ts for the SSE). */
   caSignature(): string {
     const sets = Array.isArray(this.caMap().sets) ? this.caMap().sets! : []
-    return caSignature(this.caMapFile(), this.caDataDir(), sets)
+    return caSignature(this.caMapFile(), this.caDataDir(), sets, this.caCountsFile())
   }
   /** Real footage, moments and content from the mapped clips.json files, re-mapped when one changes. */
   crowdAnalysis(): CaResult {
@@ -155,9 +173,9 @@ export class ContentData {
     const nights = this.nights().join(',')
     const hit = this.caCache
     if (hit && hit.sig === sig && hit.crowd === crowd && hit.nights === nights) return hit.res
-    const res = loadCrowdAnalysis(sets, this.caDataDir(), crowd, (f, fb) => this.json(f, fb), this.nights())
+    const res = loadCrowdAnalysis(sets, this.caDataDir(), crowd, (f, fb) => this.json(f, fb), this.nights(), this.caCounts(), (id) => this.artist(id).name)
     this.caCache = { sig, crowd, nights, res }
-    if (res.moments.length) console.log(`[crowd-analysis] ${res.moments.length} clips from ${res.footage.length} set(s), ${res.rightsBlocked.size} rights-blocked`)
+    if (res.moments.length) console.log(`[crowd-analysis] ${res.moments.length} clips from ${res.footage.length} set(s), ${res.rightsBlocked.size} rights-blocked, ${res.moments.filter((m) => m.count_source === 'measured').length} with a measured count`)
     return res
   }
   /** True when the content item is one of David's clips marked blocked_rights (internal testing only). */

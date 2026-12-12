@@ -5,6 +5,7 @@
 // live/creators service exists, replace contentItems()/patchContent() with calls to it.
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 import type { DatabaseSync } from 'node:sqlite'
+import { getDemo } from '../admin.ts'
 import { fillFestival } from './copy.ts'
 import type { Captions, ContentData, ContentItem, ContentStatus, Moment } from './data.ts'
 
@@ -19,20 +20,23 @@ export function contentItems(db: DatabaseSync, cd: ContentData): ContentItem[] {
   const ov = new Map((db.prepare('SELECT content_id, captions, status FROM content_overrides').all() as Override[]).map((o) => [o.content_id, o]))
   const f = cd.festival()
   const blocked = cd.crowdAnalysis().rightsBlocked
+  const testClips = getDemo(db).test_clips
   return cd.contentBase().map((c) => {
     const o = ov.get(c.id)
     const caps = { ...c.captions, ...(o?.captions ? (JSON.parse(o.captions) as Partial<Captions>) : {}) }
     const captions = Object.fromEntries(CAPTION_KEYS.map((k) => [k, fillFestival(caps[k] ?? '', f)])) as Captions
     const status = (o?.status as ContentStatus | null) ?? c.status
-    // A rights-blocked clip never counts as live, even if an older override approved it.
-    return { ...c, captions, status: isLive(status) && blocked.has(c.id) ? 'draft' : status }
+    // A rights-blocked clip is never published. It counts as approved (shown inside the app) only while
+    // the organizer's "test clips" demo switch is on; otherwise it is a draft, whatever was stored.
+    return { ...c, captions, status: isLive(status) && blocked.has(c.id) ? (testClips ? 'approved' : 'draft') : status }
   })
 }
 
 /** Creators API item: the content shape plus its moments and the rights flag (not stored in the shape). */
 export const creatorsItem = (cd: ContentData, c: ContentItem) => ({ ...withMoments(cd, c), rights_blocked: cd.rightsBlocked(c.id) })
 
-export const RIGHTS_BLOCKED_MSG = 'Drepturile pentru acest clip sunt blocate: e doar pentru test și nu poate fi aprobat sau publicat.'
+export const RIGHTS_BLOCKED_MSG = 'Drepturile pentru acest clip nu sunt confirmate: e doar pentru test. Pornește „Clipuri de test în aplicație” din Setări și demo ca să îl poți aproba.'
+export const RIGHTS_PUBLISH_MSG = 'Drepturile pentru acest clip nu sunt confirmate: poate fi arătat doar în aplicație, ca test, și nu poate fi publicat.'
 
 /** Content item with its moments resolved. */
 export function withMoments(cd: ContentData, c: ContentItem): ContentItem & { moments: Moment[] } {
@@ -53,7 +57,10 @@ export function patchContent(db: DatabaseSync, cd: ContentData, id: string, b: R
   if (b.status !== undefined) {
     if (typeof b.status !== 'string' || !CONTENT_STATUSES.includes(b.status as ContentStatus)) throw new PatchError(400, 'status trebuie să fie draft, approved sau published')
     status = b.status as ContentStatus
-    if (isLive(status) && cd.rightsBlocked(id)) throw new PatchError(409, RIGHTS_BLOCKED_MSG)
+    if (cd.rightsBlocked(id)) {
+      if (status === 'published') throw new PatchError(409, RIGHTS_PUBLISH_MSG)
+      if (status === 'approved' && !getDemo(db).test_clips) throw new PatchError(409, RIGHTS_BLOCKED_MSG)
+    }
   }
   let captions: Partial<Captions> | null = null
   if (b.captions !== undefined) {

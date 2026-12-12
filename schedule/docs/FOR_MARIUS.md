@@ -2,11 +2,11 @@
 
 Dec 12, 2026 · from Iarina's workstream (attendee app, Wrapped, Creators)
 
-Everything of ours lives in `schedule/`. There's no `live/` folder on `main` yet, so every live-ops input below is currently a **stand-in** on our side, built against the shapes in the plans. Each stand-in is a single file or endpoint, so your real one replaces it without touching our screens. This note says what each stand-in is, what we need from you to replace it, and what you can take from us.
+Everything of ours lives in `schedule/`. **Update Dec 12:** the festival clock, observed crowd and queues, and alerts are now **connected** to your `ops-dashboard` server (`/live/*`, proxied by our Vite dev server; details in `schedule/API.md`, "Live ops"). The rest below is still a **stand-in** on our side, built against the shapes in the plans. Each stand-in is a single file or endpoint, so your real one replaces it without touching our screens. This note says what each stand-in is, what we need from you to replace it, and what you can take from us.
 
 ## In one minute
 
-1. **Five things come from you:** the festival clock, observed crowd and queues, alerts, moments, and the Creators pipeline. All five run on stand-ins today (section 1).
+1. **Five things come from you:** the festival clock, observed crowd and queues, alerts, moments, and the Creators pipeline. The first three are connected to your `/live` API; moments and Creators still run on stand-ins (section 1).
 2. **The Creators tab UI is built** and ready to drop into your admin dashboard (section 3). Its approve endpoint is a stand-in until your `/creators` endpoints exist.
 3. **David's highlight clipper overlaps your A2–A4** (footage, cutting, captions). We need to agree who does what (section 4).
 
@@ -14,9 +14,9 @@ Everything of ours lives in `schedule/`. There's no `live/` folder on `main` yet
 
 | # | Your part (plan) | Shape / endpoint | What we use it for | Our stand-in today |
 | --- | --- | --- | --- | --- |
-| 1 | **Festival clock** (base plan rule 1: "Live ops serves the current time") | Any endpoint or SSE event giving the current festival time `HH:MM`, ideally `GET /live/clock` → `{ night, ts }` | "Urmează", where friends are now, crowd levels, the end-of-night card | A constant: `FESTIVAL_NOW = '21:00'` in `schedule/web/src/lib/time.ts` |
-| 2 | **Observed crowd and queues** (replay service, derived rates) | `crowd_point` with `kind: "observed"`; queue wait per bar, food stand and toilet (queue length ÷ serving rate) | Crowd level per place; breaks placed at the quietest nearby bar | David's forecast (`kind: "forecast"`) through our `GET /api/crowd?ts=`, level = count ÷ capacity; no queue numbers |
-| 3 | **Alerts with a redirect** (playbook) | `alert`: `id, ts, poi_id, type, severity, message, action, redirect_poi_id` | The redirect nudge on attendees' phones ("bar X is busy, the quieter one is 2 min away"), and moving their break | One mocked alert in `schedule/web/src/mock/data.ts` (`bar-19` → `bar-20`), fired from Profil → "Simulează alertă Live ops" |
+| 1 | **Festival clock** (base plan rule 1: "Live ops serves the current time") | Any endpoint or SSE event giving the current festival time `HH:MM`, ideally `GET /live/clock` → `{ night, ts }` | "Urmează", where friends are now, crowd levels, the end-of-night card | **Connected:** `GET /live/clock` every 2 s, we use the `HH:MM` of `ts` (`web/src/state/LiveClock.tsx`). Offline fallback: `FESTIVAL_NOW = '21:00'` |
+| 2 | **Observed crowd and queues** (replay service, derived rates) | `crowd_point` with `kind: "observed"`; queue wait per bar, food stand and toilet (queue length ÷ serving rate) | Crowd level per place; breaks placed at the quietest nearby bar | **Connected:** `GET /live/state` every 5 s, stages: level = `count` ÷ our capacity; bars, food, toilets and gates: level from `queue_wait_min` (busy when your `level` ≥ 2), also shown as minutes. Offline fallback: David's forecast via `GET /api/crowd?ts=` |
+| 3 | **Alerts with a redirect** (playbook) | `alert`: `id, ts, poi_id, type, severity, message, action, redirect_poi_id` | The redirect nudge on attendees' phones ("bar X is busy, the quieter one is 2 min away"), and moving their break | **Connected:** `GET /live/alerts?status=active` every 5 s; attendees get alerts with `redirect_poi_id` at bars, food, toilets and gates, worded in Romanian from our place names, walk from `redirect_walk_min`. Offline fallback: the mocked alert in `web/src/mock/data.ts` (`bar-19`, `bar-20`) |
 | 4 | **Moments** (A1) | `GET /live/moments?night=&poi_id=` in the `moment` shape | Wrapped "Momentul tău", clips unlocked by the night card, Creators timeline | `schedule/contracts/fixtures/moments.json` (replay moments on headliner sets), plus David's clipper output once mapped |
 | 5 | **Creators pipeline** (A2–A4) | `POST /creators/footage`, `PATCH /creators/footage/{id}`, `POST /creators/build?night=`, `GET /creators/content?night=`, `PATCH /creators/content/{id}` | Drafts, clips and captions in the Creators tab; approved clips in Highlights and the Wrapped | `GET/PATCH /api/creators/content` in our server, over `schedule/contracts/fixtures/content.json`, with placeholder clips |
 
@@ -38,7 +38,7 @@ We also use the **nudge path** (alerts reaching phones) for the end-of-night car
   "footage_id": "f_stageA_n3", "clip_start": 1800.0, "clip_end": 1824.0, "source": "replay" }
 ```
 
-For queues we show minutes, so a queue wait in minutes next to the alert (or per place) is enough. Today our mock carries `queue_min` and `alt_queue_min` beside the alert.
+For queues we show minutes. We now take `queue_wait_min` per place from `/live/state` and join it to the alert's `poi_id` and `redirect_poi_id`; the offline mock carries `queue_min` and `alt_queue_min` beside the alert.
 
 ### How we'd like to receive live data
 
@@ -47,7 +47,7 @@ Either works for us:
 - **Pull:** `GET /live/...` endpoints we poll every few seconds.
 - **Push (preferred):** an SSE stream (we already use SSE for friend requests and Creators updates) with events like `clock`, `crowd`, `alert`.
 
-Tell us the port and paths. Our server can proxy yours so the phones keep talking to one address.
+We went with pull: our Vite dev server proxies `/live` to your port 8000, so the phones keep talking to one address. SSE stays welcome if you add it.
 
 ## 2. What you can take from us
 
@@ -112,9 +112,10 @@ Either way, two of the plan's rules apply to the clips:
 
 | # | Question | What we do until then |
 | --- | --- | --- |
-| 1 | Where does your service run (port, paths), and is it pull or SSE? | Stand-ins in section 1 |
-| 2 | Will you serve the festival clock, and can the demo control it (play, pause, jump to the end of the night)? | Fixed 21:00 |
-| 3 | Which alert types will reach attendees, and do they carry a queue time in minutes? | One mocked queue alert |
+| 1 | ~~Where does your service run?~~ Answered: port 8000, `/live/*`, pull. Connected. | - |
+| 2 | ~~Clock~~ Answered: your day is now night 3, 15:00 to 04:00, times as `HH:MM`. Connected. | 21:00 when offline |
+| 3 | Alerts: connected, and we now read your `queue_wait_min` and `redirect_queue_wait_min` on the alert. Still open: alert ids restart at `al-0001` after a reset, so we key nudges by `id` + `ts`; a unique id would be simpler. | Key `id@ts` |
+| 3b | Set audiences: connected. `wrapped/main_stage_audience.json` gives each clip of NUSHA, A$AP Rocky and Playboi Carti its crowd number (Creators, Highlights, Wrapped). A minute-by-minute series in the file would make each clip's number exact; see `TEAM_NEEDS.md`. | Straight line from `at_start` to `at_end` |
 | 4 | Moments: your A1 detector, David's clipper, or both (section 4)? | Fixture moments plus David's clips once mapped |
 | 5 | Creators: will you host the tab in your dashboard (iframe our embed or move the component), or link out to ours? | Ours at `/ops/creators` |
 | 6 | Can the end-of-night card ride your nudge path, for example an alert-like event `night_card` at the end of the night? | Home link "Confirmă seara" |
@@ -123,6 +124,6 @@ Either way, two of the plan's rules apply to the clips:
 
 1. From the repo root, run `npm --prefix schedule/server run dev`, then `npm --prefix schedule/web run dev`.
 2. Open http://localhost:5173 for the attendee app, and http://localhost:5173/ops/creators for Creators.
-3. To see the alert nudge an attendee gets today, go to Profil → "Simulează alertă Live ops".
+3. With your server on port 8000, jump the clock to an incident (for example `POST /live/clock {"time":"21:30"}`, the bar-16 slow service): the attendee phone opens the nudge by itself. Profil → "Alerta Live ops de acum" opens the current live alert (or says there is none).
 
-The demo users are Ana, Mihai, Teodora and Ioana; switch between them in Profil → "Schimbă profilul".
+The users are 12 attendees from David's simulated profiles ("Participant <device id>"); switch between them in Profil → "Schimbă profilul".

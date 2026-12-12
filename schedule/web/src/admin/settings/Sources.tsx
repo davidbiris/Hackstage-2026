@@ -20,7 +20,7 @@ export default function Sources({ stageName }: { stageName: (id: string | null) 
         <div className="overflow-x-auto">
           <table className="w-full text-[14px]" style={{ borderCollapse: 'collapse' }}>
             <thead><tr className="text-left" style={{ color: 'var(--text-2)' }}>
-              {['Set', 'Noaptea', 'Scena', 'Slot', 'Artist', 'Conectat', 'Clipuri', 'Blocate'].map((h, i) => (
+              {['Set', 'Noaptea', 'Scena', 'Slot', 'Artist', 'Conectat', 'Clipuri', 'Blocate', 'Cifre măsurate'].map((h, i) => (
                 <th key={h} className={`font-semibold py-1.5 pr-4 ${i >= 6 ? 'text-right' : ''}`}>{h}</th>
               ))}
             </tr></thead>
@@ -34,6 +34,7 @@ export default function Sources({ stageName }: { stageName: (id: string | null) 
                 <td className="py-2 pr-4" style={{ color: r.connected ? 'var(--text)' : 'var(--amber)' }}>{r.connected ? 'da' : 'nu (lipsește clips.json)'}</td>
                 <td className="py-2 pr-4 text-right tabular-nums">{r.clips}</td>
                 <td className="py-2 pr-4 text-right tabular-nums">{r.blocked}</td>
+                <td className="py-2 pr-4 text-right tabular-nums" title="Clipuri cu cifra luată din numerele măsurate pe artist; restul folosesc prognoza">{r.measured ?? 0} din {r.clips}</td>
               </tr>
             ))}</tbody>
           </table>

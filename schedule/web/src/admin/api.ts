@@ -1,112 +1,20 @@
 // Organizer dashboard data: Marius's Live ops API (/live/*, proxied by Vite to port 8000), our admin
 // endpoints (/api/admin/*, see schedule/API.md) and the existing read-only festival endpoints.
 // Types follow anomaly-detection/live/api.py and engine.py as of Dec 12.
-import { api as appApi, ApiError } from '../api/client'
+import { api as appApi } from '../api/client'
 import type { CrowdPayload, WorldData } from '../api/types'
+import { request as req, qs } from '../lib/live'
+
+// Live ops (/live): the client and types live in lib/live.ts, shared with the attendee app.
+export { live, LIVE_BASE } from '../lib/live'
+export type {
+  AlertType, ClockChange, LiveAlert, LiveClock, LiveCrowdPoint, LivePoi, LivePoiState, LiveScenario, LiveState, NewScenario, Severity,
+} from '../lib/live'
 
 /** Marius's own Live ops page. It uses absolute /map/... paths, so it is embedded from his port, same host. */
 export const OPS_DASHBOARD_URL = `${window.location.protocol}//${window.location.hostname}:8000/ops/`
 /** David's crowd simulation page, served read only by our API under /team (see API.md). */
 export const SIM_PAGE_URL = '/team/web/sim/index.html'
-
-async function req<T>(method: string, url: string, body?: unknown, headers?: Record<string, string>): Promise<T> {
-  let res: Response
-  try {
-    res = await fetch(url, {
-      method,
-      headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...headers },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    })
-  } catch {
-    throw new ApiError(0, 'Nu mă pot conecta la server.')
-  }
-  if (!res.ok) {
-    let msg = 'Ceva nu a mers. Încearcă din nou.'
-    try {
-      const j = await res.json()
-      // Our server sends { error }, FastAPI sends { detail }.
-      if (typeof j?.error === 'string') msg = j.error
-      else if (typeof j?.detail === 'string') msg = j.detail
-    } catch { /* keep default */ }
-    throw new ApiError(res.status, msg)
-  }
-  return res.json() as Promise<T>
-}
-const e = encodeURIComponent
-const qs = (o: Record<string, string | number | undefined>) => {
-  const s = Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => `${k}=${e(String(v))}`).join('&')
-  return s ? `?${s}` : ''
-}
-
-// ---------- Live ops (/live) ----------
-
-export type Severity = 'info' | 'warning' | 'critical'
-export type AlertType = 'flow_drop' | 'rush' | 'exodus' | 'crowd_leaving' | 'overcrowding' | 'evacuation'
-
-/** Festival clock. Times are ISO festival times ("2026-08-15T16:30"); `minute` counts from day_start. */
-export interface LiveClock {
-  ts: string; minute: number; running: boolean
-  /** festival minutes per real second */
-  speed: number
-  day_start: string; day_end: string; step_minutes: number
-}
-/** POST /live/clock body: any subset. `time` jumps ("HH:MM" or ISO). */
-export interface ClockChange { running?: boolean; time?: string; speed?: number }
-
-/** A monitored place, in the shared `poi` shape plus the map category. */
-export interface LivePoi { id: string; type: string; name: string; x: number; y: number; capacity: number; category: string }
-
-/** One place at one minute. Stages carry leave rates; other places carry the learned normal and the queue. */
-export interface LivePoiState {
-  poi_id: string; type: string; ts: string
-  count: number; inflow: number; outflow: number
-  severity: Severity | null
-  /** 0 none, 1 info, 2 warning, 3 critical */
-  level: number
-  leave_rate?: number; expected_leave_rate?: number | null
-  expected_in?: number; expected_out?: number; sigma_out?: number
-  queue?: number; queue_wait_min?: number
-}
-
-export interface LiveAlert {
-  id: string; ts: string; poi_id: string; type: AlertType | string
-  level: number; severity: Severity; status: 'active' | 'resolved'
-  minute: number; peak_severity: Severity; updated_ts: string; ended_ts: string | null
-  message: string; action: string; peak_message: string; peak_action: string
-  redirect_poi_id: string | null; redirect_walk_min?: number | null
-  signal?: string; observed?: number; baseline?: number; deviation_pct?: number; queue?: number
-}
-
-export interface LiveState { clock: LiveClock; ts: string; minute: number; pois: LivePoiState[]; alerts: LiveAlert[] }
-
-/** `crowd_point` rows from the live counts (kind "observed"). */
-export interface LiveCrowdPoint { poi_id: string; ts: string; count: number; inflow: number; outflow: number; kind: 'observed'; lineup_version: number | null }
-
-export interface LiveScenario {
-  id: string; kind: string; poi_id: string
-  /** minutes from day_start */
-  start: number; end: number
-  params: Record<string, unknown>
-  start_ts: string; end_ts: string
-}
-/** kind: clog, slow_service, outage, surge, exodus (toilet, bar, food, experience, gate); surge, show_stopped, exodus (stage). */
-export interface NewScenario { kind: string; poi_id: string; start?: string; duration?: number; params?: Record<string, unknown> }
-
-export const live = {
-  clock: () => req<LiveClock>('GET', '/live/clock'),
-  setClock: (change: ClockChange) => req<LiveClock>('POST', '/live/clock', change),
-  pois: () => req<LivePoi[]>('GET', '/live/pois'),
-  state: () => req<LiveState>('GET', '/live/state'),
-  alerts: (status: 'active' | 'all' = 'active') => req<LiveAlert[]>('GET', `/live/alerts${qs({ status })}`),
-  /** Minute by minute, default the last 120 minutes up to now. */
-  series: (poiId: string, q: { start?: string; end?: string } = {}) => req<LivePoiState[]>('GET', `/live/series/${e(poiId)}${qs(q)}`),
-  crowd: (q: { poi_id?: string; start?: string; end?: string; step?: number } = {}) => req<LiveCrowdPoint[]>('GET', `/live/crowd${qs(q)}`),
-  scenarios: () => req<LiveScenario[]>('GET', '/live/scenarios'),
-  addScenario: (s: NewScenario) => req<LiveScenario>('POST', '/live/scenarios', s),
-  removeScenario: (id: string) => req<{ removed: string }>('DELETE', `/live/scenarios/${e(id)}`),
-  /** Start the day again: "demo" with the scripted incidents, "none" for a normal day. */
-  reset: (script: 'demo' | 'none' = 'demo', seed?: number) => req<{ clock: LiveClock; scenarios: number }>('POST', '/live/reset', { script, ...(seed !== undefined ? { seed } : {}) }),
-}
 
 // ---------- our admin API (/api/admin) ----------
 
@@ -131,9 +39,12 @@ export interface Clashes { night: number; fans_with_clash: number; pairs: ClashP
 export interface ClipSource {
   set_dir: string | null; night: number | null; poi_id: string | null; slot_id: string | null; artist: string | null
   connected: boolean; clips: number; blocked: number
+  /** clips whose crowd number comes from the measured counts per artist (the rest: official figure or forecast) */
+  measured: number
 }
 
-export interface DemoSettings { wrapped_released: boolean }
+/** `test_clips`: clips without cleared rights may be approved and shown in the attendee app (demo only, never published). */
+export interface DemoSettings { wrapped_released: boolean; test_clips: boolean }
 export interface DemoReset { ok: true; cleared: { attendance: number; attendance_nights: number; content_overrides: number; wrapped_events: number } }
 
 export type AggregateRow = { artist_id: string; count: number }
@@ -144,7 +55,7 @@ export const admin = {
   clashes: (night?: number) => req<Clashes>('GET', `/api/admin/clashes${qs({ night })}`),
   sources: () => req<ClipSource[]>('GET', '/api/admin/sources'),
   demo: () => req<DemoSettings>('GET', '/api/admin/demo'),
-  setDemo: (s: DemoSettings) => req<DemoSettings>('POST', '/api/admin/demo', s),
+  setDemo: (s: Partial<DemoSettings>) => req<DemoSettings>('POST', '/api/admin/demo', s),
   resetDemo: () => req<DemoReset>('POST', '/api/admin/demo/reset'),
 
   // Existing read-only endpoints the dashboard also uses.
@@ -205,3 +116,20 @@ export interface Recap {
 export const adminLineup = (night: number) => req<AdminLineup>('GET', `/api/admin/lineup${qs({ night })}`)
 export const forecastTotals = () => req<ForecastTotals>('GET', '/api/admin/forecast/totals')
 export const recap = () => req<Recap>('GET', '/api/admin/recap')
+
+/** GET /api/admin/attendance: the demo night's attendance, aggregated. `day`, `stages`, `sets` and `places`
+ *  come from David's forecast of the simulated day; `camera` is Marius's camera-counted main stage, on his own
+ *  (bigger) day, so its numbers are not comparable with the rest. */
+export interface AttendanceWrap {
+  night: number; date: string | null; festival_name: string
+  day: { people_through_gates: number | null; peak_on_site: { ts: string; count: number } | null; bin_minutes: number }
+  stages: { stage_id: string; stage_name: string; capacity: number; peak: number | null; peak_ts: string | null; artist: string | null; fill: number | null }[]
+  /** every set with people at its stage, biggest audience first */
+  sets: { slot_id: string; artist: string; stage_id: string; stage_name: string; start: string; end: string; peak: number; peak_ts: string; average: number }[]
+  /** people arriving at each kind of place, summed over the day */
+  places: { type: string; label: string; places: number; visits: number; busiest: { poi_id: string; name: string; visits: number } | null }[]
+  camera: { attendees: number | null; counting_since: string | null; sets: { artist: string; start: string; end: string; people: number; average: number | null }[] } | null
+  /** short Romanian post from the forecast day, fixed template */
+  post_ro: string
+}
+export const attendanceWrap = () => req<AttendanceWrap>('GET', '/api/admin/attendance')

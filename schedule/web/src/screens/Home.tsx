@@ -1,10 +1,11 @@
-import { AlertTriangle, Bell, ChevronRight, MoonStar, RefreshCw, User } from 'lucide-react'
-// MOCK until live ops: the lineup-changed card and the queue nudge below are demo content (names resolved from the world).
-import { alerts, lineup_changes } from '../mock/data'
+import { AlertTriangle, Bell, ChevronRight, MoonStar, User } from 'lucide-react'
 import { nextShow, whereAt } from '../lib/plan'
+import { nudgeText } from '../lib/nudge'
 import { Walk } from '../components/WalkSegment'
 import { Avatar, Card, Heading, IconButton, SearchField } from '../components/ui'
 import { useApp, useEmbed, useFriendFavs, useGo, useWorld } from '../state/AppContext'
+import { useNow } from '../state/LiveClock'
+import { useLiveFeed } from '../state/LiveFeed'
 import { api } from '../api/client'
 import { useQuery } from '../api/query'
 import { FESTIVAL } from '../theme'
@@ -15,17 +16,17 @@ export default function Home() {
   const embed = useEmbed()
   const go = useGo()
   const W = useWorld()
-  const { favs, favsReady, moved, setNudgeOpen, friendsQ } = useApp()
+  const { favs, favsReady, setNudgeOpen, friendsQ } = useApp()
+  const now = useNow()
+  const { nudge, dismissed } = useLiveFeed()
   const { byId } = useFriendFavs()
   const mine = [...favs]
-  const next = nextShow(mine, W)
-  const here = whereAt(mine, W)?.poi_id
+  const next = nextShow(mine, W, now)
+  const here = whereAt(mine, W, now)?.poi_id
   const w = next && here ? W.walk(here, next.poi_id) : null
-  const changes = lineup_changes.filter((c) => favs.has(c.slot_id) && W.slotById(c.slot_id))
-  const hasNudge = !moved && favs.size > 0
+  const hasNudge = !!nudge && !dismissed(nudge.key)
+  const nt = nudge && nudgeText(nudge, W)
   const friends = friendsQ.data?.friends ?? []
-  const alert = alerts[0]
-  const altWalk = W.walk(alert.poi_id, alert.redirect_poi_id)
   // The organizer can hold the Wrapped back (Setări și demo). Unknown (error, older server) = released.
   const demoQ = useQuery('demo', api.demo)
   const wrappedReleased = demoQ.data?.wrapped_released !== false
@@ -67,11 +68,11 @@ export default function Home() {
             <button onClick={() => go('favorite', 'tab=mine')} className="mt-3 text-[15px] font-semibold" style={{ color: 'var(--accent-text)' }}>Vezi ziua mea</button>
           </Card>
         )}
-        {hasNudge && (
+        {hasNudge && nudge && nt && (
           <Card tint>
-            <div className="font-head text-[17px] flex items-center gap-2"><AlertTriangle size={18} color="var(--accent-text)" />{W.poiById(alert.poi_id).name} e aglomerat</div>
-            <div className="text-[14px] mt-1" style={{ color: 'var(--text-2)' }}>{W.poiById(alert.redirect_poi_id).name} e {altWalk ? `la ${altWalk.minutes} min` : 'aproape'}, coadă {alert.alt_queue_min} min.</div>
-            <button onClick={() => setNudgeOpen(true)} className="mt-2 text-[15px] font-semibold" style={{ color: 'var(--accent-text)' }}>{alert.action}</button>
+            <div className="font-head text-[17px] flex items-center gap-2"><AlertTriangle size={18} color="var(--accent-text)" />{nt.title}</div>
+            <div className="text-[14px] mt-1" style={{ color: 'var(--text-2)' }}>{nt.short}</div>
+            <button onClick={() => setNudgeOpen(true)} className="mt-2 text-[15px] font-semibold" style={{ color: 'var(--accent-text)' }}>Vezi alternativa</button>
           </Card>
         )}
         <div>
@@ -81,7 +82,7 @@ export default function Home() {
           {friendsQ.data && friends.length === 0 && <div className="text-[15px]" style={{ color: 'var(--text-2)' }}>Încă niciun prieten. Adaugă din tab-ul Prieteni.</div>}
           <div className="hscroll -mx-5 px-5">
             {friends.map((f) => {
-              const at = whereAt(byId[f.id] ?? [], W)
+              const at = whereAt(byId[f.id] ?? [], W, now)
               return (
               <button key={f.id} className="shrink-0 flex flex-col items-center gap-1 py-1" style={{ width: 96 }} onClick={() => go('friends')}>
                 <Avatar id={f.id} size={48} />
@@ -92,15 +93,6 @@ export default function Home() {
             })}
           </div>
         </div>
-        {changes.length > 0 && (
-          <Card onClick={() => go('favorite', 'tab=mine')} className="flex items-center gap-3">
-            <div className="flex-1">
-              <div className="font-head text-[17px] flex items-center gap-2"><RefreshCw size={18} color="var(--accent-text)" />Lineup-ul s-a schimbat</div>
-              <div className="text-[14px]" style={{ color: 'var(--text-2)' }}>{changes.length} {changes.length === 1 ? 'modificare' : 'modificări'} în Lineup-ul meu</div>
-            </div>
-            <ChevronRight size={20} color="var(--text-2)" />
-          </Card>
-        )}
       </div>
     </div>
   )
