@@ -1,0 +1,178 @@
+{
+ "label": "GALAXIA night, Saturday 18 July 2026 (constructed running order)",
+ "date": "2026-07-18",
+ "gates_open": "16:00",
+ "note": "Artists and venues are from the real 2026 lineup; set times are invented for the simulation.",
+ "slots": [
+  {
+   "id": "slot-01",
+   "stage_id": "stage-A",
+   "artist_id": "artist-dj-faby",
+   "artist": "DJ Faby",
+   "start": "18:00",
+   "end": "19:00",
+   "billing": 1,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-02",
+   "stage_id": "stage-A",
+   "artist_id": "artist-dj-asto",
+   "artist": "DJ Asto",
+   "start": "19:15",
+   "end": "20:15",
+   "billing": 1,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-03",
+   "stage_id": "stage-A",
+   "artist_id": "artist-clean-bandit",
+   "artist": "Clean Bandit",
+   "start": "20:30",
+   "end": "21:40",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-04",
+   "stage_id": "stage-A",
+   "artist_id": "artist-inna",
+   "artist": "INNA",
+   "start": "21:55",
+   "end": "23:05",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-05",
+   "stage_id": "stage-A",
+   "artist_id": "artist-ozuna",
+   "artist": "Ozuna",
+   "start": "23:20",
+   "end": "00:50",
+   "billing": 3,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-06",
+   "stage_id": "stage-A",
+   "artist_id": "artist-hugel",
+   "artist": "HUGEL",
+   "start": "01:05",
+   "end": "03:00",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-07",
+   "stage_id": "stage-B",
+   "artist_id": "artist-emaa",
+   "artist": "Emaa",
+   "start": "19:00",
+   "end": "19:45",
+   "billing": 1,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-08",
+   "stage_id": "stage-B",
+   "artist_id": "artist-andrei-banuta",
+   "artist": "Andrei Bănuță",
+   "start": "20:00",
+   "end": "20:45",
+   "billing": 1,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-09",
+   "stage_id": "stage-B",
+   "artist_id": "artist-theo-rose",
+   "artist": "Theo Rose",
+   "start": "21:00",
+   "end": "22:00",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-10",
+   "stage_id": "stage-B",
+   "artist_id": "artist-carla-s-dreams",
+   "artist": "Carla's Dreams",
+   "start": "22:15",
+   "end": "23:15",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-11",
+   "stage_id": "stage-B",
+   "artist_id": "artist-puya",
+   "artist": "Puya",
+   "start": "23:30",
+   "end": "00:30",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-12",
+   "stage_id": "stage-C",
+   "artist_id": "artist-babasha",
+   "artist": "Babasha",
+   "start": "20:00",
+   "end": "21:00",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-13",
+   "stage_id": "stage-C",
+   "artist_id": "artist-jador",
+   "artist": "Jador",
+   "start": "21:15",
+   "end": "22:15",
+   "billing": 1,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-14",
+   "stage_id": "stage-C",
+   "artist_id": "artist-tzanca-uraganu",
+   "artist": "Tzancă Uraganu",
+   "start": "22:30",
+   "end": "23:45",
+   "billing": 3,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-15",
+   "stage_id": "stage-C",
+   "artist_id": "artist-luis-gabriel",
+   "artist": "Luis Gabriel",
+   "start": "00:00",
+   "end": "01:30",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-16",
+   "stage_id": "stage-D",
+   "artist_id": "artist-micutu",
+   "artist": "Micuțu",
+   "start": "20:00",
+   "end": "21:15",
+   "billing": 2,
+   "lineup_version": 1
+  },
+  {
+   "id": "slot-17",
+   "stage_id": "stage-D",
+   "artist_id": "artist-bordea",
+   "artist": "Bordea",
+   "start": "22:00",
+   "end": "23:15",
+   "billing": 2,
+   "lineup_version": 1
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "profiles": 33037,
+ "by_pukkelpop_day": {
+  "day1": 12310,
+  "day2": 10483,
+  "day3": 10244
+ },
+ "demo_day": "GALAXIA night, Saturday 18 July 2026 (constructed running order)",
+ "assumptions": {
+  "taste_concentration": 1.5,
+  "taste_floor": 0.25,
+  "favourite_popularity_power": 0.7,
+  "favourites_min_max": [
+   2,
+   8
+  ],
+  "ro_listeners_when_missing": 5000,
+  "group_size_shares": {
+   "1": 0.14,
+   "2": 0.34,
+   "3": 0.18,
+   "4": 0.18,
+   "5": 0.08,
+   "6": 0.08
+  },
+  "origin_shares": {
+   "Bucharest": 0.38,
+   "other Romania": 0.37,
+   "Constanța county": 0.08,
+   "abroad": 0.17
+  },
+  "arrival_mode_shares": {
+   "car": 0.4,
+   "train": 0.12,
+   "bus": 0.1,
+   "camping": 0.1,
+   "walk from Costinești": 0.28
+  },
+  "age_band_shares": {
+   "16-17": 0.07,
+   "18-24": 0.43,
+   "25-34": 0.32,
+   "35-44": 0.12,
+   "45+": 0.06
+  },
+  "drinks_per_hour_range": [
+   0.2,
+   1.3
+  ],
+  "meals_range": [
+   0,
+   2
+  ],
+  "toilet_interval_min_range": [
+   60,
+   150
+  ],
+  "app_user_share": 0.65,
+  "walk_speed_mps_range": [
+   1.0,
+   1.4
+  ],
+  "must_see_bonus": 3.0,
+  "ticketed_venue_bonus": 4.0,
+  "arena_ticket_base": 0.4,
+  "arena_ticket_big_stage_bonus": 0.15,
+  "arena_ticket_taste_pull": 0.4,
+  "beraria_ticket_base": 0.06,
+  "beraria_ticket_per_taste": 0.8,
+  "fool_ticket_base": 0.02,
+  "fool_ticket_per_taste": 0.6
+ },
+ "checks": {
+  "chosen_outside_presence_window": 0,
+  "chosen_overlapping": 0,
+  "corr_real_stage_stops_vs_chosen_sets": 0.752
+ },
+ "chosen_sets_per_profile": 2.44,
+ "ticket_shares": {
+  "stage-A": 0.424,
+  "stage-C": 0.218,
+  "stage-D": 0.03
+ },
+ "demand_note": "Counts below are over all three Pukkelpop days (~11k profiles each); one simulated day uses one day's profiles.",
+ "demand_per_slot": {
+  "slot-01": {
+   "artist": "DJ Faby",
+   "stage": "stage-A",
+   "start": "18:00",
+   "profiles": 1854
+  },
+  "slot-02": {
+   "artist": "DJ Asto",
+   "stage": "stage-A",
+   "start": "19:15",
+   "profiles": 2264
+  },
+  "slot-03": {
+   "artist": "Clean Bandit",
+   "stage": "stage-A",
+   "start": "20:30",
+   "profiles": 6995
+  },
+  "slot-04": {
+   "artist": "INNA",
+   "stage": "stage-A",
+   "start": "21:55",
+   "profiles": 8431
+  },
+  "slot-05": {
+   "artist": "Ozuna",
+   "stage": "stage-A",
+   "start": "23:20",
+   "profiles": 6590
+  },
+  "slot-06": {
+   "artist": "HUGEL",
+   "stage": "stage-A",
+   "start": "01:05",
+   "profiles": 2158
+  },
+  "slot-07": {
+   "artist": "Emaa",
+   "stage": "stage-B",
+   "start": "19:00",
+   "profiles": 7609
+  },
+  "slot-08": {
+   "artist": "Andrei Bănuță",
+   "stage": "stage-B",
+   "start": "20:00",
+   "profiles": 5617
+  },
+  "slot-09": {
+   "artist": "Theo Rose",
+   "stage": "stage-B",
+   "start": "21:00",
+   "profiles": 9417
+  },
+  "slot-10": {
+   "artist": "Carla's Dreams",
+   "stage": "stage-B",
+   "start": "22:15",
+   "profiles": 8538
+  },
+  "slot-11": {
+   "artist": "Puya",
+   "stage": "stage-B",
+   "start": "23:30",
+   "profiles": 7974
+  },
+  "slot-12": {
+   "artist": "Babasha",
+   "stage": "stage-C",
+   "start": "20:00",
+   "profiles": 3643
+  },
+  "slot-13": {
+   "artist": "Jador",
+   "stage": "stage-C",
+   "start": "21:15",
+   "profiles": 2048
+  },
+  "slot-14": {
+   "artist": "Tzancă Uraganu",
+   "stage": "stage-C",
+   "start": "22:30",
+   "profiles": 4626
+  },
+  "slot-15": {
+   "artist": "Luis Gabriel",
+   "stage": "stage-C",
+   "start": "00:00",
+   "profiles": 1981
+  },
+  "slot-16": {
+   "artist": "Micuțu",
+   "stage": "stage-D",
+   "start": "20:00",
+   "profiles": 457
+  },
+  "slot-17": {
+   "artist": "Bordea",
+   "stage": "stage-D",
+   "start": "22:00",
+   "profiles": 439
+  }
+ },
+ "top_favourites": [
+  [
+   "Lazy Ed",
+   5719
+  ],
+  [
+   "Puya",
+   5632
+  ],
+  [
+   "Rareș",
+   5443
+  ],
+  [
+   "Smiley",
+   4985
+  ],
+  [
+   "INNA",
+   4896
+  ],
+  [
+   "Irina Rimes",
+   4773
+  ],
+  [
+   "Alina Eremia",
+   4754
+  ],
+  [
+   "Theo Rose",
+   4541
+  ],
+  [
+   "Tzancă Uraganu",
+   4451
+  ],
+  [
+   "Carla's Dreams",
+   4275
+  ],
+  [
+   "Delia",
+   4211
+  ],
+  [
+   "Mario",
+   4171
+  ],
+  [
+   "Babasha",
+   4045
+  ],
+  [
+   "AMI",
+   3968
+  ],
+  [
+   "BDLP",
+   3810
+  ],
+  [
+   "Costel Biju",
+   3724
+  ],
+  [
+   "The Motans",
+   3564
+  ],
+  [
+   "Liviu Teodorescu",
+   3359
+  ],
+  [
+   "Alex Botea",
+   3342
+  ],
+  [
+   "Luis Gabriel",
+   3272
+  ]
+ ]
+}
