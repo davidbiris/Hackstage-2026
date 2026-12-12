@@ -1,172 +1,233 @@
-/* Live ops dashboard: layout and panels on top of the shared map's styles (web/map/map.css). */
+/* Live ops dashboard, in the look of the organizer dashboard it is shown in (schedule/web/src/admin):
+   its colours, its two typefaces, its panels, buttons and severity tags. This file sits on top of
+   the shared map's styles (web/map/map.css), which it restyles from here and never edits. */
 :root {
-  --purple-dark: #4a1150;
-  --good: #0aac23;
-  --info: #fbb315;
-  --warning: #f18a59;
-  --critical: #dc3c3d;
-  --series: #257de0;
-  --text-2: #666666;
-  --grid: #e7e7e7;
-  --axis: #c2c2c2;
+  color-scheme: dark;
+  /* The organizer dashboard's theme. These are the values in schedule/contracts/festival.json;
+     /ops/theme.css, loaded after this file, replaces them with whatever that file says now. */
+  --page: #040508; --bg: #07090d; --surface: #15171c; --surface-2: #1f2126; --border: #2a2d33;
+  --text: #ffffff; --text-2: #9a9da3; --text-sub: #c8cbd2;
+  --accent: #76f94c; --on-accent: #000000; --accent-2: #d63af0; --accent-avatar: #3fae27;
+  --green: #2dd4bf; --green-bg: #0e2a27; --amber: #f5c26b; --amber-bg: #33270f; --red: #ff7a7a; --red-bg: #3a1616;
+  --map-bg: #0b0b0f; --map-site: #111217; --map-lawn: #14201a; --map-venue: #1a1a22; --map-road: #202028;
+  --font-head: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  /* the shared map's own names, pointed at the theme */
+  --ink: var(--text); --muted: var(--text-2); --line: var(--border); --panel: var(--bg);
+  --pink: var(--accent-2); --purple: var(--accent-2); --ground: var(--map-site); --field: var(--map-bg);
 }
+html, body { font-family: var(--font-body); color: var(--text); }
+body { background: var(--map-bg); font-size: 14px; -webkit-font-smoothing: antialiased; }
+button, select, input { font: inherit; color: inherit; }
+input[type=checkbox], input[type=range] { accent-color: var(--accent); }
 
 /* map.css lays the page out as [its panel | the map]. Live ops adds a bar above the map and a panel on its right. */
 #main { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; }
 #work { flex: 1; min-height: 0; display: flex; }
 #stage { height: auto; min-width: 0; }
 #ops { width: 400px; flex: none; }
-#topbar, #ops { font-size: 14px; }
+
+.hint { margin: 6px 0 0; color: var(--text-2); font-size: 13px; line-height: 1.45; }
+.btn, select {
+  height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: transparent; color: var(--text-sub); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+select { padding: 0 8px; background: var(--bg); color: var(--text); }
+.btn:hover { background: var(--surface-2); color: var(--text); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, #fff); color: var(--on-accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- left panel (the map's own: search, filters, layers) ---------- */
+#panel { width: 248px; padding: 20px 16px; gap: 20px; background: var(--bg); border-right: 1px solid var(--border); }
+#panel h1 { font: 900 22px/1.1 var(--font-head); letter-spacing: .04em; text-transform: uppercase; }
+#panel .sub { margin: 4px 0 0; color: var(--text-2); font-size: 13px; }
+#panel h2 { margin: 0 0 8px; font: 600 13px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text-2); }
 #panel .hint { font-size: 12px; }
-#status { position: absolute; left: 12px; top: 10px; margin: 0; padding: 4px 9px; border-radius: 6px; font-size: 12.5px;
-  background: #fff; border: 1px solid var(--line); }
+#search { height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+#search::placeholder { color: var(--text-2); }
+#search:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+#results li { border-radius: 8px; color: var(--text-sub); }
+#results li:hover, #results li.active { background: var(--surface-2); color: var(--text); }
+.chip span.lbl, .toggle { color: var(--text-sub); }
+.chip .n, #meta { color: var(--text-2); }
+#legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+#legend li, .sev { display: flex; align-items: center; gap: 7px; }
+#legend .hint { margin: 0; font-size: 12px; }
+.sev-icon { width: 14px; height: 14px; flex: none; }
+/* shown inside the organizer dashboard, the page needs no title of its own */
+.embedded #panel > header { display: none; }
+
+/* ---------- the map, in the theme's dark map colours ---------- */
+.a-field { fill: var(--map-bg); }
+.a-site { fill: var(--map-site); stroke: var(--border); }
+.a-lawn { fill: var(--map-lawn); }
+.a-beach { fill: #1a1811; }
+.a-sea { fill: #0b1822; }
+.a-camping { fill: #0f1712; }
+.a-parking { fill: #131418; }
+.a-helipad { fill: #191a1f; stroke: var(--border); }
+.a-road { fill: var(--map-road); }
+.a-building { fill: #2a2231; opacity: 1; }
+.a-plaza, .a-stalls { fill: var(--map-venue); opacity: 1; }
+.a-venue { fill: var(--map-venue); opacity: 1; }
+.a-stage { fill: color-mix(in srgb, var(--accent-2) 45%, var(--map-bg)); stroke: var(--accent-2); }
+.a-audience { fill: var(--accent-2); }
+.rail { stroke: #2c2f35; }
+.rail-ties { stroke: var(--surface); }
+.tree { fill: #1b2f20; }
+.tree.d { fill: #16261a; }
+.planet { opacity: .45; stroke: none; }
+.camp-tent { fill: #2e1f36; }
+.zip { stroke: var(--text-2); }
+.lbl-place { fill: var(--text-2); opacity: .9; }
+.walk line { stroke: var(--text-sub); }
+.walk line.link { stroke: var(--accent-2); }
+.walk circle { fill: var(--bg); stroke: var(--text-sub); }
+.poi circle.bg { stroke: var(--map-bg); }
+.poi .name { fill: var(--text); stroke: var(--map-bg); }
+
+#card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 10px 30px #000a; color: var(--text); }
+#card .cat { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--text-2); }
+#card .desc { color: var(--text-sub); }
+#card dt, #card .est { color: var(--text-2); }
+#hud button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: none; }
+#hud button:hover { background: var(--surface-2); }
+#coords { color: var(--text-2); background: color-mix(in srgb, var(--bg) 85%, transparent); }
+#status { position: absolute; left: 12px; top: 12px; margin: 0; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  background: var(--amber-bg); color: var(--amber); }
 #status:empty { display: none; }
 
-button, select, input { font: inherit; color: inherit; }
-.hint { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
-.btn {
-  padding: 7px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer;
-}
-.btn:hover { background: #f5eef7; }
-.btn.primary { background: var(--purple); border-color: var(--purple); color: #fff; }
-.btn.primary:hover { background: var(--purple-dark); }
-.btn:disabled { opacity: .5; cursor: default; }
-
-/* ---------- map status ---------- */
 /* a place in alert takes the alert colour, grows and gets a halo (added by mapbridge.js) */
-.poi .halo { opacity: .45; pointer-events: none; }
-.poi.sev-critical .halo { opacity: .6; animation: alarm 1s ease-in-out infinite; }
-@keyframes alarm { 50% { opacity: .2; } }
+.poi .halo { opacity: .4; pointer-events: none; }
+/* the one moving thing on the map: a critical alert that is on now */
+.poi.sev-critical .halo { opacity: .55; animation: alarm 1s ease-in-out infinite; }
+@keyframes alarm { 50% { opacity: .15; } }
 /* small markers (stands, bars, toilets) also grow; stages and gates are big enough and carry a name */
 .poi.small.sev-info .m { transform: scale(calc(var(--k) * 1.2)); }
 .poi.small.sev-warning .m { transform: scale(calc(var(--k) * 1.4)); }
 .poi.small.sev-critical .m { transform: scale(calc(var(--k) * 1.6)); }
-/* yellow is too light for a white glyph, so the icon turns dark on an info marker */
-.poi.sev-info .m > text:not(.name) { fill: #2a1030; }
-.poi.sev-info .m > path { stroke: #2a1030; }
+/* the alert colours are light, so the icon on a marker in alert turns dark */
+.poi[class*="sev-"] .m > text:not(.name) { fill: var(--bg); }
+.poi[class*="sev-"] .m > path { stroke: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .poi.sev-critical .halo { animation: none; } }
 /* the live line added to the map's hover card */
 #card .live-line { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-weight: 600; }
-#card .live-line .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+#card .live-line .dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
 /* a selected place has its details in the right panel, so its pinned card stays small */
 .has-selection #card { min-width: 0; }
 .has-selection #card dl, .has-selection #card .desc, .has-selection #card .est { display: none; }
 
-#legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
-#legend li, .sev { display: flex; align-items: center; gap: 7px; }
-.sev-icon { width: 14px; height: 14px; flex: none; }
+/* ---------- top bar: the festival clock ---------- */
+#topbar { display: flex; align-items: center; gap: 16px; height: 64px; flex: none; padding: 0 20px;
+  border-bottom: 1px solid var(--border); background: var(--bg); }
+.clock { display: flex; flex-direction: column; min-width: 76px; }
+.clock strong { font: 800 22px/1 var(--font-head); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.clock span { margin-top: 4px; color: var(--text-2); font-size: 12px; }
+.speed { display: flex; align-items: center; }
+.speed select { max-width: 170px; }
 
-/* ---------- top bar ---------- */
-#topbar {
-  display: flex; align-items: center; gap: 18px; padding: 10px 18px;
-  border-bottom: 1px solid var(--line); background: #fff;
-}
-.clock { display: flex; flex-direction: column; line-height: 1.1; min-width: 78px; }
-.clock strong { font-size: 28px; font-weight: 700; }
-.clock span { color: var(--muted); font-size: 12px; }
-.speed { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 2px; }
-.speed select { padding: 5px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; }
-
-.timeline { flex: 1; min-width: 160px; }
+.timeline { flex: 1; min-width: 220px; }
 /* the incident marks sit in their own row above the slider, so both stay clickable */
 #incidents { position: relative; height: 10px; margin: 0 8px 2px; }
-#incidents button {
-  position: absolute; top: 0; height: 10px; min-width: 8px; padding: 0; border: 0; border-radius: 3px;
-  background: var(--ink); opacity: .55; cursor: pointer;
-}
-#scrub { display: block; width: 100%; margin: 0; accent-color: var(--purple); }
-#incidents button:hover, #incidents button:focus-visible { opacity: 1; outline: 2px solid var(--purple); outline-offset: 1px; }
+#incidents button { position: absolute; top: 0; height: 10px; min-width: 8px; padding: 0; border: 0; border-radius: 3px;
+  background: var(--text-sub); opacity: .45; cursor: pointer; }
+#incidents button:hover, #incidents button:focus-visible { opacity: 1; }
+#scrub { display: block; width: 100%; margin: 0; }
 /* hour labels under the slider, placed by ops.js at their time; same side margins as the incident marks */
-.timeline .ends { position: relative; height: 14px; margin: 0 8px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.timeline .ends { position: relative; height: 14px; margin: 0 8px; color: var(--text-2); font-size: 11px; font-variant-numeric: tabular-nums; }
 .timeline .ends span { position: absolute; top: 0; transform: translateX(-50%); }
 .timeline .ends span:first-child { transform: none; }
 
-#counts { display: flex; gap: 14px; }
-#counts .sev { font-size: 13px; color: var(--muted); }
-#counts .sev strong { color: var(--ink); font-size: 18px; font-weight: 700; }
+#counts { display: flex; gap: 16px; }
+#counts .sev { font-size: 13px; color: var(--text-2); }
+#counts .sev strong { color: var(--text); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
 body.rewinding #stage, body.rewinding #ops { opacity: .55; transition: opacity .2s; }
 
 /* ---------- right panel ---------- */
-#ops { overflow-y: auto; border-left: 1px solid var(--line); background: #fff; }
-#ops > section { padding: 16px 18px; }
-#ops > section + section { border-top: 1px solid var(--line); }
-#ops h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin: 0 0 8px; }
-#ops h3 { margin: 0; font-size: 19px; line-height: 1.2; }
-#ops h4 { margin: 16px 0 6px; font-size: 13px; font-weight: 600; }
+#ops { overflow-y: auto; border-left: 1px solid var(--border); background: var(--bg); }
+#ops > section { padding: 20px; }
+#ops > section + section { border-top: 1px solid var(--border); }
+#ops h2 { margin: 0; font: 800 15px/1.25 var(--font-head); letter-spacing: .04em; text-transform: uppercase; }
+#ops h3 { margin: 0; font: 800 18px/1.2 var(--font-head); letter-spacing: .04em; text-transform: uppercase; }
+#ops h4 { margin: 20px 0 8px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
 
-.alerts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.alert {
-  display: block; width: 100%; text-align: left; padding: 10px 12px; cursor: pointer;
-  border: 1px solid var(--line); border-left: 5px solid var(--axis); border-radius: 8px; background: #fff;
-}
-.alert:hover, .alert:focus-visible { background: #faf7fb; outline: none; border-color: var(--purple); }
-.alert.info { border-left-color: var(--info); }
-.alert.warning { border-left-color: var(--warning); }
-.alert.critical { border-left-color: var(--critical); }
-.alert.resolved { border-left-color: var(--axis); }
-.alert .head { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
-.alert .head strong { color: var(--ink); text-transform: uppercase; letter-spacing: .6px; font-size: 11.5px; }
-.alert .head time { margin-left: auto; font-variant-numeric: tabular-nums; }
-.alert .msg { margin: 5px 0 0; }
-.alert .act { margin: 5px 0 0; font-weight: 600; }
-.alert.resolved .msg { color: var(--muted); }
-#earlier { margin-top: 14px; }
-#earlier summary { cursor: pointer; color: var(--muted); font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+/* severity is a tag with its own shape and its name, never colour alone */
+.sev-tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; flex: none; border-radius: 6px;
+  background: var(--surface-2); color: var(--text-sub); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sev-tag.warning { background: var(--amber-bg); color: var(--amber); }
+.sev-tag.critical { background: var(--red-bg); color: var(--red); }
+.sev-tag .sev-icon { width: 11px; height: 11px; }
+
+.alerts { list-style: none; margin: 8px 0 0; padding: 0; }
+.alerts li + li { border-top: 1px solid var(--border); }
+.alert { display: block; width: calc(100% + 16px); margin: 0 -8px; padding: 12px 8px; text-align: left; cursor: pointer;
+  border: 0; border-radius: 10px; background: none; }
+.alert:hover, .alert:focus-visible { background: var(--surface); outline: none; }
+.alert .head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.alert .place { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; }
+.alert .head time { margin-left: auto; flex: none; color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.alert .msg { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
+.alert .act { margin: 6px 0 0; color: var(--text-sub); font-size: 13px; line-height: 1.4; }
+.alert .act span { color: var(--text-2); }
+.alert.resolved .msg, .alert.resolved .place { color: var(--text-2); }
+#no-alerts { margin-top: 8px; font-size: 14px; }
+#earlier { margin-top: 16px; }
+#earlier summary, .table-view summary, #zones summary { cursor: pointer; color: var(--text-2); font-size: 13px; font-weight: 600; }
 
 #poi { position: relative; }
-#poi-close { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 6px; }
-#poi-name { padding-right: 26px; }
-#poi-sub { margin: 3px 0 0; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-#poi-sub .sev { color: var(--ink); font-weight: 600; }
+#poi-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border: 0; border-radius: 10px; background: none;
+  color: var(--text-2); font-size: 22px; line-height: 1; cursor: pointer; }
+#poi-close:hover { background: var(--surface-2); color: var(--text); }
+#poi-name { padding-right: 36px; }
+#poi-sub { margin: 6px 0 0; color: var(--text-2); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-.tile { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
-.tile .label { color: var(--muted); font-size: 12px; }
-.tile .value { font-size: 20px; font-weight: 600; line-height: 1.2; }
-.tile .note { color: var(--muted); font-size: 11.5px; }
+.tile { min-width: 0; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.tile .label { color: var(--text-2); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.tile .value { margin-top: 4px; font: 700 20px/1.2 var(--font-head); font-variant-numeric: tabular-nums; }
+.tile .note { margin-top: 2px; color: var(--text-2); font-size: 12px; line-height: 1.35; }
 
 /* ---------- charts ---------- */
 .chart { position: relative; }
 .chart > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart text { font-size: 11px; fill: var(--text-2); font-variant-numeric: tabular-nums; }
-.chart .grid { stroke: var(--grid); stroke-width: 1; }
-.chart .axis { stroke: var(--axis); stroke-width: 1; }
-.chart .band { fill: #191919; fill-opacity: .08; }
+.chart .grid { stroke: var(--surface-2); stroke-width: 1; }
+.chart .axis { stroke: var(--border); stroke-width: 1; }
+.chart .band { fill: var(--text); fill-opacity: .07; }
 .chart .normal { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
-.chart .observed { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.chart .end { fill: var(--series); stroke: #fff; stroke-width: 2; }
+.chart .observed { fill: none; stroke: var(--accent-avatar); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .end { fill: var(--accent-avatar); stroke: var(--bg); stroke-width: 2; }
 .chart .limit { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
-.chart .cross { stroke: var(--axis); stroke-width: 1; }
-.chart .alert-span { fill-opacity: .2; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 4px; padding: 0; list-style: none; color: var(--text-2); font-size: 12px; }
+.chart .cross { stroke: var(--text-sub); stroke-width: 1; }
+.chart .alert-span { fill-opacity: .22; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 6px; padding: 0; list-style: none; color: var(--text-sub); font-size: 12px; }
 .legend li { display: flex; align-items: center; gap: 6px; }
-.key { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--series); }
+.key { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--accent-avatar); }
 .key.normal { border-top: 1.5px dashed var(--text-2); }
-.key.band { height: 10px; border: 0; background: #191919; opacity: .12; border-radius: 2px; }
-.key.span { height: 10px; border: 0; background: var(--critical); opacity: .3; border-radius: 2px; }
-.tip {
-  position: absolute; z-index: 3; pointer-events: none; top: 0; padding: 6px 9px; border-radius: 6px;
-  background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 8px #0002; font-size: 12px; white-space: nowrap;
-}
+.key.band { height: 10px; border: 0; background: var(--text); opacity: .14; border-radius: 2px; }
+.key.span { height: 10px; border: 0; background: var(--red); opacity: .4; border-radius: 2px; }
+.tip { position: absolute; z-index: 3; pointer-events: none; top: 0; padding: 8px 10px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; white-space: nowrap; }
 .tip .t { color: var(--text-2); }
 .tip .row { display: flex; align-items: center; gap: 6px; }
-.tip .row strong { font-weight: 700; }
+.tip .row strong { font-weight: 600; }
 
-.table-view { margin-top: 10px; }
-.table-view summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+.table-view { margin-top: 12px; }
 .table-view .scroll { max-height: 180px; overflow-y: auto; margin-top: 6px; }
 .table-view table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
-.table-view th, .table-view td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--grid); }
-.table-view th { position: sticky; top: 0; background: #fff; color: var(--muted); font-weight: 600; }
+.table-view th, .table-view td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+.table-view th { position: sticky; top: 0; background: var(--bg); color: var(--text-2); font-weight: 600; }
 .table-view th:first-child, .table-view td:first-child { text-align: left; }
 
 /* ---------- incident injector ---------- */
 #inject { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-#inject select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; flex: 1; min-width: 0; }
-#running { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; }
+#inject select { flex: 1; min-width: 0; }
+#running { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--text-sub); }
 #running li { display: flex; align-items: center; gap: 8px; }
-#running button { margin-left: auto; border: 0; background: none; color: var(--purple); cursor: pointer; padding: 0; }
-#running button:hover { text-decoration: underline; }
+#running button { margin-left: auto; padding: 0; border: 0; background: none; color: var(--text-2); font-weight: 600; cursor: pointer; }
+#running button:hover { color: var(--text); text-decoration: underline; }
 
 @media (max-width: 1100px) {
   #panel { display: none; }

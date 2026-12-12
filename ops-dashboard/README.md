@@ -34,10 +34,22 @@ Then open http://127.0.0.1:8000/ops/. The API documentation is at http://127.0.0
 | `web/index.html` | the page: the map's own left panel, a clock bar, the map, the right panel |
 | `web/js/ops.js` | polls `/live/state` every second; clock, alert feed, charts, incident form |
 | `web/js/zones.js` | the zones panel: people per zone, every camera, and a camera's live picture in step with its counts |
-| `web/js/people.js` | the people on the map, from `/live/people`: each person a camera counts is a dot going through its doorway, then joins the crowd, drawn as one dot for about 25 people inside the bounds of the zone's place; the people no camera follows gather at the other places and walk the grounds |
+| `web/js/people.js` | the people on the map, from `/live/people`: each person a camera counts is a dot going through its doorway that fades a few steps on (nobody is tracked past a camera); a zone with a place on the map (the main stage, the toilets) is drawn as a crowd inside the bounds of that place, one dot for about 25 people. Nothing is drawn for the Promenada: its number is known, where its people stand is not |
 | `web/js/mapbridge.js` | the Live ops layer on the shared map: alert colours, halos, the live line in the hover card |
-| `web/css/ops.css` | layout and styles on top of `web/map/map.css` |
+| `web/css/ops.css` | layout and styles on top of `web/map/map.css`, in the look of the organizer dashboard (see below) |
 | `for-the-map-owner/` | a proposed addition to the shared map, see below |
+
+## The look
+
+The organizer dashboard (`schedule/web/src/admin`, the Live ops tab) shows this page in a frame, so the page is styled as part of it:
+
+- Colours come from `schedule/contracts/festival.json`. `server.py` serves that file's theme as CSS variables at `/ops/theme.css`, under the names `schedule/web/src/theme.ts` gives them; `css/ops.css` carries the same values as defaults, for when the file is missing. The shared map is recoloured from here with the theme's map colours; `web/map` is not edited.
+- Type is Inter for text and Montserrat for headings, loaded from Google Fonts (the system font stands in offline).
+- Panels, buttons, tags and lists follow that dashboard's: 14 px and 10 px corners, severity as a tinted tag with a shape and a name, alerts and zones as rows with dividers.
+- Inside the frame the page drops its own title (the class `embedded` on `<html>`).
+- It was reviewed with `schedule/.claude/skills/deslop-ui`: no accent bars, no all-caps microtext, no dot or arrow separators in copy, no boxes inside boxes. The one animation left is the halo of a critical alert that is on now.
+
+The copy is in English; the organizer dashboard's is in Romanian.
 
 ## What it uses from other folders
 

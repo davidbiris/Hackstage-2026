@@ -24,16 +24,17 @@ const side = (id) => (id ? view.zones.get(id)?.name ?? id : 'Outside');
 function zoneTile(z, k) {
   const swatch = el('span', { className: 'swatch', title: 'The colour of its people on the map' });
   swatch.style.background = ZONE_COLORS[k % ZONE_COLORS.length];
-  const tile = el('div', { className: 'tile zone' }, el('div', { className: 'label' }, swatch, z.name),
-    el('div', { className: 'value' }, num(z.count)),
-    el('div', { className: 'note' }, `in ${num(z.inflow_per_min, 1)}/min · out ${num(z.outflow_per_min, 1)}/min`));
-  if (z.on_now) tile.append(el('div', { className: 'on-now' }, `On now: ${z.on_now}`));
+  // one row per zone: who it is on the left, how many people and how they flow on the right
+  const who = el('div', { className: 'who' }, el('div', { className: 'name' }, swatch, z.name));
+  if (z.on_now) who.append(el('div', { className: 'on-now' }, `On now: ${z.on_now}`));
   if (z.place && window.OpsMap?.get(z.place)) {        // a zone that is a place on the map opens that place
-    const open = el('button', { type: 'button', className: 'zone-open', title: 'Show this place on the map' }, 'On the map');
+    const open = el('button', { type: 'button', className: 'zone-open' }, 'Show on the map');
     open.addEventListener('click', () => window.OpsMap.select(z.place, { focus: true }));
-    tile.append(open);
+    who.append(open);
   }
-  return tile;
+  return el('div', { className: 'zone' }, who, el('div', { className: 'how' },
+    el('div', { className: 'value' }, num(z.count)),
+    el('div', { className: 'note' }, `${num(z.inflow_per_min, 1)} in, ${num(z.outflow_per_min, 1)} out a minute`)));
 }
 
 function cameraRow(c) {
@@ -44,7 +45,7 @@ function cameraRow(c) {
   name.addEventListener('click', () => pick(c.camera_id));
   return el('tr', {},
     el('td', {}, c.clip?.video ? name : el('strong', {}, c.name),
-      el('div', { className: 'route' }, `${side(c.from_zone)} → ${side(c.to_zone)}`)),
+      el('div', { className: 'route' }, `${side(c.from_zone)} to ${side(c.to_zone)}`)),
     el('td', { className: 'n' }, flow),
     el('td', { className: 'n' }, num(c.entered_total)),
     el('td', {}, el('span', { className: `src ${c.source}` }, c.source === 'clip' ? 'Clip' : 'Live')));
@@ -105,7 +106,7 @@ function renderCamera(data) {
   badge.textContent = !c.clip.playing ? 'Quiet' : playing && rate <= MAX_RATE ? 'Live' : rate > MAX_RATE ? 'Fast forward' : 'Paused';
   badge.className = playing && rate <= MAX_RATE ? 'on' : '';
 
-  $('cam-route').textContent = `${side(c.from_zone)} → ${side(c.to_zone)}`;
+  $('cam-route').textContent = `${side(c.from_zone)} to ${side(c.to_zone)}`;
   const zone = (id) => (id ? view.zones.get(id) : null);
   const tile = (label, value, note = '') => el('div', { className: 'tile' }, el('div', { className: 'label' }, label),
     el('div', { className: 'value' }, value), el('div', { className: 'note' }, note));

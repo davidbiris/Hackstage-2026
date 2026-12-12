@@ -10,7 +10,11 @@
 // and fires "ops-map-ready" on window.
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const COLORS = { normal: '#0aac23', info: '#fbb315', warning: '#f18a59', critical: '#dc3c3d' };
+  // the severity colours are the organizer dashboard's (css/ops.css, /ops/theme.css)
+  const theme = getComputedStyle(document.documentElement);
+  const color = (name, fallback) => theme.getPropertyValue(name).trim() || fallback;
+  const COLORS = { normal: color('--green', '#2dd4bf'), info: color('--text-sub', '#c8cbd2'),
+    warning: color('--amber', '#f5c26b'), critical: color('--red', '#ff7a7a') };
   const HALO = { info: 4, warning: 6, critical: 8 };          // screen px beyond the marker
   const SEVERITIES = ['info', 'warning', 'critical'];
 
@@ -81,17 +85,17 @@
         if (area) { area.style.fill = ''; area.style.opacity = ''; }
         return;
       }
-      const color = COLORS[severity];
+      const shade = COLORS[severity];
       const r = Number(bg.getAttribute('r'));
-      bg.setAttribute('fill', color);
+      bg.setAttribute('fill', shade);
       g.classList.add(`sev-${severity}`);
       g.classList.toggle('small', r < 9);              // stands, bars and toilets also grow (ops.css)
       const halo = document.createElementNS(NS, 'circle');
       halo.setAttribute('class', 'halo');
       halo.setAttribute('r', r + HALO[severity]);
-      halo.setAttribute('fill', color);
+      halo.setAttribute('fill', shade);
       bg.before(halo);                                 // inside the marker, so it scales with it
-      if (area) { area.style.fill = color; area.style.opacity = '.3'; }
+      if (area) { area.style.fill = shade; area.style.opacity = '.3'; }
       g.parentNode.appendChild(g);                     // on top of its neighbours
     }
 
@@ -129,7 +133,7 @@
 
     function categoryText(id) {
       const p = byId.get(id);
-      return p ? D.categories[p.category].label + (p.code ? ` · ${p.code}` : '') : '';
+      return p ? D.categories[p.category].label + (p.code ? `, ${p.code}` : '') : '';
     }
 
     window.OpsMap = {
