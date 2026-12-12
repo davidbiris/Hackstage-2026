@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Crossings posted by running camera counters (live/zones.py).
+data/

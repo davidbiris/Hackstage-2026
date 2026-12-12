@@ -7,6 +7,7 @@
   <!-- The map is the shared one in web/map, loaded as it is. js/mapbridge.js adds the Live ops layer. -->
   <link rel="stylesheet" href="/map/map.css">
   <link rel="stylesheet" href="css/ops.css">
+  <link rel="stylesheet" href="css/zones.css">
 </head>
 <body>
   <!-- Left: the map's own panel. Its ids are the ones web/map/map.js looks up. -->
@@ -47,6 +48,7 @@
       <label class="speed">
         <span>Speed</span>
         <select id="speed">
+          <option value="0.016666666666666666">Real time</option>
           <option value="0.2">12 min per minute</option>
           <option value="0.5">30 min per minute</option>
           <option value="1" selected>1 min per second</option>
@@ -57,9 +59,9 @@
       <div class="timeline">
         <div class="track">
           <div id="incidents"></div>
-          <input id="scrub" type="range" min="0" max="719" step="1" value="0" aria-label="Festival time">
+          <input id="scrub" type="range" min="0" max="779" step="1" value="0" aria-label="Festival time">
         </div>
-        <div class="ends"><span>14:00</span><span>18:00</span><span>22:00</span><span>02:00</span></div>
+        <div class="ends" id="ticks"></div>
       </div>
       <div id="counts" aria-live="polite"></div>
     </header>
@@ -85,6 +87,32 @@
           <div id="poi-body"></div>
         </section>
 
+        <section id="zones" hidden>
+          <h2>People by zone, from the cameras</h2>
+          <p id="zones-total" class="hint"></p>
+          <div id="zones-tiles" class="tiles"></div>
+          <div id="cam" hidden>
+            <div id="cam-screen">
+              <video id="cam-video" muted playsinline preload="auto"></video>
+              <span id="cam-badge"></span>
+              <p id="cam-idle" hidden>Nobody at the line right now</p>
+            </div>
+            <div id="cam-bar">
+              <select id="cam-pick" aria-label="Camera"></select>
+              <span id="cam-route"></span>
+            </div>
+            <div id="cam-numbers" class="tiles"></div>
+            <p id="cam-note" class="hint"></p>
+          </div>
+          <details id="zones-detail">
+            <summary>Cameras</summary>
+            <table>
+              <thead><tr><th>Camera</th><th class="n">People/min</th><th class="n">Today</th><th>Source</th></tr></thead>
+              <tbody id="zones-cameras"></tbody>
+            </table>
+          </details>
+        </section>
+
         <section id="feed">
           <h2>Active alerts</h2>
           <ul id="alerts" class="alerts"></ul>
@@ -102,5 +130,6 @@
   <script src="/map/map.js"></script>
   <script src="js/mapbridge.js"></script>
   <script type="module" src="js/ops.js"></script>
+  <script type="module" src="js/zones.js"></script>
 </body>
 </html>

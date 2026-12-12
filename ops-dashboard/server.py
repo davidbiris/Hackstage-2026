@@ -10,6 +10,7 @@ It serves three things, each from the folder that owns it:
   /live       the anomaly detection API      (anomaly-detection/live/api.py)
   /ops        this dashboard                 (ops-dashboard/web)
   /map, /data/map   the shared festival map  (web/map and data/map, read only)
+  /camera-clips     the cameras' demo clips  (camera-counts/data/demo, not in git; empty on a machine without them)
 """
 import sys
 from pathlib import Path
@@ -33,6 +34,9 @@ app.include_router(live_router, prefix="/live", tags=["live ops"])
 app.mount("/data/map", StaticFiles(directory=ROOT / "data" / "map"), name="map-data")
 app.mount("/map", StaticFiles(directory=ROOT / "web" / "map", html=True), name="map")
 app.mount("/ops", StaticFiles(directory=HERE / "web", html=True), name="ops")
+CLIPS = ROOT / "camera-counts" / "data" / "demo"
+CLIPS.mkdir(parents=True, exist_ok=True)      # empty on a machine without the clips: a missing clip is then a plain 404
+app.mount("/camera-clips", StaticFiles(directory=CLIPS), name="camera-clips")
 
 
 @app.get("/", include_in_schema=False)

@@ -1,29 +1,32 @@
 """Constants for Live ops. Numbers marked PLACEHOLDER are guesses to replace with real ones."""
-from datetime import datetime, timedelta
+from datetime import datetime
 
-# --- the one simulated festival day ---------------------------------------
-FESTIVAL_DATE = "2026-08-15"   # PLACEHOLDER date; only the time of day matters
-DAY_START_HOUR = 14            # the day runs 14:00 -> 02:00
-DAY_MINUTES = 12 * 60
-PEAK_ATTENDANCE = 20_000       # PLACEHOLDER
+from . import day
+
+# --- the festival day: David's, see day.py ---------------------------------
+FESTIVAL_DATE = day.DATE        # "2026-07-18"
+NIGHT = day.NIGHT               # this day's number in the festival
+DAY_START = day.START           # minute of the day the festival day starts at (15:00 -> 900)
+DAY_MINUTES = day.MINUTES       # 15:00 -> 04:00
 SEED = 2026
 
-_DAY_START = datetime.fromisoformat(f"{FESTIVAL_DATE}T{DAY_START_HOUR:02d}:00")
+_DAY_START = datetime.fromisoformat(f"{FESTIVAL_DATE}T{DAY_START // 60:02d}:{DAY_START % 60:02d}")
 
 
 def ts_of(minute: int) -> str:
-    """Festival minute (0 = day start) -> ISO timestamp."""
-    return (_DAY_START + timedelta(minutes=int(minute))).isoformat(timespec="minutes")
+    """Festival minute (0 = day start) -> festival time "HH:MM", the form the three parts exchange."""
+    m = (DAY_START + int(minute)) % 1440
+    return f"{m // 60:02d}:{m % 60:02d}"
 
 
 def minute_of(ts: str) -> int:
-    """ISO timestamp or "HH:MM" -> festival minute."""
-    if len(ts) <= 5:
-        h, m = (int(v) for v in ts.split(":"))
-        if h < DAY_START_HOUR:
-            h += 24
-        return (h - DAY_START_HOUR) * 60 + m
-    return int((datetime.fromisoformat(ts) - _DAY_START).total_seconds() // 60)
+    """Festival time "HH:MM" (or a full ISO timestamp) -> festival minute.
+    A time earlier than the start of the day is after midnight."""
+    if "T" in ts:
+        return int((datetime.fromisoformat(ts) - _DAY_START).total_seconds() // 60)
+    h, m = (int(v) for v in ts.split(":")[:2])
+    of_day = h * 60 + m
+    return (of_day + 1440 if of_day < DAY_START else of_day) - DAY_START
 
 
 # --- baseline learner -----------------------------------------------------
@@ -67,6 +70,8 @@ STAGE_MIN_CROWD = 200
 EVAC_LEAVE_RATE = 0.15          # share of the crowd leaving per minute
 LEAVING_INFO = (0.8, 3.5)       # leave rate above its baseline, as (share, z-score)
 LEAVING_WARNING = (2.0, 4.0)
+CLOSING_MINUTES = 30            # before the night's last set ends, the audience leaving is expected
+PACE_HOLDS = 25                 # minutes a stage's leaving pace still stands for the site after its set (a changeover)
 OCCUPANCY_WARNING = 0.90
 OCCUPANCY_CRITICAL = 1.00
 

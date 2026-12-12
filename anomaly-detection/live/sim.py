@@ -8,7 +8,8 @@ import random
 from dataclasses import dataclass, field
 from math import exp, pi, sin, sqrt
 
-from .config import DAY_MINUTES, PEAK_ATTENDANCE
+from . import day
+from .config import DAY_MINUTES, minute_of
 from .pois import Poi, walk_minutes
 from .site import GATE_SHARE, NEAR_STAGE_MINUTES
 
@@ -76,25 +77,17 @@ class Rng(random.Random):
         return min(n, max(0, round(self.gauss(n * p, sqrt(n * p * (1 - p))))))
 
 
-def _arrived(t: float) -> float:
-    return 1 / (1 + exp(-(t - 200) / 55))
+attendance = day.on_site            # people on site at festival minute t, from the forecast
+_gate_arrivals = day.arrivals       # people coming in through all gates in minute t
 
-
-def attendance(t: float) -> float:
-    """People on site at festival minute t."""
-    return PEAK_ATTENDANCE * _arrived(t) / (1 + exp((t - 695) / 9))
-
-
-def _gate_arrivals(t: float) -> float:
-    a = _arrived(t)
-    return PEAK_ATTENDANCE * a * (1 - a) / 55
+_EVENING, _DINNER, _SNACK = minute_of("19:00"), minute_of("19:30"), minute_of("23:30")
 
 
 def _time_of_day(kind: str, t: float) -> float:
-    if kind in ("bar", "cafe"):
-        return 0.8 + 0.4 / (1 + exp(-(t - 300) / 60))
-    if kind == "food":   # dinner around 19:30, a late snack around 23:30
-        return 0.6 + 0.9 * exp(-(((t - 330) / 70) ** 2)) + 0.5 * exp(-(((t - 570) / 60) ** 2))
+    if kind in ("bar", "cafe"):    # drinks pick up through the evening
+        return 0.8 + 0.4 / (1 + exp(-(t - _EVENING) / 60))
+    if kind == "food":             # dinner around 19:30, a late snack around 23:30
+        return 0.6 + 0.9 * exp(-(((t - _DINNER) / 70) ** 2)) + 0.5 * exp(-(((t - _SNACK) / 60) ** 2))
     return 1.0
 
 
@@ -178,7 +171,7 @@ class World:
         lam_in = lam_out = None
         for sc in self._active(p.id, t):
             if sc.kind == "surge":
-                target = base * (slot["pull"] if slot else 0.5) * sc.params.get("factor", 1.8)
+                target = base * (slot["pull"] if slot else 0.5) * sc.params.get("factor", 1.4)
                 pace = 1 / 6
             elif sc.kind == "show_stopped":
                 lam_in, lam_out = 0.3 * churn * count, (churn + sc.params.get("leave_rate", 0.03)) * count
