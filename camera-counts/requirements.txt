@@ -1,0 +1,7 @@
+# What the gate counter needs. From the repository root:
+#   .venv\Scripts\python -m pip install -r camera-counts\requirements.txt
+numpy
+opencv-python
+# Only for running a YOLO head model (--weights). It is large: it brings PyTorch.
+# AGPL-3.0: fine for the hackathon, to be replaced before this ships in a product.
+ultralytics

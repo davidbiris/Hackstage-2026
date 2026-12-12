@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nibiru 2026 – Live ops</title>
+  <!-- The map is the shared one in web/map, loaded as it is. js/mapbridge.js adds the Live ops layer. -->
+  <link rel="stylesheet" href="/map/map.css">
+  <link rel="stylesheet" href="css/ops.css">
+</head>
+<body>
+  <!-- Left: the map's own panel. Its ids are the ones web/map/map.js looks up. -->
+  <aside id="panel">
+    <header>
+      <h1>NIBIRU <span>2026</span></h1>
+      <p class="sub">Live operations</p>
+    </header>
+    <input id="search" type="search" placeholder="Search a stage, stand, bar…" autocomplete="off" aria-label="Search places">
+    <ul id="results"></ul>
+    <section>
+      <h2>Status on the map</h2>
+      <ul id="legend"></ul>
+      <p class="hint" id="monitored"></p>
+    </section>
+    <section>
+      <h2>Show</h2>
+      <div id="filters"></div>
+    </section>
+    <section>
+      <h2>Layers</h2>
+      <label class="toggle"><input type="checkbox" id="t-walk"> Walkway graph</label>
+      <label class="toggle"><input type="checkbox" id="t-cap"> Stage audience areas</label>
+      <label class="toggle"><input type="checkbox" id="t-labels" checked> Place names</label>
+      <label class="toggle"><input type="checkbox" id="t-overlay"> Official map underneath</label>
+      <input type="range" id="overlay-op" min="0" max="100" value="45" disabled aria-label="Official map opacity">
+    </section>
+    <footer id="meta"></footer>
+  </aside>
+
+  <div id="main">
+    <header id="topbar">
+      <div class="clock">
+        <strong id="clock-time">--:--</strong>
+        <span>festival time</span>
+      </div>
+      <button id="play" type="button" class="btn" aria-label="Pause the clock">Pause</button>
+      <label class="speed">
+        <span>Speed</span>
+        <select id="speed">
+          <option value="0.2">12 min per minute</option>
+          <option value="0.5">30 min per minute</option>
+          <option value="1" selected>1 min per second</option>
+          <option value="2">2 min per second</option>
+          <option value="5">5 min per second</option>
+        </select>
+      </label>
+      <div class="timeline">
+        <div class="track">
+          <div id="incidents"></div>
+          <input id="scrub" type="range" min="0" max="719" step="1" value="0" aria-label="Festival time">
+        </div>
+        <div class="ends"><span>14:00</span><span>18:00</span><span>22:00</span><span>02:00</span></div>
+      </div>
+      <div id="counts" aria-live="polite"></div>
+    </header>
+
+    <div id="work">
+      <main id="stage">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive map of the Nibiru festival"></svg>
+        <div id="card" hidden></div>
+        <div id="hud">
+          <button data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
+          <button data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
+          <button data-zoom="reset" title="Fit map" aria-label="Fit map">⤢</button>
+        </div>
+        <div id="coords"></div>
+        <p id="status" role="status"></p>
+      </main>
+
+      <aside id="ops">
+        <section id="poi" hidden>
+          <button id="poi-close" type="button" aria-label="Close">×</button>
+          <h3 id="poi-name"></h3>
+          <p id="poi-sub"></p>
+          <div id="poi-body"></div>
+        </section>
+
+        <section id="feed">
+          <h2>Active alerts</h2>
+          <ul id="alerts" class="alerts"></ul>
+          <p id="no-alerts" class="hint">No active alerts. Every monitored place is within its normal range.</p>
+          <details id="earlier">
+            <summary>Resolved today</summary>
+            <ul id="resolved" class="alerts"></ul>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/data/map/nibiru_map.js"></script>
+  <script src="/map/map.js"></script>
+  <script src="js/mapbridge.js"></script>
+  <script type="module" src="js/ops.js"></script>
+</body>
+</html>
