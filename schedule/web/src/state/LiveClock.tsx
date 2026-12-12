@@ -1,8 +1,10 @@
 // The festival clock for the whole app (attendee screens and the organizer dashboard): Marius's
-// GET /live/clock, polled every 2 s. When /live is unreachable it falls back to the fixed FESTIVAL_NOW
-// and polls less often. His day is a placeholder date; only the HH:MM part is used.
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { FESTIVAL_NOW, hhmm } from '../lib/time'
+// GET /live/clock, polled every 2 s. When /live is unreachable there is no clock: the app stands at the
+// start of the night's first set (from David's lineup) and polls less often. Only HH:MM is used.
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { api } from '../api/client'
+import { useQuery } from '../api/query'
+import { byTime, DAY_START, hhmm } from '../lib/time'
 import { live, type ClockChange, type LiveClock } from '../lib/live'
 
 const POLL_MS = 2000
@@ -13,15 +15,15 @@ export interface LiveClockState {
   clock: LiveClock | null
   /** true until the first poll fails (so the first render does not flash the offline fallback) */
   online: boolean
-  /** "HH:MM": the live festival time, or FESTIVAL_NOW when offline */
+  /** "HH:MM": the live festival time; offline, the start of the night's first set */
   now: string
   /** POST /live/clock, then refresh. Throws on failure. */
   setClock: (change: ClockChange) => Promise<void>
 }
 
-const Ctx = createContext<LiveClockState>({ clock: null, online: false, now: FESTIVAL_NOW, setClock: async () => {} })
+const Ctx = createContext<LiveClockState>({ clock: null, online: false, now: DAY_START, setClock: async () => {} })
 export const useLiveClock = () => useContext(Ctx)
-/** "HH:MM" festival time now: live when Live ops answers, else FESTIVAL_NOW. */
+/** "HH:MM" festival time now: live when Live ops answers, else the start of the night's first set. */
 export const useNow = () => useContext(Ctx).now
 
 export function LiveClockProvider({ children }: { children: ReactNode }) {
@@ -58,6 +60,9 @@ export function LiveClockProvider({ children }: { children: ReactNode }) {
     void poll()
   }, [poll])
 
-  const value: LiveClockState = { clock, online, now: online && clock ? hhmm(clock.ts) : FESTIVAL_NOW, setClock }
+  // Offline: before the first set of the lineup (same cached query as the app's world).
+  const worldQ = useQuery('world', api.world)
+  const firstSet = useMemo(() => (worldQ.data?.slots ?? []).map((s) => hhmm(s.start)).sort(byTime)[0] ?? DAY_START, [worldQ.data])
+  const value: LiveClockState = { clock, online, now: online && clock ? hhmm(clock.ts) : firstSet, setClock }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

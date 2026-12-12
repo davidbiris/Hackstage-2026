@@ -1,7 +1,8 @@
 // Read-only access to everything the content layer needs: the festival config and every night's lineup
-// (David's data through the DataSource, fixture nights from their files), the genre map, and the
-// Wrapped fixtures in schedule/contracts/fixtures/, plus David's real clips mapped in
+// (David's data through the DataSource), the genre map, and David's real clips mapped in
 // schedule/contracts/crowd_analysis_map.json (see crowdAnalysis.ts). Files are re-read when their mtime changes.
+// The fixtures in schedule/contracts/fixtures/ (invented nights, moments, attendance) are TEST DATA: they
+// are read only when a fixtures folder is given (FIXTURES_DIR, or the constructor argument).
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -61,12 +62,13 @@ export type CrowdAnalysisOpts = { map?: CaMap; mapFile?: string; dataDir?: strin
 export class ContentData {
   readonly ds: DataSource
   readonly root: string
-  readonly fixturesDir: string
+  /** Test fixtures folder, or null: only the teammates' data. */
+  readonly fixturesDir: string | null
   private cache = new Map<string, { mtime: number; data: unknown }>()
   private caOpts: CrowdAnalysisOpts
   private caCache: { sig: string; crowd: CrowdPoint[]; nights: string; res: CaResult } | null = null
 
-  constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir = process.env.FIXTURES_DIR ?? path.join(root, 'schedule', 'contracts', 'fixtures'), crowdAnalysis: CrowdAnalysisOpts = {}) {
+  constructor(ds: DataSource, root = DEFAULT_ROOT, fixturesDir: string | null = process.env.FIXTURES_DIR ?? null, crowdAnalysis: CrowdAnalysisOpts = {}) {
     this.ds = ds
     this.root = root
     this.fixturesDir = fixturesDir
@@ -84,7 +86,7 @@ export class ContentData {
     this.cache.set(abs, { mtime, data })
     return data
   }
-  fixture<T>(name: string, fallback: T): T { return this.json(path.join(this.fixturesDir, name), fallback) }
+  fixture<T>(name: string, fallback: T): T { return this.fixturesDir ? this.json(path.join(this.fixturesDir, name), fallback) : fallback }
 
   festival() { return this.ds.getFestival() }
   festivalName() { return this.festival().name }

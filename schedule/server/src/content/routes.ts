@@ -94,7 +94,7 @@ export function registerContentRoutes(app: Hono, { db, cd, hub, caller, body, fa
   })
 
   // Placeholder clips and thumbnails (content JSON paths are "media/clips/<file>").
-  app.get('/media/clips/*', serveDir(path.join(cd.fixturesDir, 'clips'), '/media/clips/'))
+  if (cd.fixturesDir) app.get('/media/clips/*', serveDir(path.join(cd.fixturesDir, 'clips'), '/media/clips/'))
   // David's rendered clips (content paths "media/ca/<set_dir>/clips/<folder>/clip.mp4"), read only.
   app.get('/media/ca/*', (c) => serveTree(cd.caDataDir(), '/media/ca/')(c))
 

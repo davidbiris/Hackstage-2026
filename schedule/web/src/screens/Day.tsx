@@ -1,13 +1,10 @@
-import { Fragment, useState } from 'react'
-import { AlertTriangle, RefreshCw, Shuffle } from 'lucide-react'
-// MOCK until live ops: the lineup-changed banner is demo content (names and times resolved from the world).
-import { lineup_changes } from '../mock/data'
+import { Fragment } from 'react'
+import { AlertTriangle, Shuffle } from 'lucide-react'
 import { api, errMsg } from '../api/client'
 import { invalidate, setQueryData, useQuery } from '../api/query'
 import type { TonightSet } from '../api/types'
 import { Button, Card, Choice, Pill } from '../components/ui'
 import { CrowdPill } from '../components/poi'
-import Sheet from '../components/Sheet'
 import TimelineItem from '../components/TimelineItem'
 import WalkSegment from '../components/WalkSegment'
 import { useSlotCrowd } from '../lib/crowd'
@@ -29,9 +26,7 @@ export default function MyLineup() {
   const W = useWorld()
   const go = useGo()
   const { favs, favsReady, userId, toast } = useApp()
-  const [changes, setChanges] = useState(false)
   const entries = buildEntries([...favs], W)
-  const mine = lineup_changes.filter((c) => favs.has(c.slot_id) && W.slotById(c.slot_id)) // MOCK until live ops
 
   // The night card of the lineup's night: which sets are answered "Am fost". Same data as Confirmă seara.
   const night = FESTIVAL.demoNight
@@ -102,21 +97,8 @@ export default function MyLineup() {
       <p className="m-0 mb-4 text-[14px]" style={{ color: 'var(--text-2)' }}>
         Alege „Am fost” la seturile la care ai ajuns: din ele se face Wrapped-ul tău. <button onClick={() => go('tonight')} className="font-semibold" style={{ color: 'var(--accent-text)' }}>Deschide Confirmă seara</button>
       </p>
-      {mine.length > 0 && (
-        <Card tint className="mb-5">
-          <div className="font-head text-[17px] flex items-center gap-2"><RefreshCw size={18} color="var(--accent-text)" />Lineup-ul s-a schimbat, {mine.length} {mine.length === 1 ? 'modificare' : 'modificări'}</div>
-          <button onClick={() => setChanges(true)} className="mt-2 text-[15px] font-semibold" style={{ color: 'var(--accent-text)' }}>Vezi ce s-a mutat</button>
-        </Card>
-      )}
       <div className="flex flex-col">{rows}</div>
       {extraCards}
-      <Sheet open={changes} onClose={() => setChanges(false)}>
-        <h3 className="font-head m-0 mb-3" style={{ fontSize: 22 }}><span style={{ color: 'var(--accent-text)' }}>Ce s-a</span> mutat</h3>
-        {mine.map((c) => {
-          const sl = W.slotById(c.slot_id)!
-          return <div key={c.slot_id} className="py-3 text-[16px]" style={{ borderTop: '1px solid var(--border)' }}>{W.artistById(sl.artist_id).name}: de la {c.was_start} la {hhmm(sl.start)}, {W.poiById(sl.stage_id).name}</div>
-        })}
-      </Sheet>
     </>
   )
 }

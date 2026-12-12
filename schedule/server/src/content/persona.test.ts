@@ -14,6 +14,9 @@ import { ContentData, DEFAULT_ROOT } from './data.ts'
 import { computePersona, topGenre } from './persona.ts'
 import type { PersonaInput, PersonaSet } from './persona.ts'
 
+// Tests run on the test data in schedule/contracts/fixtures (three nights, four users); the server itself loads none of it.
+process.env.FIXTURES_DIR ??= path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures')
+
 let ds: FestivalDataSource
 let cd: ContentData
 
@@ -32,7 +35,7 @@ const confirmDefaults = (db: DatabaseSync, userId: string, night: number, extra:
   })
 
 before(() => {
-  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
+  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/festival.json'), path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/users.json'))
   cd = new ContentData(ds)
 })
 after(() => ds.close())

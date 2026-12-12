@@ -15,9 +15,12 @@ import { openDb } from './db.ts'
 import { Hub } from './events.ts'
 import { seed } from './seed.ts'
 
+// Tests run on the test data in schedule/contracts/fixtures (three nights, four users); the server itself loads none of it.
+process.env.FIXTURES_DIR ??= path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures')
+
 let ds: FestivalDataSource
 before(() => {
-  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
+  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/festival.json'), path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/users.json'))
 })
 after(() => ds.close())
 

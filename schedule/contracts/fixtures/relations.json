@@ -1,0 +1,40 @@
+{
+  "note": "TEST DATA: friendships and groups of the four fixture users (users.json). Read by seed.ts only when FIXTURES_DIR points here.",
+  "friends": [
+    [
+      "u_ana",
+      "u_mihai"
+    ],
+    [
+      "u_ana",
+      "u_teo"
+    ],
+    [
+      "u_ana",
+      "u_ioana"
+    ],
+    [
+      "u_mihai",
+      "u_teo"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "g_gasca",
+      "name": "Gașca",
+      "owner_id": "u_ana",
+      "member_ids": [
+        "u_mihai",
+        "u_teo"
+      ]
+    },
+    {
+      "id": "g_colegii",
+      "name": "Colegii",
+      "owner_id": "u_ana",
+      "member_ids": [
+        "u_ioana"
+      ]
+    }
+  ]
+}

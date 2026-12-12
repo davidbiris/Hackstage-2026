@@ -18,6 +18,9 @@ import type { CaSet } from './crowdAnalysis.ts'
 import { ContentData, DEFAULT_ROOT } from './data.ts'
 import { serveTree } from './media.ts'
 
+// Tests run on the test data in schedule/contracts/fixtures (three nights, four users); the server itself loads none of it.
+process.env.FIXTURES_DIR ??= path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures')
+
 const SAMPLE_DIR = path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/crowd-analysis-sample')
 const SET: CaSet = {
   set_dir: 'valea-sunetului-2026/ozuna', night: 3, poi_id: 'stage-A', slot_id: 'slot-05', artist_id: 'artist-ozuna',
@@ -40,7 +43,7 @@ const forecastAt = (poi: string, ts: string) => {
 }
 
 before(() => {
-  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/festival.json'), path.join(DEFAULT_ROOT, 'schedule/data/users.json'))
+  ds = new FestivalDataSource(DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/festival.json'), path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/users.json'))
   cd = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [SET] }, dataDir: SAMPLE_DIR })
 })
 after(() => ds.close())

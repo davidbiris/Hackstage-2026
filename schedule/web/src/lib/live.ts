@@ -1,7 +1,7 @@
 // Marius's Live ops API (/live, proxied by Vite to port 8000), shared by the attendee app and the admin.
 // Types follow anomaly-detection/live/api.py, engine.py and zones_api.py as of Dec 12 (evening: one shared
 // festival day, times as "HH:MM"; the older ISO times still parse). When /live is unreachable every
-// caller falls back: the clock to FESTIVAL_NOW, crowd to David's forecast, alerts to the mocked one.
+// caller falls back: the clock stands at the first set, crowd comes from David's forecast, and there are no alerts.
 import { ApiError } from '../api/client'
 
 /** Where the Live ops API is mounted. Point it at a dead path to try the offline fallback. */

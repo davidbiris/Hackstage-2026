@@ -41,7 +41,7 @@ export default function Creators({ inLayout = false }: { inLayout?: boolean }) {
   // Organizer demo switch (Setări și demo): clips without cleared rights can be approved for the app only.
   const testClips = useQuery('demo', api.demo).data?.test_clips === true
   const waiting = items.filter((c) => c.status === 'draft').length
-  const nights = Array.from({ length: FESTIVAL.nights }, (_, k) => k + 1)
+  const nights = FESTIVAL.nightIds
 
   return (
     <div className={`relative w-full ${inLayout ? '' : 'h-full overflow-y-auto'}`} style={{ background: 'var(--page)' }}>
@@ -52,7 +52,7 @@ export default function Creators({ inLayout = false }: { inLayout?: boolean }) {
             {!inLayout && <div className="sub mb-2">Organizator</div>}
             <h1 className="font-head m-0" style={{ fontSize: inLayout ? 28 : 36, fontWeight: 900 }}>Creators</h1>
           </div>
-          {section === 'momente' && <Choice options={nights.map((n) => ({ id: String(n), label: `Noaptea ${n}` }))} value={String(night)} onChange={(v) => setNight(Number(v))} />}
+          {section === 'momente' && nights.length > 1 && <Choice options={nights.map((n) => ({ id: String(n), label: `Noaptea ${n}` }))} value={String(night)} onChange={(v) => setNight(Number(v))} />}
         </div>
 
         {inLayout && (

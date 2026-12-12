@@ -114,4 +114,4 @@ When you change the lineup (a swap), write the new times to `data/lineup/nibiru_
 2. Open http://localhost:5173 for the attendee app, and http://localhost:5173/ops/creators for the Creators tab.
 3. On a phone on the same Wi-Fi, use the laptop's address instead of localhost.
 
-The demo users are Ana, Mihai, Teodora and Ioana; switch between them in Profil → "Schimbă profilul".
+The users are 12 attendees from David's simulated profiles ("Participant <device id>"); switch between them in Profil → "Schimbă profilul".

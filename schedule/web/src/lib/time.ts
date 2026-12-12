@@ -1,5 +1,5 @@
-/** Festival time used while Live ops is offline; the live one comes from state/LiveClock.tsx (useNow). */
-export const FESTIVAL_NOW = '21:00'
+/** The start of the festival-clock day (see toMin): before every set. Used until the lineup is loaded. */
+export const DAY_START = '12:00'
 
 /** Slot times are festival clock "HH:MM" (one night, crossing midnight). Tolerates ISO date-times too. */
 export const hhmm = (t: string) => (t.length > 5 && t.includes('T') ? t.slice(11, 16) : t.slice(0, 5))

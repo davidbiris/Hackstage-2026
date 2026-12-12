@@ -1,6 +1,7 @@
 // Organizer dashboard API (/api/admin/*, no X-User-Id): aggregate stats, fan clashes, any night's lineup,
 // the whole-site forecast totals, the festival recap, David's clipper sources and demo controls; plus Wrapped usage tracking (/api/me/wrapped/event) and the teammates'
 // static pages under /team/*. Aggregates only: nothing here returns per-user data.
+import { seedSimAttendance } from './seed.ts'
 import path from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import type { Context, Hono } from 'hono'
@@ -343,6 +344,7 @@ export function registerAdminRoutes(app: Hono, { db, cd, hub, caller, body, fail
   })
   app.post('/api/admin/demo/reset', (c) => {
     const cleared = resetDemo(db)
+    seedSimAttendance(db, cd.ds) // the simulated attendees' night comes back as David's simulation had it
     // Same events as a night-card confirm and a Creators edit, so every open screen refetches.
     for (const id of allUserIds(db)) hub.emit([id], 'wrapped_updated', { user_id: id, night: null })
     hub.broadcast('content_updated', { content_id: null, status: null, night: null, source: 'reset' })

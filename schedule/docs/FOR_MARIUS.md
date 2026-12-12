@@ -124,6 +124,6 @@ Either way, two of the plan's rules apply to the clips:
 
 1. From the repo root, run `npm --prefix schedule/server run dev`, then `npm --prefix schedule/web run dev`.
 2. Open http://localhost:5173 for the attendee app, and http://localhost:5173/ops/creators for Creators.
-3. With your server on port 8000, jump the clock to an incident (for example `POST /live/clock {"time":"21:30"}`, the bar-16 slow service): the attendee phone opens the nudge by itself. Profil → "Simulează alertă Live ops" opens the current live alert (or says there is none); with your server off it shows the mocked one.
+3. With your server on port 8000, jump the clock to an incident (for example `POST /live/clock {"time":"21:30"}`, the bar-16 slow service): the attendee phone opens the nudge by itself. Profil → "Alerta Live ops de acum" opens the current live alert (or says there is none).
 
-The demo users are Ana, Mihai, Teodora and Ioana; switch between them in Profil → "Schimbă profilul".
+The users are 12 attendees from David's simulated profiles ("Participant <device id>"); switch between them in Profil → "Schimbă profilul".

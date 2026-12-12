@@ -114,7 +114,7 @@ export function AppDemo() {
             <div className="font-semibold mb-1">Șterge</div>
             <div>răspunsurile din cardul de seară (seturi confirmate, nopți răspunse), modificările făcute în Creators (aprobări, respingeri, texte editate) și evenimentele Wrapped (deschideri, distribuiri).</div>
             <div className="font-semibold mt-2 mb-1">Păstrează</div>
-            <div>utilizatorii, prieteniile, grupurile și favoritele. Nopțile 1 și 2 revin la răspunsurile din fixture.</div>
+            <div>utilizatorii, prieteniile, grupurile și favoritele. Participanții din simulare revin la seturile la care au fost în simulare.</div>
           </Confirm>
         </div>
         {cleared && (

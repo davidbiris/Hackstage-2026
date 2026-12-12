@@ -1,6 +1,4 @@
-import { AlertTriangle, Bell, ChevronRight, MoonStar, RefreshCw, User } from 'lucide-react'
-// MOCK: the lineup-changed card is demo content (names resolved from the world). The queue nudge is live (state/LiveFeed.tsx).
-import { lineup_changes } from '../mock/data'
+import { AlertTriangle, Bell, ChevronRight, MoonStar, User } from 'lucide-react'
 import { nextShow, whereAt } from '../lib/plan'
 import { nudgeText } from '../lib/nudge'
 import { Walk } from '../components/WalkSegment'
@@ -26,9 +24,7 @@ export default function Home() {
   const next = nextShow(mine, W, now)
   const here = whereAt(mine, W, now)?.poi_id
   const w = next && here ? W.walk(here, next.poi_id) : null
-  const changes = lineup_changes.filter((c) => favs.has(c.slot_id) && W.slotById(c.slot_id))
-  // Live alerts show to everyone; the offline mock only once there is a plan to move a break in.
-  const hasNudge = !!nudge && !dismissed(nudge.key) && (nudge.live || favs.size > 0)
+  const hasNudge = !!nudge && !dismissed(nudge.key)
   const nt = nudge && nudgeText(nudge, W)
   const friends = friendsQ.data?.friends ?? []
   // The organizer can hold the Wrapped back (Setări și demo). Unknown (error, older server) = released.
@@ -76,7 +72,7 @@ export default function Home() {
           <Card tint>
             <div className="font-head text-[17px] flex items-center gap-2"><AlertTriangle size={18} color="var(--accent-text)" />{nt.title}</div>
             <div className="text-[14px] mt-1" style={{ color: 'var(--text-2)' }}>{nt.short}</div>
-            <button onClick={() => setNudgeOpen(true)} className="mt-2 text-[15px] font-semibold" style={{ color: 'var(--accent-text)' }}>{nudge.live ? 'Vezi alternativa' : 'Mută pauza'}</button>
+            <button onClick={() => setNudgeOpen(true)} className="mt-2 text-[15px] font-semibold" style={{ color: 'var(--accent-text)' }}>Vezi alternativa</button>
           </Card>
         )}
         <div>
@@ -97,15 +93,6 @@ export default function Home() {
             })}
           </div>
         </div>
-        {changes.length > 0 && (
-          <Card onClick={() => go('favorite', 'tab=mine')} className="flex items-center gap-3">
-            <div className="flex-1">
-              <div className="font-head text-[17px] flex items-center gap-2"><RefreshCw size={18} color="var(--accent-text)" />Lineup-ul s-a schimbat</div>
-              <div className="text-[14px]" style={{ color: 'var(--text-2)' }}>{changes.length} {changes.length === 1 ? 'modificare' : 'modificări'} în Lineup-ul meu</div>
-            </div>
-            <ChevronRight size={20} color="var(--text-2)" />
-          </Card>
-        )}
       </div>
     </div>
   )

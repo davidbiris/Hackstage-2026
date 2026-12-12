@@ -1,13 +1,11 @@
 // Live ops for the attendee screens: per-place counts and queues (GET /live/state) and the alerts that
 // become nudges (GET /live/alerts?status=active), each polled every 5 s while the festival clock answers.
-// Offline: no live rows (crowd falls back to David's forecast) and the mocked alert from mock/data.ts.
+// Offline: no live rows (crowd falls back to David's forecast) and no alerts.
 // The organizer dashboard polls its own data, so nothing is fetched here on /admin or /ops pages.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { live, type LiveAlert, type LivePoiState } from '../lib/live'
-import { attendeeAlerts, liveNudge, mockNudge, type Nudge } from '../lib/nudge'
-// MOCK: the queue alert, shown only while Live ops is offline.
-import { alerts as mockAlerts } from '../mock/data'
+import { attendeeAlerts, liveNudge, type Nudge } from '../lib/nudge'
 import { useApp, useWorld } from './AppContext'
 import { useLiveClock } from './LiveClock'
 
@@ -15,11 +13,11 @@ const POLL_MS = 5000
 const KEEP = 50
 
 interface LiveFeed {
-  /** Live ops answers (clock known): live data is the truth, no mock */
+  /** Live ops answers (clock known) */
   live: boolean
   /** latest row per place from /live/state; null offline or not loaded yet */
   rows: Map<string, LivePoiState> | null
-  /** the top nudge: a live alert, or the mocked one while offline */
+  /** the top nudge: the most urgent live alert for attendees, or null */
   nudge: Nudge | null
   dismissed: (key: string) => boolean
   /** the attendee acted on it: hide the Home card for this alert */
@@ -39,7 +37,6 @@ export function LiveFeedProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const attendee = !/^\/(embed\/)?(admin|ops)(\/|$)/.test(pathname)
   const liveOn = online && !!clock
-  const pending = online && !clock
 
   const [rows, setRows] = useState<Map<string, LivePoiState> | null>(null)
   const [alerts, setAlerts] = useState<LiveAlert[] | null>(null)
@@ -59,13 +56,9 @@ export function LiveFeedProvider({ children }: { children: ReactNode }) {
   }, [liveOn, attendee])
 
   const nudge = useMemo<Nudge | null>(() => {
-    if (liveOn) {
-      const top = alerts ? attendeeAlerts(alerts, W)[0] : undefined
-      return top ? liveNudge(top, rows) : null
-    }
-    if (pending) return null
-    return mockAlerts[0] ? mockNudge(mockAlerts[0]) : null
-  }, [liveOn, pending, alerts, rows, W])
+    const top = liveOn && alerts ? attendeeAlerts(alerts, W)[0] : undefined
+    return top ? liveNudge(top, rows) : null
+  }, [liveOn, alerts, rows, W])
 
   // Seen: a new live alert opens the nudge sheet once. Done: acted on, the Home card hides it.
   const seenKey = `ps_nudges_seen:${userId}`, doneKey = `ps_nudges_done:${userId}`
@@ -73,19 +66,18 @@ export function LiveFeedProvider({ children }: { children: ReactNode }) {
   const [done, setDone] = useState(() => load(doneKey))
 
   useEffect(() => {
-    if (!nudge?.live || !attendee) return
+    if (!nudge || !attendee) return
     seen.current ??= load(seenKey)
     if (seen.current.has(nudge.key)) return
     seen.current.add(nudge.key)
     save(seenKey, seen.current)
     setNudgeOpen(true)
-  }, [nudge?.key, nudge?.live, attendee, seenKey, setNudgeOpen])
+  }, [nudge?.key, attendee, seenKey, setNudgeOpen]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const dismiss = useCallback((key: string) => {
     setDone((d) => {
       const n = new Set(d).add(key)
-      // The mock stays dismissed for this visit only, like before.
-      save(doneKey, new Set([...n].filter((k) => !k.startsWith('mock:'))))
+      save(doneKey, n)
       return n
     })
   }, [doneKey])

@@ -27,8 +27,8 @@ const fail = (status: number, msg: string): never => { throw new ApiError(status
 const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 const newId = (p: string) => `${p}_${randomUUID().replace(/-/g, '').slice(0, 12)}`
 
-/** opts.rootDir: repo root (default: resolved from this file); opts.fixturesDir: schedule/contracts/fixtures. */
-export function createApp(db: DatabaseSync, ds: DataSource, hub: Hub, opts: { rootDir?: string; fixturesDir?: string } = {}) {
+/** opts.rootDir: repo root (default: resolved from this file); opts.fixturesDir: test fixtures (default: FIXTURES_DIR, else none). */
+export function createApp(db: DatabaseSync, ds: DataSource, hub: Hub, opts: { rootDir?: string; fixturesDir?: string | null } = {}) {
   const app = new Hono()
   app.use('*', cors({ origin: '*', allowHeaders: ['Content-Type', 'X-User-Id'], allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'] }))
   app.onError((err, c) => {

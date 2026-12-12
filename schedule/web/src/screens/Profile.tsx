@@ -30,8 +30,8 @@ export default function Profile() {
       </Card>
 
       <div className="flex flex-col gap-3">
-        {/* Opens the top live alert; while Live ops is offline, the mocked one. */}
-        <Button variant="outline" onClick={() => (nudge ? setNudgeOpen(true) : toast('Nicio alertă live acum'))}>Simulează alertă Live ops</Button>
+        {/* Opens the top live alert, when there is one. */}
+        <Button variant="outline" onClick={() => (nudge ? setNudgeOpen(true) : toast('Nicio alertă live acum'))}>Alerta Live ops de acum</Button>
         <Button onClick={() => go('favorite', 'tab=mine')}>Vezi lineup-ul meu</Button>
         {!embed && <Button variant="outline" onClick={switchProfile}>Schimbă profilul</Button>}
       </div>
