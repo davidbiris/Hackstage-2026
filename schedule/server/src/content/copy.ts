@@ -1,10 +1,10 @@
 // Romanian copy for the Wrapped and the Creators captions. Deterministic templates only.
 //
 // ─── LLM HOOK ────────────────────────────────────────────────────────────────────────────────
-// generateWrappedCopy() and generateCaptions() are the only two places an LLM may be plugged in
-// later (content plan: one function per use, template fallback when no API key is set). The LLM
-// writes copy only, from the numbers and names passed in: it never picks the persona label and
-// never invents numbers. Not wired yet: LLM_ENABLED stays false and the templates below are used.
+// generateWrappedCopy(), generateCaptions() and generateRecapPost() are the only places an LLM may be
+// plugged in later (content plan: one function per use, template fallback when no API key is set).
+// The LLM writes copy only, from the numbers and names passed in: it never picks the persona label
+// and never invents numbers. Not wired yet: LLM_ENABLED stays false and the templates below are used.
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 import type { Captions } from './data.ts'
 
@@ -39,6 +39,7 @@ export const seturi = (n: number) => roCount(n, 'un set', 'seturi')
 export const ore = (n: number) => roCount(n, 'o oră', 'ore')
 export const artisti = (n: number) => roCount(n, 'un artist', 'artiști')
 export const oameni = (n: number) => roCount(n, 'un om', 'oameni')
+export const momente = (n: number) => roCount(n, 'un moment', 'momente')
 export const scene = (n: number) => roCount(n, 'o scenă', 'scene')
 /** "într-o noapte" / "în 2 nopți". */
 export const inNopti = (n: number) => (n === 1 ? 'într-o noapte' : `în ${nopti(n)}`)
@@ -180,4 +181,33 @@ export function generateCaptions(i: CaptionInput): Captions {
   const ro = `${cap(oameni(m.count))} ${verb.ro} ${m.artist} 🔥${nightRo} #${i.festival.hashtag}`
   const en = `${m.count === 1 ? '1 person' : `${enNum(m.count)} people`} ${verb.en} ${m.artist} 🔥${nightEn} #${i.festival.hashtag}`
   return { tiktok_ro: ro, instagram_ro: ro, instagram_en: en, story_ro: ro }
+}
+
+// ---------- festival recap ("în cifre") ----------
+
+export type RecapPostInput = {
+  festival: FestivalText
+  nights: number
+  total_moments: number
+  /** the moment with the most people, if any */
+  biggest: { artist: string; count: number; type: string; night: number } | null
+  /** night with the biggest peak, if any */
+  peak_night: number | null
+}
+
+/**
+ * Short Romanian recap post for the whole festival (template fallback; see LLM HOOK above). Uses only
+ * the numbers passed in. E.g. "Hackstage Fest 2026 în cifre: 3 nopți și 42 de momente. Cel mai mare:
+ * 10.400 de oameni au sărit la Delia, în Noaptea 1. Cea mai plină noapte a fost Noaptea 1. #HackstageFest"
+ */
+export function generateRecapPost(i: RecapPostInput): string {
+  const multi = i.nights > 1
+  const parts = [`${i.festival.name} în cifre: ${nopti(i.nights)} și ${momente(i.total_moments)}.`]
+  if (i.biggest) {
+    const when = multi ? `, în Noaptea ${i.biggest.night}` : ''
+    parts.push(`Cel mai mare: ${oameni(i.biggest.count)} ${momentVerb(i.biggest.type)} ${i.biggest.artist}${when}.`)
+  }
+  if (multi && i.peak_night !== null) parts.push(`Cea mai plină noapte a fost Noaptea ${i.peak_night}.`)
+  parts.push(`#${i.festival.hashtag}`)
+  return parts.join(' ')
 }

@@ -11,6 +11,10 @@ import { labels as GENRE_LABELS } from '../../../../contracts/genre_map.json'
 export const CHART_VARS = {
   '--chart-series': 'color-mix(in srgb, var(--accent) 66%, var(--page))',
   '--chart-area': 'color-mix(in srgb, var(--accent) 10%, transparent)',
+  // Second series (people walking, whole-site chart): accent_2 pulled 20% toward the page, validated with
+  // the series green as a 2-slot dark palette on the surface (lightness, chroma, CVD ΔE 25, contrast ≥ 3:1).
+  '--chart-series-2': 'color-mix(in srgb, var(--accent-2) 80%, var(--page))',
+  '--chart-area-2': 'color-mix(in srgb, var(--accent-2) 16%, transparent)',
   '--chart-grid': 'color-mix(in srgb, var(--border) 70%, transparent)',
   '--chart-set': 'color-mix(in srgb, var(--text) 5%, transparent)',
   '--chart-over': 'color-mix(in srgb, var(--red) 14%, transparent)',

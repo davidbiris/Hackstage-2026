@@ -1,5 +1,5 @@
-// Organizer dashboard API (/api/admin/*, no X-User-Id): aggregate stats, fan clashes, David's clipper
-// sources and demo controls; plus Wrapped usage tracking (/api/me/wrapped/event) and the teammates'
+// Organizer dashboard API (/api/admin/*, no X-User-Id): aggregate stats, fan clashes, any night's lineup,
+// the whole-site forecast totals, the festival recap, David's clipper sources and demo controls; plus Wrapped usage tracking (/api/me/wrapped/event) and the teammates'
 // static pages under /team/*. Aggregates only: nothing here returns per-user data.
 import path from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
@@ -7,11 +7,12 @@ import type { Context, Hono } from 'hono'
 import { compress } from 'hono/compress'
 import { allUserIds, inferAttendance, nightAttendance } from './content/attendance.ts'
 import { personaLabels } from './content/build.ts'
+import { generateRecapPost } from './content/copy.ts'
 import { contentItems } from './content/creators.ts'
 import { clipsFile, invalidSet } from './content/crowdAnalysis.ts'
 import type { CaClip, CaSet } from './content/crowdAnalysis.ts'
 import { clock } from './content/data.ts'
-import type { ContentData, NightSlot } from './content/data.ts'
+import type { ContentData, Moment, NightSlot } from './content/data.ts'
 import { servePages } from './content/media.ts'
 import { LABELS } from './content/persona.ts'
 import type { Hub } from './events.ts'
@@ -180,6 +181,99 @@ export function clipSources(cd: ContentData) {
   })
 }
 
+// ---------- any night's lineup ----------
+
+/** Every slot of a festival night (fixture nights from their files, the demo night from David's lineup). */
+export function adminLineup(cd: ContentData, night: number) {
+  const n = cd.festival().nights.find((x) => x.night === night)
+  return {
+    night,
+    date: n?.date ?? null,
+    source: n?.source === 'david' ? 'david' as const : 'fixture' as const,
+    slots: cd.slots(night).map((s) => {
+      const genre = cd.artist(s.artist_id).genre
+      return {
+        id: s.slot_id, artist_id: s.artist_id, artist: s.artist, stage_id: s.stage_id, stage_name: s.stage_name,
+        start: s.start, end: s.end, genre, genre_label: cd.genreLabel(genre),
+      }
+    }),
+  }
+}
+
+// ---------- whole-site forecast ----------
+
+type RawTotals = { bin_minutes?: number; totals?: { ts?: string[]; on_site?: number[]; walking?: number[] } }
+
+/** David's forecast `totals` (parallel arrays) zipped into points. Re-read when the file changes. */
+export function forecastTotals(cd: ContentData) {
+  let raw: RawTotals | null = null
+  try { raw = cd.json<RawTotals | null>(cd.festival().sources.crowd_forecast, null) } catch (e) {
+    console.warn('[data] crowd forecast unreadable:', (e as Error).message)
+  }
+  const t = raw?.totals ?? {}
+  const ts = Array.isArray(t.ts) ? t.ts : []
+  const on = Array.isArray(t.on_site) ? t.on_site : []
+  const walk = Array.isArray(t.walking) ? t.walking : []
+  const n = Math.min(ts.length, on.length, walk.length)
+  const points = []
+  for (let i = 0; i < n; i++) points.push({ ts: ts[i], on_site: Number(on[i]) || 0, walking: Number(walk[i]) || 0 })
+  return { bin_minutes: raw?.bin_minutes ?? 5, points }
+}
+
+// ---------- festival recap ("în cifre") ----------
+
+/** Highest count first, then earlier on the festival clock, then id. */
+const byCount = (a: Moment, b: Moment) =>
+  b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts) || a.id.localeCompare(b.id)
+
+/**
+ * Festival-wide numbers from the moments the Creators tab uses (fixtures plus David's clips), and a
+ * short Romanian post from a deterministic template (copy.ts generateRecapPost, the LLM hook).
+ */
+export function festivalRecap(cd: ContentData) {
+  const nights = cd.nights()
+  const moments = cd.moments().filter((m) => nights.includes(m.night)).sort(byCount)
+  const slots = cd.slotIndex()
+  const artistOf = (m: Moment) => slots.get(m.slot_id)?.artist ?? cd.artist(m.artist_id).name
+  const view = (m: Moment) => ({
+    moment_id: m.id, night: m.night, ts: m.ts, artist: artistOf(m), stage_name: cd.stageName(m.poi_id), count: m.count, type: m.type,
+  })
+
+  const perNight = nights.map((night) => {
+    const mine = moments.filter((m) => m.night === night)
+    const top = mine[0]
+    return {
+      night, date: cd.nightDate(night), moments: mine.length,
+      peak: top ? { ts: top.ts, poi_id: top.poi_id, stage_name: cd.stageName(top.poi_id), count: top.count } : null,
+    }
+  })
+
+  const best = new Map<string, Moment>()
+  for (const m of moments) if (!best.has(m.artist_id)) best.set(m.artist_id, m) // sorted: the first is the max
+  const top_artists_by_crowd = [...best.values()].slice(0, 10)
+    .map((m) => ({ artist_id: m.artist_id, artist: artistOf(m), peak_count: m.count, night: m.night }))
+
+  const biggest = moments[0] ?? null
+  const peak_night = biggest ? biggest.night : null
+  const f = cd.festival()
+  return {
+    festival_name: f.name,
+    nights: perNight,
+    total_moments: moments.length,
+    biggest_moment: biggest ? view(biggest) : null,
+    top_moments: moments.slice(0, 5).map(view),
+    top_artists_by_crowd,
+    peak_night,
+    post_ro: generateRecapPost({
+      festival: { name: f.name, hashtag: f.hashtag },
+      nights: nights.length,
+      total_moments: moments.length,
+      biggest: biggest ? { artist: artistOf(biggest), count: biggest.count, type: biggest.type, night: biggest.night } : null,
+      peak_night,
+    }),
+  }
+}
+
 // ---------- routes ----------
 
 /** Teammates' static page folders served read only under /team/<same path>, nothing else. */
@@ -211,6 +305,17 @@ export function registerAdminRoutes(app: Hono, { db, cd, hub, caller, body, fail
     if (!cd.nights().includes(night)) fail(400, 'Noaptea nu există')
     return c.json(fanClashes(db, cd, night))
   })
+
+  app.get('/api/admin/lineup', (c) => {
+    const raw = c.req.query('night')
+    const night = raw === undefined || raw === '' ? cd.demoNight() : Number(raw)
+    if (!cd.nights().includes(night)) fail(400, 'Noaptea nu există')
+    return c.json(adminLineup(cd, night))
+  })
+
+  app.get('/api/admin/forecast/totals', (c) => c.json(forecastTotals(cd)))
+
+  app.get('/api/admin/recap', (c) => c.json(festivalRecap(cd)))
 
   app.get('/api/admin/sources', (c) => c.json(clipSources(cd)))
 

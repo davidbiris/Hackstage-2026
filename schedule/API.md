@@ -161,6 +161,22 @@ Code in `server/src/admin.ts`. `/api/admin/*` needs no X-User-Id (demo). **Aggre
 - `GET /api/admin/clashes?night=N` (default the demo night; unknown night → 400) → `{ night, fans_with_clash, pairs: [{ slot_a, slot_b, artist_a, artist_b, stage_a, stage_b, kind: "overlap" | "too_far", fans }] }`
   - Per user, the sets on their schedule that night (the night card's inferred sets: favorites on the demo night, fixture schedule on nights 1–2). Two sets of different artists clash when they overlap (`overlap`), or when the gap from the first one's end to the second one's start is shorter than the walk between their stages in the walk matrix (`too_far`). `slot_a` starts first. `fans` = users with that clash; `fans_with_clash` = users with at least one. Sorted by `fans`, highest first.
 
+### Lineup of any night
+- `GET /api/admin/lineup?night=N` (default the demo night; unknown night → 400 `Noaptea nu există`) → `{ night, date, source: "fixture" | "david", slots: [{ id, artist_id, artist, stage_id, stage_name, start, end, genre, genre_label }] }`
+  - Same slots as the night card's `lineup`: fixture nights 1–2 from their lineup files, the demo night from David's live lineup. `source` is the night's `source` in `festival.json`. `genre` is the artist's lineup genre id, `genre_label` its name from `schedule/contracts/genre_map.json` (else the id). Sorted by start, then stage.
+
+### Whole-site forecast
+- `GET /api/admin/forecast/totals` → `{ bin_minutes, points: [{ ts, on_site, walking }] }` from David's `sources.crowd_forecast` file (`forecast/model/crowd_forecast.json`), its `totals` parallel arrays zipped (`on_site` = people on the grounds, `walking` = those of them walking between places at that step). Read only, re-read when the file changes (mtime). Missing file or `totals` → `points: []`.
+
+### Festival recap ("în cifre")
+- `GET /api/admin/recap` → `{ festival_name, nights: [{ night, date, moments, peak }], total_moments, biggest_moment, top_moments, top_artists_by_crowd, peak_night, post_ro }`
+  - Computed on the server from the same moments the Creators tab uses (fixture moments plus David's clips, which replace the fixture moments of their slot; rights-blocked clips count too: no video is shown here).
+  - `peak` = `{ ts, poi_id, stage_name, count }` of that night's biggest moment, or `null` with no moments.
+  - `biggest_moment` and each of `top_moments` (top 5 by count) = `{ moment_id, night, ts, artist, stage_name, count, type }`; `biggest_moment` is `null` with no moments. Ties: earlier night, then earlier time.
+  - `top_artists_by_crowd`: top 10 `{ artist_id, artist, peak_count, night }`, each artist's biggest moment.
+  - `peak_night`: the night of `biggest_moment`, or `null`.
+  - `post_ro`: short Romanian post from a deterministic template (`copy.ts` `generateRecapPost`, LLM hook, no LLM call): festival name from `festival.json`, only numbers from this payload, Romanian formatting (`11.000 de oameni`), the festival hashtag last. E.g. `Hackstage Fest 2026 în cifre: 3 nopți și 11 momente. Cel mai mare: 11.000 de oameni au sărit la Ozuna, în Noaptea 3. Cea mai plină noapte a fost Noaptea 3. #HackstageFest`
+
 ### Clip sources (David's clipper)
 - `GET /api/admin/sources` → `[{ set_dir, night, poi_id, slot_id, artist, connected, clips, blocked }]`, one per entry of `schedule/contracts/crowd_analysis_map.json` `sets`: `connected` = its `clips.json` exists and is a list; `clips` = clips in it; `blocked` = clips with `status: "blocked_rights"`; `artist` = display name. Empty map → `[]`.
 

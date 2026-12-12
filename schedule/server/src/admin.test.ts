@@ -4,10 +4,12 @@ import assert from 'node:assert/strict'
 import path from 'node:path'
 import { after, before, describe, test } from 'node:test'
 import type { DatabaseSync } from 'node:sqlite'
-import { clipSources } from './admin.ts'
+import { clipSources, festivalRecap } from './admin.ts'
 import { createApp } from './app.ts'
 import { confirmAttendance, inferAttendance } from './content/attendance.ts'
+import { momentVerb, oameni } from './content/copy.ts'
 import { clock, ContentData, DEFAULT_ROOT } from './content/data.ts'
+import type { Moment } from './content/data.ts'
 import { FestivalDataSource } from './data/festival.ts'
 import { openDb } from './db.ts'
 import { Hub } from './events.ts'
@@ -156,6 +158,121 @@ describe('GET /api/admin/clashes', () => {
       assert.ok(clock(b.start) - clock(a.end) < w(a.stage_id, b.stage_id))
     }
     assert.equal((await req('GET', '/api/admin/clashes?night=9')).status, 400)
+  })
+})
+
+describe('GET /api/admin/lineup', () => {
+  test("fixture nights 1–2 and David's night 3, with stage and genre names", async () => {
+    const { cd, req } = setup()
+    for (const night of [1, 2, 3]) {
+      const r = await req('GET', `/api/admin/lineup?night=${night}`)
+      assert.equal(r.status, 200)
+      const l = await r.json()
+      assert.equal(l.night, night)
+      assert.equal(l.date, cd.nightDate(night))
+      assert.equal(l.source, night === 3 ? 'david' : 'fixture')
+      assert.equal(l.slots.length, cd.slots(night).length)
+      assert.ok(l.slots.length > 0)
+      for (const s of l.slots) {
+        assert.deepEqual(Object.keys(s).sort(), ['artist', 'artist_id', 'end', 'genre', 'genre_label', 'id', 'stage_id', 'stage_name', 'start'])
+        assert.equal(s.stage_name, cd.stageName(s.stage_id))
+        assert.equal(s.genre, cd.artist(s.artist_id).genre)
+        assert.equal(s.genre_label, cd.genreLabel(s.genre))
+      }
+    }
+    const n1 = await (await req('GET', '/api/admin/lineup?night=1')).json()
+    assert.ok(n1.slots.every((s: { id: string }) => s.id.startsWith('n1-')))
+    assert.ok(n1.slots.some((s: { genre_label: string; genre: string }) => s.genre_label !== s.genre), 'labels resolved')
+  })
+
+  test('unknown night → 400 in Romanian', async () => {
+    const { req } = setup()
+    for (const q of ['9', '0', 'abc']) {
+      const r = await req('GET', `/api/admin/lineup?night=${q}`)
+      assert.equal(r.status, 400, q)
+      assert.match((await r.json()).error, /Noaptea/)
+    }
+  })
+})
+
+describe('GET /api/admin/forecast/totals', () => {
+  test('zips David\'s totals into points', async () => {
+    const { cd, req } = setup()
+    const r = await req('GET', '/api/admin/forecast/totals')
+    assert.equal(r.status, 200)
+    const t = await r.json()
+    const raw = cd.json<{ bin_minutes: number; totals: { ts: string[]; on_site: number[]; walking: number[] } }>(cd.festival().sources.crowd_forecast, null as never)
+    assert.equal(t.bin_minutes, raw.bin_minutes)
+    assert.equal(t.points.length, raw.totals.ts.length)
+    assert.ok(t.points.length > 0)
+    for (const i of [0, Math.floor(t.points.length / 2), t.points.length - 1]) {
+      assert.deepEqual(t.points[i], { ts: raw.totals.ts[i], on_site: raw.totals.on_site[i], walking: raw.totals.walking[i] })
+    }
+    assert.ok(t.points.some((p: { on_site: number }) => p.on_site > 0))
+  })
+})
+
+describe('GET /api/admin/recap', () => {
+  test('festival numbers from the Creators moments, and the Romanian post', async () => {
+    const { cd, req } = setup()
+    const r = await req('GET', '/api/admin/recap')
+    assert.equal(r.status, 200)
+    const x = await r.json()
+    const moments = cd.moments()
+    assert.equal(x.festival_name, cd.festivalName())
+    assert.equal(x.total_moments, moments.length)
+    assert.deepEqual(x.nights.map((n: { night: number }) => n.night), [1, 2, 3])
+    assert.equal(x.nights.reduce((a: number, n: { moments: number }) => a + n.moments, 0), moments.length)
+    for (const n of x.nights) {
+      const mine = moments.filter((m) => m.night === n.night)
+      assert.equal(n.date, cd.nightDate(n.night))
+      assert.equal(n.peak?.count ?? null, mine.length ? Math.max(...mine.map((m) => m.count)) : null)
+    }
+    const max = Math.max(...moments.map((m) => m.count))
+    assert.equal(x.biggest_moment.count, max)
+    assert.deepEqual(Object.keys(x.biggest_moment).sort(), ['artist', 'count', 'moment_id', 'night', 'stage_name', 'ts', 'type'])
+    assert.equal(x.peak_night, x.biggest_moment.night)
+    assert.equal(x.top_moments.length, Math.min(5, moments.length))
+    assert.deepEqual(x.top_moments[0], x.biggest_moment)
+    for (let i = 1; i < x.top_moments.length; i++) assert.ok(x.top_moments[i - 1].count >= x.top_moments[i].count)
+    // One row per artist, their biggest moment.
+    assert.ok(x.top_artists_by_crowd.length <= 10)
+    assert.equal(new Set(x.top_artists_by_crowd.map((a: { artist_id: string }) => a.artist_id)).size, x.top_artists_by_crowd.length)
+    for (const a of x.top_artists_by_crowd) {
+      assert.equal(a.peak_count, Math.max(...moments.filter((m) => m.artist_id === a.artist_id).map((m) => m.count)))
+    }
+    // The post: festival name, Romanian numbers, hashtag last, no number that is not in the data.
+    const f = cd.festival()
+    assert.ok(x.post_ro.startsWith(`${f.name} în cifre:`))
+    assert.ok(x.post_ro.endsWith(`#${f.hashtag}`))
+    assert.ok(x.post_ro.includes(`${oameni(max)} ${momentVerb(x.biggest_moment.type)} ${x.biggest_moment.artist}`), x.post_ro)
+    assert.ok(!/\d,\d{3}/.test(x.post_ro), 'no English thousands separator')
+  })
+
+  test('no moments → empty numbers, still a post', () => {
+    const cd = new ContentData(ds, DEFAULT_ROOT, path.join(DEFAULT_ROOT, 'schedule/contracts/no-such-fixtures'))
+    const x = festivalRecap(cd)
+    assert.equal(x.total_moments, 0)
+    assert.equal(x.biggest_moment, null)
+    assert.deepEqual(x.top_moments, [])
+    assert.deepEqual(x.top_artists_by_crowd, [])
+    assert.equal(x.peak_night, null)
+    assert.ok(x.nights.every((n) => n.moments === 0 && n.peak === null))
+    assert.equal(x.post_ro, `${cd.festivalName()} în cifre: 3 nopți și 0 momente. #${cd.festival().hashtag}`)
+  })
+
+  test('David\'s clips count, replacing the fixture moments of their slot', () => {
+    const sample = path.join(DEFAULT_ROOT, 'schedule/contracts/fixtures/crowd-analysis-sample')
+    const set = { set_dir: 'valea-sunetului-2026/ozuna', night: 3, poi_id: 'stage-A', slot_id: 'slot-05', artist_id: 'artist-ozuna', recording_start_ts: '23:20:00', crowd_size: 50000 }
+    const cd = new ContentData(ds, DEFAULT_ROOT, undefined, { map: { sets: [set] }, dataDir: sample })
+    const x = festivalRecap(cd)
+    const moments: Moment[] = cd.moments()
+    assert.ok(moments.some((m) => m.source === 'camera'))
+    assert.equal(x.total_moments, moments.length)
+    assert.equal(x.biggest_moment?.count, 50000)
+    assert.equal(x.biggest_moment?.artist, cd.artist('artist-ozuna').name)
+    assert.equal(x.peak_night, 3)
+    assert.match(x.post_ro, /50\.000 de oameni/)
   })
 })
 

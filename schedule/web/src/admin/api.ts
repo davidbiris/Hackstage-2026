@@ -1,8 +1,8 @@
 // Organizer dashboard data: Marius's Live ops API (/live/*, proxied by Vite to port 8000), our admin
 // endpoints (/api/admin/*, see schedule/API.md) and the existing read-only festival endpoints.
 // Types follow anomaly-detection/live/api.py and engine.py as of Dec 12.
-import { api as appApi, ApiError, USER_KEY } from '../api/client'
-import type { CrowdPayload, TonightPayload, User, WorldData } from '../api/types'
+import { api as appApi, ApiError } from '../api/client'
+import type { CrowdPayload, WorldData } from '../api/types'
 
 /** Marius's own Live ops page. It uses absolute /map/... paths, so it is embedded from his port, same host. */
 export const OPS_DASHBOARD_URL = `${window.location.protocol}//${window.location.hostname}:8000/ops/`
@@ -153,14 +153,6 @@ export const admin = {
   crowd: (q: { ts?: string; poi?: string[] }): Promise<CrowdPayload> => appApi.crowd(q),
   favoritesAggregate: () => req<AggregateRow[]>('GET', '/api/favorites/aggregate'),
   favoritesPairs: () => req<PairRow[]>('GET', '/api/favorites/pairs'),
-  /** Every slot of a festival night (fixture nights 1–2 included). The API has no organizer endpoint for
-   *  other nights' lineups, only the night card's `lineup` (GET /api/me/tonight), which needs some
-   *  X-User-Id: this device's profile, else the first seeded user. The lineup is the same for everyone. */
-  nightLineup: async (night: number): Promise<TonightPayload> => {
-    const id = localStorage.getItem(USER_KEY) ?? (await req<User[]>('GET', '/api/users'))[0]?.id
-    if (!id) throw new ApiError(404, 'Nu există niciun profil prin care să citesc lineup-ul nopții.')
-    return req<TonightPayload>('GET', `/api/me/tonight${qs({ night })}`, undefined, { 'X-User-Id': id })
-  },
 }
 
 /** GET /api/festival: festival.json with stage names and nights flagged `available`. */
@@ -171,3 +163,45 @@ export interface FestivalInfo {
   sources: Record<string, string>
   theme: Record<string, unknown>
 }
+
+// ---------- lineup, forecast totals and recap (/api/admin, see API.md) ----------
+
+/** One slot of a festival night, with stage name and genre already resolved. */
+export interface AdminLineupSlot {
+  id: string; artist_id: string; artist: string
+  stage_id: string; stage_name: string
+  /** ISO festival times */
+  start: string; end: string
+  genre: string; genre_label: string
+}
+/** GET /api/admin/lineup?night=N. `source` "fixture" for our nights 1–2, "david" for David's night. */
+export interface AdminLineup { night: number; date: string; source: 'fixture' | 'david'; slots: AdminLineupSlot[] }
+
+/** GET /api/admin/forecast/totals: whole-site forecast, people on site and people walking between places. */
+export interface ForecastTotals { bin_minutes: number; points: { ts: string; on_site: number; walking: number }[] }
+
+export interface RecapMoment {
+  moment_id: string; night: number; ts: string; artist: string; stage_name: string; count: number; type: string
+}
+export interface RecapNight {
+  night: number; date: string; moments: number
+  peak: { ts: string; poi_id: string; stage_name: string; count: number } | null
+}
+/** GET /api/admin/recap: the festival "în cifre", computed once on the server from the Creators moments. */
+export interface Recap {
+  festival_name: string
+  nights: RecapNight[]
+  total_moments: number
+  biggest_moment: RecapMoment | null
+  /** top 5 by count */
+  top_moments: RecapMoment[]
+  /** top 10, max moment count per artist */
+  top_artists_by_crowd: { artist_id: string; artist: string; peak_count: number; night: number }[]
+  peak_night: number | null
+  /** short Romanian recap post, deterministic template */
+  post_ro: string
+}
+
+export const adminLineup = (night: number) => req<AdminLineup>('GET', `/api/admin/lineup${qs({ night })}`)
+export const forecastTotals = () => req<ForecastTotals>('GET', '/api/admin/forecast/totals')
+export const recap = () => req<Recap>('GET', '/api/admin/recap')

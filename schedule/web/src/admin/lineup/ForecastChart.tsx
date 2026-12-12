@@ -1,12 +1,15 @@
 // One forecast line chart: people at a place every 5 minutes, against its capacity (dashed reference line),
 // with the sets shaded, the over-capacity ranges flagged and the live clock marked. Crosshair tooltip on hover
-// and on keyboard focus (arrow keys).
+// and on keyboard focus (arrow keys). Optionally a second series drawn as a band under the line (a part of
+// the line's total, e.g. people walking out of everyone on site), same axis.
 import { useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { fmtMin } from '../../lib/time'
 import { fmtNum, fmtTick, niceStep, useWidth } from './shared'
 
 export interface Pt { m: number; count: number }
 export interface SetBand { start: number; end: number; label: string }
+/** A second series that is part of the main one (never above it): drawn as a band from 0, same y axis. */
+export interface UnderSeries { pts: Pt[]; name: string }
 
 const H = 190
 const M = { top: 26, right: 14, bottom: 26, left: 46 }
@@ -24,8 +27,11 @@ export function overRanges(pts: Pt[], capacity: number, step = 5): [number, numb
   return out
 }
 
-export default function ForecastChart({ pts, domain, capacity, sets = [], now, label }: {
+export default function ForecastChart({ pts, domain, capacity, sets = [], now, label, name = 'persoane', under }: {
   pts: Pt[]
+  /** what the main series counts, in the tooltip */
+  name?: string
+  under?: UnderSeries
   domain: [number, number]
   capacity?: number
   sets?: SetBand[]
@@ -52,7 +58,11 @@ export default function ForecastChart({ pts, domain, capacity, sets = [], now, l
   for (let m = Math.ceil(domain[0] / every) * every; m <= domain[1]; m += every) xTicks.push(m)
 
   const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.m).toFixed(1)},${y(p.count).toFixed(1)}`).join('')
-  const area = pts.length ? `${line}L${x(pts[pts.length - 1].m).toFixed(1)},${y(0)}L${x(pts[0].m).toFixed(1)},${y(0)}Z` : ''
+  const areaOf = (ps: Pt[], l: string) => (ps.length ? `${l}L${x(ps[ps.length - 1].m).toFixed(1)},${y(0)}L${x(ps[0].m).toFixed(1)},${y(0)}Z` : '')
+  const area = areaOf(pts, line)
+  const uPts = under?.pts ?? []
+  const uLine = uPts.map((p, i) => `${i ? 'L' : 'M'}${x(p.m).toFixed(1)},${y(p.count).toFixed(1)}`).join('')
+  const uAt = new Map(uPts.map((p) => [p.m, p.count]))
   const over = capacity ? overRanges(pts, capacity) : []
   const nowIn = now !== null && now >= domain[0] && now <= domain[1]
 
@@ -108,7 +118,12 @@ export default function ForecastChart({ pts, domain, capacity, sets = [], now, l
           <text key={m} x={x(m)} y={H - 6} fontSize={11} textAnchor="middle" fill="var(--text-2)" style={{ fontVariantNumeric: 'tabular-nums' }}>{fmtMin(m)}</text>
         ))}
         {/* data */}
-        <path d={area} fill="var(--chart-area)" />
+        {under ? (
+          <>
+            <path d={areaOf(uPts, uLine)} fill="var(--chart-area-2)" />
+            <path d={uLine} fill="none" stroke="var(--chart-series-2)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          </>
+        ) : <path d={area} fill="var(--chart-area)" />}
         <path d={line} fill="none" stroke="var(--chart-series)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         {/* capacity reference line, over the area, named at its end */}
         {!!capacity && (
@@ -128,6 +143,7 @@ export default function ForecastChart({ pts, domain, capacity, sets = [], now, l
         {hp && (
           <g pointerEvents="none">
             <line x1={x(hp.m)} x2={x(hp.m)} y1={M.top} y2={M.top + ih} stroke="var(--text-2)" strokeWidth={1} />
+            {under && uAt.has(hp.m) && <circle cx={x(hp.m)} cy={y(uAt.get(hp.m)!)} r={4.5} fill="var(--chart-series-2)" stroke="var(--surface)" strokeWidth={2} />}
             <circle cx={x(hp.m)} cy={y(hp.count)} r={4.5} fill="var(--chart-series)" stroke="var(--surface)" strokeWidth={2} />
           </g>
         )}
@@ -138,10 +154,13 @@ export default function ForecastChart({ pts, domain, capacity, sets = [], now, l
       {hp && (
         <div className="absolute pointer-events-none px-3 py-2 text-[13px] leading-snug whitespace-nowrap z-10"
           style={{
-            top: 0, left: Math.min(Math.max(x(hp.m) + 12, 0), w - 190),
+            top: 0, left: Math.min(Math.max(x(hp.m) + 12, 0), w - (under ? 230 : 190)),
             background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 8, minWidth: 150,
           }}>
-          <div className="text-[16px] font-bold tabular-nums">{fmtNum(hp.count)} <span className="text-[13px] font-normal" style={{ color: 'var(--text-2)' }}>persoane</span></div>
+          <div className="text-[16px] font-bold tabular-nums">{fmtNum(hp.count)} <span className="text-[13px] font-normal" style={{ color: 'var(--text-2)' }}>{name}</span></div>
+          {under && uAt.has(hp.m) && (
+            <div className="tabular-nums"><span className="font-semibold">{fmtNum(uAt.get(hp.m)!)}</span> <span style={{ color: 'var(--text-2)' }}>{under.name}</span></div>
+          )}
           <div style={{ color: 'var(--text-2)' }}>
             la {fmtMin(hp.m)}{capacity ? `, ${Math.round((hp.count / capacity) * 100)}% din capacitate` : ''}
           </div>

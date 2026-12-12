@@ -2,7 +2,7 @@
 // stage, the demand from favorites with the fan clashes, and David's simulation page. Sections are sub-tabs
 // kept in the URL (?sectiune=, ?noapte=) so each one can be linked.
 import { useSearchParams } from 'react-router-dom'
-import { admin } from '../api'
+import { admin, adminLineup } from '../api'
 import { useAdminClock } from '../clock'
 import { StateBox } from '../../components/ui'
 import { makeDay } from '../../lib/time'
@@ -32,8 +32,8 @@ export default function Lineup() {
   const night = nights.some((n) => n.night === asked && n.available) ? asked : demoNight
   const isDemo = night === demoNight
 
-  // Fixture nights come from the night card's lineup (see admin.nightLineup); the demo night from /api/world.
-  const other = useLoad(() => (isDemo ? Promise.resolve(null) : admin.nightLineup(night)), night)
+  // Fixture nights from GET /api/admin/lineup; the demo night from /api/world (live lineup, with favorites).
+  const other = useLoad(() => (isDemo ? Promise.resolve(null) : adminLineup(night)), night)
 
   const set = (k: string, v: string) => setParams((p) => { const n = new URLSearchParams(p); n.set(k, v); return n }, { replace: true })
 
@@ -55,7 +55,7 @@ export default function Lineup() {
   const demoSlots: NightSlot[] = world.slots.map((s) => ({ ...s, artist: artistName.get(s.artist_id) ?? s.artist_id }))
   const nightSlots: NightSlot[] | undefined = isDemo
     ? demoSlots
-    : other.data?.lineup.map((s) => ({ id: s.slot_id, artist_id: s.artist_id, artist: s.artist, stage_id: s.stage_id, start: s.start, end: s.end }))
+    : other.data?.slots.map((s) => ({ id: s.id, artist_id: s.artist_id, artist: s.artist, stage_id: s.stage_id, start: s.start, end: s.end }))
   const favs = Object.fromEntries(agg.map((r) => [r.artist_id, r.count]))
   const info = nights.find((n) => n.night === night)
   const day = info ? makeDay(info.date) : null
