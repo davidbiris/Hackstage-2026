@@ -63,12 +63,14 @@ function sevIcon(sev) {
   }[sev]();
   svg.append(shape);
   if (sev === 'critical') {
-    svg.append(svgEl('rect', { x: 6.2, y: 3.4, width: 1.6, height: 4.6, fill: '#fff' }),
-               svgEl('rect', { x: 6.2, y: 9, width: 1.6, height: 1.6, fill: '#fff' }));
+    svg.append(svgEl('rect', { x: 6.2, y: 3.4, width: 1.6, height: 4.6, style: 'fill: var(--bg)' }),
+               svgEl('rect', { x: 6.2, y: 9, width: 1.6, height: 1.6, style: 'fill: var(--bg)' }));
   }
   return svg;
 }
 const sevBadge = (sev, text = SEV_LABEL[sev]) => el('span', { className: 'sev' }, sevIcon(sev), text);
+// the organizer dashboard's severity tag: tinted, with the level's shape and its name
+const sevTag = (sev, text = SEV_LABEL[sev]) => el('span', { className: `sev-tag ${sev}` }, sevIcon(sev), text);
 
 /* -------------------------------------------------------------------- clock */
 
@@ -158,7 +160,7 @@ function renderMap(state) {
     } else {
       text = `${num(row.count)} people here` + (row.queue ? `, ${num(row.queue)} queuing` : '');
     }
-    ui.map.setLive(row.poi_id, { severity: sev, text: `${SEV_LABEL[sev]} · ${text}` });
+    ui.map.setLive(row.poi_id, { severity: sev, text: `${SEV_LABEL[sev]}: ${text}` });
   }
 }
 
@@ -178,10 +180,10 @@ function alertCard(a, resolved) {
   const sev = resolved ? a.peak_severity : a.severity;
   const when = resolved ? `${a.ts}–${a.ended_ts}` : `since ${a.ts}`;
   const card = el('button', { type: 'button', className: `alert ${resolved ? 'resolved' : sev}` },
-    el('div', { className: 'head' }, sevIcon(sev), el('strong', {}, resolved ? `Resolved ${SEV_LABEL[sev].toLowerCase()}` : SEV_LABEL[sev]),
-      el('time', {}, when)),
+    el('div', { className: 'head' }, sevTag(sev, resolved ? `Resolved ${SEV_LABEL[sev].toLowerCase()}` : SEV_LABEL[sev]),
+      el('span', { className: 'place' }, ui.map.get(a.poi_id)?.name ?? a.poi_id), el('time', {}, when)),
     el('p', { className: 'msg' }, resolved ? a.peak_message : a.message));
-  if (!resolved && a.action) card.append(el('p', { className: 'act' }, `→ ${a.action}`));
+  if (!resolved && a.action) card.append(el('p', { className: 'act' }, el('span', {}, 'Action: '), a.action));
   card.addEventListener('click', () => ui.map.select(a.poi_id, { focus: true }));
   return el('li', {}, card);
 }

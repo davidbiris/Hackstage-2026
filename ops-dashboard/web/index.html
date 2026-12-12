@@ -6,15 +6,22 @@
   <title>Nibiru 2026 – Live ops</title>
   <!-- The map is the shared one in web/map, loaded as it is. js/mapbridge.js adds the Live ops layer. -->
   <link rel="stylesheet" href="/map/map.css">
+  <!-- The look is the organizer dashboard's (schedule/web/src/admin), which shows this page in a frame:
+       its two typefaces, and its colours from /ops/theme.css (schedule/contracts/festival.json). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ops.css">
   <link rel="stylesheet" href="css/zones.css">
+  <link rel="stylesheet" href="theme.css">
+  <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 </head>
 <body>
   <!-- Left: the map's own panel. Its ids are the ones web/map/map.js looks up. -->
   <aside id="panel">
     <header>
-      <h1>NIBIRU <span>2026</span></h1>
-      <p class="sub">Live operations</p>
+      <h1>Live ops</h1>
+      <p class="sub">Alerts, cameras and people on the festival map</p>
     </header>
     <input id="search" type="search" placeholder="Search a stage, stand, bar…" autocomplete="off" aria-label="Search places">
     <ul id="results"></ul>
@@ -46,8 +53,7 @@
       </div>
       <button id="play" type="button" class="btn" aria-label="Pause the clock">Pause</button>
       <label class="speed">
-        <span>Speed</span>
-        <select id="speed">
+        <select id="speed" aria-label="Clock speed">
           <option value="0.016666666666666666">Real time</option>
           <option value="0.2">12 min per minute</option>
           <option value="0.5">30 min per minute</option>
@@ -88,11 +94,11 @@
         </section>
 
         <section id="zones" hidden>
-          <h2>People by zone, from the cameras</h2>
+          <h2>People by zone</h2>
           <p id="zones-total" class="hint"></p>
-          <div id="zones-tiles" class="tiles"></div>
+          <div id="zones-tiles"></div>
           <label class="toggle" id="people-toggle"><input type="checkbox" id="people-on" checked> People on the map</label>
-          <p class="hint" id="people-key">At a camera every person is a dot. Past it they join the crowd: one dot for about 25 people.</p>
+          <p class="hint" id="people-key">Only what the cameras count is drawn. A dot at a camera is one person passing, with a ring as they go through; it fades because nobody is tracked further. In a counted place, one dot is about 25 people.</p>
           <div id="cam" hidden>
             <div id="cam-screen">
               <video id="cam-video" muted playsinline preload="auto"></video>
