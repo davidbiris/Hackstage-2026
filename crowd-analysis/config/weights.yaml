@@ -124,6 +124,12 @@ captions:                     # burned-in key-moment captions (one word at a tim
   size: 132
   y: 1430                     # just under the video strip in the 9:16 frame
   hold_s: 0.7                 # how long the last word of a phrase stays
+  min_words: 3                # shorter on-screen captions are dropped
+  # Captions not timed to the artist's actual words (crowd lines, or shouts when Whisper is
+  # unavailable) show the whole phrase at once instead of word by word.
+  phrase_size: 96
+  phrase_min_s: 1.8
+  phrase_max_s: 3.5
   max_hook_offset_s: 8        # the payoff lands within the first 8 s (the app's story card plays 12 s)
 
 judge:

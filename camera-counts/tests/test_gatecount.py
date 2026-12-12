@@ -287,5 +287,85 @@ class CommandLine(unittest.TestCase):
             self.assertGreater((folder / "counted.mp4").stat().st_size, 10_000)
 
 
+class Reporting(unittest.TestCase):
+    """The counter reports to the Live ops backend; a small local server stands in for it."""
+
+    def setUp(self):
+        import json
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        self.posts, self.refuse = [], False
+        test = self
+
+        class Backend(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if test.refuse:
+                    self.send_response(503)
+                else:
+                    test.posts.append((self.path, body))
+                    self.send_response(200)
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        self.server = HTTPServer(("127.0.0.1", 0), Backend)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.server.server_port}/live"
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+    def test_reports_carry_the_people_since_the_last_report(self):
+        from gatecount.publish import Publisher
+        publisher = Publisher(self.url, "cam-gate", every=5)
+        for seconds, entered, left in [(1, 0.5, 0), (5, 3.0, 0), (6, 3.5, 0), (10, 7.0, 1.0)]:
+            publisher.update(seconds, entered, left)
+        publisher.flush(8.0, 1.0)
+        self.assertEqual([path for path, _ in self.posts], ["/live/cameras/cam-gate/crossings"] * 3)
+        self.assertEqual([body for _, body in self.posts],
+                         [dict(entered=3.0, left=0.0), dict(entered=4.0, left=1.0), dict(entered=1.0, left=0.0)])
+
+    def test_a_report_that_fails_goes_out_with_the_next_one(self):
+        import contextlib
+        import io
+        from gatecount.publish import Publisher
+        publisher = Publisher(self.url, "cam-gate", every=5)
+        self.refuse = True
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertFalse(publisher.flush(4.0, 0.0))
+        self.refuse = False
+        self.assertTrue(publisher.flush(6.0, 0.0))
+        self.assertEqual(self.posts[0][1], dict(entered=6.0, left=0.0))
+
+    def test_a_counted_video_is_reported_in_full(self):
+        people = walkers(seed=5)
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            video = cv2.VideoWriter(str(folder / "clip.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), FPS, (WIDTH, HEIGHT))
+            rows = []
+            for i, frame in render(people):
+                video.write(frame)
+                for n, person in enumerate(people):
+                    at = position(person, i / FPS)
+                    if at:
+                        rows.append(f"{i + 1},{n + 1},{at[0] - 7:.1f},{at[1] - 7:.1f},14,14,1,1,1")
+            video.release()
+            (folder / "gt.txt").write_text("\n".join(rows) + "\n")
+            import contextlib
+            import io
+            import json
+            with contextlib.redirect_stdout(io.StringIO()):
+                main([str(folder / "clip.mp4"), "--tracks", str(folder / "gt.txt"), "--line", "100,240,540,240",
+                      "--depth", "60", "--json", str(folder / "counts.json"), "--post", self.url, "--camera", "cam-gate",
+                      "--post-every", "2"])
+            report = json.loads((folder / "counts.json").read_text())
+            self.assertGreater(len(self.posts), 3)
+            self.assertAlmostEqual(sum(body["entered"] for _, body in self.posts), report["entered"], places=6)
+            self.assertAlmostEqual(sum(body["left"] for _, body in self.posts), report["left"], places=6)
+
+
 if __name__ == "__main__":
     unittest.main()

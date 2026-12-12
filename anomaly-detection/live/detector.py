@@ -33,10 +33,12 @@ class Tracker:
             self.base = {"inflow": Baseline(), "outflow": Baseline()}
         self.counts: deque = deque(maxlen=3)   # the crowd over the last minutes
         self.onset_count = 0                   # stage crowd when an evacuation began
+        self.leaving = None                    # (minute, leave rate as a multiple of this stage's normal), during a set
         self.last_alert_end = -10_000
         self.recovering = False                # a queue left by an incident is still flushing
         self.unconfirmed = 0                   # minutes in a row that looked odd without an alert
         self.queue_minutes = 0                 # minutes in a row with people waiting
+        self.opened = False                    # the first visitor of the day has come
 
     @property
     def level(self) -> int:
@@ -58,6 +60,8 @@ class Detector:
         for s in slots:
             self.slots.setdefault(s["stage_id"], []).append(s)
         self.alerts: list[dict] = []
+        # the night closes when its last set ends; from a little before that, people leaving is expected
+        self.closing = max((s["end"] for s in slots), default=C.DAY_MINUTES) - C.CLOSING_MINUTES
 
     # ------------------------------------------------------------------ per minute
 
@@ -90,6 +94,11 @@ class Detector:
 
     def _flow(self, tr: Tracker, t: int, o: Obs):
         inflow, outflow = tr.base["inflow"], tr.base["outflow"]
+        # A place is not learned from, or judged, before its first visitor of the day: the empty
+        # hours before the gates open would teach it that nobody coming is normal.
+        tr.opened = tr.opened or bool(o.inflow or o.count)
+        if not tr.opened:
+            return {}, dict(expected_in=None, expected_out=None, sigma_out=None), False
         inflow.push(o.inflow)
         outflow.push(o.outflow)
         i_f, i_s = inflow.stat(C.FAST), inflow.stat(C.SLOW)
@@ -156,12 +165,22 @@ class Detector:
 
     # --------------------------------------------------------------------------- stages
 
+    def _winding_down(self, tr: Tracker, t: int) -> float:
+        """How many times faster than normal the audiences of the other stages are leaving: 1 or
+        more. Late in the night people go home from all stages at once, which says nothing about
+        one stage. The slowest of the others is used, so a real problem at one of them does not
+        hide a problem here. A stage's pace stands for a while after its set, so the comparison
+        holds through a changeover."""
+        others = [o.leaving[1] for o in self.trackers.values()
+                  if o is not tr and o.family == "stage" and o.leaving and t - o.leaving[0] <= C.PACE_HOLDS]
+        return max(1.0, min(others)) if others else 1.0
+
     def _stage(self, tr: Tracker, t: int, o: Obs):
         poi, cands = tr.poi, {}
         slots = self.slots.get(poi.id, [])
         playing = any(s["start"] <= t < s["end"] for s in slots)
-        # the first minutes of a set and the changeover after it are expected movement
-        steady = any(s["start"] + 10 <= t < s["end"] - 3 for s in slots)
+        # the first minutes of a set, the changeover after it and the end of the night are expected movement
+        steady = t < self.closing and any(s["start"] + 10 <= t < s["end"] - 3 for s in slots)
         crowd = tr.counts[-1] if tr.counts else 0
         leave = o.outflow / crowd if crowd > 0 else 0.0
         view = dict(leave_rate=round(leave * 100, 2), expected_leave_rate=None)
@@ -191,10 +210,13 @@ class Detector:
             s = base.stat(C.FAST)
             if s is not None:
                 view["expected_leave_rate"] = round(s.mu * 100, 2)
+                # only what this stage loses beyond the pace of the other stages counts against it
+                above = (1 + s.p) / self._winding_down(tr, t) - 1
+                tr.leaving = (t, 1 + s.p)
                 if "evacuation" not in cands:
-                    if s.p >= C.LEAVING_WARNING[0] and s.z >= C.LEAVING_WARNING[1]:
+                    if above >= C.LEAVING_WARNING[0] and s.z >= C.LEAVING_WARNING[1]:
                         cands["crowd_leaving"] = (2, False, _info("leave_rate", s, 100))
-                    elif s.p >= C.LEAVING_INFO[0] and s.z >= C.LEAVING_INFO[1]:
+                    elif above >= C.LEAVING_INFO[0] and s.z >= C.LEAVING_INFO[1]:
                         cands["crowd_leaving"] = (1, False, _info("leave_rate", s, 100))
         elif tr.active("crowd_leaving") and "evacuation" not in cands and playing and not surplus:
             cands["crowd_leaving"] = (tr.tracks["crowd_leaving"].alert["level"], False, {})
@@ -218,7 +240,7 @@ class Detector:
                 return False
             a = dict(id=f"al-{len(self.alerts) + 1:04d}", ts=C.ts_of(t), poi_id=tr.poi.id, type=kind,
                      level=new, severity=C.SEVERITY[new], status="active", minute=t, peak_severity=C.SEVERITY[new],
-                     updated_ts=C.ts_of(t), ended_ts=None, message="", action="", peak_message="", peak_action="",
+                     updated_ts=C.ts_of(t), ended_ts=None, ended_minute=None, message="", action="", peak_message="", peak_action="",
                      redirect_poi_id=None)
             track.alert = a
             self.alerts.append(a)
@@ -231,9 +253,13 @@ class Detector:
         elif len(recent) == C.CLOSE_AFTER and max(recent) < a["level"]:
             a["level"] = max(recent)
         if a["level"] == 0:
-            a.update(status="resolved", ended_ts=C.ts_of(t), updated_ts=C.ts_of(t))
+            a.update(status="resolved", ended_ts=C.ts_of(t), ended_minute=t, updated_ts=C.ts_of(t))
             track.alert = None
             tr.last_alert_end = t
+            if tr.family == "stage":
+                # After an incident the audience is not the one the old normal was learned from
+                # (and it may be much later in the night), so the stage learns its normal again.
+                tr.base["leave_rate"] = Baseline(trend=False, counts=False)
             return False
         a["severity"] = C.SEVERITY[a["level"]]
         if a["level"] > _rank(a["peak_severity"]):

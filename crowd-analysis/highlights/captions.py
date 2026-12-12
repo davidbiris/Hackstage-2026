@@ -61,25 +61,39 @@ def build_ass(overlays: list[dict], clip_in: float, clip_dur: float, cfg: dict) 
     y = int(cfg.get("y", 1430))
     font, size = cfg.get("font", "Arial Black"), int(cfg.get("size", 112))
     min_word, max_word, hold = 0.18, 0.9, float(cfg.get("hold_s", 0.7))
+    phrase_min, phrase_max = float(cfg.get("phrase_min_s", 1.8)), float(cfg.get("phrase_max_s", 3.5))
+    phrase_size = int(cfg.get("phrase_size", 96))
     items = []  # (t0, t1, style, text) in clip time
+    min_words = int(cfg.get("min_words", 3))
     for o in overlays:
-        if not is_clean(o):
+        if not is_clean(o) or len([w for w in o.get("words", []) if w["w"].strip()]) < min_words:
             continue
         style = "Shout" if o["kind"] == "artist_shout" else "Crowd"
         ws = [{**w, "w": mask_word(w["w"])} for w in o.get("words", []) if w["w"].strip()]
-        for i, w in enumerate(ws):
-            t0 = w["t0"] - clip_in
-            if i + 1 < len(ws):
-                t1 = min(max(ws[i + 1]["t0"] - clip_in, t0 + min_word), t0 + max_word)
-            else:
-                t1 = max(w["t1"] - clip_in, t0 + min_word) + hold
-            items.append([t0, t1, style, w["w"].upper().replace("{", "(").replace("}", ")")])
+        esc = lambda s: s.upper().replace("{", "(").replace("}", ")")  # noqa: E731
+        if o["kind"] == "artist_shout" and o.get("synced_to_audio"):
+            # Timed to the artist's actual words (Whisper): each word pops in as it is said.
+            for i, w in enumerate(ws):
+                t0 = w["t0"] - clip_in
+                if i + 1 < len(ws):
+                    t1 = min(max(ws[i + 1]["t0"] - clip_in, t0 + min_word), t0 + max_word)
+                else:
+                    t1 = max(w["t1"] - clip_in, t0 + min_word) + hold
+                items.append([t0, t1, style, esc(w["w"]), False])
+        else:
+            # Not timed to speech: the whole phrase appears at once and stays readable.
+            t0 = ws[0]["t0"] - clip_in
+            t1 = min(max(ws[-1]["t1"] - clip_in, t0 + phrase_min), t0 + phrase_max)
+            items.append([t0, t1, style, esc(" ".join(w["w"] for w in ws)), True])
     # All words share one screen position: each word ends when the next one (from any overlay) starts.
     items.sort(key=lambda it: it[0])
     for k in range(len(items) - 1):
         items[k][1] = min(items[k][1], items[k + 1][0])
-    events = [f"Dialogue: 0,{_ts(t0)},{_ts(min(t1, clip_dur))},{style},,0,0,0,,{POP % y}{text}"
-              for t0, t1, style, text in items if t1 > max(0.0, t0) and t0 < clip_dur]
+    # Whole phrases: smaller font and smart line wrapping (\q0) so long lines break instead of overflowing.
+    phrase_tags = r"\q0\fs%d" % phrase_size
+    events = [f"Dialogue: 0,{_ts(t0)},{_ts(min(t1, clip_dur))},{style},,0,0,0,,"
+              f"{(POP % y).replace('{', '{' + phrase_tags, 1) if phrase else POP % y}{text}"
+              for t0, t1, style, text, phrase in items if t1 > max(0.0, t0) and t0 < clip_dur]
     if not events:
         return None
     return HEADER.format(font=font, size=size) + "\n".join(events) + "\n"

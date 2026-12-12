@@ -31,14 +31,14 @@ def main() -> None:
     engine = Engine(seed=args.seed, scenarios=scenarios)
     engine.advance_to(C.DAY_MINUTES - 1)
 
-    print(f"{len(engine.pois)} POIs monitored, seed {args.seed}, {len(scenarios)} scripted incidents\n")
+    print(f"night {C.NIGHT}, {C.FESTIVAL_DATE}, {C.ts_of(0)}-{C.ts_of(C.DAY_MINUTES)}, "
+          f"{len(engine.pois)} POIs monitored, seed {args.seed}, {len(scenarios)} scripted incidents\n")
     for sc in scenarios:
-        print(f"  incident  {C.ts_of(sc.start)[11:]}-{C.ts_of(sc.end)[11:]}  {sc.kind:<13} {sc.poi_id}")
+        print(f"  incident  {C.ts_of(sc.start)}-{C.ts_of(sc.end)}  {sc.kind:<13} {sc.poi_id}")
     print()
-    alerts = sorted(engine.alerts("all"), key=lambda a: a["ts"])
+    alerts = sorted(engine.alerts("all"), key=lambda a: a["minute"])
     for a in alerts:
-        ended = a["ended_ts"][11:] if a["ended_ts"] else "open "
-        print(f"  {a['ts'][11:]}-{ended}  {a['peak_severity']:<8} {a['type']:<13} {a['peak_message']}")
+        print(f"  {a['ts']}-{a['ended_ts'] or 'open '}  {a['peak_severity']:<8} {a['type']:<13} {a['peak_message']}")
         print(f"  {'':<34}-> {a['peak_action']}")
     print(f"\n{len(alerts)} alerts")
 

@@ -76,7 +76,10 @@ button, select, input { font: inherit; color: inherit; }
 }
 #scrub { display: block; width: 100%; margin: 0; accent-color: var(--purple); }
 #incidents button:hover, #incidents button:focus-visible { opacity: 1; outline: 2px solid var(--purple); outline-offset: 1px; }
-.timeline .ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; padding: 0 2px; }
+/* hour labels under the slider, placed by ops.js at their time; same side margins as the incident marks */
+.timeline .ends { position: relative; height: 14px; margin: 0 8px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.timeline .ends span { position: absolute; top: 0; transform: translateX(-50%); }
+.timeline .ends span:first-child { transform: none; }
 
 #counts { display: flex; gap: 14px; }
 #counts .sev { font-size: 13px; color: var(--muted); }

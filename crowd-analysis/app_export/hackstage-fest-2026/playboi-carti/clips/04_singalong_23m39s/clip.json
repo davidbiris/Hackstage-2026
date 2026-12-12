@@ -1,0 +1,59 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-playboi-carti-01419",
+  "rank": 4,
+  "folder": "04_singalong_23m39s",
+  "source": {
+    "file": "Playboi Carti - LIVE @ Beach, Please! 2026 (FULL).mp4",
+    "in_s": 1419.22,
+    "out_s": 1450.08
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Playboi Carti",
+    "song": null
+  },
+  "category": "singalong",
+  "scores": {
+    "detector": 0.668,
+    "judge": 0.9,
+    "final": 0.784
+  },
+  "why": "singalong: tag_crowd z=+10.0, tag_singing z=+2.4",
+  "judge_reason": "An impressive aerial view captures the immense festival crowd chanting along with Playboi Carti, amplified by spectacular stage pyrotechnics.",
+  "detector_signals": {
+    "tag_singing": 2.39,
+    "tag_crowd": 10.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "O mare de oameni cântă cu Playboi Carti 🔥",
+    "ro": "O mare impresionantă de oameni cântă la unison la show-ul exploziv al lui Playboi Carti la #hackstagefest! 🔥",
+    "en": "A massive crowd chants along during Playboi Carti's high-energy festival performance at #hackstagefest! 🔥"
+  },
+  "hashtags": [
+    "#playboicarti",
+    "#hackstagefest",
+    "#livemusic",
+    "#festivalvibes"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "crowd_singalong",
+      "text": "MII DE VOCI ÎMPREUNĂ",
+      "at_s": 1.73,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "blur_fallback",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "blocked_rights",
+  "files": {
+    "mp4": "04_singalong_23m39s/clip.mp4",
+    "thumb": "04_singalong_23m39s/thumbnail.jpg"
+  }
+}
