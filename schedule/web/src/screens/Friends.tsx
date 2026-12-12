@@ -9,6 +9,7 @@ import Sheet from '../components/Sheet'
 import { groupPlan, hourLabel, spansOf, timeRange, whereAt, type Span } from '../lib/plan'
 import { toMin } from '../lib/time'
 import { useApp, useEmbed, useFriendFavs, useGo, useUsers, useWorld, firstName } from '../state/AppContext'
+import { useNow } from '../state/LiveClock'
 
 type Tab = 'friends' | 'groups'
 
@@ -188,6 +189,7 @@ function AddFriendSheet({ open, onClose }: { open: boolean; onClose: () => void 
 function FriendList() {
   const { friendsQ } = useApp()
   const W = useWorld()
+  const now = useNow()
   const { byId } = useFriendFavs()
   const go = useGo()
   const [add, setAdd] = useState(false)
@@ -199,7 +201,7 @@ function FriendList() {
       {d.friends.length === 0 && <Card className="mb-5"><p className="m-0" style={{ color: 'var(--text-2)' }}>Nu ai încă prieteni. Caută pe cineva cu „Adaugă prieten”.</p></Card>}
       <div className="flex flex-col gap-3 mb-5">
         {d.friends.map((f) => {
-          const w = whereAt(byId[f.id] ?? [], W)
+          const w = whereAt(byId[f.id] ?? [], W, now)
           return (
             <Card key={f.id}>
               <div className="flex items-center gap-3">

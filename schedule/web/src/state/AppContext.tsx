@@ -35,8 +35,6 @@ interface Ctx {
   removeMember: (gid: string, uid: string) => Promise<boolean>
   toasts: Toast[]
   toast: (text: string, tone?: Toast['tone']) => void
-  moved: boolean
-  setMoved: (v: boolean) => void
   nudgeOpen: boolean
   setNudgeOpen: (v: boolean) => void
 }
@@ -72,7 +70,6 @@ function Session({ userId, onLogout, children }: { userId: string; onLogout: () 
   const favQ = useQuery(favKey, api.myFavs)
   const friendsQ = useQuery(frKey, api.friends)
   const groupsQ = useQuery(grKey, api.groups)
-  const [moved, setMoved] = useState(false)
   const [nudgeOpen, setNudgeOpen] = useState(false)
   const [toasts, setToasts] = useState<Toast[]>([])
   const seq = useRef(0)
@@ -174,8 +171,8 @@ function Session({ userId, onLogout, children }: { userId: string; onLogout: () 
     deleteGroup: (gid) => ok(api.deleteGroup(gid), grKey, 'glineup:'),
     addMember: (gid, uid) => ok(api.addMember(gid, uid), grKey, 'glineup:'),
     removeMember: (gid, uid) => ok(api.removeMember(gid, uid), grKey, 'glineup:'),
-    toasts, toast, moved, setMoved, nudgeOpen, setNudgeOpen,
-  }, [world, userId, meQ.data, favs, favQ.data, toggleFav, friendsQ, groupsQ, groups, known, toasts, toast, moved, nudgeOpen, ok, guard]) // eslint-disable-line react-hooks/exhaustive-deps
+    toasts, toast, nudgeOpen, setNudgeOpen,
+  }, [world, userId, meQ.data, favs, favQ.data, toggleFav, friendsQ, groupsQ, groups, known, toasts, toast, nudgeOpen, ok, guard]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!value) {
     return (

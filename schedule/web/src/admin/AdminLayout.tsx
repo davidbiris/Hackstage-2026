@@ -7,7 +7,7 @@ import { errMsg } from '../api/client'
 import { Toasts } from '../components/ui'
 import { useApp } from '../state/AppContext'
 import { FESTIVAL } from '../theme'
-import { AdminClockProvider, useAdminClock } from './clock'
+import { useAdminClock } from './clock'
 
 export const ADMIN_TABS: { to: string; label: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/admin', label: 'Acasă', icon: House, end: true },
@@ -23,21 +23,20 @@ const SPEEDS = [1, 5, 15]
 
 export default function AdminLayout() {
   const { toasts } = useApp()
+  // The festival clock provider is mounted once for the whole app, in App.tsx.
   return (
-    <AdminClockProvider>
-      <div className="flex w-full" style={{ height: '100dvh', background: 'var(--page)', color: 'var(--text)' }}>
-        <Sidebar />
-        <div className="flex-1 min-w-0 flex flex-col">
-          <Header />
-          <main className="flex-1 min-h-0 overflow-y-auto">
-            <div className="mx-auto px-8 py-8 max-[1000px]:px-5" style={{ maxWidth: 1400 }}>
-              <Outlet />
-            </div>
-          </main>
-        </div>
-        <div className="fixed inset-x-0 top-0 z-50 mx-auto pointer-events-none" style={{ maxWidth: 480 }}><div className="relative"><Toasts toasts={toasts} /></div></div>
+    <div className="flex w-full" style={{ height: '100dvh', background: 'var(--page)', color: 'var(--text)' }}>
+      <Sidebar />
+      <div className="flex-1 min-w-0 flex flex-col">
+        <Header />
+        <main className="flex-1 min-h-0 overflow-y-auto">
+          <div className="mx-auto px-8 py-8 max-[1000px]:px-5" style={{ maxWidth: 1400 }}>
+            <Outlet />
+          </div>
+        </main>
       </div>
-    </AdminClockProvider>
+      <div className="fixed inset-x-0 top-0 z-50 mx-auto pointer-events-none" style={{ maxWidth: 480 }}><div className="relative"><Toasts toasts={toasts} /></div></div>
+    </div>
   )
 }
 

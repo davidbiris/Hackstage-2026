@@ -1,4 +1,4 @@
-/** Fixed demo festival time (a shared clock comes later). */
+/** Festival time used while Live ops is offline; the live one comes from state/LiveClock.tsx (useNow). */
 export const FESTIVAL_NOW = '21:00'
 
 /** Slot times are festival clock "HH:MM" (one night, crossing midnight). Tolerates ISO date-times too. */

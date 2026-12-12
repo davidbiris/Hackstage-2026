@@ -2,12 +2,14 @@ import { Bell, Pencil, Ticket } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { Avatar, Button, Card, Pill, Screen } from '../components/ui'
 import { useApp, useEmbed, useGo } from '../state/AppContext'
+import { useLiveFeed } from '../state/LiveFeed'
 
 export default function Profile() {
   const embed = useEmbed()
   const go = useGo()
   const navigate = useNavigate()
-  const { userId, me, switchProfile, setNudgeOpen } = useApp()
+  const { userId, me, switchProfile, setNudgeOpen, toast } = useApp()
+  const { nudge } = useLiveFeed()
   return (
     <Screen title="Contul meu" embed={embed}>
       <Card className="flex items-center gap-3 mb-6">
@@ -28,8 +30,8 @@ export default function Profile() {
       </Card>
 
       <div className="flex flex-col gap-3">
-        {/* MOCK until live ops */}
-        <Button variant="outline" onClick={() => setNudgeOpen(true)}>Simulează alertă Live ops</Button>
+        {/* Opens the top live alert; while Live ops is offline, the mocked one. */}
+        <Button variant="outline" onClick={() => (nudge ? setNudgeOpen(true) : toast('Nicio alertă live acum'))}>Simulează alertă Live ops</Button>
         <Button onClick={() => go('favorite', 'tab=mine')}>Vezi lineup-ul meu</Button>
         {!embed && <Button variant="outline" onClick={switchProfile}>Schimbă profilul</Button>}
       </div>

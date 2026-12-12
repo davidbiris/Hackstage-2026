@@ -1,28 +1,58 @@
-// Crowd levels from the crowd forecast (shared `crowd_point`), served by GET /api/crowd.
+// Crowd levels. Now: Marius's live counts (GET /live/state) while Live ops answers, else David's crowd
+// forecast (shared `crowd_point`, GET /api/crowd) at the festival clock. Per set: always the forecast.
 import { api } from '../api/client'
 import { useQuery } from '../api/query'
 import type { CrowdPoint, Slot } from '../api/types'
-import { FESTIVAL_NOW, toMin } from './time'
+import type { LivePoiState } from './live'
+import { toMin } from './time'
 import { useWorld } from '../state/AppContext'
+import { useNow } from '../state/LiveClock'
+import { useLiveFeed } from '../state/LiveFeed'
 
 export type Level = 'calm' | 'mid' | 'busy'
 export const level = (d: number): Level => (d < 0.4 ? 'calm' : d < 0.7 ? 'mid' : 'busy')
 export const levelLabel: Record<Level, string> = { calm: 'Liniștit', mid: 'Moderat', busy: 'Aglomerat' }
 
-export interface PoiCrowd { count: number; level: Level | null }
+export interface PoiCrowd {
+  count: number
+  level: Level | null
+  /** queue wait in minutes, live only (bars, food, toilets, experiences, gates) */
+  queueMin: number | null
+}
 
-/** Crowd at every POI at one festival time (default: the demo clock). */
-export function useCrowdAt(ts = FESTIVAL_NOW) {
+/** Queue wait in minutes to a level: under 2 calm, under 6 moderate, else busy. */
+export const queueLevel = (min: number): Level => (min < 2 ? 'calm' : min < 6 ? 'mid' : 'busy')
+
+/** One live row. Stages: observed count over our capacity. Places with a queue (bars, food, toilets,
+ *  gates): the wait says how busy it is, since their live counts run well past the map capacity
+ *  (toilets hold 30 on the map and count 60 to 140 live with no queue); a warning or critical incident
+ *  there (slow service, clogged toilets, gate rush) always reads as busy. */
+export function liveCrowd(row: LivePoiState, capacity: number): PoiCrowd {
+  const queueMin = row.queue_wait_min ?? null
+  const byCount = capacity > 0 ? level(row.count / capacity) : null
+  const l = row.type === 'stage' ? byCount : row.level >= 2 ? 'busy' : queueMin !== null ? queueLevel(queueMin) : byCount
+  return { count: row.count, level: l, queueMin }
+}
+
+/** Crowd at every POI right now: live counts when Live ops answers, else the forecast at the clock. */
+export function useCrowdNow() {
   const W = useWorld()
-  const q = useQuery(`crowd:ts:${ts}`, () => api.crowd({ ts }))
+  const now = useNow()
+  const { rows } = useLiveFeed()
+  const q = useQuery(rows ? null : `crowd:ts:${now}`, () => api.crowd({ ts: now }))
   const by = new Map((q.data?.points ?? []).map((p) => [p.poi_id, p.count]))
   return {
-    ready: !!q.data,
+    ready: !!rows || !!q.data,
+    live: !!rows,
     at: (poiId: string): PoiCrowd | null => {
+      if (rows) {
+        const r = rows.get(poiId)
+        return r ? liveCrowd(r, W.poiById(poiId).capacity) : null
+      }
       if (!q.data) return null
       const count = by.get(poiId) ?? 0
       const cap = W.poiById(poiId).capacity
-      return { count, level: cap > 0 ? level(count / cap) : null }
+      return { count, level: cap > 0 ? level(count / cap) : null, queueMin: null }
     },
   }
 }

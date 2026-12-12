@@ -10,7 +10,7 @@ Kept up to date by Iarina's workstream. Each item says who it's for, what we use
 | Creators backend: footage upload and sync, clip cutter and reel builder, captions (`/creators/*`) | Drafts in the Creators tab and clips in Wrapped and Highlights | `schedule/contracts/fixtures/footage.json`, `content.json` and silent-ish placeholder clips in `schedule/contracts/fixtures/clips/` |
 | `PATCH /creators/content/{id}` (captions, status) | Approving a clip publishes it to Highlights and Wrapped | A stand-in endpoint in `schedule/server` that writes the status to our SQLite. Drop it when the real one exists. |
 | The alert / nudge path the night-card push should reuse | B3 says the end-of-night card is pushed through the existing nudge path | The app's own nudge screen, triggered from Profil |
-| Observed `crowd_point` and alerts from the replay | Breaks at quiet POIs, redirect nudges | David's forecast as the crowd level; alerts mocked with real POI ids |
+| ~~Observed crowd and alerts~~ **Connected (Dec 12):** the attendee app reads `/live/clock`, `/live/state` and `/live/alerts?status=active` (see `schedule/API.md`, "Live ops"). Still open, as questions: queue wait minutes on the alert itself, and the festival day window (see `FOR_MARIUS.md` section 6) | Live clock, crowd now, redirect nudges | Only while Live ops is offline: `FESTIVAL_NOW`, David's forecast, the mocked alert in `web/src/mock/data.ts` |
 
 ## From David (lineup, map, forecast)
 

@@ -188,3 +188,15 @@ Code in `server/src/admin.ts`. `/api/admin/*` needs no X-User-Id (demo). **Aggre
 ### Teammates' pages (`/team/*`)
 - Read only, gzipped, from four repo folders under the same relative layout: `/team/web/sim/`, `/team/web/map/`, `/team/data/map/`, `/team/forecast/sim/out/` (so `web/sim/index.html` finds `../map/map.css`, `../../data/map/nibiru_map.js`, `../../forecast/sim/out/sim_day.js`). A path ending in `/` serves `index.html`; the folder without the slash redirects to it. Only html, css, js, json, images, fonts and media; dot segments, hidden files, backslashes, drive letters and anything resolving outside the folder → 404. Vite proxies `/team` to the API server.
 - Marius's Live ops server (port 8000) is not proxied through here: the web app proxies `/live` to it, and embeds his page at `http://<same host>:8000/ops/` (it uses absolute `/map/...` paths).
+
+## Live ops (Marius, proxied)
+
+Not our server: Marius's `ops-dashboard/server.py` on port 8000, reached by the web app as `/live/*` through the Vite proxy (so phones on the LAN use one origin). Client and types: `web/src/lib/live.ts`. Times are ISO on his placeholder day (`2026-08-15T14:00` to `2026-08-16T01:59`); we use only the `HH:MM` part (before 12:00 = after midnight). His docs: http://127.0.0.1:8000/docs.
+
+What the attendee app reads (`web/src/state/LiveClock.tsx`, `web/src/state/LiveFeed.tsx`):
+- `GET /live/clock` every 2 s (10 s while offline) → `{ ts, minute, running, speed, day_start, day_end, step_minutes }`. `now = HH:MM of ts` drives "Urmează", where friends are now, what is on stage and crowd. One provider for the whole app; the organizer dashboard reads the same one and drives it with `POST /live/clock { time?, running?, speed? }`.
+- `GET /live/state` every 5 s → `{ clock, ts, minute, pois: [{ poi_id, type, count, level, severity, queue?, queue_wait_min? }], alerts }`. Crowd level now: stages = `count ÷ our capacity` (same thresholds as the forecast); places with a queue (bars, food, toilets, gates) = `queue_wait_min` (under 2 min calm, under 6 moderate, else busy), because their live counts run well past the map capacity (toilets: capacity 30, 60 to 140 counted with no queue); `level ≥ 2` there always reads as busy. `queue_wait_min` is also shown as "Coadă acum" on the map and as queue minutes in the nudge.
+- `GET /live/alerts?status=active` every 5 s → `[{ id, ts, poi_id, type, level, severity, status, redirect_poi_id, redirect_walk_min, … }]`. Attendees see only alerts with a `redirect_poi_id`, at a bar, food stand, toilet or gate, both places known to our world; most urgent (`level`) first, then newest. Worded in Romanian from our place names; his English `message` and `action` are never shown. A new alert (`id@ts`) opens the nudge sheet once per phone (remembered in `localStorage`).
+- The two 5 s polls run only on attendee pages (not `/admin`, `/ops`), and only while the clock answers.
+
+Offline (the clock request fails): `now = FESTIVAL_NOW` (`21:00`), crowd from David's forecast (`GET /api/crowd?ts=`), and the mocked queue alert in `web/src/mock/data.ts` (`bar-19` to `bar-20`).

@@ -1,11 +1,12 @@
-// MOCK until live ops: the queue alert and the lineup changes below are demo content.
+// MOCK: the queue alert is the offline fallback (live alerts come from Live ops, state/LiveFeed.tsx);
+// the lineup changes are still demo content (a separate task).
 // They only hold ids from the team's map and lineup data; names are resolved from the world at render time.
 import type { Alert } from '../api/types'
 
 /** A queue alert in the shared `alert` shape, plus mock queue minutes the UI shows. */
 export type QueueAlert = Alert & { queue_min: number; alt_queue_min: number }
 
-// MOCK until live ops: a busy bar by stage D at the demo time, with a calmer bar nearby.
+// MOCK, shown only while Live ops is offline: a busy bar by stage D, with a calmer bar nearby.
 export const alerts: QueueAlert[] = [
   { id: 'al1', ts: '20:55', poi_id: 'bar-19', type: 'queue', severity: 'warning', message: 'Coadă lungă', action: 'Mută pauza', redirect_poi_id: 'bar-20', queue_min: 9, alt_queue_min: 2 },
 ]

@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
-import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import BottomNav from './components/BottomNav'
 import NudgeBody from './components/NudgeBody'
 import Sheet from './components/Sheet'
 import { Toasts } from './components/ui'
-import { AppProvider, useApp } from './state/AppContext'
+import { AppProvider, useApp, useGo } from './state/AppContext'
+import { LiveClockProvider } from './state/LiveClock'
+import { LiveFeedProvider } from './state/LiveFeed'
 import Favorite from './screens/Favorite'
 import Home from './screens/Home'
 import MapScreen from './screens/MapScreen'
@@ -31,14 +33,14 @@ const SCREENS: Record<string, () => ReactNode> = {
 function Phone({ nav = true, children }: { nav?: boolean; children: ReactNode }) {
   const { nudgeOpen, setNudgeOpen, toasts } = useApp()
   const { pathname } = useLocation()
-  const go = useNavigate()
+  const go = useGo()
   return (
     <div className={`phone ${pathname.startsWith('/embed') ? 'embed' : ''} ${nav ? 'has-nav' : ''}`}>
       {children}
       {nav && <BottomNav />}
       <Toasts toasts={toasts} />
       <Sheet open={nudgeOpen && !pathname.endsWith('/nudge')} onClose={() => setNudgeOpen(false)}>
-        <NudgeBody onDone={() => { setNudgeOpen(false); if (!pathname.startsWith('/embed')) go('/favorite?tab=mine') }} />
+        <NudgeBody onDone={(to) => { setNudgeOpen(false); if (to && !pathname.startsWith('/embed')) go(to.screen, to.query) }} />
       </Sheet>
     </div>
   )
@@ -55,8 +57,11 @@ function Embed() {
 }
 
 export default function App() {
+  // One festival clock for the attendee screens and the organizer dashboard.
   return (
+    <LiveClockProvider>
     <AppProvider>
+    <LiveFeedProvider>
       <Routes>
         <Route path="/" element={<Phone nav={false}><Splash /></Phone>} />
         {['home', 'favorite', 'map', 'friends', 'profile'].map((s) => (
@@ -84,6 +89,8 @@ export default function App() {
         <Route path="/embed/:screen" element={<Embed />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+    </LiveFeedProvider>
     </AppProvider>
+    </LiveClockProvider>
   )
 }
