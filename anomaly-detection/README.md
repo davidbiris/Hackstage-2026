@@ -105,14 +105,21 @@ These are results on simulated counts, not on a real festival.
 
 - A zone tied to a place on the map (`poi_id`) gives that place its count, inflow and outflow, in place of the simulator's. A camera tied to a gate gives the gate its flow. Today: Toilets – Berăria (`toilet-1`) and the south-east gate (`gate-SE`). Their rows in `/live/state` carry `source: "camera"`.
 - Counts come from clips counted beforehand (`camera-counts/feeds/`), replayed in a loop on the festival clock, or from a running counter that posts to the API. Posted crossings are kept in `data/crossings.sqlite` (not in git).
+- The zones do not start empty. `start` in `cameras.json` gives the time the cameras start counting (22:45) and the day's attendance (155,000). The forecast's share of that attendance is on site at that time (about 116,600), spread over the places as the simulator spreads a normal day over the lineup. That starting spread is the only invented number: from then on a zone changes only by the people its cameras see cross. Before 22:45 the zones hold their starting numbers.
+- `GET /live/people` says where everybody is, for the dashboard's people on the map: each zone's count and its place on the map, what every camera has counted, and how the people no camera follows are spread over the places without a camera.
+- The main stage zone stands in Nibiru Arena (`place`) but does not feed it (`poi_id`): Live ops' own figures for that stage are still the simulator's, on the forecast's 40,000-person day, so the two differ.
 - Small counting errors add up over hours, so a zone's count drifts. `POST /live/zones/{id}/count` sets it to a known number.
 
 | Endpoint | Returns or does |
 | --- | --- |
 | `GET /live/zones` | every zone (`count`, `inflow`, `outflow`, rates per minute) and every camera, to the second; for a clip camera, which second of its video is on now |
 | `GET /live/zones/{id}/series`, `GET /live/cameras/{id}/series` | minute-by-minute history |
+| `GET /live/people` | each zone's count and place on the map, each camera's totals and doorway, people at the places without a camera |
+| `GET /live/audience` | for every set on a camera-counted stage: the people counted there during it (`people` is the most at one time, `others` is that minus one), for the attendee app's Wrapped |
 | `POST /live/cameras/{id}/crossings` | a counter reports `entered` and `left` since its last report |
 | `POST /live/zones/{id}/count` | set a zone to a known number of people |
 | `POST /live/zones/forget` | forget everything posted or set by hand |
 
-`tests/test_zones.py` has 17 checks.
+The main stage zone carries its own schedule (`sets` in `cameras.json`): NUSHA 23:30, A$AP Rocky 00:45, Playboi Carti 02:00. `python -m live.zones` writes their audiences to `wrapped/main_stage_audience.json`. The shared lineup still has these three on other stages; it has to follow before the two agree.
+
+`tests/test_zones.py` has 23 checks.

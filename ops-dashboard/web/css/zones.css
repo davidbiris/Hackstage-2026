@@ -31,3 +31,10 @@
 #zones .route { color: var(--muted); font-size: 11.5px; }
 #zones .src { padding: 1px 6px; border: 1px solid var(--line); border-radius: 9px; font-size: 11px; color: var(--muted); }
 #zones .src.live { border-color: var(--good); color: #067a19; }
+
+/* one dot per person on the map (js/people.js) */
+#people { pointer-events: none; }
+#people canvas { display: block; width: 100%; height: 100%; }
+#people-toggle { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; }
+#zones .swatch { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; vertical-align: baseline; }
+#zones .on-now { margin-top: 3px; color: var(--purple); font-size: 11.5px; font-weight: 600; }

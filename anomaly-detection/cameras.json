@@ -1,22 +1,28 @@
 {
-  "_about": "Zones and the cameras between them, read by live/zones.py. A camera's 'in' direction moves a person from 'from' to 'to'; null is outside the festival. Everyone who is not in another zone is on the Promenada. 'clip' replays a clip that was counted beforehand (counts in camera-counts/feeds, video in camera-counts/data/demo) in a loop on the festival clock: 'speed' 0.5 plays it at half speed, 'pause' is the seconds of nothing between two plays, 'start' and 'end' are festival times. A camera without a clip waits for a running counter to post to /live/cameras/{id}/crossings. The clips are public benchmark footage standing in for our own cameras.",
+  "_about": "Zones and the cameras between them, read by live/zones.py. A camera's 'in' direction moves a person from 'from' to 'to'; null is outside the festival. 'start' is the one invented number: the day's attendance, of which the forecast's share is on site at that time, spread over the places as the simulator spreads a normal day over the lineup. From then on a zone changes only by the people its cameras see cross. The zone marked 'rest' holds everyone who is in no other zone. 'place' is the place on the map a zone's people stand in; 'poi_id' also hands the zone's numbers to that place in Live ops. 'at' is a camera's doorway on the map, in the map's metres. 'sets' is who plays in a zone and when; the people counted there during a set are its audience (GET /live/audience). 'clip' replays a clip that was counted beforehand (counts in camera-counts/feeds, video in camera-counts/data/demo) in a loop on the festival clock: 'speed' 0.5 plays it at half speed, 'pause' is the seconds of nothing between two plays, 'clip_from' and 'clip_to' cut a part out of it, 'start' and 'end' are festival times. A camera without a clip waits for a running counter to post to /live/cameras/{id}/crossings. The clips are public benchmark footage standing in for our own cameras.",
   "store": "data/crossings.sqlite",
+  "start": {"time": "22:45", "attendees": 155000},
   "zones": [
-    {"id": "promenada", "name": "Promenada"},
-    {"id": "main-stage", "name": "Main stage"},
+    {"id": "promenada", "name": "Promenada", "rest": true},
+    {"id": "main-stage", "name": "Main stage – Nibiru Arena", "place": "stage-A",
+     "sets": [
+       {"artist": "NUSHA", "artist_id": "artist-nusha", "start": "23:30", "end": "00:30"},
+       {"artist": "A$AP Rocky", "artist_id": "artist-a-ap-rocky", "start": "00:45", "end": "01:45"},
+       {"artist": "Playboi Carti", "artist_id": "artist-playboi-carti", "start": "02:00", "end": "03:00"}
+     ]},
     {"id": "toilets", "name": "Toilets – Berăria", "poi_id": "toilet-1"}
   ],
   "cameras": [
     {"id": "cam-gate-se", "name": "South-east gate", "from": null, "to": "promenada", "both_ways": false, "poi_id": "gate-SE",
-     "clip": {"file": "camera-counts/feeds/gate-crowd.json", "video": "gate-crowd.mp4", "speed": 0.5, "pause": 48, "end": "23:30"}},
-    {"id": "cam-stage-in", "name": "Main stage entrance", "from": "promenada", "to": "main-stage",
-     "clip": {"file": "camera-counts/feeds/corridor-a.json", "video": "corridor-a.mp4", "pause": 19, "start": "18:00", "end": "22:00"}},
-    {"id": "cam-stage-out", "name": "Main stage exit", "from": "main-stage", "to": "promenada",
-     "clip": {"file": "camera-counts/feeds/turnstiles-a.json", "video": "turnstiles-a.mp4", "pause": 19, "start": "21:00", "end": "03:00"}},
-    {"id": "cam-toilets-in", "name": "Toilets entrance", "from": "promenada", "to": "toilets",
+     "clip": {"file": "camera-counts/feeds/gate-crowd.json", "video": "gate-crowd.mp4", "speed": 0.5, "pause": 48, "end": "01:00"}},
+    {"id": "cam-stage-in", "name": "Main stage entrance", "from": "promenada", "to": "main-stage", "at": [625, 342.5],
+     "clip": {"file": "camera-counts/feeds/corridor-a.json", "video": "corridor-a.mp4", "pause": 19, "end": "02:40"}},
+    {"id": "cam-stage-out", "name": "Main stage exit", "from": "main-stage", "to": "promenada", "at": [689.4, 377.5],
+     "clip": {"file": "camera-counts/feeds/turnstiles-b.json", "video": "turnstiles-b.mp4", "speed": 0.5, "pause": 26, "end": "03:00"}},
+    {"id": "cam-toilets-in", "name": "Toilets entrance", "from": "promenada", "to": "toilets", "at": [411, 179],
      "clip": {"file": "camera-counts/feeds/corridor-b.json", "video": "corridor-b.mp4", "pause": 43}},
-    {"id": "cam-toilets-out", "name": "Toilets exit", "from": "toilets", "to": "promenada",
-     "clip": {"file": "camera-counts/feeds/turnstiles-b.json", "video": "turnstiles-b.mp4", "pause": 43}},
+    {"id": "cam-toilets-out", "name": "Toilets exit", "from": "toilets", "to": "promenada", "at": [397, 181],
+     "clip": {"file": "camera-counts/feeds/turnstiles-a.json", "video": "turnstiles-a.mp4", "clip_from": 31.7, "pause": 50.6}},
     {"id": "cam-live", "name": "Live counter (spare)", "from": null, "to": "promenada"}
   ]
 }

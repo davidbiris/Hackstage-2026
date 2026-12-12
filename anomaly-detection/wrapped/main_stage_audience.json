@@ -1,0 +1,49 @@
+{
+ "about": "People at each set of the camera-counted stage, from live/zones.py: the most at one time during the set (people), and that minus the attendee (others), as in 'you were singing with X and N other people'. Rewrite with: python -m live.zones",
+ "festival_date": "2026-07-18",
+ "night": 3,
+ "sets": [
+  {
+   "zone_id": "main-stage",
+   "place": "stage-A",
+   "artist": "NUSHA",
+   "artist_id": "artist-nusha",
+   "start": "23:30",
+   "end": "00:30",
+   "people": 27334,
+   "others": 27333,
+   "average": 26959,
+   "at_start": 26604,
+   "at_end": 27334,
+   "complete": true
+  },
+  {
+   "zone_id": "main-stage",
+   "place": "stage-A",
+   "artist": "A$AP Rocky",
+   "artist_id": "artist-a-ap-rocky",
+   "start": "00:45",
+   "end": "01:45",
+   "people": 28237,
+   "others": 28236,
+   "average": 27893,
+   "at_start": 27538,
+   "at_end": 28235,
+   "complete": true
+  },
+  {
+   "zone_id": "main-stage",
+   "place": "stage-A",
+   "artist": "Playboi Carti",
+   "artist_id": "artist-playboi-carti",
+   "start": "02:00",
+   "end": "03:00",
+   "people": 28940,
+   "others": 28939,
+   "average": 28729,
+   "at_start": 28471,
+   "at_end": 28626,
+   "complete": true
+  }
+ ]
+}

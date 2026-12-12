@@ -24,10 +24,12 @@ and no longer from the simulator, and the detector and the dashboard see them li
 import json
 import sqlite3
 from bisect import bisect_right
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 from . import config as C
+from . import day
 from .sim import Obs
 
 _HERE = Path(__file__).resolve().parents[1]          # anomaly-detection/
@@ -164,7 +166,14 @@ class LiveStore:
 class Zone:
     id: str
     name: str
-    poi_id: str | None = None        # the place on the map this zone is, if it is one
+    poi_id: str | None = None        # the place on the map this zone feeds with its numbers, if it feeds one
+    place: str | None = None         # the place on the map its people stand in; the same as poi_id unless given
+    start: float = 0.0               # people in it when the cameras start counting
+    rest: bool = False               # holds everyone on site who is in no other zone (the Promenada)
+    sets: list[dict] = field(default_factory=list)    # who plays there: artist, artist_id, start and end in festival minutes
+
+    def __post_init__(self):
+        self.place = self.place or self.poi_id
 
 
 @dataclass
@@ -176,6 +185,20 @@ class Camera:
     both_ways: bool = True           # False: only the "in" direction is counted (the festival entrance)
     clip: ClipFeed | None = None
     poi_id: str | None = None        # the gate on the map this camera watches, if it watches one
+    at: tuple[float, float] | None = None    # where its doorway is on the map, in the map's metres
+
+
+@lru_cache(maxsize=4)
+def expected_people(minute: int) -> dict[str, int]:
+    """People at every monitored place at this minute of a day without incidents, as the simulator
+    spreads them over the lineup. Used once, to share out the people who are already on site when
+    the cameras start counting."""
+    from .pois import load_pois
+    from .sim import World
+    world, obs = World(load_pois(), day.slots(), C.SEED, []), {}
+    for t in range(minute + 1):
+        obs = world.step(t)
+    return {poi_id: o.count for poi_id, o in obs.items()}
 
 
 def _whole(before: float, after: float) -> int:
@@ -185,10 +208,12 @@ def _whole(before: float, after: float) -> int:
 
 class ZoneBoard:
     def __init__(self, zones: list[Zone] | None = None, cameras: list[Camera] | None = None,
-                 store: LiveStore | None = None):
+                 store: LiveStore | None = None, start_minute: int = 0, scale: float = 1.0):
         self.zones = list(zones or [])
         self.cameras = list(cameras or [])
         self.store = store or LiveStore()
+        self.start_minute = start_minute     # the minute the cameras start counting; the zones hold their start numbers until then
+        self.scale = scale                   # real people per person of the simulated day (see load)
         self.zone_by_id = {z.id: z for z in self.zones}
         self.camera_by_id = {c.id: c for c in self.cameras}
         for c in self.cameras:
@@ -214,9 +239,34 @@ class ZoneBoard:
                                      minute(clip.get("start")) or 0, minute(clip.get("end")),
                                      clip.get("speed", 1.0), clip.get("pause", 0.0), clip.get("video"))
             cameras.append(Camera(c["id"], c.get("name", c["id"]), c.get("from"), c.get("to"),
-                                  c.get("both_ways", True), feed or None, c.get("poi_id")))
-        zones = [Zone(z["id"], z.get("name", z["id"]), z.get("poi_id")) for z in raw.get("zones", [])]
-        return cls(zones, cameras, LiveStore(_HERE / raw["store"] if raw.get("store") else None))
+                                  c.get("both_ways", True), feed or None, c.get("poi_id"),
+                                  tuple(c["at"]) if c.get("at") else None))
+        zones = [Zone(z["id"], z.get("name", z["id"]), z.get("poi_id"), z.get("place"), z.get("start", 0.0),
+                      z.get("rest", False),
+                      [dict(artist=s["artist"], artist_id=s.get("artist_id"), start=minute(s["start"]), end=minute(s["end"]))
+                       for s in z.get("sets", [])])
+                 for z in raw.get("zones", [])]
+
+        # The people already on site when the cameras start counting. This is the one invented
+        # number: the day's attendance, of which the forecast's share is on site at that time,
+        # spread over the places as the simulator spreads a normal day over the lineup. From then
+        # on a zone only changes by the people its cameras see cross.
+        start = raw.get("start") or {}
+        start_minute, scale = minute(start.get("time")) or 0, 1.0
+        for feed in (c.clip for c in cameras if c.clip):
+            feed.start = max(feed.start, start_minute)
+        if start.get("attendees"):
+            scale = start["attendees"] / sum(day.arrivals(t) for t in range(C.DAY_MINUTES))
+            expected = expected_people(start_minute)
+            given = {z["id"] for z in raw.get("zones", []) if "start" in z}
+            for z in zones:
+                if z.id not in given and z.place and not z.rest:
+                    z.start = round(scale * expected.get(z.place, 0))
+            on_site = round(scale * day.on_site(start_minute))
+            for z in zones:
+                if z.rest and z.id not in given:
+                    z.start = max(0, on_site - sum(o.start for o in zones if o is not z))
+        return cls(zones, cameras, LiveStore(_HERE / raw["store"] if raw.get("store") else None), start_minute, scale)
 
     def check(self, poi_ids: set[str]) -> None:
         """Fail with a clear message if a zone or a camera is tied to a place that is not monitored on the map."""
@@ -226,7 +276,7 @@ class ZoneBoard:
 
     def reset(self) -> None:
         self.minute = -1
-        self._now = {z.id: 0.0 for z in self.zones}
+        self._now = {z.id: float(z.start) for z in self.zones}
         self._count = {z.id: [] for z in self.zones}                # people in the zone at the end of each minute
         self._in = {z.id: [0.0] for z in self.zones}                # running totals; entry t+1 is after minute t
         self._out = {z.id: [0.0] for z in self.zones}
@@ -285,9 +335,37 @@ class ZoneBoard:
         first = max(0, t + 1 - RATE_MINUTES)
         return round((totals[t + 1] - totals[first]) / (t + 1 - first), 1)
 
+    def audiences(self) -> list[dict]:
+        """For every set played in a zone: the people the cameras counted there while it was on.
+        `people` is the most at one time, which is what "you were there with N others" means;
+        it is None for a set that has not started yet."""
+        rows = []
+        for z in self.zones:
+            for s in z.sets:
+                counts = self._count[z.id][s["start"]:min(s["end"], self.minute + 1)]
+                peak = round(max(counts)) if counts else None
+                rows.append(dict(zone_id=z.id, place=z.place, artist=s["artist"], artist_id=s["artist_id"],
+                                 start=C.ts_of(s["start"]), end=C.ts_of(s["end"]), people=peak,
+                                 others=None if peak is None else max(0, peak - 1),
+                                 average=round(sum(counts) / len(counts)) if counts else None,
+                                 at_start=round(counts[0]) if counts else None, at_end=round(counts[-1]) if counts else None,
+                                 complete=self.minute + 1 >= s["end"]))
+        return rows
+
+    @classmethod
+    def day_audiences(cls, path: Path = CONFIG_FILE) -> list[dict]:
+        """The audiences of the whole day. Camera counts do not depend on the simulated incidents,
+        so the cameras alone are run through the day."""
+        board = cls.load(path)
+        for minute in range(C.DAY_MINUTES):
+            board.step(minute)
+        return board.audiences()
+
     def zone_row(self, zone_id: str, t: int) -> dict:
         z = self.zone_by_id[zone_id]
-        return dict(zone_id=z.id, name=z.name, poi_id=z.poi_id, ts=C.ts_of(t), **self._zone_numbers(z.id, t),
+        on = next((s["artist"] for s in z.sets if s["start"] <= t < s["end"]), None)
+        return dict(zone_id=z.id, name=z.name, poi_id=z.poi_id, place=z.place, start=round(z.start), on_now=on, ts=C.ts_of(t),
+                    **self._zone_numbers(z.id, t),
                     inflow_per_min=self._rate(self._in[z.id], t), outflow_per_min=self._rate(self._out[z.id], t))
 
     def camera_row(self, camera_id: str, t: int) -> dict:
@@ -336,10 +414,29 @@ class ZoneBoard:
             cameras.append(row)
         zones = []
         for z in self.zones:
-            before = self._count[z.id][t - 1] if t else 0.0
+            before = self._count[z.id][t - 1] if t else float(z.start)
             zones.append(dict(self.zone_row(z.id, t), count=round(max(0.0, before + moved[z.id]))))
         return dict(ts=C.ts_of(t), minute=t, second=int(second) % 60, people=sum(z["count"] for z in zones),
-                    zones=zones, cameras=cameras)
+                    counting_since=C.ts_of(self.start_minute), zones=zones, cameras=cameras)
+
+    def people(self, now: float, simulated: dict[str, int]) -> dict:
+        """Where everybody is at this moment, for drawing one dot per person on the map.
+
+        A zone with a place holds its people inside that place. The people of the zone that holds
+        everyone else are not followed by any camera, so they are spread plausibly: `places` says
+        how many of them are at each place without a camera (the simulator's count there, at the
+        day's real scale) and the rest walk the grounds. `simulated` is the simulator's count per place."""
+        live = self.live(now)
+        fed = {z.place for z in self.zones if z.place} | {c.poi_id for c in self.cameras if c.poi_id}
+        return dict(ts=live["ts"], minute=live["minute"], second=live["second"], people=live["people"],
+                    counting_since=C.ts_of(self.start_minute),
+                    zones=[dict(zone_id=z.id, name=z.name, place=z.place, rest=z.rest, start=round(z.start), count=row["count"])
+                           for z, row in zip(self.zones, live["zones"])],
+                    cameras=[dict(camera_id=c.id, name=c.name, from_zone=c.from_zone, to_zone=c.to_zone, poi_id=c.poi_id,
+                                  at=c.at, entered_total=row["entered_total"], left_total=row["left_total"])
+                             for c, row in zip(self.cameras, live["cameras"])],
+                    places=[dict(poi_id=poi_id, people=round(self.scale * n))
+                            for poi_id, n in simulated.items() if poi_id not in fed and n > 0])
 
     def zone_series(self, zone_id: str, start: int = 0, end: int | None = None) -> list[dict]:
         end = self.minute if end is None else min(end, self.minute)
@@ -348,3 +445,15 @@ class ZoneBoard:
     def camera_series(self, camera_id: str, start: int = 0, end: int | None = None) -> list[dict]:
         end = self.minute if end is None else min(end, self.minute)
         return [self.camera_row(camera_id, t) for t in range(max(0, start), end + 1)]
+
+
+if __name__ == "__main__":      # python -m live.zones: write the day's audiences for the attendee app's Wrapped
+    out = _HERE / "wrapped" / "main_stage_audience.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(dict(
+        about="People at each set of the camera-counted stage, from live/zones.py: the most at one time during the set "
+              "(people), and that minus the attendee (others), as in 'you were singing with X and N other people'. "
+              "Rewrite with: python -m live.zones",
+        festival_date=C.FESTIVAL_DATE, night=C.NIGHT, sets=ZoneBoard.day_audiences()), ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    print(out.read_text(encoding="utf-8"))

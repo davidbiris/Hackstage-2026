@@ -91,6 +91,8 @@
           <h2>People by zone, from the cameras</h2>
           <p id="zones-total" class="hint"></p>
           <div id="zones-tiles" class="tiles"></div>
+          <label class="toggle" id="people-toggle"><input type="checkbox" id="people-on" checked> People on the map</label>
+          <p class="hint" id="people-key">At a camera every person is a dot. Past it they join the crowd: one dot for about 25 people.</p>
           <div id="cam" hidden>
             <div id="cam-screen">
               <video id="cam-video" muted playsinline preload="auto"></video>
@@ -131,5 +133,6 @@
   <script src="js/mapbridge.js"></script>
   <script type="module" src="js/ops.js"></script>
   <script type="module" src="js/zones.js"></script>
+  <script type="module" src="js/people.js"></script>
 </body>
 </html>

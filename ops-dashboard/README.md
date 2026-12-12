@@ -33,6 +33,8 @@ Then open http://127.0.0.1:8000/ops/. The API documentation is at http://127.0.0
 | `server.py` | serves `/ops` (this page), `/live` (the API from `anomaly-detection/`) and `/map`, `/data/map` (the shared map, read only) |
 | `web/index.html` | the page: the map's own left panel, a clock bar, the map, the right panel |
 | `web/js/ops.js` | polls `/live/state` every second; clock, alert feed, charts, incident form |
+| `web/js/zones.js` | the zones panel: people per zone, every camera, and a camera's live picture in step with its counts |
+| `web/js/people.js` | the people on the map, from `/live/people`: each person a camera counts is a dot going through its doorway, then joins the crowd, drawn as one dot for about 25 people inside the bounds of the zone's place; the people no camera follows gather at the other places and walk the grounds |
 | `web/js/mapbridge.js` | the Live ops layer on the shared map: alert colours, halos, the live line in the hover card |
 | `web/css/ops.css` | layout and styles on top of `web/map/map.css` |
 | `for-the-map-owner/` | a proposed addition to the shared map, see below |

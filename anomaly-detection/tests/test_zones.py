@@ -136,6 +136,82 @@ class Clips(unittest.TestCase):
             self.assertEqual(board.live(2.0)["zones"][0]["count"], 120)
 
 
+class StartingNumbers(unittest.TestCase):
+    def test_a_zone_starts_from_its_number_and_changes_only_by_crossings(self):
+        board = ZoneBoard([Zone("promenada", "Promenada", start=1000, rest=True), Zone("stage", "Stage", place="stage-A", start=400)],
+                          [Camera("door", "Door", "promenada", "stage")], start_minute=5)
+        board.store.add("door", 6, 30, 10)
+        for minute in range(8):
+            board.step(minute)
+        counts = lambda t: [board.zone_row(z, t)["count"] for z in ("promenada", "stage")]
+        self.assertEqual(counts(5), [1000, 400])            # nobody crossed yet
+        self.assertEqual(counts(7), [980, 420])
+        self.assertEqual(board.snapshot()["people"], 1400)   # nobody was invented or lost
+
+    def test_the_shipped_day_starts_with_the_days_share_of_its_attendance(self):
+        board = Engine().zones
+        on_site = sum(z.start for z in board.zones)
+        self.assertEqual(board.start_minute, C.minute_of("22:45"))
+        self.assertTrue(100_000 < on_site < 155_000, on_site)
+        stage = board.zone_by_id["main-stage"]
+        self.assertEqual(stage.place, "stage-A")
+        self.assertTrue(0.1 * on_site < stage.start < 0.4 * on_site, stage.start)
+        # clips do not play before the cameras start counting
+        self.assertEqual([c.clip.crossings(board.start_minute - 1) for c in board.cameras if c.clip], [(0.0, 0.0)] * 5)
+
+    def test_people_says_where_everybody_is(self):
+        engine = Engine()
+        engine.advance_to(engine.zones.start_minute + 3)
+        simulated = {poi_id: rows[-1][0].count for poi_id, rows in engine.history.items()}
+        people = engine.zones.people(engine.minute + 0.5, simulated)
+        zones = {z["zone_id"]: z for z in people["zones"]}
+        self.assertEqual(zones["main-stage"]["place"], "stage-A")
+        self.assertTrue(zones["promenada"]["rest"])
+        places = {p["poi_id"]: p["people"] for p in people["places"]}
+        self.assertNotIn("stage-A", places)      # counted by cameras, so not spread by the simulator
+        self.assertNotIn("toilet-1", places)
+        self.assertGreater(places["stage-B"], 5_000)
+        self.assertLess(sum(places.values()), zones["promenada"]["count"])
+        doors = {c["camera_id"]: c for c in people["cameras"]}
+        self.assertEqual(doors["cam-stage-in"]["at"], (625, 342.5))
+
+    def test_no_zone_has_the_same_recording_going_in_and_coming_out(self):
+        board = Engine().zones
+        recording = lambda c: c.clip.video.rsplit("-", 1)[1]       # corridor-a and turnstiles-a are one recording
+        for zone in ("main-stage", "toilets"):
+            feeds = [recording(c) for c in board.cameras if c.clip and zone in (c.from_zone, c.to_zone)]
+            self.assertEqual(len(feeds), len(set(feeds)), zone)
+        self.assertEqual(len({c.clip.video for c in board.cameras if c.clip}), 5)
+
+
+class Audiences(unittest.TestCase):
+    def test_a_sets_audience_is_the_most_people_counted_there_during_it(self):
+        stage = Zone("stage", "Stage", place="stage-A", start=100,
+                     sets=[dict(artist="First", artist_id="a-1", start=2, end=5), dict(artist="Later", artist_id="a-2", start=8, end=10)])
+        board = ZoneBoard([Zone("promenada", "Promenada", start=1000, rest=True), stage], [Camera("door", "Door", "promenada", "stage")])
+        for minute, (entered, left) in enumerate([(10, 0), (10, 0), (20, 0), (0, 5), (0, 5), (50, 0)]):
+            board.store.add("door", minute, entered, left)
+        for minute in range(6):
+            board.step(minute)
+        first, later = board.audiences()
+        self.assertEqual((first["people"], first["others"], first["at_start"], first["at_end"]), (140, 139, 140, 130))
+        self.assertEqual(first["average"], 135)
+        self.assertTrue(first["complete"])
+        self.assertEqual((later["people"], later["complete"]), (None, False))      # not on yet
+        self.assertEqual(board.zone_row("stage", 3)["on_now"], "First")
+        self.assertIsNone(board.zone_row("stage", 5)["on_now"])
+
+    def test_the_shipped_main_stage_has_the_three_sets_one_after_another(self):
+        sets = ZoneBoard.day_audiences()
+        self.assertEqual([s["artist"] for s in sets], ["NUSHA", "A$AP Rocky", "Playboi Carti"])
+        self.assertEqual({s["place"] for s in sets}, {"stage-A"})
+        for before, after in zip(sets, sets[1:]):
+            self.assertLessEqual(C.minute_of(before["end"]), C.minute_of(after["start"]))
+        for s in sets:
+            self.assertGreaterEqual(C.minute_of(s["start"]), C.minute_of("22:45"))   # counted by the cameras, not before them
+            self.assertTrue(20_000 < s["people"] < 40_000, s)
+
+
 class Gates(unittest.TestCase):
     def test_a_camera_at_a_gate_feeds_that_gate_on_the_map(self):
         board = ZoneBoard([Zone("promenada", "Promenada")],

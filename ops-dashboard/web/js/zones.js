@@ -5,6 +5,8 @@
 // by a clip whose people were counted beforehand: the server says which second of the clip is on
 // now, and the video here is kept on that second, so people cross the line as the numbers move.
 
+import { ZONE_COLORS } from './zonecolors.js';
+
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -19,13 +21,16 @@ const side = (id) => (id ? view.zones.get(id)?.name ?? id : 'Outside');
 
 /* -------------------------------------------------------------- zones, cameras */
 
-function zoneTile(z) {
-  const tile = el('div', { className: 'tile zone' }, el('div', { className: 'label' }, z.name),
+function zoneTile(z, k) {
+  const swatch = el('span', { className: 'swatch', title: 'The colour of its people on the map' });
+  swatch.style.background = ZONE_COLORS[k % ZONE_COLORS.length];
+  const tile = el('div', { className: 'tile zone' }, el('div', { className: 'label' }, swatch, z.name),
     el('div', { className: 'value' }, num(z.count)),
     el('div', { className: 'note' }, `in ${num(z.inflow_per_min, 1)}/min · out ${num(z.outflow_per_min, 1)}/min`));
-  if (z.poi_id && window.OpsMap?.get(z.poi_id)) {      // a zone that is a place on the map opens that place
+  if (z.on_now) tile.append(el('div', { className: 'on-now' }, `On now: ${z.on_now}`));
+  if (z.place && window.OpsMap?.get(z.place)) {        // a zone that is a place on the map opens that place
     const open = el('button', { type: 'button', className: 'zone-open', title: 'Show this place on the map' }, 'On the map');
-    open.addEventListener('click', () => window.OpsMap.select(z.poi_id, { focus: true }));
+    open.addEventListener('click', () => window.OpsMap.select(z.place, { focus: true }));
     tile.append(open);
   }
   return tile;
@@ -126,7 +131,10 @@ function render(data) {
   const now = JSON.stringify([data.zones, data.cameras.map((c) => [c.entered_total, c.entered_per_min, c.left_per_min, c.clip?.video])]);
   if (now === view.signature) return;
   view.signature = now;
-  $('zones-total').textContent = `${num(data.people)} people counted on site`;
+  const started = data.zones.reduce((sum, z) => sum + z.start, 0);
+  $('zones-total').textContent = started
+    ? `${num(data.people)} people on site. ${num(started)} were here when the cameras started counting at ${data.counting_since}; every change since was seen by a camera.`
+    : `${num(data.people)} people counted on site`;
   $('zones-tiles').replaceChildren(...data.zones.map(zoneTile));
   $('zones-cameras').replaceChildren(...data.cameras.map(cameraRow));
   $('zones-detail').querySelector('summary').textContent = `Cameras (${data.cameras.length})`;
@@ -151,7 +159,7 @@ $('cam-pick').addEventListener('change', (e) => pick(e.target.value));
 function followMap() {
   window.OpsMap.onSelect((poi) => {
     if (!poi) return;
-    const camera = view.cameras.find((c) => c.clip?.video && (c.poi_id === poi.id || view.zones.get(c.to_zone)?.poi_id === poi.id));
+    const camera = view.cameras.find((c) => c.clip?.video && (c.poi_id === poi.id || view.zones.get(c.to_zone)?.place === poi.id));
     if (camera) pick(camera.camera_id);
   });
 }

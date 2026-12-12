@@ -3,6 +3,8 @@
 Read:   GET  /live/zones                          every zone and camera now
         GET  /live/zones/{zone_id}/series         one zone, minute by minute
         GET  /live/cameras                        every camera now
+        GET  /live/people                         where everybody is now, for drawing them on the map
+        GET  /live/audience                       the people at each set of a camera-counted stage (for the Wrapped)
         GET  /live/cameras/{camera_id}/series     one camera, minute by minute
 Write:  POST /live/cameras/{camera_id}/crossings  a running counter reports people who crossed its line
         DELETE /live/cameras/{camera_id}/crossings   forget what was posted for that camera
@@ -27,6 +29,31 @@ class Crossings(BaseModel):
 class ZoneCount(BaseModel):
     count: float = Field(ge=0)
     ts: str | None = None                 # festival time of the head count; default is now
+
+
+if engine.zones.start_minute:       # the dashboard opens at the moment the cameras start counting
+    clock.jump(engine.zones.start_minute)
+
+
+@router.get("/people")
+def get_people():
+    """How many people are in every zone, where each zone is on the map, what every camera has
+    counted so far, and how the people no camera follows are spread over the other places."""
+    with _lock:
+        now = clock.now()
+        engine.advance_to(now)
+        simulated = {poi_id: rows[-1][0].count for poi_id, rows in engine.history.items() if rows}
+        return dict(engine.zones.people(now, simulated),
+                    seconds_per_second=clock.speed * 60.0 if clock.running else 0.0)
+
+
+@router.get("/audience")
+def get_audience():
+    """For every set on a camera-counted stage: the people the cameras counted there during it.
+    `people` is the most at one time and `others` that minus one, for "you were singing with X and
+    N other people". The whole day is given at once; it does not wait for the clock."""
+    with _lock:
+        return dict(night=C.NIGHT, festival_date=C.FESTIVAL_DATE, sets=type(engine.zones).day_audiences())
 
 
 def _zone(zone_id: str) -> str:

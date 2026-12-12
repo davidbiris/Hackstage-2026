@@ -79,6 +79,8 @@ A counter can feed a camera in two ways:
 | `corridor-a`, `turnstiles-a` | Jülich entrance corridor, run 3, 341 s, two lines in one recording | RPEE-Heads YOLOv11x | 172 and 164 people |
 | `corridor-b`, `turnstiles-b` | Jülich entrance corridor, run 2, 137 s, two lines in one recording | RPEE-Heads YOLOv11x | 80 and 79 people |
 
+Each camera has its own clip, and no place has the same recording going in and coming out: south-east gate `gate-crowd`, main stage entrance `corridor-a` and exit `turnstiles-b`, toilets entrance `corridor-b` and exit `turnstiles-a`.
+
 A machine without `data/demo/` still gets every number; only the picture is missing.
 
 ## Data and weights on this machine
