@@ -217,6 +217,17 @@
    "billing": 3,
    "lineup_version": 2,
    "demo_addition": true
+  },
+  {
+   "id": "slot-22",
+   "stage_id": "stage-D",
+   "artist_id": "artist-ian-azteca",
+   "artist": "Ian & Azteca",
+   "start": "02:30",
+   "end": "03:30",
+   "billing": 2,
+   "lineup_version": 2,
+   "demo_addition": true
   }
  ]
 }

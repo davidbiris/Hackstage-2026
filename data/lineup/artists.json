@@ -5330,5 +5330,51 @@
   },
   "ro_listeners": 316808,
   "ro_listeners_source": "estimate"
+ },
+ {
+  "id": "artist-ian-azteca",
+  "name": "Ian & Azteca",
+  "blocks": [],
+  "venues": [
+   "stage-D"
+  ],
+  "genre": "ro_urban",
+  "demo_addition": true,
+  "demo_note": "joint set added for the clipper upload demo; not announced for 2026",
+  "spotify": {
+   "artist_url": "https://open.spotify.com/artist/0GoJXmDr5UBG8ValCZe4om",
+   "matched_name": "Ian",
+   "monthly_listeners": 294403,
+   "followers": 573978,
+   "top_cities": [
+    {
+     "city": "Bucharest",
+     "country": "RO",
+     "listeners": 77860
+    },
+    {
+     "city": "Cluj-Napoca",
+     "country": "RO",
+     "listeners": 40760
+    },
+    {
+     "city": "Timișoara",
+     "country": "RO",
+     "listeners": 22833
+    },
+    {
+     "city": "Brasov",
+     "country": "RO",
+     "listeners": 21451
+    },
+    {
+     "city": "Iași",
+     "country": "RO",
+     "listeners": 21375
+    }
+   ]
+  },
+  "ro_listeners": 184279,
+  "ro_listeners_source": "top_cities"
  }
 ]

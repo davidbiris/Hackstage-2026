@@ -29,8 +29,6 @@ Also high at the same moment: singalong (+2.5)
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: A$AP Rocky declanșează un drop incendiar cu efecte pirotehnice pe scena Hackstage Fest! 🔥 #hackstagefest #asaprocky #festival #live

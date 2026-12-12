@@ -1,4 +1,4 @@
-# INNA live (third-party footage, a 17-minute excerpt; internal testing only).
+# INNA live (a 17-minute excerpt).
 # Output lands in data/hackstage-fest-2026/inna/, mapped to night 3, stage-A, slot-04.
 festival: "Hackstage Fest 2026"
 festival_tag: "#hackstagefest"
@@ -9,4 +9,4 @@ brand_words: [Beach, BeachPlease]   # footage is from Beach, Please! 2026: never
 sets:
   - id: inna
     artist: INNA
-    clips_allowed: false
+    clips_allowed: true

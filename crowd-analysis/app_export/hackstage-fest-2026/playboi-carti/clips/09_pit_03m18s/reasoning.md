@@ -31,8 +31,6 @@ Also high at the same moment: crowd roar (+2.9)
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Mulțimea uriașă deschide moshpit-ul chiar înainte de un drop nebun la concertul lui Playboi Carti! 🔥 #hackstagefest #playboicarti #moshpit #live

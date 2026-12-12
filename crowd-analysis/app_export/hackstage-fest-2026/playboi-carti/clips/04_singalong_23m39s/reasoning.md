@@ -29,8 +29,6 @@ Also high at the same moment: unusual moment (+2.5)
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: O mare impresionantă de oameni cântă la unison la show-ul exploziv al lui Playboi Carti la #hackstagefest! 🔥

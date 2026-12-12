@@ -122,6 +122,14 @@ STAGE_AREAS = {
     "stage-C": poly((1695, 700), (1862, 700), (1862, 898), (1695, 898)),
     "stage-D": poly((2842, 1228), (2962, 1228), (2962, 1312), (2842, 1312)),
 }
+# Capacities the operator has published replace the area-based estimate (see the README).
+# Both figures are from https://nibiru.net/article/everything-you-need-to-know-about-nibiru, read 2026-12-13.
+# Center Stage and The Fool have no published figure and keep the estimate.
+CAPACITY_SOURCE = "https://nibiru.net/article/everything-you-need-to-know-about-nibiru"
+PUBLISHED_CAPACITY = {
+    "stage-A": (30000, "published by Nibiru: capacity of 30,000 people"),
+    "stage-C": (1000, "published by Nibiru: 1,000 seats"),
+}
 add("stage-A", "stage", "Nibiru Arena", 2590, 1510, "A", desc="Main stage, south of the site.")
 add("stage-B", "stage", "Nibiru Central Stage", 3135, 735, "B", desc="Second stage, north-east, faces the radial plaza.")
 add("stage-C", "stage", "Berăria Nibiru by Ursus", 1778, 790, "C", desc="Beer garden stage by the north-west gate.")
@@ -566,7 +574,7 @@ def main():
 
     node_dist = {k: dijkstra(k) for k in nodes}
 
-    # areas: stage audience capacity from area at 2 people per m²
+    # areas: stage audience capacity is the published figure, else the area at 2 people per m²
     def area_m2(pts):
         s = 0.0
         for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
@@ -590,7 +598,10 @@ def main():
         if p["id"] in STAGE_AREAS:
             a = area_m2(STAGE_AREAS[p["id"]])
             rec["area_m2"] = round(a)
-            cap, basis = int(round(a * 2, -2)), "audience area x 2 people/m²"
+            cap, basis = int(round(a * 2, -2)), "estimate: audience area x 2 people/m² (no published figure)"
+            if p["id"] in PUBLISHED_CAPACITY:
+                cap, basis = PUBLISHED_CAPACITY[p["id"]]
+                rec["capacity_source"] = CAPACITY_SOURCE
             rec["footprint"] = STAGE_AREAS[p["id"]]
         elif p["area"] is not None:
             if isinstance(p["area"][1], (int, float)):

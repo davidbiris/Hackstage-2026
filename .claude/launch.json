@@ -25,6 +25,13 @@
       "runtimeArgs": ["--prefix", "schedule/server", "run", "dev"],
       "autoPort": false,
       "port": 8787
+    },
+    {
+      "name": "schedule-server-node22",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--experimental-strip-types", "--watch", "schedule/server/src/index.ts"],
+      "autoPort": false,
+      "port": 8787
     }
   ]
 }

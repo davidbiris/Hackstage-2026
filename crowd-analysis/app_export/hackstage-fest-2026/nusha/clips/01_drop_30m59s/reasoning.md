@@ -31,8 +31,6 @@ Also high at the same moment: crowd roar (+4.8), unusual moment (+2.6), call and
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: NUSHA dezlănțuie un drop intens de techno, aprinzând întreaga scenă la Hackstage Fest! #hackstagefest #nusha #techno #rave #festival

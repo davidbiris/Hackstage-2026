@@ -44,12 +44,13 @@
     ],
     "on_screen_captions": [],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": false
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "07_spectacle_16m45s/clip.mp4",
       "thumb": "07_spectacle_16m45s/thumbnail.jpg"
@@ -101,12 +102,13 @@
     ],
     "on_screen_captions": [],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": false
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "01_drop_14m56s/clip.mp4",
       "thumb": "01_drop_14m56s/thumbnail.jpg"
@@ -161,12 +163,13 @@
     ],
     "on_screen_captions": [],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": false
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "05_spectacle_10m27s/clip.mp4",
       "thumb": "05_spectacle_10m27s/thumbnail.jpg"

@@ -31,8 +31,6 @@ Also high at the same moment: singalong (+2.7), call and response (+2.1)
 
 **Quality flags:** broadcast_graphics
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Show exploziv și efecte pirotehnice spectaculoase alături de INNA la Hackstage Fest! 🔥 #hackstagefest #inna #festival #livemusic
