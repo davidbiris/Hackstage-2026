@@ -125,6 +125,23 @@ describe('Wrapped builder', () => {
     assert.equal(moment.duration_ms, 12000)
   })
 
+  test('an approved clip from another confirmed set follows the main moment (at most two more)', () => {
+    const db = fresh()
+    confirmDefaults(db, 'u_ana', 3)
+    patchContent(db, cd, 'c_m_n3_0004', { status: 'approved' })
+    const moments = () => buildFestivalWrapped(db, cd, { id: 'u_ana', name: 'Ana Popescu' }).cards.filter((c) => c.type === 'moment')
+    // Her night-1 and night-2 moments have no approved clip: only the main moment.
+    assert.deepEqual(moments().map((c) => c.props.moment_id), ['m_n3_0004'])
+    patchContent(db, cd, 'c_m_n1_0003', { status: 'approved' })
+    const two = moments()
+    assert.deepEqual(two.map((c) => c.props.moment_id), ['m_n3_0004', 'm_n1_0003'])
+    assert.equal(two[1].props.video, 'media/clips/m_n1_0003.mp4')
+    assert.equal(two[1].props.artist, 'Nicky Jam')
+    // Back to draft: the extra card goes away, the main moment stays.
+    patchContent(db, cd, 'c_m_n1_0003', { status: 'draft' })
+    assert.deepEqual(moments().map((c) => c.props.moment_id), ['m_n3_0004'])
+  })
+
   test('minor: the summary card has no set times', () => {
     const db = fresh()
     const w = buildFestivalWrapped(db, cd, { id: 'u_ioana', name: 'Ioana Barbu' })
