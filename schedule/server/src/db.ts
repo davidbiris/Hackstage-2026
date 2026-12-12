@@ -37,6 +37,38 @@ export function openDb(file: string): DatabaseSync {
       slot_id TEXT NOT NULL,
       PRIMARY KEY (user_id, slot_id)
     );
+    CREATE TABLE IF NOT EXISTS profiles (
+      user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      json TEXT NOT NULL
+    );
+    -- Night-card answers per set (overlay over contracts/fixtures/attendance.json, which is never written).
+    CREATE TABLE IF NOT EXISTS attendance (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      night INTEGER NOT NULL,
+      slot_id TEXT NOT NULL,
+      inferred INTEGER NOT NULL,
+      confirmed INTEGER,
+      stayed TEXT,
+      confirmed_at TEXT,
+      PRIMARY KEY (user_id, night, slot_id)
+    );
+    -- Night-level answers; a row here means the user answered that night's card.
+    CREATE TABLE IF NOT EXISTS attendance_nights (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      night INTEGER NOT NULL,
+      stayed_after_last_set INTEGER,
+      between_sets TEXT,
+      unplanned_slot_ids TEXT NOT NULL,
+      answered_at TEXT NOT NULL,
+      PRIMARY KEY (user_id, night)
+    );
+    -- STAND-IN for Marius's creators store: overrides over contracts/fixtures/content.json.
+    CREATE TABLE IF NOT EXISTS content_overrides (
+      content_id TEXT PRIMARY KEY,
+      captions TEXT,
+      status TEXT,
+      updated_at TEXT NOT NULL
+    );
   `)
   return db
 }

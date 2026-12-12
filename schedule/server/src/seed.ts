@@ -1,13 +1,22 @@
 // Demo seed. Replace this file (or its body) to seed different profiles/relations.
 // Runs on a fresh DB, and again (wiping every row) whenever SEED_VERSION is bumped,
 // e.g. because the lineup's slot ids changed. The version lives in PRAGMA user_version.
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { DatabaseSync } from 'node:sqlite'
 import type { DataSource } from './data/source.ts'
 
-const SEED_VERSION = 2
-const TABLES = ['favorites', 'group_members', 'groups', 'friendships', 'friend_requests', 'users']
+const SEED_VERSION = 3
+const TABLES = ['attendance', 'attendance_nights', 'content_overrides', 'profiles', 'favorites', 'group_members', 'groups', 'friendships', 'friend_requests', 'users']
 
-export function seed(db: DatabaseSync, ds: DataSource): void {
+/** Wrapped fixtures (profiles, favorites) for the demo users. */
+const DEFAULT_FIXTURES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../contracts/fixtures')
+const readFixture = <T>(dir: string, name: string, fallback: T): T => {
+  try { return JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')) as T } catch { return fallback }
+}
+
+export function seed(db: DatabaseSync, ds: DataSource, fixturesDir = process.env.FIXTURES_DIR ?? DEFAULT_FIXTURES): void {
   const version = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version
   const n = (db.prepare('SELECT COUNT(*) AS n FROM users').get() as { n: number }).n
   if (version >= SEED_VERSION && n > 0) return
@@ -43,16 +52,18 @@ export function seed(db: DatabaseSync, ds: DataSource): void {
     ;[owner, ...members].forEach((m, i) => addMember.run(id, m, i))
   }
 
-  // Favorites per artist (ids from the lineup data), mapped to that artist's slots on the demo night.
-  const favArtists: Record<string, string[]> = {
-    u_ana: ['artist-clean-bandit', 'artist-theo-rose', 'artist-inna', 'artist-ozuna', 'artist-hugel'],
-    u_mihai: ['artist-theo-rose', 'artist-carla-s-dreams', 'artist-ozuna', 'artist-puya'],
-    u_teo: ['artist-jador', 'artist-carla-s-dreams', 'artist-ozuna', 'artist-luis-gabriel'],
-    u_ioana: ['artist-micutu', 'artist-bordea', 'artist-tzanca-uraganu', 'artist-hugel'],
-  }
+  // Demo users' favorites and onboarding profiles come from contracts/fixtures (favorites.json lists artist
+  // ids; a user's schedule = the demo night's slots of those artists), so the DB matches the Wrapped fixtures.
+  const known = new Set(ds.getSeedUsers().map((u) => u.id))
+  const favArtists = readFixture<{ user_id: string; artist_ids: string[] }[]>(fixturesDir, 'favorites.json', [])
   const addFav = db.prepare('INSERT OR IGNORE INTO favorites (user_id, slot_id) VALUES (?,?)')
-  for (const [uid, arts] of Object.entries(favArtists))
-    for (const s of world.slots) if (arts.includes(s.artist_id)) addFav.run(uid, s.id)
+  for (const { user_id, artist_ids } of favArtists) {
+    if (!known.has(user_id)) continue
+    for (const s of world.slots) if (artist_ids.includes(s.artist_id)) addFav.run(user_id, s.id)
+  }
+  const addProfile = db.prepare('INSERT OR REPLACE INTO profiles (user_id, json) VALUES (?,?)')
+  for (const p of readFixture<{ user_id: string }[]>(fixturesDir, 'profiles.json', []))
+    if (known.has(p.user_id)) addProfile.run(p.user_id, JSON.stringify(p))
 
   db.exec(`PRAGMA user_version = ${SEED_VERSION}`)
   if (n > 0) { db.exec('VACUUM'); db.exec('PRAGMA wal_checkpoint(TRUNCATE)') }

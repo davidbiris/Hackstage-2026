@@ -7,6 +7,8 @@ import { cors } from 'hono/cors'
 import { streamSSE } from 'hono/streaming'
 import type { DataSource } from './data/source.ts'
 import type { Hub } from './events.ts'
+import { ContentData } from './content/data.ts'
+import { registerContentRoutes } from './content/routes.ts'
 
 type User = { id: string; name: string; avatar_seed: string }
 type FriendRequest = { id: string; from_user_id: string; to_user_id: string; status: 'pending' | 'accepted' | 'declined'; created_at: string }
@@ -24,7 +26,8 @@ const fail = (status: number, msg: string): never => { throw new ApiError(status
 const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 const newId = (p: string) => `${p}_${randomUUID().replace(/-/g, '').slice(0, 12)}`
 
-export function createApp(db: DatabaseSync, ds: DataSource, hub: Hub) {
+/** opts.rootDir: repo root (default: resolved from this file); opts.fixturesDir: contracts/fixtures. */
+export function createApp(db: DatabaseSync, ds: DataSource, hub: Hub, opts: { rootDir?: string; fixturesDir?: string } = {}) {
   const app = new Hono()
   app.use('*', cors({ origin: '*', allowHeaders: ['Content-Type', 'X-User-Id'], allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'] }))
   app.onError((err, c) => {
@@ -346,6 +349,9 @@ export function createApp(db: DatabaseSync, ds: DataSource, hub: Hub) {
       }
     })
   })
+
+  // ---------- content layer (persona, Wrapped, night card, highlights, creators stand-in, media) ----------
+  registerContentRoutes(app, { db, cd: new ContentData(ds, opts.rootDir, opts.fixturesDir), hub, caller, body, fail })
 
   return app
 }

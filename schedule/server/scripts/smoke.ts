@@ -98,6 +98,66 @@ ok((await call('DELETE', `/api/me/friends/${B.id}`, A.id)).json.ok, 'unfriended'
 await new Promise((r) => setTimeout(r, 300))
 ok(events.join('').includes('event: friend_removed'), 'SSE friend_removed event received')
 
+// ---------- content layer (demo users from contracts/fixtures; run against a throwaway DB) ----------
+const anaEvents: string[] = []
+const ac2 = new AbortController()
+const sse2 = await fetch(`${BASE}/api/events?user=u_ana`, { signal: ac2.signal })
+;(async () => {
+  const dec = new TextDecoder()
+  try { for await (const chunk of sse2.body as any) anaEvents.push(dec.decode(chunk)) } catch { /* aborted */ }
+})()
+await new Promise((r) => setTimeout(r, 200))
+// Start from a known state: the night-3 clip is a draft.
+ok((await call('PATCH', '/api/creators/content/c_m_n3_0004', undefined, { status: 'draft' })).json?.status === 'draft', 'clip reset to draft')
+
+const persona = (await call('GET', '/api/me/persona', 'u_mihai')).json
+ok(persona.label === 'front_row_fan' && persona.declared === 'partymaker' && persona.twist === true, 'u_mihai persona: front_row_fan, declared partymaker, twist')
+ok((await call('GET', '/api/me/persona')).status === 401, 'persona 401 without header')
+const wm = (await call('GET', '/api/me/wrapped', 'u_mihai')).json
+ok(wm.scope === 'festival' && wm.locale === 'ro' && wm.share?.summary_png === null, 'wrapped envelope')
+ok(wm.cards.some((c: any) => c.type === 'persona' && c.props.twist === true && c.palette === 'persona:front_row_fan'), 'wrapped persona card with twist')
+ok(wm.cards.some((c: any) => c.type === 'moment' && c.props.moment_id && c.props.count > 0), 'wrapped moment card')
+ok(!JSON.stringify(wm).includes('{festival_'), 'wrapped placeholders filled')
+
+const tonight = (await call('GET', '/api/me/tonight?night=3', 'u_ana')).json
+ok(tonight.night === 3 && tonight.sets.length > 0 && tonight.lineup.length >= tonight.sets.length, 'tonight: scheduled sets and lineup')
+ok(tonight.sets.some((s: any) => s.moment?.moment_id === 'm_n3_0004'), 'tonight: Ozuna set carries its moment')
+ok(tonight.between_sets_options.some((o: any) => o.type === 'bar' && o.label), 'tonight: between-sets options from the map')
+ok((await call('GET', '/api/me/tonight?night=9', 'u_ana')).status === 400, 'tonight: unknown night 400')
+
+const confirmBody = (sets: any[]) => ({ night: 3, sets, stayed_after_last_set: true, between_sets: 'bar', unplanned_slot_ids: [] })
+ok((await call('POST', '/api/me/attendance/confirm', 'u_ana', confirmBody([{ slot_id: 'nope', confirmed: true, stayed: 'full' }]))).status === 400, 'confirm: unknown slot 400')
+const conf = await call('POST', '/api/me/attendance/confirm', 'u_ana', confirmBody(tonight.sets.map((s: any) => ({ slot_id: s.slot_id, confirmed: true, stayed: 'full' }))))
+const unlock = conf.json?.unlocked?.find((u: any) => u.moment_id === 'm_n3_0004')
+ok(conf.json?.ok && unlock && unlock.video === null, 'confirm night 3 unlocks m_n3_0004 (no video while draft)')
+ok((await call('GET', '/api/me/tonight?night=3', 'u_ana')).json.answered === true, 'tonight: answered after confirm')
+await new Promise((r) => setTimeout(r, 300))
+ok(anaEvents.join('').includes('event: wrapped_updated'), 'SSE wrapped_updated to that user')
+
+const content = (await call('GET', '/api/creators/content?night=3')).json
+ok(content.items.length > 0 && content.items.every((c: any) => c.night === 3 && Array.isArray(c.moments)), 'creators content with moments')
+ok(content.items.every((c: any) => !c.captions.instagram_ro.includes('{festival_hashtag}')), 'captions hashtag filled')
+ok((await call('PATCH', '/api/creators/content/c_m_n3_0004', undefined, { status: 'nope' })).status === 400, 'patch: bad status 400')
+ok((await call('PATCH', '/api/creators/content/nope', undefined, { status: 'approved' })).status === 404, 'patch: unknown content 404')
+const patched = (await call('PATCH', '/api/creators/content/c_m_n3_0004', undefined, { status: 'approved', captions: { story_ro: 'Smoke story' } })).json
+ok(patched.status === 'approved' && patched.captions.story_ro === 'Smoke story' && patched.captions.tiktok_ro.length > 0, 'patch: approved, captions merged')
+await new Promise((r) => setTimeout(r, 300))
+ok(events.join('').includes('event: content_updated'), 'SSE content_updated to everyone')
+const wa = (await call('GET', '/api/me/wrapped', 'u_ana')).json
+ok(wa.cards.some((c: any) => c.type === 'moment' && c.props.moment_id === 'm_n3_0004' && c.props.video), 'approved clip: video in the Wrapped')
+const hl = (await call('GET', '/api/highlights', 'u_ana')).json
+const hlItem = hl.items.find((i: any) => i.id === 'c_m_n3_0004')
+ok(hlItem && hlItem.been_here === true && hlItem.video && hlItem.caption, 'highlights: approved clip, been_here, caption')
+ok(hl.items.every((i: any) => i.status === 'approved' || i.status === 'published'), 'highlights: only approved/published')
+
+const clip = await fetch(`${BASE}/media/clips/m_n3_0004.mp4`, { headers: { Range: 'bytes=0-99' } })
+ok(clip.status === 206 && clip.headers.get('content-type') === 'video/mp4' && /^bytes 0-99\/\d+$/.test(clip.headers.get('content-range') ?? '') && (await clip.arrayBuffer()).byteLength === 100, 'media: Range request 206')
+const whole = await fetch(`${BASE}/media/clips/m_n3_0004.jpg`)
+ok(whole.status === 200 && whole.headers.get('content-type') === 'image/jpeg' && (await whole.arrayBuffer()).byteLength > 0, 'media: thumbnail 200')
+ok((await fetch(`${BASE}/media/clips/nope.mp4`)).status === 404, 'media: unknown file 404')
+ok((await call('PATCH', '/api/creators/content/c_m_n3_0004', undefined, { status: 'draft' })).json?.status === 'draft', 'clip back to draft')
+ac2.abort()
+
 ac.abort()
 console.log(failed ? `\n${failed} FAILED` : '\nSMOKE PASSED')
 process.exit(failed ? 1 : 0)

@@ -85,4 +85,54 @@ type Group = { id: string; name: string; owner_id: string; member_ids: string[];
   - `group_deleted` `{ group_id }` → all former members
   - `favorites_updated` `{ user_id }` → that user's friends
   - `lineup_changed` `{ lineup_version }` → everyone
+  - `wrapped_updated` `{ user_id, night }` → that user (after a night-card confirm)
+  - `content_updated` `{ content_id, status, night }` → everyone (creators edit)
 - The client treats events as "refetch this", never as the source of truth.
+
+## Content layer: night card, persona, Wrapped, highlights, creators (v0)
+
+Code in `server/src/content/`. Built on fixtures (`contracts/fixtures/`, read only, never written) plus answers stored in SQLite. Shapes follow `docs/hackstage_content_plan.md` and `docs/wrapped_and_creators_spec.md` §7. No location of any kind: a set is *inferred* only from the user's schedule and *confirmed* only by the user.
+
+- **Nights**: every night in `festival.json`. The demo night's slots come from the live lineup (`/api/world`); the other nights from their lineup files (fixture nights 1–2).
+- **Attendance**: nights 1–2 come from `contracts/fixtures/attendance.json`. On the demo night the inferred sets are the slots of the user's favorited artists in our DB (the seed loads `favorites.json` and `profiles.json` for the 4 demo users). Once a user confirms a night here, the stored answers replace that night's fixture answers.
+- **Media paths**: `video`, `video_path` and `thumbnail_path` are server-relative paths like `media/clips/m_n3_0004.mp4`; fetch them at `/<path>` on the API server.
+
+### Night card
+- `GET /api/me/tonight?night=N` (default: the demo night; unknown night → 400) →
+  `{ night, date, sets: TonightSet[], lineup: SlotFields[], between_sets_options: { type, label }[], answered: boolean }`
+  - `SlotFields` = `{ slot_id, artist_id, artist, stage_id, stage_name, start, end }`
+  - `TonightSet` = `SlotFields & { inferred, confirmed: boolean|null, stayed: 'full'|'part'|null, moment: null | { moment_id, ts, count, type } }` (the user's scheduled sets, plus unplanned ones once answered; sorted by start)
+  - `lineup`: every slot of that night, for "+ Am mai fost la…"
+  - `between_sets_options`: the place types on the map among `bar`, `food`, `experience`, `shop`, `stage`, labels `baruri`, `mâncare`, `zone de relax`, `magazine`, `la scenă`
+  - `answered`: the user already answered that night's card
+- `POST /api/me/attendance/confirm` `{ night, sets: [{ slot_id, confirmed, stayed }], stayed_after_last_set, between_sets, unplanned_slot_ids }` → `{ ok: true, unlocked: [{ moment_id, slot_id, artist, ts, count, video: string|null }] }`
+  - Replaces any earlier answer for that night. Every `slot_id` must be in that night's lineup (else 400). `confirmed: true` without `stayed` counts as `full`. An unplanned slot without an entry in `sets` counts as confirmed, `full`. `between_sets` is one of the offered types or `null`.
+  - `unlocked`: every moment on a confirmed set of that night (highest count first). `video` only when the moment's `clip` content is `approved`/`published`.
+  - SSE `wrapped_updated` `{ user_id, night }` → that user.
+
+### Persona
+- `GET /api/me/persona` → `{ user_id, declared, revealed, label, twist, scores }` (B4). Labels: `front_row_fan`, `partymaker`, `chill_mode`, `gasca_leader`, `explorer`, `headliner_hunter`. `label` = `revealed` with ≥ 3 confirmed sets, else `declared`. `revealed` is `null` with no confirmed set; `declared`/`label` are `null` when nothing in the profile scores (e.g. a user with no profile and no favorites). `scores` (0–1, all six labels) are from the side that picked `label`. `twist` needs ≥ 3 confirmed sets (below that the card uses the declared persona without the twist) and at least one onboarding genre.
+
+### Festival Wrapped
+- `GET /api/me/wrapped` → `{ user_id, scope: "festival", locale: "ro", cards: Card[], share: { summary_png: null } }` (`?night=` for a daily Wrapped → 400, not built yet)
+  - `Card` = `{ type, duration_ms, palette?, props }`. `palette` is a key of `festival.theme.blobs`, or `persona:<label>` (→ `festival.theme.personas[label]`) on the persona card. All text is filled (no `{festival_name}` left).
+  - Cards in order (a card is left out when its data is missing):
+    - `intro` (always) `{ title, subtitle: "3 nopți", name, cta: "Hai!" }`, `duration_ms: 0` (waits for the tap), palette `intro`
+    - `big_number` (≥ 1 confirmed set) `{ value: hours, unit: "ore de muzică live", sub: "5 seturi în 2 nopți" }`, 6000 ms, palette `numbers`. A `part` set counts half; hours to 1 decimal.
+    - `moment` (a confirmed set has a moment) `{ moment_id, count, count_text: "10.400 de oameni", artist, verb: "au sărit la", when: "Noaptea 1, 00:05" (just "HH:MM" on a one-night festival), video: string|null, badge }`, the clip length (max 12000 ms) with a video, else 6000 ms, palette `moment`
+    - `persona` (label not null) `{ label, title: "Front-Row Fan · Latin", genre: id|null, genre_label, declared, revealed, twist, copy }`, 7000 ms. `genre` only for `front_row_fan`.
+    - `summary` (≥ 1 confirmed set) `{ name, persona, persona_title, genre, numbers: [{ value, label }] ×4 (sets, hours, stages, nights), top_artists: string[≤3], moment: { artist, when } | null }`, 6000 ms, palette `persona_default`. Minor: `moment.when` is `null` (no set times, no stage names).
+    - `outro` (always) `{ title: "Asta a fost …", buttons: [...] }`, `duration_ms: 0`, palette `outro`
+  - Friends appear by first name only (in the `gasca_leader` copy).
+
+### Highlights
+- `GET /api/highlights` (X-User-Id) → `{ items: (Content & { moments: Moment[], video, caption, artists: string[], been_here: boolean })[] }`: `approved`/`published` content only, newest night first (reel before clips). `caption` = `captions.instagram_ro`; `been_here` = the user confirmed one of its moments' slots.
+
+### Creators (STAND-IN for Marius's `/creators/content`)
+Temporary: content comes from `contracts/fixtures/content.json`, organizer edits are stored as overrides in SQLite (`content_overrides`). Will be replaced by Marius's endpoints; no X-User-Id needed.
+- `GET /api/creators/content?night=` → `{ items: (Content & { moments: Moment[] })[] }` (`{festival_hashtag}` filled)
+- `PATCH /api/creators/content/:id` `{ captions?: { tiktok_ro?, instagram_ro?, instagram_en?, story_ro? }, status?: 'draft'|'approved'|'published' }` → the updated item (with `moments`). Captions merge per channel. Unknown id 404, bad body 400.
+  - SSE `content_updated` `{ content_id, status, night }` → everyone.
+
+### Media
+- `GET /media/clips/<file>` serves `contracts/fixtures/clips/` (`video/mp4`, `image/jpeg`, …) with `Accept-Ranges: bytes` and `206` Range responses, so `<video>` can seek. Not under `/api`: proxy `/media` too in Vite.

@@ -1,0 +1,260 @@
+// Builds the personal content payloads from attendance, persona, moments and organizer content:
+// the festival Wrapped (spec section 7), the persona, the night card ("tonight") and highlights.
+import type { DatabaseSync } from 'node:sqlite'
+import {
+  allUserIds, betweenSetsTypes, confirmedSets, dbFavorites, friendIds, getProfile, nightAnswered, nightAnswers, nightAttendance, slotFields,
+} from './attendance.ts'
+import { BETWEEN_SETS_LABELS, generateWrappedCopy, inNopti, momentVerb, nopti, oameni, seturi } from './copy.ts'
+import { approvedClipVideo, contentItems, isLive, withMoments } from './creators.ts'
+import { clock, slotMinutes } from './data.ts'
+import type { AttendanceRow, ContentData, Moment, NightSlot, Profile } from './data.ts'
+import { computePersona, MIN_SETS_FOR_REVEALED, topGenre } from './persona.ts'
+import type { Persona, PersonaInput, PersonaSet } from './persona.ts'
+
+type User = { id: string; name: string }
+
+const round1 = (x: number) => Math.round(x * 10) / 10
+const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name
+const CHILL = new Set(['bar', 'food', 'experience'])
+/** Card durations (spec section 3 card rules). */
+const DATA_MS = 6000
+const PERSONA_MS = 7000
+const VIDEO_MAX_MS = 12000
+
+const userName = (db: DatabaseSync, id: string) =>
+  (db.prepare('SELECT name FROM users WHERE id = ?').get(id) as { name: string } | undefined)?.name ?? id
+export const displayName = (db: DatabaseSync, u: User, p: Profile | null = getProfile(db, u.id)) => p?.display_name || firstName(u.name)
+
+/** Unit after a big number: 1 → singular, 20+ → "de …", else plural. */
+const unit = (n: number, sg: string, pl: string) => {
+  if (n === 1) return sg
+  const r = Math.abs(n) % 100
+  return Number.isInteger(n) && n !== 0 && (r === 0 || r >= 20) ? `de ${pl}` : pl
+}
+
+// ---------- persona ----------
+
+type Ctx = { idx: Map<string, NightSlot>; confirmedByUser: Map<string, AttendanceRow[]> }
+const ctx = (db: DatabaseSync, cd: ContentData): Ctx => {
+  const confirmedByUser = new Map(allUserIds(db).map((id) => [id, confirmedSets(db, cd, id)]))
+  return { idx: cd.slotIndex(), confirmedByUser }
+}
+
+/** Everything persona scoring needs for one user. */
+export function personaInputFor(db: DatabaseSync, cd: ContentData, userId: string, c: Ctx = ctx(db, cd)): PersonaInput {
+  const mine = c.confirmedByUser.get(userId) ?? confirmedSets(db, cd, userId)
+  const friendSlots = friendIds(db, userId).map((f) => new Set((c.confirmedByUser.get(f) ?? []).map((r) => r.slot_id)))
+  const sets: PersonaSet[] = mine.flatMap((r) => {
+    const s = c.idx.get(r.slot_id)
+    if (!s) return []
+    return [{
+      slot_id: r.slot_id, night: r.night, genre: cd.artist(s.artist_id).genre, stage_id: s.stage_id,
+      headliner: s.billing >= 3, minutes: slotMinutes(s), stayed: r.stayed,
+      friends_confirmed: friendSlots.filter((fs) => fs.has(r.slot_id)).length,
+    }]
+  })
+  const demo = new Map(cd.slots(cd.demoNight()).map((s) => [s.slot_id, s.artist_id]))
+  const favArtists = new Set([
+    ...(cd.favoritesFixture().find((f) => f.user_id === userId)?.artist_ids ?? []),
+    ...dbFavorites(db, userId).map((id) => demo.get(id)).filter((a): a is string => !!a),
+  ])
+  return {
+    user_id: userId,
+    profile: getProfile(db, userId),
+    favorites_count: favArtists.size,
+    sets,
+    nights: nightAnswers(db, cd, userId).map((n) => ({ night: n.night, stayed_after_last_set: n.stayed_after_last_set, between_sets: n.between_sets })),
+    max_sets: Math.max(sets.length, ...[...c.confirmedByUser.values()].map((v) => v.length)),
+    festival_nights: cd.nights().length,
+    stages_total: cd.stageIds().length,
+    genre_map: cd.genreMap().map,
+  }
+}
+
+export const personaFor = (db: DatabaseSync, cd: ContentData, userId: string): Persona => computePersona(personaInputFor(db, cd, userId))
+
+// ---------- festival Wrapped ----------
+
+export type Card = { type: string; duration_ms: number; palette?: string; props: Record<string, unknown> }
+export type Wrapped = { user_id: string; scope: 'festival'; locale: 'ro'; cards: Card[]; share: { summary_png: string | null } }
+
+export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: User): Wrapped {
+  const c = ctx(db, cd)
+  const profile = getProfile(db, user.id)
+  const name = displayName(db, user, profile)
+  const isMinor = profile?.is_minor === true
+  const festival = cd.festival()
+  const nNights = cd.nights().length
+  const multiNight = nNights > 1
+  const input = personaInputFor(db, cd, user.id, c)
+  const persona = computePersona(input)
+  const confirmed = (c.confirmedByUser.get(user.id) ?? []).filter((r) => c.idx.has(r.slot_id))
+  const slotOf = (r: AttendanceRow) => c.idx.get(r.slot_id)!
+  const weight = (r: AttendanceRow) => (r.stayed === 'part' ? 0.5 : 1)
+
+  const minutes = confirmed.reduce((t, r) => t + slotMinutes(slotOf(r)) * weight(r), 0)
+  const hours = round1(minutes / 60)
+  const nightsWithSets = new Set(confirmed.map((r) => r.night)).size
+  const stagesSeen = new Set(confirmed.map((r) => slotOf(r).stage_id)).size
+  const setsN = confirmed.length
+
+  // The user's confirmed moment with the highest count.
+  const confirmedSlots = new Set(confirmed.map((r) => r.slot_id))
+  const moments = cd.moments()
+  const top = moments.filter((m) => confirmedSlots.has(m.slot_id))
+    .sort((a, b) => b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts))[0] as Moment | undefined
+  const items = contentItems(db, cd)
+  const when = (m: Moment) => (multiNight ? `Noaptea ${m.night}, ${m.ts}` : m.ts)
+
+  // Top artists: confirmed minutes, then moments, then first seen.
+  const byArtist = new Map<string, { name: string; mins: number; moments: number; order: number }>()
+  for (const r of confirmed) {
+    const s = slotOf(r)
+    const a = byArtist.get(s.artist_id) ?? { name: s.artist, mins: 0, moments: 0, order: Infinity }
+    a.mins += slotMinutes(s) * weight(r)
+    a.moments += moments.filter((m) => m.slot_id === r.slot_id).length
+    a.order = Math.min(a.order, r.night * 10000 + clock(s.start))
+    byArtist.set(s.artist_id, a)
+  }
+  const topArtists = [...byArtist.values()].sort((a, b) => b.mins - a.mins || b.moments - a.moments || a.order - b.order).slice(0, 3).map((a) => a.name)
+
+  const cards: Card[] = []
+  cards.push({ type: 'intro', duration_ms: 0, palette: 'intro', props: { title: festival.name, subtitle: nopti(nNights), name, cta: 'Hai!' } })
+
+  if (setsN > 0) {
+    cards.push({
+      type: 'big_number', duration_ms: DATA_MS, palette: 'numbers',
+      props: { value: hours, unit: `${unit(hours, 'oră', 'ore')} de muzică live`, sub: `${seturi(setsN)} ${inNopti(nightsWithSets)}` },
+    })
+  }
+
+  if (top) {
+    const video = approvedClipVideo(items, top.id)
+    const clipMs = top.clip_end !== null ? (top.clip_end - (top.clip_start ?? 0)) * 1000 : VIDEO_MAX_MS
+    cards.push({
+      type: 'moment', duration_ms: video ? Math.min(VIDEO_MAX_MS, clipMs || VIDEO_MAX_MS) : DATA_MS, palette: 'moment',
+      props: {
+        moment_id: top.id, count: top.count, count_text: oameni(top.count), artist: cd.artist(top.artist_id).name,
+        verb: momentVerb(top.type), when: when(top), video, badge: 'Ai fost acolo.',
+      },
+    })
+  }
+
+  if (persona.label) {
+    const tg = topGenre(input.sets, cd.genreMap().labels)
+    const revealed = setsN >= MIN_SETS_FOR_REVEALED && persona.label === persona.revealed
+    // Friends who were at the sets shared with ≥ 2 friends (first names only: minor rule).
+    const sharedSlots = new Set(input.sets.filter((s) => s.friends_confirmed >= 2).map((s) => s.slot_id))
+    const friendNames = friendIds(db, user.id)
+      .map((f) => ({ f, n: (c.confirmedByUser.get(f) ?? []).filter((r) => sharedSlots.has(r.slot_id)).length }))
+      .filter((x) => x.n > 0).sort((a, b) => b.n - a.n || a.f.localeCompare(b.f))
+      .map((x) => displayName(db, { id: x.f, name: userName(db, x.f) }))
+    const answers = nightAnswers(db, cd, user.id)
+    const placeCount = new Map<string, number>()
+    for (const a of answers) if (a.between_sets && CHILL.has(a.between_sets)) placeCount.set(a.between_sets, (placeCount.get(a.between_sets) ?? 0) + 1)
+    const copy = generateWrappedCopy({
+      label: persona.label,
+      revealed,
+      twist: persona.twist,
+      onboarding_genres: profile?.genres ?? [],
+      top_genre: tg ? { label: tg.label, sets: tg.sets } : null,
+      sets: setsN,
+      nights_with_sets: nightsWithSets,
+      stayed_after_nights: answers.filter((a) => a.stayed_after_last_set === true).length,
+      chill_places: [...placeCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([p]) => p),
+      shared_sets: sharedSlots.size,
+      friend_first_names: friendNames,
+      stages_seen: stagesSeen,
+      stages_total: cd.stageIds().length,
+      headliner_sets: input.sets.filter((s) => s.headliner).length,
+    })
+    const genre = persona.label === 'front_row_fan' && tg ? tg : null
+    cards.push({
+      type: 'persona', duration_ms: PERSONA_MS, palette: `persona:${persona.label}`,
+      props: {
+        label: persona.label, title: copy.title, genre: genre?.id ?? null, genre_label: genre?.label ?? null,
+        declared: persona.declared, revealed: persona.revealed, twist: persona.twist, copy: copy.copy,
+      },
+    })
+  }
+
+  if (setsN > 0) {
+    cards.push({
+      type: 'summary', duration_ms: DATA_MS, palette: 'persona_default',
+      props: {
+        name,
+        persona: persona.label,
+        persona_title: persona.label ? cards.find((x) => x.type === 'persona')?.props.title ?? null : null,
+        genre: (cards.find((x) => x.type === 'persona')?.props.genre as string | null | undefined) ?? null,
+        numbers: [
+          { value: setsN, label: unit(setsN, 'set', 'seturi') },
+          { value: hours, label: `${unit(hours, 'oră', 'ore')} de muzică` },
+          { value: stagesSeen, label: unit(stagesSeen, 'scenă', 'scene') },
+          { value: nightsWithSets, label: unit(nightsWithSets, 'noapte', 'nopți') },
+        ],
+        top_artists: topArtists,
+        // Minor rule: the share card leaves out set times and stage names.
+        moment: top ? { artist: cd.artist(top.artist_id).name, when: isMinor ? null : when(top) } : null,
+      },
+    })
+  }
+
+  cards.push({ type: 'outro', duration_ms: 0, palette: 'outro', props: { title: `Asta a fost ${festival.name}`, buttons: ['Vezi highlights', 'Ne vedem data viitoare'] } })
+  return { user_id: user.id, scope: 'festival', locale: 'ro', cards, share: { summary_png: null } }
+}
+
+// ---------- night card ----------
+
+const momentOn = (moments: Moment[], slotId: string) => {
+  const m = moments.filter((x) => x.slot_id === slotId).sort((a, b) => b.count - a.count)[0]
+  return m ? { moment_id: m.id, ts: m.ts, count: m.count, type: m.type } : null
+}
+
+export function buildTonight(db: DatabaseSync, cd: ContentData, userId: string, night: number) {
+  const lineup = cd.slots(night)
+  const bySlot = new Map(lineup.map((s) => [s.slot_id, s]))
+  const moments = cd.moments().filter((m) => m.night === night)
+  const sets = nightAttendance(db, cd, userId, night)
+    .filter((r) => bySlot.has(r.slot_id))
+    .map((r) => ({ ...slotFields(bySlot.get(r.slot_id)!), inferred: r.inferred, confirmed: r.confirmed, stayed: r.stayed, moment: momentOn(moments, r.slot_id) }))
+    .sort((a, b) => clock(a.start) - clock(b.start) || a.stage_id.localeCompare(b.stage_id))
+  return {
+    night,
+    date: cd.nightDate(night),
+    sets,
+    lineup: lineup.map(slotFields),
+    between_sets_options: betweenSetsTypes(cd).map((type) => ({ type, label: BETWEEN_SETS_LABELS[type] })),
+    answered: nightAnswered(db, cd, userId, night),
+  }
+}
+
+/** Moments unlocked by a night's confirmed sets. */
+export function unlockedMoments(db: DatabaseSync, cd: ContentData, rows: AttendanceRow[]) {
+  const items = contentItems(db, cd)
+  const confirmed = new Set(rows.filter((r) => r.confirmed === true).map((r) => r.slot_id))
+  return cd.moments().filter((m) => confirmed.has(m.slot_id))
+    .sort((a, b) => b.count - a.count || clock(a.ts) - clock(b.ts))
+    .map((m) => ({ moment_id: m.id, slot_id: m.slot_id, artist: cd.artist(m.artist_id).name, ts: m.ts, count: m.count, video: approvedClipVideo(items, m.id) }))
+}
+
+// ---------- highlights ----------
+
+const KIND_ORDER: Record<string, number> = { reel: 0, clip: 1, night_story: 2, artist_card: 3 }
+
+/** Approved/published content, newest night first, with "Ai fost aici" (been_here) for this user. */
+export function buildHighlights(db: DatabaseSync, cd: ContentData, userId: string) {
+  const mine = new Set(confirmedSets(db, cd, userId).map((r) => r.slot_id))
+  const items = contentItems(db, cd).filter((c) => isLive(c.status))
+    .sort((a, b) => b.night - a.night || (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || a.id.localeCompare(b.id))
+    .map((c) => {
+      const full = withMoments(cd, c)
+      return {
+        ...full,
+        video: c.video_path,
+        caption: c.captions.instagram_ro,
+        artists: [...new Set(full.moments.map((m) => cd.artist(m.artist_id).name))],
+        been_here: full.moments.some((m) => mine.has(m.slot_id)),
+      }
+    })
+  return { items }
+}
