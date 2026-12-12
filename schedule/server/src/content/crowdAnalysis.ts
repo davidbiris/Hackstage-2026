@@ -108,8 +108,13 @@ const timeOfDay = (x: unknown) => (typeof x === 'string' ? clockSeconds(x.includ
  * The measured-counts file (the map's `counts_file`), in any of these layouts:
  *   [ point, … ]   or   { night?, points | crowd_points | counts: [ point, … ] }
  *   { night?, artists: [ { artist_id | artist | slot_id | poi_id, points: [ { ts, count }, … ] }, … ] }
+ *   { night?, sets: [ { artist_id | artist | slot_id, start, end, at_start?, at_end?, people? }, … ] }
  * point = { artist_id | artist | slot_id | poi_id, ts, count (or total), night? }. Rows without a usable
  * key, time or number are dropped.
+ * The `sets` layout is Marius's anomaly-detection/wrapped/main_stage_audience.json (people the cameras
+ * counted at a stage during each set). It becomes one point per minute of the set: a straight line from
+ * `at_start` to `at_end`, or `people` (the most at one time) for the whole set when those are missing.
+ * Its `place` is not read as a key: the set is found by artist, wherever our lineup puts it.
  */
 export function parseCounts(raw: unknown): CountPoint[] {
   const out: CountPoint[] = []
@@ -128,6 +133,20 @@ export function parseCounts(raw: unknown): CountPoint[] {
   for (const a of Array.isArray(top?.artists) ? (top!.artists as unknown[]) : []) {
     const base = obj(a)
     for (const p of Array.isArray(base?.points) ? (base!.points as unknown[]) : []) { const o = obj(p); if (o) add(o, base!, top?.night) }
+  }
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null)
+  for (const x of Array.isArray(top?.sets) ? (top!.sets as unknown[]) : []) {
+    const s = obj(x)
+    const start = timeOfDay(s?.start), end = timeOfDay(s?.end)
+    if (!s || start === null || end === null) continue
+    const a = num(s.at_start), b = num(s.at_end), flat = num(s.people) ?? num(s.average) ?? a ?? b
+    if (flat === null) continue
+    const minutes = Math.max(0, Math.round(festMinutes(end) - festMinutes(start)))
+    const who = { slot_id: s.slot_id, artist_id: s.artist_id, artist: s.artist, night: s.night }
+    for (let i = 0; i <= minutes; i++) {
+      const count = a !== null && b !== null ? Math.round(a + (b - a) * (minutes ? i / minutes : 0)) : flat
+      add({ ts: hhmm(start + i * 60), count }, who, top?.night)
+    }
   }
   return out
 }

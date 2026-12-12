@@ -113,8 +113,9 @@ Either way, two of the plan's rules apply to the clips:
 | # | Question | What we do until then |
 | --- | --- | --- |
 | 1 | ~~Where does your service run?~~ Answered: port 8000, `/live/*`, pull. Connected. | - |
-| 2 | Clock: answered and connected (`GET/POST /live/clock`). Open: your day is a placeholder (2026-08-15, 14:00 to 02:00) while David's night runs 15:00 to 03:55, so our sets after 02:00 are never "now". Can you move to David's window? | We use only `HH:MM`; 21:00 when offline |
-| 3 | Alerts: connected. Fields we needed but did not find on the alert: the queue wait in minutes at the place and at the redirect target (we join `/live/state`). Also, alert ids restart at `al-0001` after a reset, so we key nudges by `id` + `ts`; a unique id would be simpler. Food stands get redirects too? (only `flow_drop` and `rush` at level ≥ 2 do today) | Join with `/live/state`; key `id@ts` |
+| 2 | ~~Clock~~ Answered: your day is now night 3, 15:00 to 04:00, times as `HH:MM`. Connected. | 21:00 when offline |
+| 3 | Alerts: connected, and we now read your `queue_wait_min` and `redirect_queue_wait_min` on the alert. Still open: alert ids restart at `al-0001` after a reset, so we key nudges by `id` + `ts`; a unique id would be simpler. | Key `id@ts` |
+| 3b | Set audiences: connected. `wrapped/main_stage_audience.json` gives each clip of NUSHA, A$AP Rocky and Playboi Carti its crowd number (Creators, Highlights, Wrapped). A minute-by-minute series in the file would make each clip's number exact; see `TEAM_NEEDS.md`. | Straight line from `at_start` to `at_end` |
 | 4 | Moments: your A1 detector, David's clipper, or both (section 4)? | Fixture moments plus David's clips once mapped |
 | 5 | Creators: will you host the tab in your dashboard (iframe our embed or move the component), or link out to ours? | Ours at `/ops/creators` |
 | 6 | Can the end-of-night card ride your nudge path, for example an alert-like event `night_card` at the end of the night? | Home link "Confirmă seara" |

@@ -1,5 +1,6 @@
 // Marius's Live ops API (/live, proxied by Vite to port 8000), shared by the attendee app and the admin.
-// Types follow anomaly-detection/live/api.py and engine.py as of Dec 12. When /live is unreachable every
+// Types follow anomaly-detection/live/api.py, engine.py and zones_api.py as of Dec 12 (evening: one shared
+// festival day, times as "HH:MM"; the older ISO times still parse). When /live is unreachable every
 // caller falls back: the clock to FESTIVAL_NOW, crowd to David's forecast, alerts to the mocked one.
 import { ApiError } from '../api/client'
 
@@ -39,12 +40,15 @@ export const qs = (o: Record<string, string | number | undefined>) => {
 export type Severity = 'info' | 'warning' | 'critical'
 export type AlertType = 'flow_drop' | 'rush' | 'exodus' | 'crowd_leaving' | 'overcrowding' | 'evacuation'
 
-/** Festival clock. Times are ISO festival times ("2026-08-15T16:30"); `minute` counts from day_start. */
+/** Festival clock. Times are festival "HH:MM" (older servers: ISO, "2026-08-15T16:30"); `minute` counts
+ *  from day_start. `day_end` is where the day stops: the last minute that can be jumped to is the one before. */
 export interface LiveClock {
   ts: string; minute: number; running: boolean
   /** festival minutes per real second */
   speed: number
   day_start: string; day_end: string; step_minutes: number
+  /** our festival night and its date, and the length of the day (newer servers) */
+  night?: number; date?: string; day_minutes?: number
 }
 /** POST /live/clock body: any subset. `time` jumps ("HH:MM" or ISO). */
 export interface ClockChange { running?: boolean; time?: string; speed?: number }
@@ -59,6 +63,8 @@ export interface LivePoiState {
   severity: Severity | null
   /** 0 none, 1 info, 2 warning, 3 critical */
   level: number
+  /** "camera" when the numbers come from counted camera crossings, else "simulated" */
+  source?: string
   leave_rate?: number; expected_leave_rate?: number | null
   expected_in?: number; expected_out?: number; sigma_out?: number
   queue?: number; queue_wait_min?: number
@@ -70,6 +76,8 @@ export interface LiveAlert {
   minute: number; peak_severity: Severity; updated_ts: string; ended_ts: string | null
   message: string; action: string; peak_message: string; peak_action: string
   redirect_poi_id: string | null; redirect_walk_min?: number | null
+  /** queue wait in minutes at the place and at the place guests are sent to (newer servers) */
+  queue_wait_min?: number | null; redirect_queue_wait_min?: number | null
   signal?: string; observed?: number; baseline?: number; deviation_pct?: number; queue?: number
 }
 

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { errMsg } from '../../api/client'
-import { hhmm } from '../../lib/time'
+import { fmtMin, hhmm, toMin } from '../../lib/time'
 import { useApp } from '../../state/AppContext'
 import { admin, type ClockChange, type DemoReset, type DemoSettings } from '../api'
 import { useAdminClock } from '../clock'
@@ -10,7 +10,8 @@ import { Btn, Notice, Panel, usePoll } from '../overview/common'
 import Confirm from './Confirm'
 
 const SPEEDS = [1, 5, 15]
-const END_OF_NIGHT = '02:00'
+/** The last minute of the Live ops day: one before `day_end` ("HH:MM" or ISO), where the night's last sets have ended. */
+const lastMinute = (dayEnd: string) => fmtMin(toMin(dayEnd) - 1)
 
 export function ClockControls() {
   const { clock, online, now, setClock } = useAdminClock()
@@ -48,7 +49,7 @@ export function ClockControls() {
             <input id="jump-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} required
               className="h-9 px-2 text-[14px] tabular-nums" style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 10, colorScheme: 'dark' }} />
             <Btn type="submit" disabled={busy || !time}>Sari</Btn>
-            <Btn disabled={busy} onClick={() => change({ time: END_OF_NIGHT })} title="Sare la 02:00, sfârșitul zilei Live ops">Sfârșitul serii</Btn>
+            <Btn disabled={busy} onClick={() => change({ time: lastMinute(clock.day_end) })} title={`Sare la ${lastMinute(clock.day_end)}, sfârșitul zilei Live ops`}>Sfârșitul serii</Btn>
           </form>
           <div className="text-[13px]" style={{ color: 'var(--text-2)' }}>Orele dinainte de 12:00 sunt după miezul nopții. Live ops oprește ziua la {hhmm(clock.day_end)}.</div>
         </div>

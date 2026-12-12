@@ -90,6 +90,40 @@ describe('measured counts per artist over time (counts_file)', () => {
     assert.deepEqual(parseCounts({ points: 'x' }), [])
   })
 
+  test("Marius's per-set audience layout: one point per minute, a straight line from at_start to at_end", () => {
+    const pts = parseCounts({ night: 3, sets: [
+      { zone_id: 'main-stage', place: 'stage-B', artist: 'Ozuna', artist_id: 'artist-ozuna', start: '23:30', end: '00:30', people: 9000, at_start: 6000, at_end: 9000 },
+      { artist: 'INNA', artist_id: 'artist-inna', start: '22:00', end: '22:10', people: 5000 },
+      { artist: 'Nobody', start: '21:00', end: '21:10', people: null, at_start: null },
+    ] })
+    const ozuna = pts.filter((p) => p.artist_id === 'artist-ozuna')
+    assert.equal(ozuna.length, 61)
+    assert.deepEqual([ozuna[0].sec, ozuna[0].count, ozuna[60].sec, ozuna[60].count, ozuna[0].night], [at('23:30'), 6000, at('00:30'), 9000, 3])
+    assert.ok(ozuna.every((p) => p.poi_id === undefined), 'his `place` is not a key')
+    // The set is found by artist even though his place (stage-B) is not our stage (stage-A).
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:00')), 7500)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('23:45:20')), 6750)
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:38')), 9000, 'just after the set: its last number')
+    assert.equal(measuredCount(pts, SET, 'Ozuna', at('00:45')), null)
+    assert.deepEqual([...new Set(pts.filter((p) => p.artist_id === 'artist-inna').map((p) => p.count))], [5000], 'no at_start/at_end: the peak for the whole set')
+    assert.equal(pts.some((p) => p.artist === 'Nobody'), false)
+  })
+
+  test("the repo's map reads Marius's main_stage_audience.json for the three filmed sets", () => {
+    const real = new ContentData(ds)
+    const file = real.caCountsFile()
+    assert.ok(file && fs.existsSync(file), 'counts_file exists')
+    const audience = JSON.parse(fs.readFileSync(file!, 'utf8')) as { sets: { artist_id: string; at_start: number; at_end: number }[] }
+    const camera = real.moments().filter((m) => m.source === 'camera')
+    assert.ok(camera.length > 0)
+    for (const m of camera) {
+      const s = audience.sets.find((x) => x.artist_id === m.artist_id)
+      assert.ok(s, `${m.artist_id} has an audience`)
+      assert.equal(m.count_source, 'measured')
+      assert.ok(m.count >= Math.min(s!.at_start, s!.at_end) && m.count <= Math.max(s!.at_start, s!.at_end), `${m.id}: ${m.count}`)
+    }
+  })
+
   test('measuredCount: nearest point across midnight, most specific key, none past 10 minutes or on another night', () => {
     const pts = parseCounts({ artists: [
       { artist: 'OZUNA!', points: [{ ts: '23:40', count: 9000 }, { ts: '23:55', count: 10000 }, { ts: '00:05', count: 10800 }] },

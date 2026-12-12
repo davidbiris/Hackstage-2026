@@ -37,7 +37,8 @@ export function liveNudge(a: LiveAlert, rows: Map<string, LivePoiState> | null):
   return {
     key: `${a.id}@${a.ts}`, poi_id: a.poi_id, redirect_poi_id: a.redirect_poi_id!,
     walk_min: a.redirect_walk_min ?? null,
-    queue_min: wait(rows, a.poi_id), alt_queue_min: wait(rows, a.redirect_poi_id!),
+    // The alert's own waits when it carries them (newer Live ops), else the places' rows from /live/state.
+    queue_min: a.queue_wait_min ?? wait(rows, a.poi_id), alt_queue_min: a.redirect_queue_wait_min ?? wait(rows, a.redirect_poi_id!),
     live: true,
   }
 }

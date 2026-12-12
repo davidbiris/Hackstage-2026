@@ -1,6 +1,6 @@
 {
   "note": {
-    "what": "EXAMPLE of the measured crowd numbers per artist over time. Save the real file as schedule/contracts/artist_crowd.json (the path in crowd_analysis_map.json `counts_file`). Every clip moment in Creators, Highlights and the Wrapped then shows the count at its own time, taken from the nearest point (at most 10 minutes away); with no point that close it keeps David's forecast.",
+    "what": "EXAMPLE of measured crowd numbers per artist over time, for crowd_analysis_map.json `counts_file`. In use today: Marius's anomaly-detection/wrapped/main_stage_audience.json (a `sets` list with start, end, at_start, at_end, people), read as it is. This file shows the other layouts that work if someone has a real series. Every clip moment in Creators, Highlights and the Wrapped shows the count at its own time, taken from the nearest point (at most 10 minutes away); with no point that close it keeps David's forecast.",
     "who": "Each series names its set by ONE of: slot_id (\"slot-20\"), artist_id (\"artist-nusha\", from data/lineup/artists.json), artist (the display name, \"NUSHA\"; case, spaces and punctuation are ignored) or poi_id (\"stage-D\", used only for rows that name no artist or slot). The most specific that has rows wins: slot, then artist id, then artist name, then stage.",
     "ts": "Festival clock, \"HH:MM\" or \"HH:MM:SS\"; an ISO date-time works too (only its time is used). Hours before 12:00 are after midnight.",
     "count": "People at that stage at that time (`total` is accepted as well).",

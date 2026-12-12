@@ -22,11 +22,15 @@ Kept up to date by Iarina's workstream. Each item says who it's for, what we use
 | `GET /forecast/actuals?night=` (C1) and queues dodged (C2) | Daily Wrapped line "cozi evitate" (P1) | Card hidden until it exists |
 | Can your simulated profiles (`forecast/profiles/profiles.jsonl`) stand in for "all attendees"? | "Ai văzut mai multe seturi decât X% dintre cei de la festival" (P1) | Not used yet |
 
-## From Dexter (crowd numbers per artist)
+## Crowd numbers per filmed set (Marius, "Dexter")
 
-| Need | Why | Stand-in until then |
+**Connected (Dec 12).** `schedule/contracts/crowd_analysis_map.json` `counts_file` points at `anomaly-detection/wrapped/main_stage_audience.json` (people the cameras counted at the main stage during the NUSHA, A$AP Rocky and Playboi Carti sets, written by `python -m live.zones`). Every clip moment takes the number at its own time, on a straight line from the set's `at_start` to its `at_end`; Creators ("Artiști și momente"), Highlights and the Wrapped moment cards show it. The file is watched: a new version changes the numbers within 2 seconds.
+
+| Still open | Why | What we do until then |
 | --- | --- | --- |
-| **People at the stage over time, per artist, for night 3** (at least NUSHA, A$AP Rocky, Playboi Carti: the sets we have video of). Save it as `schedule/contracts/artist_crowd.json`; the layout and a filled example are in `schedule/contracts/artist_crowd.example.json` (one series per artist, `ts` on the festival clock, `count`; a flat list or the shared `crowd_point` shape works too). Our set times: NUSHA 23:30 to 00:30 (stage-D), A$AP Rocky 00:45 to 01:45 and Playboi Carti 02:00 to 03:00 (stage-B). A point every 5 minutes is ideal; a clip uses the nearest point, at most 10 minutes away. | The crowd total of each video moment in Creators ("Artiști și momente"), in Highlights and on the Wrapped moment cards ("{count} de oameni au sărit la {artist}") | David's forecast count for that stage at the nearest 5-minute step (shown as "prognoză" in Creators). Nothing to change on our side when the file arrives: the numbers switch by themselves within 2 seconds. |
+| David: the lineup (`data/lineup/nibiru_day.json`) still has NUSHA on stage-D and A$AP Rocky and Playboi Carti on stage-B, while the cameras counted them at stage-A (Nibiru Arena), where Ozuna is also listed from 23:20 to 00:50 | Creators shows the three sets at Nibiru Arena (our map file says where they were filmed), the app's lineup screens show David's stages | Nothing breaks: the set is matched by artist, not by stage |
+| Marius: the two days differ in size (155,000 people on the camera day, about 40,000 on the forecast day), so the filmed sets show 26,000 to 29,000 people next to 11,000 for Ozuna (fixture) | The festival recap and the Wrapped compare moments by crowd | We show the numbers as they come |
+| Marius: a minute-by-minute series per set in the file (today `GET /live/zones/main-stage/series` has it only while the server runs) | A clip would show the exact count of its minute instead of a point on the start-to-end line | Straight line between `at_start` and `at_end` (the layouts we accept are in `schedule/contracts/artist_crowd.example.json`) |
 
 ## For the whole team
 

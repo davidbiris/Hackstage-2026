@@ -114,9 +114,13 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
   // The user's confirmed moment with the highest count.
   const confirmedSlots = new Set(confirmed.map((r) => r.slot_id))
   const moments = cd.moments()
-  const top = moments.filter((m) => confirmedSlots.has(m.slot_id))
-    .sort((a, b) => b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts))[0] as Moment | undefined
   const items = contentItems(db, cd)
+  const byCrowd = (a: Moment, b: Moment) => b.count - a.count || a.night - b.night || clock(a.ts) - clock(b.ts)
+  const biggest = moments.filter((m) => confirmedSlots.has(m.slot_id)).sort(byCrowd)[0] as Moment | undefined
+  // A set with several moments (real clips): when its biggest one has no approved clip but another does, show that one.
+  const top = biggest && !approvedClipVideo(items, biggest.id)
+    ? moments.filter((m) => m.slot_id === biggest.slot_id && approvedClipVideo(items, m.id)).sort(byCrowd)[0] ?? biggest
+    : biggest
   const when = (m: Moment) => (multiNight ? `Noaptea ${m.night}, ${m.ts}` : m.ts)
   // After "the" moment: up to MORE_CLIPS more, one per other confirmed set that has an approved clip
   // (that set's biggest moment with a clip). Real footage (source "camera") goes before replay
