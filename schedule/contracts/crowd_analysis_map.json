@@ -4,8 +4,8 @@
     "data_dir": "Folder that holds David's outputs, relative to the repo root. Read only; served at /media/ca/. Set to crowd-analysis/app_export: the top 5 clips per set at 540x960, committed to git (python -m highlights export). His full outputs in crowd-analysis/data/ stay out of git.",
     "set_dir": "<slug(festival)>/<set_id> inside data_dir, exactly as the clipper wrote it: slug() lowercases the festival name from meta.yaml and turns every run of other characters into '-' (\"Hackstage Fest 2026\" -> \"hackstage-fest-2026\"); set_id is the set's `id` in meta.yaml (else slug(artist)).",
     "night": "Our festival night (1..n in schedule/contracts/festival.json).",
-    "poi_id": "Our stage id (stage-A..stage-D) where the set was filmed and counted. The three camera-counted sets are on stage-A (Nibiru Arena), where Marius's main-stage zone stands; David's lineup (data/lineup/nibiru_day.json) still lists them on stage-D and stage-B, so the app's lineup screens show those until his file follows.",
-    "slot_id": "Our slot id for that set in that night's lineup (night 3 is David's real lineup, slot-01..slot-17).",
+    "poi_id": "Our stage id (stage-A..stage-D) where the set was filmed and counted. Every mapped set is on stage-A (Nibiru Arena), where Marius's main-stage zone stands; David's lineup (data/lineup/nibiru_day.json) lists them there too since lineup_version 3.",
+    "slot_id": "Our slot id for that set in that night's lineup (night 3 is David's real lineup, slot-01..slot-22).",
     "artist_id": "Our artist id (data/lineup/artists.json).",
     "recording_start_ts": "Festival-clock time at second 0 of the RECORDING (the source file, not the set), HH:MM:SS or HH:MM. Clip times in clips.json are seconds in the recording, so moment time = recording_start_ts + clip middle; times after midnight roll over (23:20:00 + 50 min = 00:10).",
     "crowd_size": "Official crowd figure for the whole set (the number shown in Creators and Wrapped for every clip of it). null = each clip takes the measured count at its own time from counts_file; when that has nothing within 10 minutes, David's forecast count (forecast/model/crowd_forecast.json) for that stage at the nearest 5-minute step.",
@@ -47,34 +47,34 @@
       "poi_id": "stage-A",
       "slot_id": "slot-04",
       "artist_id": "artist-inna",
-      "recording_start_ts": "21:55:00",
+      "recording_start_ts": "21:05:00",
       "crowd_size": null
     },
     {
       "set_dir": "hackstage-fest-2026/future",
       "night": 3,
-      "poi_id": "stage-D",
+      "poi_id": "stage-A",
       "slot_id": "slot-21",
       "artist_id": "artist-future",
-      "recording_start_ts": "00:45:00",
+      "recording_start_ts": "22:15:00",
       "crowd_size": null
     },
     {
       "set_dir": "hackstage-fest-2026/babasha",
       "night": 3,
-      "poi_id": "stage-C",
+      "poi_id": "stage-A",
       "slot_id": "slot-12",
       "artist_id": "artist-babasha",
-      "recording_start_ts": "20:00:00",
+      "recording_start_ts": "19:00:00",
       "crowd_size": null
     },
     {
       "set_dir": "hackstage-fest-2026/ian-azteca-7cf86c",
       "night": 3,
-      "poi_id": "stage-D",
+      "poi_id": "stage-A",
       "slot_id": "slot-22",
       "artist_id": "artist-ian-azteca",
-      "recording_start_ts": "02:30:00",
+      "recording_start_ts": "20:00:00",
       "crowd_size": null
     }
   ],
