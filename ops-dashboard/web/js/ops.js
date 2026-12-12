@@ -3,7 +3,7 @@
 
 const API = '/live';
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const DAY_START = 14 * 60;                       // the festival day starts at 14:00
+const day = { start: 15 * 60, minutes: 780 };    // the festival day; start() replaces it with what /live/clock says
 const SEV_LABEL = { normal: 'Normal', info: 'Info', warning: 'Warning', critical: 'Critical' };
 const SEV_HINT = { normal: 'keeps its own colour', info: 'small deviation', warning: 'needs a look', critical: 'act now' };
 const INCIDENT_LABEL = {
@@ -31,10 +31,9 @@ const svgEl = (tag, attrs = {}) => {
   return node;
 };
 const hhmm = (minute) => {
-  const m = (DAY_START + minute) % 1440;
+  const m = (day.start + minute) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 };
-const timeOf = (ts) => ts.slice(11, 16);
 const num = (v, digits = 0) => (v == null ? '–' : Number(v).toLocaleString('en', { maximumFractionDigits: digits }));
 
 async function api(path, options) {
@@ -102,7 +101,19 @@ async function jump(minute) {
   document.body.classList.remove('rewinding');
 }
 
-function wireClock() {
+function wireClock(clock) {
+  // the length of the day and its hours come from the server, so the bar follows the lineup's day
+  const [h, m] = clock.day_start.split(':').map(Number);
+  day.start = h * 60 + m;
+  day.minutes = clock.day_minutes;
+  $('scrub').max = day.minutes - 1;
+  const ticks = [];
+  for (let t = (60 - m) % 60; t < day.minutes - 30; t += 180) {      // a label every three hours, on the hour
+    const tick = el('span', {}, hhmm(t));
+    tick.style.left = `${(t / (day.minutes - 1)) * 100}%`;
+    ticks.push(tick);
+  }
+  $('ticks').replaceChildren(...ticks);
   $('play').addEventListener('click', () => command(() => post('/clock', { running: !ui.state.clock.running })));
   $('speed').addEventListener('change', (e) => command(() => post('/clock', { speed: Number(e.target.value) })));
   $('scrub').addEventListener('input', (e) => {
@@ -125,8 +136,8 @@ async function loadScenarios() {
     const label = `${hhmm(sc.start)} ${INCIDENT_LABEL[sc.kind] ?? sc.kind} at ${name}`;
     const b = el('button', { type: 'button', title: label });
     b.setAttribute('aria-label', `Jump to ${label}`);
-    b.style.left = `${(sc.start / 719) * 100}%`;
-    b.style.width = `${((sc.end - sc.start) / 719) * 100}%`;
+    b.style.left = `${(sc.start / (day.minutes - 1)) * 100}%`;
+    b.style.width = `${((sc.end - sc.start) / (day.minutes - 1)) * 100}%`;
     b.addEventListener('click', async () => {
       await jump(sc.start - 3);
       ui.map.select(sc.poi_id, { focus: true });
@@ -165,7 +176,7 @@ function renderCounts(alerts) {
 
 function alertCard(a, resolved) {
   const sev = resolved ? a.peak_severity : a.severity;
-  const when = resolved ? `${timeOf(a.ts)}–${timeOf(a.ended_ts)}` : `since ${timeOf(a.ts)}`;
+  const when = resolved ? `${a.ts}–${a.ended_ts}` : `since ${a.ts}`;
   const card = el('button', { type: 'button', className: `alert ${resolved ? 'resolved' : sev}` },
     el('div', { className: 'head' }, sevIcon(sev), el('strong', {}, resolved ? `Resolved ${SEV_LABEL[sev].toLowerCase()}` : SEV_LABEL[sev]),
       el('time', {}, when)),
@@ -184,7 +195,7 @@ function renderFeed(alerts) {
 }
 
 function renderResolved() {
-  const done = ui.allAlerts.filter((a) => a.status === 'resolved').sort((a, b) => (a.ended_ts < b.ended_ts ? 1 : -1));
+  const done = ui.allAlerts.filter((a) => a.status === 'resolved').sort((a, b) => b.ended_minute - a.ended_minute);
   const sig = JSON.stringify(done.map((a) => a.id));
   if (sig === ui.sig.resolved) return;
   ui.sig.resolved = sig;
@@ -251,9 +262,9 @@ function lineChart(rows, spec) {
     svg.append(t);
   }
   rows.forEach((r, i) => {
-    if (Number(r.ts.slice(14, 16)) % 30 !== 0) return;
+    if (Number(r.ts.slice(3, 5)) % 30 !== 0) return;     // every half hour; ts is festival time, HH:MM
     const t = svgEl('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' });
-    t.textContent = timeOf(r.ts);
+    t.textContent = r.ts;
     svg.append(t);
   });
   svg.append(svgEl('line', { class: 'axis', x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }));
@@ -288,7 +299,7 @@ function lineChart(rows, spec) {
     cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
     const line = (keyClass, value, label) =>
       el('div', { className: 'row' }, el('span', { className: `key ${keyClass}` }), el('strong', {}, `${fmt(value)}${spec.unit}`), label);
-    tip.replaceChildren(el('div', { className: 't' }, timeOf(r.ts)), line('', observed[i], 'observed'));
+    tip.replaceChildren(el('div', { className: 't' }, r.ts), line('', observed[i], 'observed'));
     if (normal && normal[i] != null) tip.append(line('normal', normal[i], 'normal'));
     if (r.level) tip.append(el('div', { className: 'row' }, sevIcon(r.severity), `${SEV_LABEL[r.severity]} alert active`));
     tip.hidden = false;
@@ -411,7 +422,7 @@ async function renderPoi() {
   const table = el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Time'), ...columns.map(([h]) => el('th', {}, h)), el('th', {}, 'Status'))));
   const body = el('tbody');
   for (const r of rows.slice(-30).reverse()) {
-    body.append(el('tr', {}, el('td', {}, timeOf(r.ts)), ...columns.map(([, f]) => el('td', {}, f(r))),
+    body.append(el('tr', {}, el('td', {}, r.ts), ...columns.map(([, f]) => el('td', {}, f(r))),
       el('td', {}, SEV_LABEL[r.severity ?? 'normal'])));
   }
   table.append(body);
@@ -471,7 +482,7 @@ async function start() {
   $('monitored').textContent = `${ui.pois.size} of ${ui.map.pois.length} places are monitored.`;
   ui.map.onSelect(onSelect);
   $('poi-close').addEventListener('click', () => ui.map.select(null));
-  wireClock();
+  wireClock(await api('/clock'));
   loop();
 }
 

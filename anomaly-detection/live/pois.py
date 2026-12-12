@@ -7,14 +7,15 @@ from functools import lru_cache
 from . import site
 
 # How a throughput POI behaves. per_capita = visits per person on site per minute.
-# All PLACEHOLDER values, sized so a toilet block sees about 20 people a minute at peak.
+# All PLACEHOLDER values, sized so a toilet block sees about 20 people a minute at peak
+# with 30,000 people on site.
 TYPE_PARAMS = {
     "gate": dict(dwell=1.0, headroom=1.6, patience=None),
-    "toilet": dict(per_capita=0.0014, dwell=4.0, headroom=1.6, patience=40),
-    "bar": dict(per_capita=0.00055, dwell=2.0, headroom=1.5, patience=30),
-    "cafe": dict(per_capita=0.00022, dwell=2.0, headroom=1.5, patience=20),
-    "food": dict(per_capita=0.00010, dwell=3.0, headroom=1.6, patience=15),
-    "experience": dict(per_capita=0.00015, dwell=10.0, headroom=1.5, patience=25),
+    "toilet": dict(per_capita=0.00093, dwell=4.0, headroom=1.6, patience=40),
+    "bar": dict(per_capita=0.00037, dwell=2.0, headroom=1.5, patience=30),
+    "cafe": dict(per_capita=0.00015, dwell=2.0, headroom=1.5, patience=20),
+    "food": dict(per_capita=0.000067, dwell=3.0, headroom=1.6, patience=15),
+    "experience": dict(per_capita=0.00010, dwell=10.0, headroom=1.5, patience=25),
 }
 
 

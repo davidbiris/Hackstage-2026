@@ -1,7 +1,8 @@
 """HTTP API for Live ops, mounted under /live.
 
 Every request first brings the engine up to the festival clock, so the data is always
-"now". Times in requests are festival times, "HH:MM" or a full ISO timestamp.
+"now". Every time, in and out, is festival time "HH:MM" on the one festival day (config.NIGHT);
+a time earlier than the start of the day is after midnight. A full ISO timestamp is also accepted.
 """
 from threading import Lock
 
@@ -16,7 +17,7 @@ router = APIRouter()
 _lock = Lock()
 engine = Engine(scenarios=demo_scenarios())
 clock = Clock(speed=1.0)                 # one festival minute per second
-clock.jump(C.minute_of("16:30"))
+clock.jump(C.minute_of("17:45"))         # a quarter of an hour before the first scripted incident
 clock.play()
 
 
@@ -28,9 +29,12 @@ def _minute(value: str | None, default: int | None = None) -> int | None:
     if value is None:
         return default
     try:
-        return C.minute_of(value)
+        minute = C.minute_of(value)
     except ValueError:
-        raise HTTPException(422, f"bad time {value!r}: use HH:MM or an ISO timestamp")
+        raise HTTPException(422, f"bad time {value!r}: use HH:MM")
+    if not 0 <= minute < C.DAY_MINUTES:
+        raise HTTPException(422, f"{value} is outside the festival day, {C.ts_of(0)} to {C.ts_of(C.DAY_MINUTES)}")
+    return minute
 
 
 def _poi(poi_id: str):
@@ -40,8 +44,9 @@ def _poi(poi_id: str):
 
 
 def _clock() -> dict:
-    return dict(ts=C.ts_of(engine.minute), minute=engine.minute, running=clock.running, speed=clock.speed,
-                day_start=C.ts_of(0), day_end=C.ts_of(C.DAY_MINUTES - 1), step_minutes=1)
+    return dict(night=C.NIGHT, date=C.FESTIVAL_DATE, ts=C.ts_of(engine.minute), minute=engine.minute,
+                running=clock.running, speed=clock.speed, day_start=C.ts_of(0), day_end=C.ts_of(C.DAY_MINUTES),
+                day_minutes=C.DAY_MINUTES, step_minutes=1)
 
 
 class ClockChange(BaseModel):
@@ -121,7 +126,9 @@ def get_series(poi_id: str, start: str | None = None, end: str | None = None):
 
 @router.get("/alerts")
 def get_alerts(status: str = "active"):
-    """Alerts in the shared `alert` shape. status=active (default) or all."""
+    """Alerts in the shared `alert` shape. status=active (default) or all. An active alert also has the
+    queue wait in minutes at the place (queue_wait_min) and at the place guests are sent to
+    (redirect_queue_wait_min)."""
     with _lock:
         _sync()
         return engine.alerts("all" if status == "all" else "active")
@@ -164,3 +171,6 @@ def reset(body: Reset):
         engine.reset()
         _sync()
         return dict(clock=_clock(), scenarios=len(engine.scenarios))
+
+
+from . import zones_api  # noqa: E402,F401  adds the /live/zones and /live/cameras routes to the router

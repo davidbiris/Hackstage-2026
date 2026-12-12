@@ -3,14 +3,17 @@
     python -m gatecount.run clip.mp4 --preview band.jpg                 see where the band sits, then adjust
     python -m gatecount.run clip.mp4 --weights heads.pt --out counted.mp4
     python -m gatecount.run MOT20-01/img1 --weights heads.pt --tracks MOT20-01/gt/gt.txt --tracks-boxes body
+    python -m gatecount.run clip.mp4 --weights heads.pt --post http://127.0.0.1:8000/live --camera cam-live --realtime
 
 The input is any video file (a phone clip works), or a folder of numbered frame images.
 With --tracks, the true count from that annotation file is printed next to the counter's
 result. With --tracks and no --weights, the annotated head positions stand in for the
-model, which shows how far off the counter itself is.
+model, which shows how far off the counter itself is. With --post and --camera the counts
+go to the Live ops backend while the video is being counted, as a camera on site would send them.
 """
 import argparse
 import json
+import time
 from pathlib import Path
 
 import cv2
@@ -19,6 +22,7 @@ import numpy as np
 from . import truth
 from .detectors import AnnotatedHeads, YoloHeads
 from .flow import Band
+from .publish import Publisher
 from .video import STEPS_PER_SECOND, count, draw, open_source
 
 
@@ -52,11 +56,23 @@ def main(argv: list[str] | None = None) -> None:
             raise SystemExit(f"Cannot write {args.out}")
         on_step = lambda frame, heads, entered, left: writer.write(draw(frame, band, heads, entered, left))
 
+    publisher = None
+    if args.post:
+        if not args.camera:
+            raise SystemExit("--post needs --camera, the camera's id in the backend (anomaly-detection/cameras.json)")
+        publisher = Publisher(args.post, args.camera, args.post_every)
+    if publisher or args.realtime:
+        on_step = _paced(on_step, publisher, args.realtime, max(1, round(source.fps / args.rate)) / source.fps)
+
     try:
         result = count(source, detector, band, args.rate, args.scale, args.every, on_step)
     finally:
         if writer:
             writer.release()
+    if publisher:
+        arrived = publisher.flush(result.entered, result.left)
+        print(f"Reported to {publisher.endpoint} in {publisher.reports} reports" if arrived else
+              f"The last report did not reach {publisher.endpoint}")
 
     print(f"Counted {result.seconds:.0f} s of video in {result.steps} steps")
     print(f"  in  {result.entered:8.1f}")
@@ -81,6 +97,25 @@ def main(argv: list[str] | None = None) -> None:
     if args.json:
         Path(args.json).write_text(json.dumps(report, indent=2))
         print(f"Counts over time: {args.json}")
+
+
+def _paced(on_step, publisher, realtime: bool, step_seconds: float):
+    """Wraps the per-step callback: reports the totals as they grow, and with `realtime` holds
+    the run back to the video's own speed, so a file behaves like a camera."""
+    started, steps = time.monotonic(), 0
+
+    def step(frame, heads, entered, left):
+        nonlocal steps
+        steps += 1
+        seconds = steps * step_seconds
+        if on_step:
+            on_step(frame, heads, entered, left)
+        if realtime:
+            time.sleep(max(0.0, seconds - (time.monotonic() - started)))
+        if publisher:
+            publisher.update(seconds, entered, left)
+
+    return step
 
 
 def _arguments(argv):
@@ -123,6 +158,13 @@ def _arguments(argv):
     run.add_argument("--every", type=float, default=60.0, help="seconds between entries of the --json timeline. Default 60")
     run.add_argument("--out", metavar="VIDEO.mp4", help="save the video with the band, heads and running counts drawn")
     run.add_argument("--json", metavar="FILE", help="save the totals and the counts over time")
+    live = parser.add_argument_group("reporting to the Live ops backend")
+    live.add_argument("--post", metavar="URL", help="the Live ops API to report to, for example http://127.0.0.1:8000/live")
+    live.add_argument("--camera", metavar="ID", help="this camera's id in the backend, for example cam-live")
+    live.add_argument("--post-every", type=float, default=5.0, metavar="SECONDS",
+                      help="seconds of video between reports. Default 5")
+    live.add_argument("--realtime", action="store_true",
+                      help="count no faster than the video plays, so a file behaves like a camera")
     return parser.parse_args(argv)
 
 

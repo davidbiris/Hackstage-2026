@@ -1,0 +1,40 @@
+/* Zones panel (js/zones.js): people per zone, the flow through every camera, a camera's live picture. */
+#zones .tiles { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+#zones .tile.zone { display: flex; flex-direction: column; }
+#zones .zone-open, #zones .cam-open { padding: 0; border: 0; background: none; color: var(--purple); font: inherit;
+  text-align: left; text-decoration: underline; cursor: pointer; }
+#zones .zone-open { margin-top: 4px; font-size: 11.5px; }
+#zones .cam-open { font-weight: 600; }
+#zones-total { margin: 0; }
+
+#cam { margin-top: 12px; }
+#cam-screen { position: relative; overflow: hidden; border-radius: 8px; background: #111; aspect-ratio: 16 / 9; }
+#cam-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+#cam-screen.idle #cam-video { opacity: 0.35; }
+#cam-badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 10px; background: rgba(0, 0, 0, 0.6);
+  color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; }
+#cam-badge.on { background: var(--critical); }
+#cam-badge.on::before { content: "● "; }
+#cam-idle { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0;
+  color: #fff; font-size: 13px; }
+#cam-idle[hidden] { display: none; }
+#cam-bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+#cam-pick { flex: none; max-width: 60%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; font-size: 13px; }
+#cam-route { color: var(--muted); font-size: 12px; }
+
+#zones details { margin-top: 10px; }
+#zones summary { color: var(--muted); font-size: 12.5px; cursor: pointer; }
+#zones table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 12.5px; }
+#zones th { padding: 4px 6px 4px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-weight: 500; text-align: left; }
+#zones td { padding: 5px 6px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+#zones th.n, #zones td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#zones .route { color: var(--muted); font-size: 11.5px; }
+#zones .src { padding: 1px 6px; border: 1px solid var(--line); border-radius: 9px; font-size: 11px; color: var(--muted); }
+#zones .src.live { border-color: var(--good); color: #067a19; }
+
+/* one dot per person on the map (js/people.js) */
+#people { pointer-events: none; }
+#people canvas { display: block; width: 100%; height: 100%; }
+#people-toggle { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; }
+#zones .swatch { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; vertical-align: baseline; }
+#zones .on-now { margin-top: 3px; color: var(--purple); font-size: 11.5px; font-weight: 600; }

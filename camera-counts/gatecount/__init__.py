@@ -4,5 +4,6 @@
     detectors.py  where the head positions come from (swappable)
     video.py      runs a detector and the counter over a video
     truth.py      ground truth from annotated tracks, to check a count against
+    publish.py    reports the counts to the Live ops backend while a video is counted
     run.py        command line:  python -m gatecount.run clip.mp4
 """
