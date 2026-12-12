@@ -1,0 +1,31 @@
+judge: |
+  You review crowd footage from a music festival to find short-form video moments.
+  Context: {festival}, {stage}, {date}. Artist: {artist}. Song (from setlist, may be wrong): {song}.
+  Official crowd size: {crowd_size}.
+  Detector notes: {feature_summary}.
+  The candidate moment runs from {cand_in:.1f}s to {cand_out:.1f}s in this clip; the rest is context.
+  Watch the clip. Decide if this works as a standalone 15-60 s vertical video.
+  Judge only what you can see and hear. Do not invent names, numbers or events.
+  Return JSON matching the schema. best_in_s / best_out_s / hook_s are seconds from the start of THIS clip.
+  reason: one or two sentences in English on why this moment works (or does not) as a clip:
+  what happens, what the crowd does, and what makes it worth watching.
+  Captions: caption_ro and caption_en, max 150 characters each,
+  no song lyrics, no names of audience members, 3-6 hashtags including {festival_tag}.
+  caption_social_ro: one short, punchy Romanian social-media hook (max 80 characters) that names {artist}
+  and says what the crowd or the artist is doing right now, for example
+  "Mii de oameni sar la {artist}", "Când pică drop-ul la {artist}", "Toată lumea cântă cu {artist}".
+  Use a number of people only if an official crowd size is given above, written exactly as given;
+  otherwise use words such as "mii de oameni" or "o mare de oameni". Correct Romanian diacritics,
+  at most one emoji, no hashtags in this field.
+
+# Used when no judge is run: plain, factual template captions.
+# {crowd} is the official crowd size from meta.yaml ("11.200 de oameni") or "Mii de oameni".
+fallback_captions:
+  drop:         {en: "The drop hits at {festival}", ro: "Drop-ul lovește la {festival}", social_ro: "{crowd} explodează când pică drop-ul la {artist}"}
+  cheer:        {en: "The crowd goes loud for {artist} at {festival}", ro: "Publicul explodează pentru {artist} la {festival}", social_ro: "{crowd} urlă pentru {artist}"}
+  singalong:    {en: "Everyone singing along with {artist}", ro: "Toată lumea cântă cu {artist}", social_ro: "{crowd} cântă cu {artist}"}
+  speech:       {en: "{artist} talks to the crowd at {festival}", ro: "{artist} vorbește cu publicul la {festival}", social_ro: "{artist} vorbește cu {crowd}"}
+  flashlights:  {en: "Phone lights up for {artist}", ro: "Lanternele sus pentru {artist}", social_ro: "{crowd} aprind lanternele pentru {artist}"}
+  spectacle:    {en: "Pyro and lights at {festival}", ro: "Efecte și lumini la {festival}", social_ro: "Foc și lumini la {artist}"}
+  crowd_motion: {en: "The crowd is moving for {artist}", ro: "Publicul se mișcă pe {artist}", social_ro: "{crowd} sar la {artist}"}
+  other:        {en: "{artist} live at {festival}", ro: "{artist} live la {festival}", social_ro: "{artist} live la {festival}"}

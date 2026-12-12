@@ -1,0 +1,56 @@
+# Hand-set scoring weights (no training data yet). A learned ranker replaces these later.
+# Every feature is first turned into a robust z-score against the set's own rolling baseline.
+
+baseline_window_s: 600        # rolling 10-minute median/MAD baseline
+
+tagger:                       # AudioSet tagger (AST, BSD-3 licence)
+  model: MIT/ast-finetuned-audioset-10-10-0.4593
+  chunk_s: 5
+  groups:                     # group -> AudioSet labels (max over the group)
+    cheer: [Cheering, Whoop, Yell, Shout, Screaming, Children shouting]
+    applause: [Applause, Clapping]
+    crowd: [Crowd, "Hubbub, speech noise, speech babble"]
+    singing: [Singing, Chant, Choir, Vocal music]
+    speech: [Speech, "Male speech, man speaking", "Female speech, woman speaking", "Narration, monologue"]
+    music: [Music]
+    explosion: [Explosion, Fireworks, "Burst, pop", Boom]
+
+# Category score = weighted sum of feature z-scores / sum of positive weights.
+categories:
+  drop:         {drop_raw: 1.0, low_db: 0.3, onset_density: 0.2}
+  cheer:        {tag_cheer: 0.6, tag_applause: 0.3, loud_db: 0.4, flatness: 0.2}
+  singalong:    {tag_singing: 0.5, tag_crowd: 0.4, tag_cheer: 0.2, loud_db: 0.2}
+  speech:       {tag_speech: 0.8, tag_music: -0.5}
+  flashlights:  {flash_spots: 1.0}                       # only counted when the frame is dark
+  spectacle:    {bright_jump: 0.6, color_jump: 0.3, tag_explosion: 0.5}
+  crowd_motion: {residual_motion: 0.8, vertical_ratio: 0.2, onset_density: 0.2}
+
+visual_features: [flash_spots, bright_jump, color_jump, residual_motion, vertical_ratio]
+flashlight_max_brightness: 55 # mean frame brightness (0-255) above which phone lights are ignored
+drop_lookahead_s: 12          # extend a window to include a drop that lands this soon after it ends
+drop_tail_s: 8                # keep this much after such a drop
+outlier_weight: 0.6           # Isolation Forest "anything unusual" score
+cut_burst_bonus: 0.15         # director cutting fast = signal
+category_scale: {}            # optional per-category multipliers, e.g. {speech: 0.6}
+
+smooth_s: 3
+min_peak_gap_s: 45
+min_peak_z: 1.0
+clip_min_s: 15
+clip_max_s: 60
+pre_roll_s: 10
+post_roll_s: 12
+snap_tolerance_s: 3
+per_category_cap: 3
+shortlist_factor: 3
+
+judge:
+  model: gemini-3.8-flash     # any model from the key's list; gemini-2.5-pro etc. also work
+  key_file: ../../gemini_api_key.txt   # relative to crowd-analysis/; outside the repo on purpose
+  context_s: 10
+  max_calls_per_set: 40       # budget cap (candidates sent)
+  workers: 4                  # parallel Gemini calls
+  max_usd_per_set: 1.00      # budget cap (estimated spend); remaining candidates use the fallback
+  usd_per_m_input: 0.30
+  usd_per_m_output: 2.50
+  detector_weight: 0.5        # final = detector_weight * detector + (1 - detector_weight) * judge

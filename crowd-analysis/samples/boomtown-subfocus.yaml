@@ -1,0 +1,10 @@
+festival: "Boomtown 2026"
+festival_tag: "#boomtown"
+stage: ""
+date: 2026
+language: en
+sets:
+  - id: sub-focus
+    artist: Sub Focus
+    clips_allowed: false     # third-party upload: internal testing only, not for publishing
+    # crowd_size: 11200      # set the OFFICIAL attendance to get "11.200 de oameni ..." captions
