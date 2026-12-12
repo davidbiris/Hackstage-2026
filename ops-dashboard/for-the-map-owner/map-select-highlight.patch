@@ -1,0 +1,94 @@
+diff --git a/web/map/map.css b/web/map/map.css
+index 2c35a6e..01a3d88 100644
+--- a/web/map/map.css
++++ b/web/map/map.css
+@@ -88,6 +88,7 @@ body { display: flex; overflow: hidden; background: var(--field); }
+ .poi text { fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+ .poi.dim { opacity: .18; }
+ .poi.off { display: none; }
++.poi .halo { opacity: .45; pointer-events: none; }   /* added by NibiruMap.highlight() */
+ .poi .name { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: #fffaf4; stroke-width: 3px; stroke-linejoin: round; text-anchor: middle; }
+ .hide-labels .poi .name { display: none; }
+ #map:not(.zoomed) .poi .name.minor { display: none; }
+diff --git a/web/map/map.js b/web/map/map.js
+index 735de2c..dea2f68 100644
+--- a/web/map/map.js
++++ b/web/map/map.js
+@@ -28,6 +28,7 @@
+   const NAMED = new Set(['stage', 'gate', 'experience', 'sport', 'music', 'transport', 'camping']);
+ 
+   let D, W, vb, full, poiEls = new Map(), selected = null, overlayImg;
++  const selectListeners = [];   // registered through NibiruMap.onSelect
+ 
+   const el = (tag, attrs = {}, parent) => {
+     const e = document.createElementNS(NS, tag);
+@@ -136,6 +137,7 @@
+     bindView();
+     // small API for pages layered on top of the map (e.g. the crowd simulation)
+     window.NibiruMap = { data: D, get view() { return vb; }, svg, extraRows: null };
++    Object.assign(window.NibiruMap, selectionApi());
+     window.dispatchEvent(new CustomEvent('mapready'));
+   }
+ 
+@@ -232,6 +234,7 @@
+   function select(p) {
+     if (selected) poiEls.get(selected.id)?.classList.remove('sel');
+     selected = p;
++    for (const fn of selectListeners) fn(p);
+     if (!p) { hideCard(); return; }
+     poiEls.get(p.id).classList.add('sel');
+     showCard(p);
+@@ -303,6 +306,53 @@
+     select(p);
+   }
+ 
++  // ---- selection and highlight, for pages layered on the map ---------------
++  //   get(id)                 one place, or undefined
++  //   walk(fromId, toId)      walking minutes between two places
++  //   selected()              the selected place, or null
++  //   select(id, { fly })     select a place (fly: also zoom to it); select(null) clears
++  //   onSelect(fn)            fn(place or null) on every selection change
++  //   highlight(id, opts)     opts { color, halo, className }: recolour the marker, add a halo that
++  //                           many px beyond it, add classes to its <g>; a stage's audience area
++  //                           takes the colour too. highlight(id, null) puts it all back.
++  // Markers under 9 px carry the class "small", so a stylesheet can enlarge them when highlighted.
++  function selectionApi() {
++    const byId = new Map(D.pois.map(p => [p.id, p]));
++    for (const p of D.pois) if (STYLE[p.category].r < 9) poiEls.get(p.id).classList.add('small');
++
++    function highlight(id, opts) {
++      const p = byId.get(id), g = poiEls.get(id);
++      if (!p) return;
++      const bg = g.querySelector('circle.bg');
++      const area = svg.querySelector(`[data-stage="${id}"]`);
++      g.querySelector('.halo')?.remove();
++      if (g.dataset.mark) g.classList.remove(...g.dataset.mark.split(' '));
++      delete g.dataset.mark;
++      if (!opts) {
++        bg.setAttribute('fill', D.categories[p.category].color);
++        if (area) { area.style.fill = ''; area.style.opacity = ''; }
++        return;
++      }
++      bg.setAttribute('fill', opts.color);
++      if (opts.className) { g.classList.add(...opts.className.split(' ')); g.dataset.mark = opts.className; }
++      if (opts.halo) bg.before(el('circle', { class: 'halo', r: STYLE[p.category].r + opts.halo, fill: opts.color }));
++      if (area) { area.style.fill = opts.color; area.style.opacity = '.3'; }
++      g.parentNode.appendChild(g);            // on top of its neighbours
++    }
++
++    return {
++      get: id => byId.get(id),
++      walk,
++      selected: () => selected,
++      select(id, { fly = false } = {}) {
++        const p = byId.get(id);
++        if (!p) select(null); else if (fly) flyTo(p); else select(p);
++      },
++      onSelect: fn => selectListeners.push(fn),
++      highlight,
++    };
++  }
++
+   // ---- pan & zoom ----------------------------------------------------------
+   function setView(v) {
+     const aspect = svg.clientHeight / svg.clientWidth || .7;

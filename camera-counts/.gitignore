@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+
+# Benchmark footage and results (MOT20, Juelich pedestrian experiments): large, and partly
+# licensed for non-commercial use only.
+data/
+
+# Model weights: large, and most public head models are non-commercial.
+weights/
