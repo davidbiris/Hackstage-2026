@@ -17,7 +17,7 @@
 
 #people-toggle { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 0; font-size: 14px; font-weight: 600; color: var(--text-sub); }
 
-#cam { margin-top: 16px; }
+#cam { margin-bottom: 24px; }
 #cam-screen { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #000; aspect-ratio: 16 / 9; }
 #cam-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 #cam-screen.idle #cam-video { opacity: .35; }
@@ -35,6 +35,8 @@
 #cam-numbers .tile { padding: 0; border: 0; border-radius: 0; background: none; }
 
 #zones details { margin-top: 16px; }
+#people-help .hint { margin: 8px 0 0; }
+#cam-note[hidden] { display: none; }
 #zones table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 13px; }
 #zones th { padding: 4px 8px 6px 0; border-bottom: 1px solid var(--border); color: var(--text-2); font-size: 12px; font-weight: 600; text-align: left; }
 #zones td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }

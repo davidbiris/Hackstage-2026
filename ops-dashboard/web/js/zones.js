@@ -115,9 +115,11 @@ function renderCamera(data) {
     tile('Au trecut azi', num(c.entered_total), `${num(c.entered_per_min, 1)} pe minut`),
     from ? tile(from.name, num(from.count), 'de aici pleacă') : tile('Exterior', '–', 'de aici vin'),
     to ? tile(to.name, num(to.count), 'aici intră') : tile('Exterior', '–', 'aici ies'));
+  // Under the picture only when it matters; what the clip and the dots are lives in "Ce arată punctele".
+  $('cam-note').hidden = rate <= MAX_RATE;
   $('cam-note').textContent = rate > MAX_RATE
     ? 'Ceasul merge mai repede decât poate rula un video. Setează viteza la Timp real ca să vezi oamenii trecând pe măsură ce sunt numărați.'
-    : 'Un clip înregistrat și numărat dinainte ține locul camerei. Punctele sunt capetele urmărite în timp ce traversează banda.';
+    : '';
 }
 
 /* -------------------------------------------------------------------------- loop */
@@ -134,7 +136,7 @@ function render(data) {
   view.signature = now;
   const started = data.zones.reduce((sum, z) => sum + z.start, 0);
   $('zones-total').textContent = started
-    ? `Oameni în incintă: ${num(data.people)}. Când camerele au început să numere, la ${data.counting_since}, erau ${num(started)}; orice schimbare de atunci a fost văzută de o cameră.`
+    ? `Oameni în incintă: ${num(data.people)}. Erau ${num(started)} la ${data.counting_since}, când au pornit camerele.`
     : `Oameni numărați în incintă: ${num(data.people)}`;
   $('zones-tiles').replaceChildren(...data.zones.map(zoneTile));
   $('zones-cameras').replaceChildren(...data.cameras.map(cameraRow));

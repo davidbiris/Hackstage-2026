@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ops.css">
-  <link rel="stylesheet" href="css/zones.css">
+  <link rel="stylesheet" href="css/zones.css?v=2">
   <link rel="stylesheet" href="theme.css">
   <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 </head>
@@ -94,11 +94,7 @@
         </section>
 
         <section id="zones" hidden>
-          <h2>Oameni pe zone</h2>
-          <p id="zones-total" class="hint"></p>
-          <div id="zones-tiles"></div>
-          <label class="toggle" id="people-toggle"><input type="checkbox" id="people-on" checked> Oameni pe hartă</label>
-          <p class="hint" id="people-key">Pe hartă apare doar ce numără camerele. Un punct la o cameră este o persoană care trece, cu un cerc în clipa trecerii; punctul dispare treptat, pentru că nimeni nu este urmărit mai departe. Într-un loc numărat, un punct înseamnă aproximativ 25 de oameni.</p>
+          <!-- The camera picture first, its numbers right under it, then the zones: no scrolling to see the video. -->
           <div id="cam" hidden>
             <div id="cam-screen">
               <video id="cam-video" muted playsinline preload="auto"></video>
@@ -110,8 +106,17 @@
               <span id="cam-route"></span>
             </div>
             <div id="cam-numbers" class="tiles"></div>
-            <p id="cam-note" class="hint"></p>
+            <p id="cam-note" class="hint" hidden></p>
           </div>
+          <h2>Oameni pe zone</h2>
+          <p id="zones-total" class="hint"></p>
+          <div id="zones-tiles"></div>
+          <label class="toggle" id="people-toggle"><input type="checkbox" id="people-on" checked> Oameni pe hartă</label>
+          <details id="people-help">
+            <summary>Ce arată punctele</summary>
+            <p class="hint" id="people-key">Pe hartă apare doar ce numără camerele. Un punct la o cameră este o persoană care trece, cu un cerc în clipa trecerii; punctul dispare treptat, pentru că nimeni nu este urmărit mai departe. Într-un loc numărat, un punct înseamnă aproximativ 25 de oameni.</p>
+            <p class="hint">Un clip înregistrat și numărat dinainte ține locul camerei. Punctele sunt capetele urmărite în timp ce traversează banda.</p>
+          </details>
           <details id="zones-detail">
             <summary>Camere</summary>
             <table>
