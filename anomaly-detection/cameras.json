@@ -4,25 +4,25 @@
   "start": {"time": "22:45", "attendees": 155000},
   "zones": [
     {"id": "promenada", "name": "Promenada", "rest": true},
-    {"id": "main-stage", "name": "Main stage – Nibiru Arena", "place": "stage-A",
+    {"id": "main-stage", "name": "Scena principală – Nibiru Arena", "place": "stage-A",
      "sets": [
        {"artist": "NUSHA", "artist_id": "artist-nusha", "start": "23:30", "end": "00:30"},
        {"artist": "A$AP Rocky", "artist_id": "artist-a-ap-rocky", "start": "00:45", "end": "01:45"},
        {"artist": "Playboi Carti", "artist_id": "artist-playboi-carti", "start": "02:00", "end": "03:00"}
      ]},
-    {"id": "toilets", "name": "Toilets – Berăria", "poi_id": "toilet-1"}
+    {"id": "toilets", "name": "Toalete – Berăria", "poi_id": "toilet-1"}
   ],
   "cameras": [
-    {"id": "cam-gate-se", "name": "South-east gate", "from": null, "to": "promenada", "both_ways": false, "poi_id": "gate-SE",
+    {"id": "cam-gate-se", "name": "Poarta sud-est", "from": null, "to": "promenada", "both_ways": false, "poi_id": "gate-SE",
      "clip": {"file": "camera-counts/feeds/gate-crowd.json", "video": "gate-crowd.mp4", "speed": 0.5, "pause": 48, "end": "01:00"}},
-    {"id": "cam-stage-in", "name": "Main stage entrance", "from": "promenada", "to": "main-stage", "at": [625, 342.5],
+    {"id": "cam-stage-in", "name": "Intrare scena principală", "from": "promenada", "to": "main-stage", "at": [625, 342.5],
      "clip": {"file": "camera-counts/feeds/corridor-a.json", "video": "corridor-a.mp4", "pause": 19, "end": "02:40"}},
-    {"id": "cam-stage-out", "name": "Main stage exit", "from": "main-stage", "to": "promenada", "at": [689.4, 377.5],
+    {"id": "cam-stage-out", "name": "Ieșire scena principală", "from": "main-stage", "to": "promenada", "at": [689.4, 377.5],
      "clip": {"file": "camera-counts/feeds/turnstiles-b.json", "video": "turnstiles-b.mp4", "speed": 0.5, "pause": 26, "end": "03:00"}},
-    {"id": "cam-toilets-in", "name": "Toilets entrance", "from": "promenada", "to": "toilets", "at": [411, 179],
+    {"id": "cam-toilets-in", "name": "Intrare toalete", "from": "promenada", "to": "toilets", "at": [411, 179],
      "clip": {"file": "camera-counts/feeds/corridor-b.json", "video": "corridor-b.mp4", "pause": 43}},
-    {"id": "cam-toilets-out", "name": "Toilets exit", "from": "toilets", "to": "promenada", "at": [397, 181],
+    {"id": "cam-toilets-out", "name": "Ieșire toalete", "from": "toilets", "to": "promenada", "at": [397, 181],
      "clip": {"file": "camera-counts/feeds/turnstiles-a.json", "video": "turnstiles-a.mp4", "clip_from": 31.7, "pause": 50.6}},
-    {"id": "cam-live", "name": "Live counter (spare)", "from": null, "to": "promenada"}
+    {"id": "cam-live", "name": "Contor live (rezervă)", "from": null, "to": "promenada"}
   ]
 }

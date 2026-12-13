@@ -4,11 +4,11 @@
 const API = '/live';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const day = { start: 15 * 60, minutes: 780 };    // the festival day; start() replaces it with what /live/clock says
-const SEV_LABEL = { normal: 'Normal', info: 'Info', warning: 'Warning', critical: 'Critical' };
-const SEV_HINT = { normal: 'keeps its own colour', info: 'small deviation', warning: 'needs a look', critical: 'act now' };
+const SEV_LABEL = { normal: 'Normal', info: 'Info', warning: 'Atenție', critical: 'Critic' };
+const SEV_HINT = { normal: 'își păstrează culoarea', info: 'abatere mică', warning: 'trebuie verificat', critical: 'intervino acum' };
 const INCIDENT_LABEL = {
-  clog: 'Gradual blockage', slow_service: 'Service at half speed', outage: 'Out of order',
-  surge: 'Rush of arrivals', exodus: 'Everybody runs out', show_stopped: 'Show stops',
+  clog: 'Blocare treptată', slow_service: 'Servire la jumătate de viteză', outage: 'Scos din funcțiune',
+  surge: 'Val de sosiri', exodus: 'Toată lumea fuge', show_stopped: 'Spectacolul se oprește',
 };
 const INCIDENT_KINDS = {
   toilet: ['clog', 'outage', 'surge', 'exodus'],
@@ -79,8 +79,8 @@ function renderClock(clock) {
     $('clock-time').textContent = hhmm(clock.minute);
     $('scrub').value = clock.minute;
   }
-  $('play').textContent = clock.running ? 'Pause' : 'Play';
-  $('play').setAttribute('aria-label', clock.running ? 'Pause the clock' : 'Start the clock');
+  $('play').textContent = clock.running ? 'Pauză' : 'Pornește';
+  $('play').setAttribute('aria-label', clock.running ? 'Oprește ceasul' : 'Pornește ceasul');
   const speed = $('speed');
   if (document.activeElement !== speed && [...speed.options].some((o) => Number(o.value) === clock.speed)) {
     speed.value = String(clock.speed);
@@ -135,9 +135,9 @@ async function loadScenarios() {
   ui.sig.scenarios = sig;
   $('incidents').replaceChildren(...ui.scenarios.map((sc) => {
     const name = ui.map.get(sc.poi_id)?.name ?? sc.poi_id;
-    const label = `${hhmm(sc.start)} ${INCIDENT_LABEL[sc.kind] ?? sc.kind} at ${name}`;
+    const label = `${hhmm(sc.start)} ${INCIDENT_LABEL[sc.kind] ?? sc.kind} la ${name}`;
     const b = el('button', { type: 'button', title: label });
-    b.setAttribute('aria-label', `Jump to ${label}`);
+    b.setAttribute('aria-label', `Mergi la ${label}`);
     b.style.left = `${(sc.start / (day.minutes - 1)) * 100}%`;
     b.style.width = `${((sc.end - sc.start) / (day.minutes - 1)) * 100}%`;
     b.addEventListener('click', async () => {
@@ -156,9 +156,9 @@ function renderMap(state) {
     let text;
     if (row.type === 'stage') {
       const cap = ui.pois.get(row.poi_id)?.capacity;
-      text = `${num(row.count)} people` + (cap ? ` (${Math.round((row.count / cap) * 100)}% of capacity)` : '');
+      text = `${num(row.count)} în public` + (cap ? ` (${Math.round((row.count / cap) * 100)}% din capacitate)` : '');
     } else {
-      text = `${num(row.count)} people here` + (row.queue ? `, ${num(row.queue)} queuing` : '');
+      text = `${num(row.count)} aici` + (row.queue ? `, ${num(row.queue)} la coadă` : '');
     }
     ui.map.setLive(row.poi_id, { severity: sev, text: `${SEV_LABEL[sev]}: ${text}` });
   }
@@ -178,12 +178,12 @@ function renderCounts(alerts) {
 
 function alertCard(a, resolved) {
   const sev = resolved ? a.peak_severity : a.severity;
-  const when = resolved ? `${a.ts}–${a.ended_ts}` : `since ${a.ts}`;
+  const when = resolved ? `${a.ts}–${a.ended_ts}` : `de la ${a.ts}`;
   const card = el('button', { type: 'button', className: `alert ${resolved ? 'resolved' : sev}` },
-    el('div', { className: 'head' }, sevTag(sev, resolved ? `Resolved ${SEV_LABEL[sev].toLowerCase()}` : SEV_LABEL[sev]),
+    el('div', { className: 'head' }, sevTag(sev, resolved ? `Rezolvat: ${SEV_LABEL[sev].toLowerCase()}` : SEV_LABEL[sev]),
       el('span', { className: 'place' }, ui.map.get(a.poi_id)?.name ?? a.poi_id), el('time', {}, when)),
     el('p', { className: 'msg' }, resolved ? a.peak_message : a.message));
-  if (!resolved && a.action) card.append(el('p', { className: 'act' }, el('span', {}, 'Action: '), a.action));
+  if (!resolved && a.action) card.append(el('p', { className: 'act' }, el('span', {}, 'Acțiune: '), a.action));
   card.addEventListener('click', () => ui.map.select(a.poi_id, { focus: true }));
   return el('li', {}, card);
 }
@@ -202,7 +202,7 @@ function renderResolved() {
   if (sig === ui.sig.resolved) return;
   ui.sig.resolved = sig;
   $('earlier').hidden = done.length === 0;
-  $('earlier').querySelector('summary').textContent = `Resolved today (${done.length})`;
+  $('earlier').querySelector('summary').textContent = `Rezolvate azi (${done.length})`;
   $('resolved').replaceChildren(...done.slice(0, 30).map((a) => alertCard(a, true)));
 }
 
@@ -301,9 +301,9 @@ function lineChart(rows, spec) {
     cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
     const line = (keyClass, value, label) =>
       el('div', { className: 'row' }, el('span', { className: `key ${keyClass}` }), el('strong', {}, `${fmt(value)}${spec.unit}`), label);
-    tip.replaceChildren(el('div', { className: 't' }, r.ts), line('', observed[i], 'observed'));
+    tip.replaceChildren(el('div', { className: 't' }, r.ts), line('', observed[i], 'observat'));
     if (normal && normal[i] != null) tip.append(line('normal', normal[i], 'normal'));
-    if (r.level) tip.append(el('div', { className: 'row' }, sevIcon(r.severity), `${SEV_LABEL[r.severity]} alert active`));
+    if (r.level) tip.append(el('div', { className: 'row' }, sevIcon(r.severity), `Alertă activă: ${SEV_LABEL[r.severity]}`));
     tip.hidden = false;
     const scale = svg.getBoundingClientRect().width / W;
     const left = x(i) * scale;
@@ -326,13 +326,13 @@ function lineChart(rows, spec) {
     if (i >= 0) show(i);
   };
 
-  const legend = el('ul', { className: 'legend' }, el('li', {}, el('span', { className: 'key' }), 'Observed'));
-  if (normal) legend.append(el('li', {}, el('span', { className: 'key normal' }), 'Learned normal'));
-  if (band) legend.append(el('li', {}, el('span', { className: 'key band' }), 'Normal range'));
+  const legend = el('ul', { className: 'legend' }, el('li', {}, el('span', { className: 'key' }), 'Observat'));
+  if (normal) legend.append(el('li', {}, el('span', { className: 'key normal' }), 'Normal învățat'));
+  if (band) legend.append(el('li', {}, el('span', { className: 'key band' }), 'Interval normal'));
   if (spans.length) {
     const key = el('span', { className: 'key span' });
     key.style.background = ui.map.colors[['normal', 'info', 'warning', 'critical'][Math.max(...spans.map((s) => s.level))]];
-    legend.append(el('li', {}, key, 'Alert active'));
+    legend.append(el('li', {}, key, 'Alertă activă'));
   }
   return [el('h4', {}, spec.title), legend, box];
 }
@@ -352,14 +352,14 @@ function onSelect(poi) {
   $('poi-sub').replaceChildren(ui.map.categoryText(poi.id));
   const info = ui.pois.get(poi.id);
   if (!info) {
-    $('poi-body').replaceChildren(el('p', { className: 'hint' }, 'This place is not monitored by Live ops.'));
+    $('poi-body').replaceChildren(el('p', { className: 'hint' }, 'Acest loc nu este monitorizat de Live ops.'));
     return;
   }
   const kind = el('select', { id: 'inject-kind' }, ...INCIDENT_KINDS[info.type].map((k) => el('option', { value: k }, INCIDENT_LABEL[k])));
   kind.setAttribute('aria-label', 'Incident');
   const minutes = el('select', { id: 'inject-minutes' }, ...[10, 20, 30, 60].map((v) => el('option', { value: v, selected: v === 30 }, `${v} min`)));
-  minutes.setAttribute('aria-label', 'Duration');
-  const form = el('form', { id: 'inject' }, kind, minutes, el('button', { type: 'submit', className: 'btn primary' }, 'Start'));
+  minutes.setAttribute('aria-label', 'Durată');
+  const form = el('form', { id: 'inject' }, kind, minutes, el('button', { type: 'submit', className: 'btn primary' }, 'Pornește'));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     command(async () => {
@@ -367,8 +367,8 @@ function onSelect(poi) {
       await loadScenarios();
     });
   });
-  $('poi-body').replaceChildren(el('div', { id: 'poi-live' }, el('p', { className: 'hint' }, 'Loading…')),
-    el('h4', {}, 'Simulate an incident here'), form, el('ul', { id: 'running' }));
+  $('poi-body').replaceChildren(el('div', { id: 'poi-live' }, el('p', { className: 'hint' }, 'Se încarcă…')),
+    el('h4', {}, 'Simulează un incident aici'), form, el('ul', { id: 'running' }));
   $('ops').scrollTop = 0;
   renderPoi();
 }
@@ -389,39 +389,39 @@ async function renderPoi() {
   if (info.type === 'stage') {
     const leave = trailing(rows.map((r) => r.leave_rate), 3);
     parts.push(el('div', { className: 'tiles' },
-      tile('Crowd', num(now.count)),
-      tile('Capacity used', `${Math.round((now.count / info.capacity) * 100)}%`, `of ${num(info.capacity)}`),
-      tile('Leaving per min', `${num(leave.at(-1), 1)}%`, now.expected_leave_rate == null ? '' : `normal ${num(now.expected_leave_rate, 1)}%`)));
+      tile('Public', num(now.count)),
+      tile('Capacitate folosită', `${Math.round((now.count / info.capacity) * 100)}%`, `din ${num(info.capacity)}`),
+      tile('Plecări pe minut', `${num(leave.at(-1), 1)}%`, now.expected_leave_rate == null ? '' : `normal ${num(now.expected_leave_rate, 1)}%`)));
     charts = [
-      lineChart(rows, { key: 'crowd', title: 'People at the stage', unit: '', observed: rows.map((r) => r.count),
-        limits: [{ value: info.capacity, label: 'Capacity' }] }),
-      lineChart(rows, { key: 'leave', title: 'Share of the crowd leaving per minute (%), 3-minute average', unit: '%',
+      lineChart(rows, { key: 'crowd', title: 'Oameni la scenă', unit: '', observed: rows.map((r) => r.count),
+        limits: [{ value: info.capacity, label: 'Capacitate' }] }),
+      lineChart(rows, { key: 'leave', title: 'Procentul din public care pleacă pe minut (%), medie pe 3 minute', unit: '%',
         observed: leave, normal: rows.map((r) => r.expected_leave_rate) }),
     ];
-    columns = [['Crowd', (r) => num(r.count)], ['In', (r) => num(r.inflow)], ['Out', (r) => num(r.outflow)],
-      ['Leaving %', (r) => num(r.leave_rate, 1)]];
+    columns = [['Public', (r) => num(r.count)], ['Intrări', (r) => num(r.inflow)], ['Ieșiri', (r) => num(r.outflow)],
+      ['Plecări %', (r) => num(r.leave_rate, 1)]];
   } else {
     const out = trailing(rows.map((r) => r.outflow), 5);
     const inn = trailing(rows.map((r) => r.inflow), 5);
-    const normalNote = (v) => (v == null ? 'learning…' : `normal ${num(v)}`);
+    const normalNote = (v) => (v == null ? 'se învață…' : `normal ${num(v)}`);
     parts.push(el('div', { className: 'tiles' },
-      tile('Out per min', num(out.at(-1)), normalNote(now.expected_out)),
-      tile('In per min', num(inn.at(-1)), normalNote(now.expected_in)),
-      tile('Queue', num(now.queue), now.queue ? `${num(now.queue_wait_min, 1)} min wait` : 'no wait')));
+      tile('Ieșiri pe minut', num(out.at(-1)), normalNote(now.expected_out)),
+      tile('Intrări pe minut', num(inn.at(-1)), normalNote(now.expected_in)),
+      tile('Coadă', num(now.queue), now.queue ? `așteptare ${num(now.queue_wait_min, 1)} min` : 'fără așteptare')));
     charts = [
-      lineChart(rows, { key: 'out', title: 'People out per minute, 5-minute average', unit: '/min', observed: out,
+      lineChart(rows, { key: 'out', title: 'Ieșiri pe minut, medie pe 5 minute', unit: '/min', observed: out,
         normal: rows.map((r) => r.expected_out),
         band: rows.map((r) => (r.sigma_out == null ? 0 : (2 * r.sigma_out) / Math.sqrt(5))) }),
-      lineChart(rows, { key: 'in', title: 'People in per minute, 5-minute average', unit: '/min', observed: inn,
+      lineChart(rows, { key: 'in', title: 'Intrări pe minut, medie pe 5 minute', unit: '/min', observed: inn,
         normal: rows.map((r) => r.expected_in) }),
     ];
-    columns = [['Out', (r) => num(r.outflow)], ['Normal out', (r) => num(r.expected_out)], ['In', (r) => num(r.inflow)],
-      ['Here', (r) => num(r.count)], ['Queue', (r) => num(r.queue)]];
+    columns = [['Ieșiri', (r) => num(r.outflow)], ['Ieșiri normale', (r) => num(r.expected_out)], ['Intrări', (r) => num(r.inflow)],
+      ['Aici', (r) => num(r.count)], ['Coadă', (r) => num(r.queue)]];
   }
   for (const c of charts) parts.push(...c);
 
   // the same numbers as a table, so nothing depends on hovering
-  const table = el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Time'), ...columns.map(([h]) => el('th', {}, h)), el('th', {}, 'Status'))));
+  const table = el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Ora'), ...columns.map(([h]) => el('th', {}, h)), el('th', {}, 'Stare'))));
   const body = el('tbody');
   for (const r of rows.slice(-30).reverse()) {
     body.append(el('tr', {}, el('td', {}, r.ts), ...columns.map(([, f]) => el('td', {}, f(r))),
@@ -429,7 +429,7 @@ async function renderPoi() {
   }
   table.append(body);
   const details = el('details', { className: 'table-view', open: ui.tableOpen },
-    el('summary', {}, 'Minute-by-minute numbers (last 30 minutes)'), el('div', { className: 'scroll' }, table));
+    el('summary', {}, 'Cifrele minut cu minut (ultimele 30 de minute)'), el('div', { className: 'scroll' }, table));
   details.addEventListener('toggle', () => { ui.tableOpen = details.open; });
   parts.push(details);
 
@@ -438,13 +438,13 @@ async function renderPoi() {
 
   const minute = ui.state.clock.minute;
   $('running').replaceChildren(...ui.scenarios.filter((s) => s.poi_id === poi.id && s.end > minute).map((s) => {
-    const stop = el('button', { type: 'button' }, 'Remove');
+    const stop = el('button', { type: 'button' }, 'Elimină');
     stop.addEventListener('click', () => command(async () => {
       await api(`/scenarios/${encodeURIComponent(s.id)}`, { method: 'DELETE' });
       await loadScenarios();
     }));
-    const state = s.start > minute ? 'starts' : 'running since';
-    return el('li', {}, `${INCIDENT_LABEL[s.kind]}: ${state} ${hhmm(s.start)}, ends ${hhmm(s.end)}`, stop);
+    const state = s.start > minute ? 'începe la' : 'în desfășurare de la';
+    return el('li', {}, `${INCIDENT_LABEL[s.kind]}: ${state} ${hhmm(s.start)}, se termină la ${hhmm(s.end)}`, stop);
   }));
 }
 
@@ -467,7 +467,7 @@ async function poll() {
     if (ui.offline) { ui.offline = false; $('status').textContent = ''; }
   } catch (err) {
     ui.offline = true;
-    $('status').textContent = `Live data unavailable (${err.message}). Is the server running?`;
+    $('status').textContent = `Datele live nu sunt disponibile (${err.message}). Serverul rulează?`;
   }
 }
 
@@ -481,7 +481,7 @@ async function start() {
   ui.pois = new Map((await api('/pois')).map((p) => [p.id, p]));
   $('legend').replaceChildren(...Object.keys(SEV_LABEL).map((sev) =>
     el('li', {}, sevIcon(sev), el('strong', {}, SEV_LABEL[sev]), el('span', { className: 'hint', style: 'margin:0' }, SEV_HINT[sev]))));
-  $('monitored').textContent = `${ui.pois.size} of ${ui.map.pois.length} places are monitored.`;
+  $('monitored').textContent = `Locuri monitorizate: ${ui.pois.size} din ${ui.map.pois.length}.`;
   ui.map.onSelect(onSelect);
   $('poi-close').addEventListener('click', () => ui.map.select(null));
   wireClock(await api('/clock'));

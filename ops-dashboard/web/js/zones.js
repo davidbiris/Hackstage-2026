@@ -17,35 +17,35 @@ const num = (v, digits = 0) => Number(v).toLocaleString('en', { maximumFractionD
 const MAX_RATE = 16;          // the fastest a browser plays a video
 
 const view = { zones: new Map(), cameras: [], picked: null, src: null, signature: '', pickSignature: '' };
-const side = (id) => (id ? view.zones.get(id)?.name ?? id : 'Outside');
+const side = (id) => (id ? view.zones.get(id)?.name ?? id : 'Exterior');
 
 /* -------------------------------------------------------------- zones, cameras */
 
 function zoneTile(z, k) {
-  const swatch = el('span', { className: 'swatch', title: 'The colour of its people on the map' });
+  const swatch = el('span', { className: 'swatch', title: 'Culoarea oamenilor din zonă pe hartă' });
   swatch.style.background = ZONE_COLORS[k % ZONE_COLORS.length];
   // one row per zone: who it is on the left, how many people and how they flow on the right
   const who = el('div', { className: 'who' }, el('div', { className: 'name' }, swatch, z.name));
-  if (z.on_now) who.append(el('div', { className: 'on-now' }, `On now: ${z.on_now}`));
+  if (z.on_now) who.append(el('div', { className: 'on-now' }, `Acum cântă: ${z.on_now}`));
   if (z.place && window.OpsMap?.get(z.place)) {        // a zone that is a place on the map opens that place
-    const open = el('button', { type: 'button', className: 'zone-open' }, 'Show on the map');
+    const open = el('button', { type: 'button', className: 'zone-open' }, 'Arată pe hartă');
     open.addEventListener('click', () => window.OpsMap.select(z.place, { focus: true }));
     who.append(open);
   }
   return el('div', { className: 'zone' }, who, el('div', { className: 'how' },
     el('div', { className: 'value' }, num(z.count)),
-    el('div', { className: 'note' }, `${num(z.inflow_per_min, 1)} in, ${num(z.outflow_per_min, 1)} out a minute`)));
+    el('div', { className: 'note' }, `${num(z.inflow_per_min, 1)} intrări, ${num(z.outflow_per_min, 1)} ieșiri pe minut`)));
 }
 
 function cameraRow(c) {
   const flow = c.both_ways && c.left_per_min > 0
-    ? `${num(c.entered_per_min, 1)} in, ${num(c.left_per_min, 1)} back`
+    ? `${num(c.entered_per_min, 1)} intrări, ${num(c.left_per_min, 1)} înapoi`
     : num(c.entered_per_min, 1);
-  const name = el('button', { type: 'button', className: 'cam-open', title: 'Show this camera' }, c.name);
+  const name = el('button', { type: 'button', className: 'cam-open', title: 'Arată camera' }, c.name);
   name.addEventListener('click', () => pick(c.camera_id));
   return el('tr', {},
     el('td', {}, c.clip?.video ? name : el('strong', {}, c.name),
-      el('div', { className: 'route' }, `${side(c.from_zone)} to ${side(c.to_zone)}`)),
+      el('div', { className: 'route' }, `${side(c.from_zone)} spre ${side(c.to_zone)}`)),
     el('td', { className: 'n' }, flow),
     el('td', { className: 'n' }, num(c.entered_total)),
     el('td', {}, el('span', { className: `src ${c.source}` }, c.source === 'clip' ? 'Clip' : 'Live')));
@@ -103,21 +103,21 @@ function renderCamera(data) {
   $('cam-screen').classList.toggle('idle', !c.clip.playing);
   $('cam-idle').hidden = c.clip.playing;
   const badge = $('cam-badge');
-  badge.textContent = !c.clip.playing ? 'Quiet' : playing && rate <= MAX_RATE ? 'Live' : rate > MAX_RATE ? 'Fast forward' : 'Paused';
+  badge.textContent = !c.clip.playing ? 'Liniște' : playing && rate <= MAX_RATE ? 'Live' : rate > MAX_RATE ? 'Derulare rapidă' : 'Pauză';
   badge.className = playing && rate <= MAX_RATE ? 'on' : '';
 
-  $('cam-route').textContent = `${side(c.from_zone)} to ${side(c.to_zone)}`;
+  $('cam-route').textContent = `${side(c.from_zone)} spre ${side(c.to_zone)}`;
   const zone = (id) => (id ? view.zones.get(id) : null);
   const tile = (label, value, note = '') => el('div', { className: 'tile' }, el('div', { className: 'label' }, label),
     el('div', { className: 'value' }, value), el('div', { className: 'note' }, note));
   const from = zone(c.from_zone), to = zone(c.to_zone);
   $('cam-numbers').replaceChildren(
-    tile('Crossed today', num(c.entered_total), `${num(c.entered_per_min, 1)} a minute`),
-    from ? tile(from.name, num(from.count), 'they leave') : tile('Outside', '–', 'they arrive from'),
-    to ? tile(to.name, num(to.count), 'they enter') : tile('Outside', '–', 'they leave to'));
+    tile('Au trecut azi', num(c.entered_total), `${num(c.entered_per_min, 1)} pe minut`),
+    from ? tile(from.name, num(from.count), 'de aici pleacă') : tile('Exterior', '–', 'de aici vin'),
+    to ? tile(to.name, num(to.count), 'aici intră') : tile('Exterior', '–', 'aici ies'));
   $('cam-note').textContent = rate > MAX_RATE
-    ? 'The clock runs faster than a video can play. Set the speed to Real time to watch people cross as they are counted.'
-    : 'A recorded clip counted beforehand, standing in for the camera. Dots are the heads being followed across the band.';
+    ? 'Ceasul merge mai repede decât poate rula un video. Setează viteza la Timp real ca să vezi oamenii trecând pe măsură ce sunt numărați.'
+    : 'Un clip înregistrat și numărat dinainte ține locul camerei. Punctele sunt capetele urmărite în timp ce traversează banda.';
 }
 
 /* -------------------------------------------------------------------------- loop */
@@ -134,11 +134,11 @@ function render(data) {
   view.signature = now;
   const started = data.zones.reduce((sum, z) => sum + z.start, 0);
   $('zones-total').textContent = started
-    ? `${num(data.people)} people on site. ${num(started)} were here when the cameras started counting at ${data.counting_since}; every change since was seen by a camera.`
-    : `${num(data.people)} people counted on site`;
+    ? `Oameni în incintă: ${num(data.people)}. Când camerele au început să numere, la ${data.counting_since}, erau ${num(started)}; orice schimbare de atunci a fost văzută de o cameră.`
+    : `Oameni numărați în incintă: ${num(data.people)}`;
   $('zones-tiles').replaceChildren(...data.zones.map(zoneTile));
   $('zones-cameras').replaceChildren(...data.cameras.map(cameraRow));
-  $('zones-detail').querySelector('summary').textContent = `Cameras (${data.cameras.length})`;
+  $('zones-detail').querySelector('summary').textContent = `Camere (${data.cameras.length})`;
 }
 
 async function poll() {

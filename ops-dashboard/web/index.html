@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,26 +21,26 @@
   <aside id="panel">
     <header>
       <h1>Live ops</h1>
-      <p class="sub">Alerts, cameras and people on the festival map</p>
+      <p class="sub">Alerte, camere și oameni pe harta festivalului</p>
     </header>
-    <input id="search" type="search" placeholder="Search a stage, stand, bar…" autocomplete="off" aria-label="Search places">
+    <input id="search" type="search" placeholder="Caută o scenă, un stand, un bar…" autocomplete="off" aria-label="Caută locuri">
     <ul id="results"></ul>
     <section>
-      <h2>Status on the map</h2>
+      <h2>Starea pe hartă</h2>
       <ul id="legend"></ul>
       <p class="hint" id="monitored"></p>
     </section>
     <section>
-      <h2>Show</h2>
+      <h2>Afișează</h2>
       <div id="filters"></div>
     </section>
     <section>
-      <h2>Layers</h2>
-      <label class="toggle"><input type="checkbox" id="t-walk"> Walkway graph</label>
-      <label class="toggle"><input type="checkbox" id="t-cap"> Stage audience areas</label>
-      <label class="toggle"><input type="checkbox" id="t-labels" checked> Place names</label>
-      <label class="toggle"><input type="checkbox" id="t-overlay"> Official map underneath</label>
-      <input type="range" id="overlay-op" min="0" max="100" value="45" disabled aria-label="Official map opacity">
+      <h2>Straturi</h2>
+      <label class="toggle"><input type="checkbox" id="t-walk"> Rețeaua de alei</label>
+      <label class="toggle"><input type="checkbox" id="t-cap"> Zonele de public ale scenelor</label>
+      <label class="toggle"><input type="checkbox" id="t-labels" checked> Numele locurilor</label>
+      <label class="toggle"><input type="checkbox" id="t-overlay"> Harta oficială dedesubt</label>
+      <input type="range" id="overlay-op" min="0" max="100" value="45" disabled aria-label="Opacitatea hărții oficiale">
     </section>
     <footer id="meta"></footer>
   </aside>
@@ -49,23 +49,23 @@
     <header id="topbar">
       <div class="clock">
         <strong id="clock-time">--:--</strong>
-        <span>festival time</span>
+        <span>ora festivalului</span>
       </div>
-      <button id="play" type="button" class="btn" aria-label="Pause the clock">Pause</button>
+      <button id="play" type="button" class="btn" aria-label="Oprește ceasul">Pauză</button>
       <label class="speed">
-        <select id="speed" aria-label="Clock speed">
-          <option value="0.016666666666666666">Real time</option>
-          <option value="0.2">12 min per minute</option>
-          <option value="0.5">30 min per minute</option>
-          <option value="1" selected>1 min per second</option>
-          <option value="2">2 min per second</option>
-          <option value="5">5 min per second</option>
+        <select id="speed" aria-label="Viteza ceasului">
+          <option value="0.016666666666666666">Timp real</option>
+          <option value="0.2">12 min pe minut</option>
+          <option value="0.5">30 min pe minut</option>
+          <option value="1" selected>1 min pe secundă</option>
+          <option value="2">2 min pe secundă</option>
+          <option value="5">5 min pe secundă</option>
         </select>
       </label>
       <div class="timeline">
         <div class="track">
           <div id="incidents"></div>
-          <input id="scrub" type="range" min="0" max="779" step="1" value="0" aria-label="Festival time">
+          <input id="scrub" type="range" min="0" max="779" step="1" value="0" aria-label="Ora festivalului">
         </div>
         <div class="ends" id="ticks"></div>
       </div>
@@ -74,12 +74,12 @@
 
     <div id="work">
       <main id="stage">
-        <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive map of the Nibiru festival"></svg>
+        <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Harta interactivă a festivalului Nibiru"></svg>
         <div id="card" hidden></div>
         <div id="hud">
-          <button data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
-          <button data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
-          <button data-zoom="reset" title="Fit map" aria-label="Fit map">⤢</button>
+          <button data-zoom="in" title="Mărește" aria-label="Mărește">+</button>
+          <button data-zoom="out" title="Micșorează" aria-label="Micșorează">−</button>
+          <button data-zoom="reset" title="Încadrează harta" aria-label="Încadrează harta">⤢</button>
         </div>
         <div id="coords"></div>
         <p id="status" role="status"></p>
@@ -87,46 +87,46 @@
 
       <aside id="ops">
         <section id="poi" hidden>
-          <button id="poi-close" type="button" aria-label="Close">×</button>
+          <button id="poi-close" type="button" aria-label="Închide">×</button>
           <h3 id="poi-name"></h3>
           <p id="poi-sub"></p>
           <div id="poi-body"></div>
         </section>
 
         <section id="zones" hidden>
-          <h2>People by zone</h2>
+          <h2>Oameni pe zone</h2>
           <p id="zones-total" class="hint"></p>
           <div id="zones-tiles"></div>
-          <label class="toggle" id="people-toggle"><input type="checkbox" id="people-on" checked> People on the map</label>
-          <p class="hint" id="people-key">Only what the cameras count is drawn. A dot at a camera is one person passing, with a ring as they go through; it fades because nobody is tracked further. In a counted place, one dot is about 25 people.</p>
+          <label class="toggle" id="people-toggle"><input type="checkbox" id="people-on" checked> Oameni pe hartă</label>
+          <p class="hint" id="people-key">Pe hartă apare doar ce numără camerele. Un punct la o cameră este o persoană care trece, cu un cerc în clipa trecerii; punctul dispare treptat, pentru că nimeni nu este urmărit mai departe. Într-un loc numărat, un punct înseamnă aproximativ 25 de oameni.</p>
           <div id="cam" hidden>
             <div id="cam-screen">
               <video id="cam-video" muted playsinline preload="auto"></video>
               <span id="cam-badge"></span>
-              <p id="cam-idle" hidden>Nobody at the line right now</p>
+              <p id="cam-idle" hidden>Nu trece nimeni pe la linie acum</p>
             </div>
             <div id="cam-bar">
-              <select id="cam-pick" aria-label="Camera"></select>
+              <select id="cam-pick" aria-label="Cameră"></select>
               <span id="cam-route"></span>
             </div>
             <div id="cam-numbers" class="tiles"></div>
             <p id="cam-note" class="hint"></p>
           </div>
           <details id="zones-detail">
-            <summary>Cameras</summary>
+            <summary>Camere</summary>
             <table>
-              <thead><tr><th>Camera</th><th class="n">People/min</th><th class="n">Today</th><th>Source</th></tr></thead>
+              <thead><tr><th>Cameră</th><th class="n">Oameni/min</th><th class="n">Azi</th><th>Sursă</th></tr></thead>
               <tbody id="zones-cameras"></tbody>
             </table>
           </details>
         </section>
 
         <section id="feed">
-          <h2>Active alerts</h2>
+          <h2>Alerte active</h2>
           <ul id="alerts" class="alerts"></ul>
-          <p id="no-alerts" class="hint">No active alerts. Every monitored place is within its normal range.</p>
+          <p id="no-alerts" class="hint">Nicio alertă activă. Toate locurile monitorizate sunt în limitele normale.</p>
           <details id="earlier">
-            <summary>Resolved today</summary>
+            <summary>Rezolvate azi</summary>
             <ul id="resolved" class="alerts"></ul>
           </details>
         </section>

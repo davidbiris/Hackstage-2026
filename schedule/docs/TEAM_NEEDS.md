@@ -32,6 +32,26 @@ Kept up to date by Iarina's workstream. Each item says who it's for, what we use
 | Marius: the two days differ in size (155,000 people on the camera day, about 40,000 on the forecast day), so the filmed sets show 26,000 to 29,000 people next to 11,000 for Ozuna (fixture) | The festival recap and the Wrapped compare moments by crowd | We show the numbers as they come |
 | Marius: a minute-by-minute series per set in the file (today `GET /live/zones/main-stage/series` has it only while the server runs) | A clip would show the exact count of its minute instead of a point on the start-to-end line | Straight line between `at_start` and `at_end` (the layouts we accept are in `schedule/contracts/artist_crowd.example.json`) |
 
+## Romanian texts in your folders (Dec 13)
+
+Iarina allowed UI-only changes in your folders as long as the processing logic stays the same. It is one separate commit, so it can be reverted on its own. Only strings a person reads were translated. No ids, field names, enum values, thresholds, routes or file names changed.
+
+| Folder | What changed | Checked |
+| --- | --- | --- |
+| `anomaly-detection/live/playbook.py`, `cameras.json` (Marius) | Alert `message` and `action` texts, zone and camera names | `python -m unittest discover -s tests`: 43 of 43 before and after; no test checks message text |
+| `ops-dashboard/web/` (Marius) | Labels of the Live ops page, severity names as in our dashboard (Critic / Atenție / Info), `lang="ro"` | Strings only; numbers are still formatted with `toLocaleString('en')` ("27,334") |
+| `data/map/build_map.py` and its outputs (David) | Place names, descriptions, category labels and capacity notes ("Toalete – promenada nord", "Bar – inelul de mâncare sud") | Every id, coordinate, capacity and walk time is identical; rerunning `build_map.py` reproduces `nibiru_map.json`, `nibiru_map.js` and `walk_times.json` byte for byte |
+
+Code that reads names still works: `"VIP" in name` matches the same five places, and the "Bar – " and "Acces rapid – " prefixes that `web/map/map.js` strips are kept. Left in English: API error messages, the legend names "Music spot", "Food corner" and "Fashion street", and the filters of David's shared `web/map/map.js`. The Live ops server shows the new alert texts only after a restart, which resets its clock to 22:45.
+
+## Known, for you to fix
+
+- David: NUSHA is on stage-D and A$AP Rocky / Playboi Carti on stage-B in the lineup, while the cameras counted them at the main stage (see above).
+- Marius: 155,000 people on the camera day against about 40,000 on the forecast day.
+- The NUSHA clip shows a real festival logo.
+- Captions from David's clipper contain emoji.
+- All 12 simulated attendees get the persona "Front-Row Fan".
+
 ## For the whole team
 
 - **Who owns `schedule/contracts/`.** We created `schedule/contracts/festival.json`, `schedule/contracts/genre_map.json` and `schedule/contracts/fixtures/`. Please say if you want them elsewhere.

@@ -37,12 +37,12 @@
  },
  "categories": {
   "stage": {
-   "label": "Stage",
+   "label": "Scenă",
    "type": "stage",
    "color": "#6b0f73"
   },
   "experience": {
-   "label": "Experience",
+   "label": "Experiență",
    "type": "experience",
    "color": "#7d1a87"
   },
@@ -62,7 +62,7 @@
    "color": "#8a1f8f"
   },
   "cafe": {
-   "label": "Cafe / bar",
+   "label": "Cafenea / bar",
    "type": "bar",
    "color": "#8a1f8f"
   },
@@ -77,32 +77,32 @@
    "color": "#e5007e"
   },
   "partner": {
-   "label": "Partner",
+   "label": "Partener",
    "type": "experience",
    "color": "#e5007e"
   },
   "toilet": {
-   "label": "Toilets",
+   "label": "Toalete",
    "type": "toilet",
    "color": "#e5007e"
   },
   "medical": {
-   "label": "Medical",
+   "label": "Punct medical",
    "type": "service",
    "color": "#4a1150"
   },
   "service": {
-   "label": "Service",
+   "label": "Servicii",
    "type": "service",
    "color": "#4a1150"
   },
   "gate": {
-   "label": "Gate",
+   "label": "Poartă",
    "type": "gate",
    "color": "#e5007e"
   },
   "transport": {
-   "label": "Transport & parking",
+   "label": "Transport și parcare",
    "type": "outside",
    "color": "#5b5b6b"
   },
@@ -143,8 +143,8 @@
     ]
    ],
    "capacity": 11200,
-   "capacity_basis": "audience area x 2 people/m²",
-   "description": "Main stage, south of the site.",
+   "capacity_basis": "suprafața publicului x 2 persoane/m²",
+   "description": "Scena principală, în sudul incintei.",
    "node": "a_c",
    "node_dist_m": 0.0
   },
@@ -186,8 +186,8 @@
     ]
    ],
    "capacity": 9400,
-   "capacity_basis": "audience area x 2 people/m²",
-   "description": "Second stage, north-east, faces the radial plaza.",
+   "capacity_basis": "suprafața publicului x 2 persoane/m²",
+   "description": "A doua scenă, în nord-est, cu fața spre piața radială.",
    "node": "b_c",
    "node_dist_m": 0.0
   },
@@ -221,8 +221,8 @@
     ]
    ],
    "capacity": 4100,
-   "capacity_basis": "audience area x 2 people/m²",
-   "description": "Beer garden stage by the north-west gate.",
+   "capacity_basis": "suprafața publicului x 2 persoane/m²",
+   "description": "Scena din grădina de bere, lângă poarta nord-vest.",
    "node": "c_s",
    "node_dist_m": 28.4
   },
@@ -256,8 +256,8 @@
     ]
    ],
    "capacity": 1300,
-   "capacity_basis": "audience area x 2 people/m²",
-   "description": "Amphitheatre for stand-up comedy.",
+   "capacity_basis": "suprafața publicului x 2 persoane/m²",
+   "description": "Amfiteatru pentru stand-up comedy.",
    "node": "d_s",
    "node_dist_m": 20.0
   },
@@ -290,7 +290,7 @@
     ]
    ],
    "capacity": 600,
-   "capacity_basis": "estimate: area x 0.5 p/m²",
+   "capacity_basis": "estimare: suprafață x 0,5 pers./m²",
    "node": "hype_c",
    "node_dist_m": 10.0
   },
@@ -323,8 +323,8 @@
     ]
    ],
    "capacity": 500,
-   "capacity_basis": "estimate",
-   "description": "Amusement park: carousel, rides, swing ride.",
+   "capacity_basis": "estimare",
+   "description": "Parc de distracții: carusel, carusel cu lanțuri și alte atracții.",
    "node": "f_in",
    "node_dist_m": 4.0
   },
@@ -339,8 +339,8 @@
    "lat": 43.964056,
    "code": "G",
    "capacity": 1500,
-   "capacity_basis": "estimate",
-   "description": "Planet museum spread over the west lawn.",
+   "capacity_basis": "estimare",
+   "description": "Muzeu al planetelor, întins pe peluza de vest.",
    "node": "lawn_mid_s",
    "node_dist_m": 24.0
   },
@@ -355,7 +355,7 @@
    "lat": 43.965194,
    "code": "H",
    "capacity": 120,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "partners",
    "node_dist_m": 25.0
   },
@@ -375,7 +375,7 @@
     "r": 21.2
    },
    "capacity": 800,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_e2",
    "node_dist_m": 25.6
   },
@@ -390,8 +390,8 @@
    "lat": 43.964353,
    "code": "J",
    "capacity": 40,
-   "capacity_basis": "queue estimate",
-   "description": "Zip line; starts at the Lidl stand (D) by the lawn.",
+   "capacity_basis": "estimare după coadă",
+   "description": "Tiroliană. Pornește de la standul Lidl (D), de lângă peluză.",
    "node": "j_c",
    "node_dist_m": 4.7
   },
@@ -406,7 +406,7 @@
    "lat": 43.964172,
    "code": "K",
    "capacity": 80,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "ring_c",
    "node_dist_m": 21.9
   },
@@ -421,7 +421,7 @@
    "lat": 43.964758,
    "code": "L",
    "capacity": 80,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "lawn_nw",
    "node_dist_m": 11.8
   },
@@ -436,7 +436,7 @@
    "lat": 43.964045,
    "code": "M",
    "capacity": 30,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "e_2",
    "node_dist_m": 29.9
   },
@@ -451,7 +451,7 @@
    "lat": 43.964492,
    "code": "N",
    "capacity": 20,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_e2",
    "node_dist_m": 16.2
   },
@@ -484,7 +484,7 @@
     ]
    ],
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "sport_s",
    "node_dist_m": 19.3
   },
@@ -517,7 +517,7 @@
     ]
    ],
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "padel_e",
    "node_dist_m": 16.4
   },
@@ -537,7 +537,7 @@
     "r": 12.0
    },
    "capacity": 150,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "q_n",
    "node_dist_m": 19.5
   },
@@ -552,7 +552,7 @@
    "lat": 43.964738,
    "code": "R",
    "capacity": 300,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 30.0
   },
@@ -567,7 +567,7 @@
    "lat": 43.965622,
    "code": "S",
    "capacity": 200,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "prom_w",
    "node_dist_m": 11.6
   },
@@ -582,7 +582,7 @@
    "lat": 43.964874,
    "code": "T",
    "capacity": 250,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "lawn_n",
    "node_dist_m": 19.4
   },
@@ -597,7 +597,7 @@
    "lat": 43.964152,
    "code": "V",
    "capacity": 400,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "v_s",
    "node_dist_m": 22.1
   },
@@ -612,8 +612,8 @@
    "lat": 43.965406,
    "code": "1",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "partners",
    "node_dist_m": 21.2
   },
@@ -628,8 +628,8 @@
    "lat": 43.964432,
    "code": "1",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "ring_c",
    "node_dist_m": 23.4
   },
@@ -644,8 +644,8 @@
    "lat": 43.965385,
    "code": "2",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "partners",
    "node_dist_m": 24.4
   },
@@ -660,8 +660,8 @@
    "lat": 43.964131,
    "code": "2",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "e_1",
    "node_dist_m": 26.4
   },
@@ -676,8 +676,8 @@
    "lat": 43.965392,
    "code": "3",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "prom_w",
    "node_dist_m": 24.3
   },
@@ -692,8 +692,8 @@
    "lat": 43.964811,
    "code": "3",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "fc_n",
    "node_dist_m": 26.9
   },
@@ -708,7 +708,7 @@
    "lat": 43.965572,
    "code": "4",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_1",
    "node_dist_m": 28.5
   },
@@ -723,7 +723,7 @@
    "lat": 43.965542,
    "code": "5",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_1",
    "node_dist_m": 19.4
   },
@@ -738,7 +738,7 @@
    "lat": 43.965508,
    "code": "6",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_1",
    "node_dist_m": 13.8
   },
@@ -753,7 +753,7 @@
    "lat": 43.965441,
    "code": "7",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_1",
    "node_dist_m": 27.4
   },
@@ -768,7 +768,7 @@
    "lat": 43.96541,
    "code": "8",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_2",
    "node_dist_m": 30.3
   },
@@ -783,8 +783,8 @@
    "lat": 43.965376,
    "code": "9",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "prom_2",
    "node_dist_m": 20.0
   },
@@ -799,8 +799,8 @@
    "lat": 43.965947,
    "code": "9",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "nw_c",
    "node_dist_m": 0.5
   },
@@ -815,7 +815,7 @@
    "lat": 43.965344,
    "code": "10",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_2",
    "node_dist_m": 14.0
   },
@@ -830,7 +830,7 @@
    "lat": 43.965303,
    "code": "11",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_2",
    "node_dist_m": 18.9
   },
@@ -845,7 +845,7 @@
    "lat": 43.965265,
    "code": "12",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_3",
    "node_dist_m": 25.1
   },
@@ -860,7 +860,7 @@
    "lat": 43.965232,
    "code": "13",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_3",
    "node_dist_m": 14.7
   },
@@ -875,7 +875,7 @@
    "lat": 43.965241,
    "code": "14",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "prom_1",
    "node_dist_m": 27.2
   },
@@ -890,7 +890,7 @@
    "lat": 43.965187,
    "code": "15",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "padel_e",
    "node_dist_m": 24.8
   },
@@ -905,7 +905,7 @@
    "lat": 43.965114,
    "code": "16",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "padel_e",
    "node_dist_m": 33.2
   },
@@ -920,8 +920,8 @@
    "lat": 43.965834,
    "code": "17",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "Also a music spot (Pizza Mafia). One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Este și music spot (Pizza Mafia). Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "nw_c",
    "node_dist_m": 12.5
   },
@@ -936,8 +936,8 @@
    "lat": 43.964928,
    "code": "17",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
-   "description": "One of 2 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă și locuri",
+   "description": "Unul dintre cele 2 standuri cu acest număr pe hartă.",
    "node": "r_w",
    "node_dist_m": 21.1
   },
@@ -952,7 +952,7 @@
    "lat": 43.964844,
    "code": "18",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "fc_n",
    "node_dist_m": 23.1
   },
@@ -967,7 +967,7 @@
    "lat": 43.964844,
    "code": "19",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "fc_n",
    "node_dist_m": 15.6
   },
@@ -982,7 +982,7 @@
    "lat": 43.964762,
    "code": "20",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "fc_n",
    "node_dist_m": 18.5
   },
@@ -997,7 +997,7 @@
    "lat": 43.964737,
    "code": "21",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "fc_n",
    "node_dist_m": 22.3
   },
@@ -1012,7 +1012,7 @@
    "lat": 43.964757,
    "code": "22",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_n",
    "node_dist_m": 27.6
   },
@@ -1027,7 +1027,7 @@
    "lat": 43.964702,
    "code": "23",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_n",
    "node_dist_m": 24.4
   },
@@ -1042,7 +1042,7 @@
    "lat": 43.964657,
    "code": "24",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "b_w",
    "node_dist_m": 23.3
   },
@@ -1057,7 +1057,7 @@
    "lat": 43.964567,
    "code": "25",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_n",
    "node_dist_m": 23.4
   },
@@ -1072,7 +1072,7 @@
    "lat": 43.964529,
    "code": "26",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_c",
    "node_dist_m": 28.5
   },
@@ -1087,7 +1087,7 @@
    "lat": 43.964346,
    "code": "27",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_c",
    "node_dist_m": 20.2
   },
@@ -1102,7 +1102,7 @@
    "lat": 43.964285,
    "code": "28",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_c",
    "node_dist_m": 24.3
   },
@@ -1117,7 +1117,7 @@
    "lat": 43.964259,
    "code": "29",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_c",
    "node_dist_m": 10.0
   },
@@ -1132,7 +1132,7 @@
    "lat": 43.964254,
    "code": "30",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_c",
    "node_dist_m": 16.4
   },
@@ -1147,7 +1147,7 @@
    "lat": 43.964217,
    "code": "31",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "e_1",
    "node_dist_m": 21.5
   },
@@ -1162,7 +1162,7 @@
    "lat": 43.964067,
    "code": "32",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_s",
    "node_dist_m": 17.0
   },
@@ -1177,7 +1177,7 @@
    "lat": 43.964013,
    "code": "33",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_s",
    "node_dist_m": 12.2
   },
@@ -1192,7 +1192,7 @@
    "lat": 43.964092,
    "code": "34",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_s",
    "node_dist_m": 23.7
   },
@@ -1207,7 +1207,7 @@
    "lat": 43.96399,
    "code": "35",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_s",
    "node_dist_m": 24.4
   },
@@ -1222,7 +1222,7 @@
    "lat": 43.963875,
    "code": "36",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_s",
    "node_dist_m": 17.9
   },
@@ -1237,7 +1237,7 @@
    "lat": 43.963896,
    "code": "37",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_s",
    "node_dist_m": 8.1
   },
@@ -1252,7 +1252,7 @@
    "lat": 43.96388,
    "code": "38",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_s",
    "node_dist_m": 14.6
   },
@@ -1267,7 +1267,7 @@
    "lat": 43.963814,
    "code": "39",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "ring_s",
    "node_dist_m": 19.8
   },
@@ -1282,7 +1282,7 @@
    "lat": 43.965748,
    "code": "40",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "f_in",
    "node_dist_m": 16.2
   },
@@ -1297,7 +1297,7 @@
    "lat": 43.964626,
    "code": "41",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "c_w",
    "node_dist_m": 20.8
   },
@@ -1312,7 +1312,7 @@
    "lat": 43.964569,
    "code": "42",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "c_mid",
    "node_dist_m": 21.3
   },
@@ -1327,7 +1327,7 @@
    "lat": 43.96458,
    "code": "43",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "c_mid",
    "node_dist_m": 15.8
   },
@@ -1342,7 +1342,7 @@
    "lat": 43.964485,
    "code": "44",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "c_mid",
    "node_dist_m": 21.1
   },
@@ -1357,7 +1357,7 @@
    "lat": 43.964466,
    "code": "45",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "c_e2",
    "node_dist_m": 19.7
   },
@@ -1372,7 +1372,7 @@
    "lat": 43.964449,
    "code": "46",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "c_e2",
    "node_dist_m": 14.2
   },
@@ -1387,7 +1387,7 @@
    "lat": 43.964406,
    "code": "47",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "c_e2",
    "node_dist_m": 7.4
   },
@@ -1402,7 +1402,7 @@
    "lat": 43.965951,
    "code": "48",
    "capacity": 25,
-   "capacity_basis": "queue + seating estimate",
+   "capacity_basis": "estimare după coadă și locuri",
    "node": "nw_c",
    "node_dist_m": 11.3
   },
@@ -1417,8 +1417,8 @@
    "lat": 43.964859,
    "code": "49",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
-   "description": "One of 3 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă",
+   "description": "Unul dintre cele 3 standuri cu acest număr pe hartă.",
    "node": "fc_n",
    "node_dist_m": 33.5
   },
@@ -1433,8 +1433,8 @@
    "lat": 43.964756,
    "code": "49",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
-   "description": "One of 3 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă",
+   "description": "Unul dintre cele 3 standuri cu acest număr pe hartă.",
    "node": "ring_n",
    "node_dist_m": 25.8
   },
@@ -1449,8 +1449,8 @@
    "lat": 43.964635,
    "code": "49",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
-   "description": "One of 3 stands with this number on the map.",
+   "capacity_basis": "estimare după coadă",
+   "description": "Unul dintre cele 3 standuri cu acest număr pe hartă.",
    "node": "c_w",
    "node_dist_m": 13.1
   },
@@ -1465,7 +1465,7 @@
    "lat": 43.9642,
    "code": "50",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "ring_c",
    "node_dist_m": 14.2
   },
@@ -1480,7 +1480,7 @@
    "lat": 43.964647,
    "code": "51",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "ring_n",
    "node_dist_m": 20.1
   },
@@ -1495,7 +1495,7 @@
    "lat": 43.9653,
    "code": "52",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "prom_w",
    "node_dist_m": 27.3
   },
@@ -1510,7 +1510,7 @@
    "lat": 43.964755,
    "code": "53",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "ring_n",
    "node_dist_m": 25.6
   },
@@ -1525,7 +1525,7 @@
    "lat": 43.965082,
    "code": "54",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "padel_e",
    "node_dist_m": 14.0
   },
@@ -1540,7 +1540,7 @@
    "lat": 43.964644,
    "code": "55",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "c_mid",
    "node_dist_m": 19.8
   },
@@ -1555,7 +1555,7 @@
    "lat": 43.964794,
    "code": "56",
    "capacity": 25,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "r_w",
    "node_dist_m": 33.6
   },
@@ -1569,7 +1569,7 @@
    "lon": 28.642739,
    "lat": 43.965841,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "f_in",
    "node_dist_m": 14.1
   },
@@ -1577,13 +1577,13 @@
    "id": "bar-02",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – North promenade west",
+   "name": "Bar – promenada nord, vest",
    "x": 552.5,
    "y": 147.5,
    "lon": 28.642926,
    "lat": 43.965709,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "prom_w",
    "node_dist_m": 18.2
   },
@@ -1597,7 +1597,7 @@
    "lon": 28.643128,
    "lat": 43.965598,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "prom_w",
    "node_dist_m": 17.5
   },
@@ -1605,13 +1605,13 @@
    "id": "bar-04",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – Berăria, by the toilets",
+   "name": "Bar – Berăria, lângă toalete",
    "x": 420.0,
    "y": 184.5,
    "lon": 28.641195,
    "lat": 43.965744,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "nw_c",
    "node_dist_m": 25.0
   },
@@ -1625,7 +1625,7 @@
    "lon": 28.641665,
    "lat": 43.965651,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "c_e",
    "node_dist_m": 14.1
   },
@@ -1633,13 +1633,13 @@
    "id": "bar-06",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – Sport courts",
+   "name": "Bar – terenurile de sport",
    "x": 577.5,
    "y": 192.5,
    "lon": 28.643059,
    "lat": 43.965253,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "sport_s",
    "node_dist_m": 32.9
   },
@@ -1647,13 +1647,13 @@
    "id": "bar-07",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – Lawn north",
+   "name": "Bar – peluza nord",
    "x": 563.8,
    "y": 246.2,
    "lon": 28.642693,
    "lat": 43.964824,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "lawn_ne",
    "node_dist_m": 16.3
   },
@@ -1661,13 +1661,13 @@
    "id": "bar-08",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – Tiroliana / J strip north",
+   "name": "Bar – Tiroliana / aleea J nord",
    "x": 598.5,
    "y": 268.0,
    "lon": 28.64303,
    "lat": 43.964543,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "j_n",
    "node_dist_m": 21.1
   },
@@ -1675,13 +1675,13 @@
    "id": "bar-09",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – J strip south",
+   "name": "Bar – aleea J sud",
    "x": 590.0,
    "y": 324.0,
    "lon": 28.642719,
    "lat": 43.964081,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "j_s",
    "node_dist_m": 6.5
   },
@@ -1689,13 +1689,13 @@
    "id": "bar-10",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – UVIP north (VIP)",
+   "name": "Bar – UVIP nord (VIP)",
    "x": 606.5,
    "y": 356.5,
    "lon": 28.642797,
    "lat": 43.963756,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "a_nw",
    "node_dist_m": 22.0
   },
@@ -1709,7 +1709,7 @@
    "lon": 28.642627,
    "lat": 43.963376,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "uvip",
    "node_dist_m": 9.2
   },
@@ -1723,7 +1723,7 @@
    "lon": 28.643624,
    "lat": 43.963183,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "a_e",
    "node_dist_m": 12.1
   },
@@ -1731,13 +1731,13 @@
    "id": "bar-13",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – Central Stage tree island",
+   "name": "Bar – insula cu copaci de la Central Stage",
    "x": 753.2,
    "y": 174.5,
    "lon": 28.645239,
    "lat": 43.964937,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "b_w",
    "node_dist_m": 20.6
   },
@@ -1745,13 +1745,13 @@
    "id": "bar-14",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – Central Stage south",
+   "name": "Bar – Central Stage sud",
    "x": 798.5,
    "y": 220.2,
    "lon": 28.645612,
    "lat": 43.96442,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "e_1",
    "node_dist_m": 22.6
   },
@@ -1759,13 +1759,13 @@
    "id": "bar-15",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – East promenade",
+   "name": "Bar – promenada est",
    "x": 817.5,
    "y": 274.5,
    "lon": 28.645639,
    "lat": 43.9639,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "e_2",
    "node_dist_m": 21.8
   },
@@ -1773,13 +1773,13 @@
    "id": "bar-16",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – Food ring",
+   "name": "Bar – inelul de mâncare",
    "x": 740.0,
    "y": 238.2,
    "lon": 28.644842,
    "lat": 43.964421,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "ring_c",
    "node_dist_m": 11.8
   },
@@ -1793,7 +1793,7 @@
    "lon": 28.644239,
    "lat": 43.964551,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "c_e2",
    "node_dist_m": 24.0
   },
@@ -1801,13 +1801,13 @@
    "id": "bar-18",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – Food ring south",
+   "name": "Bar – inelul de mâncare sud",
    "x": 773.0,
    "y": 286.8,
    "lon": 28.645058,
    "lat": 43.963913,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "ring_s",
    "node_dist_m": 23.0
   },
@@ -1821,7 +1821,7 @@
    "lon": 28.644224,
    "lat": 43.96385,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "d_w",
    "node_dist_m": 13.7
   },
@@ -1829,13 +1829,13 @@
    "id": "bar-20",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – South of food ring",
+   "name": "Bar – la sud de inelul de mâncare",
    "x": 759.5,
    "y": 310.0,
    "lon": 28.644809,
    "lat": 43.963748,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "ring_s",
    "node_dist_m": 24.4
   },
@@ -1843,13 +1843,13 @@
    "id": "bar-21",
    "type": "bar",
    "category": "bar",
-   "name": "Bar – East promenade south",
+   "name": "Bar – promenada est, sud",
    "x": 805.5,
    "y": 322.0,
    "lon": 28.645318,
    "lat": 43.963521,
    "capacity": 40,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "e_3",
    "node_dist_m": 16.4
   },
@@ -1864,7 +1864,7 @@
    "lat": 43.965193,
    "code": "1",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "padel_e",
    "node_dist_m": 19.2
   },
@@ -1879,7 +1879,7 @@
    "lat": 43.964961,
    "code": "2",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "sport_s",
    "node_dist_m": 13.1
   },
@@ -1894,7 +1894,7 @@
    "lat": 43.964675,
    "code": "3",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "ring_n",
    "node_dist_m": 17.0
   },
@@ -1909,7 +1909,7 @@
    "lat": 43.96383,
    "code": "4",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "ring_s",
    "node_dist_m": 26.1
   },
@@ -1924,7 +1924,7 @@
    "lat": 43.963653,
    "code": "5",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "e_2",
    "node_dist_m": 23.4
   },
@@ -1939,7 +1939,7 @@
    "lat": 43.964697,
    "code": "6",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "r_w",
    "node_dist_m": 16.9
   },
@@ -1954,7 +1954,7 @@
    "lat": 43.964678,
    "code": "7",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "r_w",
    "node_dist_m": 22.2
   },
@@ -1969,7 +1969,7 @@
    "lat": 43.964645,
    "code": "8",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 18.4
   },
@@ -1984,7 +1984,7 @@
    "lat": 43.964632,
    "code": "9",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 17.0
   },
@@ -1999,7 +1999,7 @@
    "lat": 43.964619,
    "code": "10",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 16.9
   },
@@ -2014,7 +2014,7 @@
    "lat": 43.964606,
    "code": "11",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 18.2
   },
@@ -2029,7 +2029,7 @@
    "lat": 43.964561,
    "code": "12",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 18.2
   },
@@ -2044,7 +2044,7 @@
    "lat": 43.964603,
    "code": "13",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 25.2
   },
@@ -2059,7 +2059,7 @@
    "lat": 43.964544,
    "code": "14",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 23.0
   },
@@ -2074,7 +2074,7 @@
    "lat": 43.964585,
    "code": "15",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 30.0
   },
@@ -2089,7 +2089,7 @@
    "lat": 43.964573,
    "code": "16",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_e2",
    "node_dist_m": 27.0
   },
@@ -2104,7 +2104,7 @@
    "lat": 43.964513,
    "code": "17",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_e2",
    "node_dist_m": 20.5
   },
@@ -2119,7 +2119,7 @@
    "lat": 43.964489,
    "code": "18",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_e2",
    "node_dist_m": 15.8
   },
@@ -2134,7 +2134,7 @@
    "lat": 43.964473,
    "code": "19",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "ring_n",
    "node_dist_m": 14.0
   },
@@ -2149,7 +2149,7 @@
    "lat": 43.96463,
    "code": "20",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "ring_n",
    "node_dist_m": 14.1
   },
@@ -2164,7 +2164,7 @@
    "lat": 43.96467,
    "code": "21",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "fc_n",
    "node_dist_m": 28.0
   },
@@ -2179,7 +2179,7 @@
    "lat": 43.964685,
    "code": "22",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "fc_n",
    "node_dist_m": 27.5
   },
@@ -2194,7 +2194,7 @@
    "lat": 43.964701,
    "code": "23",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "fc_n",
    "node_dist_m": 28.3
   },
@@ -2209,7 +2209,7 @@
    "lat": 43.964733,
    "code": "24",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "fc_n",
    "node_dist_m": 28.3
   },
@@ -2224,7 +2224,7 @@
    "lat": 43.964731,
    "code": "25",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 32.1
   },
@@ -2239,7 +2239,7 @@
    "lat": 43.964695,
    "code": "26",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "c_mid",
    "node_dist_m": 26.6
   },
@@ -2254,7 +2254,7 @@
    "lat": 43.964654,
    "code": "27",
    "capacity": 15,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "ring_n",
    "node_dist_m": 25.4
   },
@@ -2269,7 +2269,7 @@
    "lat": 43.965328,
    "code": "A",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "prom_w",
    "node_dist_m": 25.0
   },
@@ -2284,7 +2284,7 @@
    "lat": 43.965244,
    "code": "B",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "prom_1",
    "node_dist_m": 35.7
   },
@@ -2299,7 +2299,7 @@
    "lat": 43.964014,
    "code": "C",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "e_2",
    "node_dist_m": 31.5
   },
@@ -2307,14 +2307,14 @@
    "id": "partner-D",
    "type": "experience",
    "category": "partner",
-   "name": "Lidl (zip line start)",
+   "name": "Lidl (plecarea tirolianei)",
    "x": 537.0,
    "y": 240.0,
    "lon": 28.642395,
    "lat": 43.96495,
    "code": "D",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "lawn_n",
    "node_dist_m": 9.4
   },
@@ -2329,7 +2329,7 @@
    "lat": 43.964403,
    "code": "E",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "b_e",
    "node_dist_m": 11.0
   },
@@ -2344,7 +2344,7 @@
    "lat": 43.965114,
    "code": "F",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "rb_nw",
    "node_dist_m": 21.8
   },
@@ -2359,7 +2359,7 @@
    "lat": 43.963595,
    "code": "G",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "j_end",
    "node_dist_m": 13.2
   },
@@ -2374,7 +2374,7 @@
    "lat": 43.964961,
    "code": "H",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "lawn_nw",
    "node_dist_m": 28.9
   },
@@ -2382,14 +2382,14 @@
    "id": "partner-I",
    "type": "experience",
    "category": "partner",
-   "name": "Partner I (not in the official legend)",
+   "name": "Partener I (nu apare în legenda oficială)",
    "x": 463.8,
    "y": 226.2,
    "lon": 28.641565,
    "lat": 43.965266,
    "code": "I",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "rb_nw",
    "node_dist_m": 14.3
   },
@@ -2404,7 +2404,7 @@
    "lat": 43.965407,
    "code": "J",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "partners",
    "node_dist_m": 23.2
   },
@@ -2419,7 +2419,7 @@
    "lat": 43.965322,
    "code": "K",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "partners",
    "node_dist_m": 25.8
   },
@@ -2434,7 +2434,7 @@
    "lat": 43.965308,
    "code": "L",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "partners",
    "node_dist_m": 12.5
   },
@@ -2449,7 +2449,7 @@
    "lat": 43.965198,
    "code": "M",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "partners",
    "node_dist_m": 8.3
   },
@@ -2464,7 +2464,7 @@
    "lat": 43.965143,
    "code": "N",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "lawn_n",
    "node_dist_m": 14.7
   },
@@ -2479,7 +2479,7 @@
    "lat": 43.965077,
    "code": "O",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "lawn_n",
    "node_dist_m": 12.0
   },
@@ -2494,7 +2494,7 @@
    "lat": 43.965026,
    "code": "P",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "sport_s",
    "node_dist_m": 21.1
   },
@@ -2509,7 +2509,7 @@
    "lat": 43.965305,
    "code": "Q",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "partners",
    "node_dist_m": 21.9
   },
@@ -2524,7 +2524,7 @@
    "lat": 43.965213,
    "code": "R",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "sport_s",
    "node_dist_m": 27.6
   },
@@ -2539,7 +2539,7 @@
    "lat": 43.964394,
    "code": "S",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "j_c",
    "node_dist_m": 16.9
   },
@@ -2554,7 +2554,7 @@
    "lat": 43.964289,
    "code": "T",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "j_c",
    "node_dist_m": 19.4
   },
@@ -2569,7 +2569,7 @@
    "lat": 43.965408,
    "code": "U",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "partners",
    "node_dist_m": 15.3
   },
@@ -2584,7 +2584,7 @@
    "lat": 43.963813,
    "code": "U",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "e_2",
    "node_dist_m": 17.8
   },
@@ -2599,7 +2599,7 @@
    "lat": 43.964077,
    "code": "U",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "j_s",
    "node_dist_m": 19.7
   },
@@ -2614,7 +2614,7 @@
    "lat": 43.963984,
    "code": "V",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "v_s",
    "node_dist_m": 15.6
   },
@@ -2622,14 +2622,14 @@
    "id": "partner-W",
    "type": "experience",
    "category": "partner",
-   "name": "Partner W (not in the official legend)",
+   "name": "Partener W (nu apare în legenda oficială)",
    "x": 464.5,
    "y": 263.0,
    "lon": 28.641438,
    "lat": 43.964945,
    "code": "W",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "lawn_nw",
    "node_dist_m": 21.6
   },
@@ -2644,7 +2644,7 @@
    "lat": 43.964598,
    "code": "Y",
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "ring_n",
    "node_dist_m": 15.8
   },
@@ -2652,13 +2652,13 @@
    "id": "toilet-1",
    "type": "toilet",
    "category": "toilet",
-   "name": "Toilets – Berăria",
+   "name": "Toalete – Berăria",
    "x": 403.8,
    "y": 178.8,
    "lon": 28.641021,
    "lat": 43.965837,
    "capacity": 30,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "nw_c",
    "node_dist_m": 28.3
   },
@@ -2666,13 +2666,13 @@
    "id": "toilet-2",
    "type": "toilet",
    "category": "toilet",
-   "name": "Toilets – north promenade",
+   "name": "Toalete – promenada nord",
    "x": 732.5,
    "y": 150.0,
    "lon": 28.64508,
    "lat": 43.965205,
    "capacity": 30,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "prom_3",
    "node_dist_m": 14.6
   },
@@ -2680,13 +2680,13 @@
    "id": "toilet-3",
    "type": "toilet",
    "category": "toilet",
-   "name": "Toilets – Arena east",
+   "name": "Toalete – Arena est",
    "x": 696.8,
    "y": 372.0,
    "lon": 28.643824,
    "lat": 43.96338,
    "capacity": 30,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "a_e",
    "node_dist_m": 18.0
   },
@@ -2694,7 +2694,7 @@
    "id": "medical-hospital",
    "type": "service",
    "category": "medical",
-   "name": "Spital (field hospital)",
+   "name": "Spital",
    "x": 405.5,
    "y": 238.8,
    "lon": 28.640819,
@@ -2718,7 +2718,7 @@
     ]
    ],
    "capacity": 40,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "q_n",
    "node_dist_m": 34.9
   },
@@ -2726,13 +2726,13 @@
    "id": "medical-1",
    "type": "service",
    "category": "medical",
-   "name": "Caravana cu medici (first aid)",
+   "name": "Caravana cu medici (prim ajutor)",
    "x": 773.0,
    "y": 149.5,
    "lon": 28.645569,
    "lat": 43.965101,
    "capacity": 10,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "b_c",
    "node_dist_m": 35.9
   },
@@ -2740,13 +2740,13 @@
    "id": "medical-2",
    "type": "service",
    "category": "medical",
-   "name": "Caravana cu medici (first aid)",
+   "name": "Caravana cu medici (prim ajutor)",
    "x": 604.5,
    "y": 334.5,
    "lon": 28.642854,
    "lat": 43.963952,
    "capacity": 10,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "a_nw",
    "node_dist_m": 13.3
   },
@@ -2754,13 +2754,13 @@
    "id": "medical-3",
    "type": "service",
    "category": "medical",
-   "name": "Caravana cu medici (first aid)",
+   "name": "Caravana cu medici (prim ajutor)",
    "x": 810.0,
    "y": 350.5,
    "lon": 28.645265,
    "lat": 43.963262,
    "capacity": 10,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "e_3",
    "node_dist_m": 16.4
   },
@@ -2768,13 +2768,13 @@
    "id": "medical-4",
    "type": "service",
    "category": "medical",
-   "name": "Caravana cu medici (first aid)",
+   "name": "Caravana cu medici (prim ajutor)",
    "x": 809.2,
    "y": 392.5,
    "lon": 28.6451,
    "lat": 43.962901,
    "capacity": 10,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "e_4",
    "node_dist_m": 9.4
   },
@@ -2782,7 +2782,7 @@
    "id": "topup-1",
    "type": "service",
    "category": "service",
-   "name": "Top-up (cashless card)",
+   "name": "Top-up (încărcare card)",
    "x": 465.0,
    "y": 119.5,
    "lon": 28.641978,
@@ -2790,7 +2790,7 @@
    "code": "$",
    "subcategory": "topup",
    "capacity": 20,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "nw_top",
    "node_dist_m": 12.0
   },
@@ -2798,7 +2798,7 @@
    "id": "topup-2",
    "type": "service",
    "category": "service",
-   "name": "Top-up (cashless card)",
+   "name": "Top-up (încărcare card)",
    "x": 730.5,
    "y": 169.2,
    "lon": 28.644985,
@@ -2806,7 +2806,7 @@
    "code": "$",
    "subcategory": "topup",
    "capacity": 20,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "prom_3",
    "node_dist_m": 8.7
   },
@@ -2814,7 +2814,7 @@
    "id": "topup-3",
    "type": "service",
    "category": "service",
-   "name": "Top-up (cashless card)",
+   "name": "Top-up (încărcare card)",
    "x": 608.8,
    "y": 327.0,
    "lon": 28.642933,
@@ -2822,7 +2822,7 @@
    "code": "$",
    "subcategory": "topup",
    "capacity": 20,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "a_nw",
    "node_dist_m": 13.7
   },
@@ -2830,7 +2830,7 @@
    "id": "topup-4",
    "type": "service",
    "category": "service",
-   "name": "Top-up (cashless card)",
+   "name": "Top-up (încărcare card)",
    "x": 801.2,
    "y": 357.5,
    "lon": 28.645134,
@@ -2838,7 +2838,7 @@
    "code": "$",
    "subcategory": "topup",
    "capacity": 20,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "e_3",
    "node_dist_m": 20.0
   },
@@ -2846,7 +2846,7 @@
    "id": "topup-5",
    "type": "service",
    "category": "service",
-   "name": "Top-up (cashless card)",
+   "name": "Top-up (încărcare card)",
    "x": 815.8,
    "y": 239.2,
    "lon": 28.645749,
@@ -2854,7 +2854,7 @@
    "code": "$",
    "subcategory": "topup",
    "capacity": 20,
-   "capacity_basis": "queue estimate",
+   "capacity_basis": "estimare după coadă",
    "node": "lidl",
    "node_dist_m": 20.2
   },
@@ -2890,7 +2890,7 @@
    "id": "mai-1",
    "type": "service",
    "category": "service",
-   "name": "MAI (police point)",
+   "name": "MAI (punct de poliție)",
    "x": 452.5,
    "y": 152.5,
    "lon": 28.641705,
@@ -2904,7 +2904,7 @@
    "id": "mai-2",
    "type": "service",
    "category": "service",
-   "name": "MAI (police point)",
+   "name": "MAI (punct de poliție)",
    "x": 817.5,
    "y": 409.0,
    "lon": 28.645138,
@@ -2932,7 +2932,7 @@
    "id": "cups-1",
    "type": "service",
    "category": "service",
-   "name": "Sistem de garanție (cup return)",
+   "name": "Sistem de garanție (returnare pahare)",
    "x": 825.5,
    "y": 225.0,
    "lon": 28.645919,
@@ -2945,7 +2945,7 @@
    "id": "cups-2",
    "type": "service",
    "category": "service",
-   "name": "Sistem de garanție (cup return)",
+   "name": "Sistem de garanție (returnare pahare)",
    "x": 860.0,
    "y": 228.8,
    "lon": 28.64632,
@@ -2984,7 +2984,7 @@
    "id": "tickets-1",
    "type": "service",
    "category": "service",
-   "name": "Bilete (tickets)",
+   "name": "Bilete",
    "x": 821.2,
    "y": 465.5,
    "lon": 28.644972,
@@ -3010,7 +3010,7 @@
    "id": "vip-arena",
    "type": "service",
    "category": "service",
-   "name": "VIP zone – Arena",
+   "name": "Zonă VIP – Arena",
    "x": 691.2,
    "y": 388.8,
    "lon": 28.643695,
@@ -3036,7 +3036,7 @@
     ]
    ],
    "capacity": 300,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "a_e",
    "node_dist_m": 6.4
   },
@@ -3044,7 +3044,7 @@
    "id": "vip-uvip",
    "type": "service",
    "category": "service",
-   "name": "UVIP zone – Arena",
+   "name": "Zonă UVIP – Arena",
    "x": 601.2,
    "y": 390.0,
    "lon": 28.642609,
@@ -3070,7 +3070,7 @@
     ]
    ],
    "capacity": 150,
-   "capacity_basis": "estimate",
+   "capacity_basis": "estimare",
    "node": "a_w",
    "node_dist_m": 10.0
   },
@@ -3078,12 +3078,12 @@
    "id": "gate-NW",
    "type": "gate",
    "category": "gate",
-   "name": "Acces rapid – north-west gate",
+   "name": "Acces rapid – poarta nord-vest",
    "x": 390.5,
    "y": 126.2,
    "lon": 28.641057,
    "lat": 43.966327,
-   "description": "Entrance from the parking, bus station, train station and camping.",
+   "description": "Intrare dinspre parcare, stația de autobuz, gară și camping.",
    "node": "gate-NW",
    "node_dist_m": 0.0
   },
@@ -3091,12 +3091,12 @@
    "id": "gate-SE",
    "type": "gate",
    "category": "gate",
-   "name": "Acces rapid – south-east gate",
+   "name": "Acces rapid – poarta sud-est",
    "x": 831.2,
    "y": 442.0,
    "lon": 28.64518,
    "lat": 43.962414,
-   "description": "Entrance from Costinești town and Str. Henri Coandă.",
+   "description": "Intrare dinspre Costinești și Str. Henri Coandă.",
    "node": "gate-SE",
    "node_dist_m": 0.0
   },
@@ -3104,7 +3104,7 @@
    "id": "out-parking",
    "type": "outside",
    "category": "transport",
-   "name": "Parcare (parking)",
+   "name": "Parcare",
    "x": 175.0,
    "y": 65.0,
    "lon": 28.638694,
@@ -3116,7 +3116,7 @@
    "id": "out-bus",
    "type": "outside",
    "category": "transport",
-   "name": "Stație autobuz (bus station)",
+   "name": "Stație autobuz",
    "x": 307.5,
    "y": 90.0,
    "lon": 28.640194,
@@ -3140,7 +3140,7 @@
    "id": "out-train",
    "type": "outside",
    "category": "transport",
-   "name": "Gara Costinești (train station)",
+   "name": "Gara Costinești",
    "x": 346.2,
    "y": 472.5,
    "lon": 28.639236,
@@ -3152,7 +3152,7 @@
    "id": "out-town",
    "type": "outside",
    "category": "transport",
-   "name": "Costinești town",
+   "name": "Stațiunea Costinești",
    "x": 650.0,
    "y": 490.0,
    "lon": 28.642822,

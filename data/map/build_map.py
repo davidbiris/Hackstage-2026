@@ -89,20 +89,20 @@ def poly(*xy):
 # the finer map category used for colour, filters and the hover card.
 # --------------------------------------------------------------------------
 CATEGORIES = {
-    "stage":      {"label": "Stage", "type": "stage", "color": "#6b0f73"},
-    "experience": {"label": "Experience", "type": "experience", "color": "#7d1a87"},
+    "stage":      {"label": "Scenă", "type": "stage", "color": "#6b0f73"},
+    "experience": {"label": "Experiență", "type": "experience", "color": "#7d1a87"},
     "sport":      {"label": "Sport", "type": "experience", "color": "#7d1a87"},
     "music":      {"label": "Music spot", "type": "experience", "color": "#7d1a87"},
     "food":       {"label": "Food corner", "type": "food", "color": "#8a1f8f"},
-    "cafe":       {"label": "Cafe / bar", "type": "bar", "color": "#8a1f8f"},
+    "cafe":       {"label": "Cafenea / bar", "type": "bar", "color": "#8a1f8f"},
     "bar":        {"label": "Bar", "type": "bar", "color": "#7a1580"},
     "fashion":    {"label": "Fashion street", "type": "shop", "color": "#e5007e"},
-    "partner":    {"label": "Partner", "type": "experience", "color": "#e5007e"},
-    "toilet":     {"label": "Toilets", "type": "toilet", "color": "#e5007e"},
-    "medical":    {"label": "Medical", "type": "service", "color": "#4a1150"},
-    "service":    {"label": "Service", "type": "service", "color": "#4a1150"},
-    "gate":       {"label": "Gate", "type": "gate", "color": "#e5007e"},
-    "transport":  {"label": "Transport & parking", "type": "outside", "color": "#5b5b6b"},
+    "partner":    {"label": "Partener", "type": "experience", "color": "#e5007e"},
+    "toilet":     {"label": "Toalete", "type": "toilet", "color": "#e5007e"},
+    "medical":    {"label": "Punct medical", "type": "service", "color": "#4a1150"},
+    "service":    {"label": "Servicii", "type": "service", "color": "#4a1150"},
+    "gate":       {"label": "Poartă", "type": "gate", "color": "#e5007e"},
+    "transport":  {"label": "Transport și parcare", "type": "outside", "color": "#5b5b6b"},
     "camping":    {"label": "Camping", "type": "outside", "color": "#5b8a3c"},
 }
 
@@ -122,42 +122,42 @@ STAGE_AREAS = {
     "stage-C": poly((1695, 700), (1862, 700), (1862, 898), (1695, 898)),
     "stage-D": poly((2842, 1228), (2962, 1228), (2962, 1312), (2842, 1312)),
 }
-add("stage-A", "stage", "Nibiru Arena", 2590, 1510, "A", desc="Main stage, south of the site.")
-add("stage-B", "stage", "Nibiru Central Stage", 3135, 735, "B", desc="Second stage, north-east, faces the radial plaza.")
-add("stage-C", "stage", "Berăria Nibiru by Ursus", 1778, 790, "C", desc="Beer garden stage by the north-west gate.")
-add("stage-D", "stage", "The Fool Stand-up Comedy", 2902, 1270, "D", desc="Amphitheatre for stand-up comedy.")
+add("stage-A", "stage", "Nibiru Arena", 2590, 1510, "A", desc="Scena principală, în sudul incintei.")
+add("stage-B", "stage", "Nibiru Central Stage", 3135, 735, "B", desc="A doua scenă, în nord-est, cu fața spre piața radială.")
+add("stage-C", "stage", "Berăria Nibiru by Ursus", 1778, 790, "C", desc="Scena din grădina de bere, lângă poarta nord-vest.")
+add("stage-D", "stage", "The Fool Stand-up Comedy", 2902, 1270, "D", desc="Amfiteatru pentru stand-up comedy.")
 
 # ---- Experiences ---------------------------------------------------------
-add("exp-E", "experience", "Hype Play", 2985, 1560, "E", 600, "estimate: area x 0.5 p/m²",
+add("exp-E", "experience", "Hype Play", 2985, 1560, "E", 600, "estimare: suprafață x 0,5 pers./m²",
     area=poly((2850, 1372), (3120, 1372), (3120, 1760), (2850, 1760)))
-add("exp-F", "experience", "Parc de distracții", 2075, 545, "F", 500, "estimate",
-    desc="Amusement park: carousel, rides, swing ride.",
+add("exp-F", "experience", "Parc de distracții", 2075, 545, "F", 500, "estimare",
+    desc="Parc de distracții: carusel, carusel cu lanțuri și alte atracții.",
     area=poly((1955, 440), (2210, 440), (2210, 650), (1955, 650)))
-add("exp-G", "experience", "Muzeul Planetelor", 2240, 1345, "G", 1500, "estimate",
-    desc="Planet museum spread over the west lawn.")
-add("exp-H", "experience", "Roata panoramică", 2010, 890, "H", 120, "estimate")
-add("exp-I", "experience", "Nibiru Space Theatre", 2890, 1105, "I", 800, "estimate",
+add("exp-G", "experience", "Muzeul Planetelor", 2240, 1345, "G", 1500, "estimare",
+    desc="Muzeu al planetelor, întins pe peluza de vest.")
+add("exp-H", "experience", "Roata panoramică", 2010, 890, "H", 120, "estimare")
+add("exp-I", "experience", "Nibiru Space Theatre", 2890, 1105, "I", 800, "estimare",
     area=[[*pt(2890, 1105)], m(85)])
-add("exp-J", "experience", "Tiroliana Lidl", 2367, 1168, "J", 40, "queue estimate",
-    desc="Zip line; starts at the Lidl stand (D) by the lawn.")
-add("exp-K", "experience", "Internet cafe: Aryo Gaming / No Name Lounge", 3035, 1045, "K", 80, "estimate")
-add("exp-L", "experience", "Expo Reptile", 1977, 1102, "L", 80, "estimate")
-add("exp-M", "experience", "Soundwaves Tattoo", 3101, 1083, "M", 30, "estimate")
-add("exp-N", "experience", "Codițe Afro by Nazra", 2787, 974, "N", 20, "estimate")
+add("exp-J", "experience", "Tiroliana Lidl", 2367, 1168, "J", 40, "estimare după coadă",
+    desc="Tiroliană. Pornește de la standul Lidl (D), de lângă peluză.")
+add("exp-K", "experience", "Internet cafe: Aryo Gaming / No Name Lounge", 3035, 1045, "K", 80, "estimare")
+add("exp-L", "experience", "Expo Reptile", 1977, 1102, "L", 80, "estimare")
+add("exp-M", "experience", "Soundwaves Tattoo", 3101, 1083, "M", 30, "estimare")
+add("exp-N", "experience", "Codițe Afro by Nazra", 2787, 974, "N", 20, "estimare")
 
 # ---- Sport ---------------------------------------------------------------
-add("sport-O", "sport", "Teren de baschet by BT", 2312, 826, "O", 40, "estimate",
+add("sport-O", "sport", "Teren de baschet by BT", 2312, 826, "O", 40, "estimare",
     area=poly((2282, 795), (2352, 795), (2352, 870), (2282, 870)))
-add("sport-P", "sport", "Terenuri de padel by Lidl", 2415, 828, "P", 40, "estimate",
+add("sport-P", "sport", "Terenuri de padel by Lidl", 2415, 828, "P", 40, "estimare",
     area=poly((2372, 790), (2462, 790), (2462, 870), (2372, 870)))
-add("sport-Q", "sport", "Roller rink by Energy Games", 1748, 1012, "Q", 150, "estimate",
+add("sport-Q", "sport", "Roller rink by Energy Games", 1748, 1012, "Q", 150, "estimare",
     area=[[*pt(1748, 1005)], m(48)])
 
 # ---- Music spots ---------------------------------------------------------
-add("music-R", "music", "Eclipse Music Spot", 2642, 905, "R", 300, "estimate")
-add("music-S", "music", "Domeniile Mitroi", 2250, 618, "S", 200, "estimate")
-add("music-T", "music", "The Bus", 2100, 1010, "T", 250, "estimate")
-add("music-V", "music", "Piațeta Nibiru", 2800, 1127, "V", 400, "estimate")
+add("music-R", "music", "Eclipse Music Spot", 2642, 905, "R", 300, "estimare")
+add("music-S", "music", "Domeniile Mitroi", 2250, 618, "S", 200, "estimare")
+add("music-T", "music", "The Bus", 2100, 1010, "T", 250, "estimare")
+add("music-V", "music", "Piațeta Nibiru", 2800, 1127, "V", 400, "estimare")
 
 # ---- Food corner (numbers 1-48, purple) -----------------------------------
 FOOD = {
@@ -213,10 +213,10 @@ FOOD = {
 for n, (name, spots) in FOOD.items():
     for i, (x, y) in enumerate(spots):
         sfx = "" if i == 0 else "abc"[i]
-        desc = "Also a music spot (Pizza Mafia)." if n == 17 and i == 0 else None
+        desc = "Este și music spot (Pizza Mafia)." if n == 17 and i == 0 else None
         if len(spots) > 1:
-            desc = (desc + " " if desc else "") + f"One of {len(spots)} stands with this number on the map."
-        add(f"food-{n}{sfx}", "food", name, x, y, str(n), 25, "queue + seating estimate", desc)
+            desc = (desc + " " if desc else "") + f"Unul dintre cele {len(spots)} standuri cu acest număr pe hartă."
+        add(f"food-{n}{sfx}", "food", name, x, y, str(n), 25, "estimare după coadă și locuri", desc)
 
 # ---- Cafenea / bar (numbers 49-56) ----------------------------------------
 CAFE = {
@@ -232,26 +232,26 @@ CAFE = {
 for n, (name, spots) in CAFE.items():
     for i, (x, y) in enumerate(spots):
         sfx = "" if i == 0 else "abc"[i]
-        desc = f"One of {len(spots)} stands with this number on the map." if len(spots) > 1 else None
-        add(f"cafe-{n}{sfx}", "cafe", name, x, y, str(n), 25, "queue estimate", desc)
+        desc = f"Unul dintre cele {len(spots)} standuri cu acest număr pe hartă." if len(spots) > 1 else None
+        add(f"cafe-{n}{sfx}", "cafe", name, x, y, str(n), 25, "estimare după coadă", desc)
 
 # ---- Bars (cup icon) ------------------------------------------------------
 BARS = [
-    (2136, 552, "Parc de distracții"), (2210, 590, "North promenade west"),
-    (2286, 618, "Domeniile Mitroi"), (1680, 738, "Berăria, by the toilets"),
-    (1835, 733, "Berăria Nibiru"), (2310, 770, "Sport courts"),
-    (2255, 985, "Lawn north"), (2394, 1072, "Tiroliana / J strip north"),
-    (2360, 1296, "J strip south"), (2426, 1426, "UVIP north"),
+    (2136, 552, "Parc de distracții"), (2210, 590, "promenada nord, vest"),
+    (2286, 618, "Domeniile Mitroi"), (1680, 738, "Berăria, lângă toalete"),
+    (1835, 733, "Berăria Nibiru"), (2310, 770, "terenurile de sport"),
+    (2255, 985, "peluza nord"), (2394, 1072, "Tiroliana / aleea J nord"),
+    (2360, 1296, "aleea J sud"), (2426, 1426, "UVIP nord"),
     (2424, 1602, "UVIP Arena"), (2752, 1590, "VIP Arena"),
-    (3013, 698, "Central Stage tree island"), (3194, 881, "Central Stage south"),
-    (3270, 1098, "East promenade"), (2960, 953, "Food ring"),
-    (2760, 955, "Fashion street"), (3092, 1147, "Food ring south"),
-    (2847, 1252, "The Fool"), (3038, 1240, "South of food ring"),
-    (3222, 1288, "East promenade south"),
+    (3013, 698, "insula cu copaci de la Central Stage"), (3194, 881, "Central Stage sud"),
+    (3270, 1098, "promenada est"), (2960, 953, "inelul de mâncare"),
+    (2760, 955, "Fashion street"), (3092, 1147, "inelul de mâncare sud"),
+    (2847, 1252, "The Fool"), (3038, 1240, "la sud de inelul de mâncare"),
+    (3222, 1288, "promenada est, sud"),
 ]
 for i, (x, y, where) in enumerate(BARS, 1):
     vip = " (VIP)" if "VIP" in where else ""
-    add(f"bar-{i:02d}", "bar", f"Bar – {where}{vip}", x, y, None, 40, "queue estimate")
+    add(f"bar-{i:02d}", "bar", f"Bar – {where}{vip}", x, y, None, 40, "estimare după coadă")
 
 # ---- Fashion street (pink numbers 1-27) -----------------------------------
 FASHION = {
@@ -268,15 +268,15 @@ FASHION = {
     26: ("Grim", 2658, 920), 27: ("Miniso", 2783, 900),
 }
 for n, (name, x, y) in FASHION.items():
-    add(f"fashion-{n}", "fashion", name, x, y, str(n), 15, "estimate")
+    add(f"fashion-{n}", "fashion", name, x, y, str(n), 15, "estimare")
 
 # ---- Partners (pink letters) ----------------------------------------------
 PARTNERS = [
     ("A", "Ursus Cooler", 2230, 760), ("B", "Ursus Sports Bar", 2346, 763),
-    ("C", "Ursus Remix", 3270, 1045), ("D", "Lidl (zip line start)", 2148, 960),
+    ("C", "Ursus Remix", 3270, 1045), ("D", "Lidl (plecarea tirolianei)", 2148, 960),
     ("E", "Magazin Lidl", 3342, 843), ("F", "Coca-Cola", 1845, 978),
     ("G", "Glo Hilo Join the Circle", 2402, 1508), ("H", "BT", 1993, 1003),
-    ("I", "Partner I (not in the official legend)", 1855, 905),
+    ("I", "Partener I (nu apare în legenda oficială)", 1855, 905),
     ("J", "eMAG", 2005, 793), ("K", "Essence", 1987, 838), ("L", "Sprite", 2040, 828),
     ("M", "Bump App", 2108, 858), ("N", "Takis", 2080, 892), ("O", "Bumbu", 2153, 900),
     ("P", "Oppo", 2206, 907), ("Q", "Velo", 2168, 790),
@@ -284,51 +284,51 @@ PARTNERS = [
     ("S", "Jägermeister", 2413, 1135), ("T", "Stay Fit", 2425, 1180),
     ("U", "Red Bull", 2068, 773), ("U", "Red Bull", 3270, 1138), ("U", "Red Bull", 2418, 1280),
     ("V", "Kent", 2847, 1190),
-    ("W", "Partner W (not in the official legend)", 1858, 1052),
+    ("W", "Partener W (nu apare în legenda oficială)", 1858, 1052),
     ("Y", "Promotors", 2922, 883),
 ]
 seen = {}
 for code, name, x, y in PARTNERS:
     k = seen.get(code, 0)
     seen[code] = k + 1
-    add(f"partner-{code}{'' if k == 0 else 'abc'[k]}", "partner", name, x, y, code, 40, "estimate")
+    add(f"partner-{code}{'' if k == 0 else 'abc'[k]}", "partner", name, x, y, code, 40, "estimare")
 
 # ---- Facilities -------------------------------------------------------------
-add("toilet-1", "toilet", "Toilets – Berăria", 1615, 715, None, 30, "queue estimate")
-add("toilet-2", "toilet", "Toilets – north promenade", 2930, 600, None, 30, "queue estimate")
-add("toilet-3", "toilet", "Toilets – Arena east", 2787, 1488, None, 30, "queue estimate")
-add("medical-hospital", "medical", "Spital (field hospital)", 1622, 955, None, 40, "estimate",
+add("toilet-1", "toilet", "Toalete – Berăria", 1615, 715, None, 30, "estimare după coadă")
+add("toilet-2", "toilet", "Toalete – promenada nord", 2930, 600, None, 30, "estimare după coadă")
+add("toilet-3", "toilet", "Toalete – Arena est", 2787, 1488, None, 30, "estimare după coadă")
+add("medical-hospital", "medical", "Spital", 1622, 955, None, 40, "estimare",
     area=poly((1555, 870), (1690, 870), (1690, 1040), (1555, 1040)))
 for i, (x, y) in enumerate([(3092, 598), (2418, 1338), (3240, 1402), (3237, 1570)], 1):
-    add(f"medical-{i}", "medical", "Caravana cu medici (first aid)", x, y, None, 10, "estimate")
+    add(f"medical-{i}", "medical", "Caravana cu medici (prim ajutor)", x, y, None, 10, "estimare")
 for i, (x, y) in enumerate([(1860, 478), (2922, 677), (2435, 1308), (3205, 1430), (3263, 957)], 1):
-    add(f"topup-{i}", "service", "Top-up (cashless card)", x, y, "$", 20, "queue estimate", sub="topup")
+    add(f"topup-{i}", "service", "Top-up (încărcare card)", x, y, "$", 20, "estimare după coadă", sub="topup")
 add("atm-1", "service", "ATM", 1985, 625, "ATM", sub="atm")
 add("atm-2", "service", "ATM", 3220, 1527, "ATM", sub="atm")
-add("mai-1", "service", "MAI (police point)", 1810, 610, "MAI", sub="police")
-add("mai-2", "service", "MAI (police point)", 3270, 1636, "MAI", sub="police")
+add("mai-1", "service", "MAI (punct de poliție)", 1810, 610, "MAI", sub="police")
+add("mai-2", "service", "MAI (punct de poliție)", 3270, 1636, "MAI", sub="police")
 add("help-1", "service", "Help desk", 3255, 987, "i", sub="help")
-add("cups-1", "service", "Sistem de garanție (cup return)", 3302, 900, None, sub="cups")
-add("cups-2", "service", "Sistem de garanție (cup return)", 3440, 915, None, sub="cups")
+add("cups-1", "service", "Sistem de garanție (returnare pahare)", 3302, 900, None, sub="cups")
+add("cups-2", "service", "Sistem de garanție (returnare pahare)", 3440, 915, None, sub="cups")
 add("locker-1", "service", "Locker – Fanbox", 1690, 580, None, sub="locker")
 add("locker-2", "service", "Locker – Fanbox", 3190, 1840, None, sub="locker")
-add("tickets-1", "service", "Bilete (tickets)", 3285, 1862, None, sub="tickets")
+add("tickets-1", "service", "Bilete", 3285, 1862, None, sub="tickets")
 add("sexshop-1", "service", "Sex shop by Love Beach", 2995, 1227, None, sub="shop")
-add("vip-arena", "service", "VIP zone – Arena", 2765, 1555, "VIP", 300, "estimate", sub="vip",
+add("vip-arena", "service", "Zonă VIP – Arena", 2765, 1555, "VIP", 300, "estimare", sub="vip",
     area=poly((2728, 1500), (2805, 1500), (2805, 1612), (2728, 1612)))
-add("vip-uvip", "service", "UVIP zone – Arena", 2405, 1560, "UVIP", 150, "estimate", sub="vip",
+add("vip-uvip", "service", "Zonă UVIP – Arena", 2405, 1560, "UVIP", 150, "estimare", sub="vip",
     area=poly((2368, 1528), (2442, 1528), (2442, 1602), (2368, 1602)))
 
 # ---- Gates and the outside world ---------------------------------------------
-add("gate-NW", "gate", "Acces rapid – north-west gate", 1562, 505, None, None, None,
-    "Entrance from the parking, bus station, train station and camping.")
-add("gate-SE", "gate", "Acces rapid – south-east gate", 3325, 1768, None, None, None,
-    "Entrance from Costinești town and Str. Henri Coandă.")
-add("out-parking", "transport", "Parcare (parking)", 700, 260)
-add("out-bus", "transport", "Stație autobuz (bus station)", 1230, 360)
+add("gate-NW", "gate", "Acces rapid – poarta nord-vest", 1562, 505, None, None, None,
+    "Intrare dinspre parcare, stația de autobuz, gară și camping.")
+add("gate-SE", "gate", "Acces rapid – poarta sud-est", 3325, 1768, None, None, None,
+    "Intrare dinspre Costinești și Str. Henri Coandă.")
+add("out-parking", "transport", "Parcare", 700, 260)
+add("out-bus", "transport", "Stație autobuz", 1230, 360)
 add("out-heliport", "transport", "Heliport", 770, 400)
-add("out-train", "transport", "Gara Costinești (train station)", 1385, 1890)
-add("out-town", "transport", "Costinești town", 2600, 1960)
+add("out-train", "transport", "Gara Costinești", 1385, 1890)
+add("out-town", "transport", "Stațiunea Costinești", 2600, 1960)
 add("out-camping", "camping", "Camping", 2000, 200)
 add("checkin-bus", "service", "Check-in", 1300, 330, None, sub="checkin")
 
@@ -590,7 +590,7 @@ def main():
         if p["id"] in STAGE_AREAS:
             a = area_m2(STAGE_AREAS[p["id"]])
             rec["area_m2"] = round(a)
-            cap, basis = int(round(a * 2, -2)), "audience area x 2 people/m²"
+            cap, basis = int(round(a * 2, -2)), "suprafața publicului x 2 persoane/m²"
             rec["footprint"] = STAGE_AREAS[p["id"]]
         elif p["area"] is not None:
             if isinstance(p["area"][1], (int, float)):
