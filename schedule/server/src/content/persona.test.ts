@@ -380,7 +380,7 @@ describe('Wrapped reveal messages', () => {
       assert.ok(reveals.filter((c) => c.props.category === 'festival').length <= 2, uid)
       assert.equal(typeof w.cards[0].props.line, 'string')
       assert.equal(typeof w.cards.at(-1)!.props.line, 'string')
-      assert.deepEqual(w.cards.at(-1)!.props.buttons, ['Vezi clipurile tale', 'Ne vedem data viitoare'])
+      assert.deepEqual(w.cards.at(-1)!.props.buttons, ['Vezi highlights', 'Ne vedem data viitoare'])
 
       // Numbers recomputed here from the confirmed sets and the moments.
       const mine = confirmedSets(db, cd, uid)

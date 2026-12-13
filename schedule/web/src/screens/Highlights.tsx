@@ -21,8 +21,8 @@ export default function Highlights() {
         {items.map((it) => <Item key={it.id} item={it} sound={sound} onToggle={() => setSound((s) => !s)} />)}
         {q.data && items.length === 0 && (
           <div className="h-full flex flex-col justify-center px-8">
-            <div className="font-head text-[24px]">Încă nu sunt clipuri</div>
-            <p className="mt-2 text-[15px]" style={{ color: 'var(--text-2)' }}>Clipurile apar aici după ce le aprobă organizatorul.</p>
+            <div className="font-head text-[24px]">Încă nu sunt highlights</div>
+            <p className="mt-2 text-[15px]" style={{ color: 'var(--text-2)' }}>Clipurile serii apar aici după ce le aprobă organizatorul.</p>
           </div>
         )}
         {!q.data && <div className="pt-28 px-5"><StateBox loading={q.loading} error={q.error} onRetry={q.refetch} /></div>}

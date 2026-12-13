@@ -172,7 +172,7 @@ function SummaryCard({ card }: CardProps) {
   )
 }
 
-/** Buttons by position: the first opens the clips feed ("Vezi clipurile tale"), the second closes. */
+/** Buttons by position: the first opens the clips feed ("Vezi highlights"), the second closes. */
 function OutroCard({ card, onHighlights, onClose }: CardProps) {
   const p = card.props
   const [first, second] = (p.buttons ?? []) as string[]

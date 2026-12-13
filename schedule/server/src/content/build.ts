@@ -294,7 +294,7 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
   // The web matches the outro buttons by position: the first opens the clips feed, the second closes.
   cards.push({
     type: 'outro', duration_ms: 0, palette: 'outro',
-    props: { title: `Asta a fost ${festival.name}`, line: reveals.closing?.lines.join(' ') ?? null, line_id: reveals.closing?.template_id ?? null, buttons: ['Vezi clipurile tale', 'Ne vedem data viitoare'] },
+    props: { title: `Asta a fost ${festival.name}`, line: reveals.closing?.lines.join(' ') ?? null, line_id: reveals.closing?.template_id ?? null, buttons: ['Vezi highlights', 'Ne vedem data viitoare'] },
   })
   return { user_id: user.id, scope: 'festival', locale: 'ro', cards, share: { summary_png: null } }
 }

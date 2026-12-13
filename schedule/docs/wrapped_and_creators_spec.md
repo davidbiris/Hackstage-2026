@@ -29,7 +29,7 @@ Patterns seen in the 2026 Spotify Wrapped flow, and what each becomes here:
 | **Big grid of covers** ("3,327 songs kept you company") | Shows volume visually | "21 de artiști ți-au ținut companie": grid of the artists' photos from the lineup, the user's top ones lit up |
 | **Archetype with a 3D object** ("Your sound status", "You and your music had chemistry") | Identity, the thing people post | "Statusul tău de festival": the persona with its own object (see section 4) and the declared-vs-revealed twist |
 | **"Oh, and one more thing"** bonus | A second peak after you think it is over | "Oh, și încă ceva": your gașcă (who you shared most sets with) or "tu vs. festivalul" |
-| **End card with a call to action** ("That's all for this year", playlist, Listen, swipe up) | Ends with somewhere to go | "Asta a fost {festival_name}" + share card + "Vezi clipurile tale" + "Ne vedem data viitoare" |
+| **End card with a call to action** ("That's all for this year", playlist, Listen, swipe up) | Ends with somewhere to go | "Asta a fost {festival_name}" + share card + "Vezi highlights" + "Ne vedem data viitoare" |
 | **Feed of editorial video clips after the story** (artist clip, short editorial caption, Follow, share) | Keeps people watching after Wrapped ends | The **organizer's highlight clips** from the Creators tab, as a vertical feed with the organizer's captions and an "Ai fost aici" badge on moments the user confirmed |
 | **Wrapped Party** (compare with friends) | Social, brings friends in | **Wrapped Gașca**: compare with your friends (P1) |
 | **Global lists** (Top Artists of 2026 Global, 2026 in Music) | Context for your personal numbers | "{festival_name} în cifre": top artists by crowd, biggest moments, from the organizer data |
@@ -64,7 +64,7 @@ Cards in order. Each card has a background style, an animation, an optional soun
 | 14 | `gasca` (P1) or `vs_festival` | Gașca: "Ai împărțit {6} seturi cu {friend_1} și {friend_2}" + their avatars. If no friends: "Ai văzut mai multe seturi decât {78}% dintre cei de la festival." | friends' confirmed attendance, or a percentile over all users | — |
 | 15 | `festival` | "{festival_name} a avut {N} momente de vârf. Cel mai mare: {count} de oameni la {artist}." | festival-wide moments (same data as the Creators tab) | Short reel montage |
 | 16 | `summary` | Share card: name, persona, 4 numbers, top 3 artists, "Momentul meu: {artist} {time}" | everything above | Static design, the card people post |
-| 17 | `outro` | "Asta a fost {festival_name}" · a closing reveal line · buttons "Vezi clipurile tale" · "Ne vedem data viitoare" | — | Leads into the highlights feed |
+| 17 | `outro` | "Asta a fost {festival_name}" · a closing reveal line · buttons "Vezi highlights" · "Ne vedem data viitoare" | — | Leads into the highlights feed |
 
 Card rules:
 - **One idea per card.** At most one big number and two short lines.

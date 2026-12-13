@@ -51,7 +51,7 @@ export default function Home() {
         {clips > 0 && (
           <button onClick={() => go('highlights')} className="flex items-center gap-3 px-4 text-left active:opacity-80"
             style={{ minHeight: 56, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-card)' }}>
-            <span className="flex-1 min-w-0 text-[16px] font-semibold">Clipurile tale</span>
+            <span className="flex-1 min-w-0 text-[16px] font-semibold">Highlights</span>
             <span className="text-[14px] tabular-nums" style={{ color: 'var(--text-2)' }}>{count(clips, 'clip', 'clipuri')}</span>
             <ChevronRight size={20} className="shrink-0" color="var(--text-2)" />
           </button>
