@@ -9,10 +9,10 @@
     "artist_id": "Our artist id (data/lineup/artists.json).",
     "recording_start_ts": "Festival-clock time at second 0 of the RECORDING (the source file, not the set), HH:MM:SS or HH:MM. Clip times in clips.json are seconds in the recording, so moment time = recording_start_ts + clip middle; times after midnight roll over (23:20:00 + 50 min = 00:10).",
     "crowd_size": "Official crowd figure for the whole set (the number shown in Creators and Wrapped for every clip of it). null = each clip takes the measured count at its own time from counts_file; when that has nothing within 10 minutes, the clip has no crowd figure.",
-    "counts_file": "Measured crowd numbers per artist, relative to the repo root. Set to Marius's anomaly-detection/wrapped/main_stage_audience.json: the people his cameras counted at the main stage during each set (written by `python -m live.zones`). Each clip takes the number at its own time, on a straight line from the set's at_start to its at_end. Other accepted layouts (a series per artist, a flat list): schedule/contracts/artist_crowd.example.json. If the file is missing, clips have no crowd figure; they switch by themselves when it appears or changes (re-read within 2 seconds)."
+    "counts_file": "Measured crowd numbers per artist, relative to the repo root. Set to schedule/contracts/arena_audience.json: the people Live ops' cameras counted at Nibiru Arena during every set David's lineup puts there, written by schedule/server/scripts/arena_audience.py from Marius's camera model (it covers all seven filmed acts; anomaly-detection/wrapped/main_stage_audience.json covers only the three sets cameras.json names). Sets before the cameras start have no figure. Each clip takes the number at its own time, on a straight line from the set's at_start to its at_end. Other accepted layouts (a series per artist, a flat list): schedule/contracts/artist_crowd.example.json. If the file is missing, clips have no crowd figure; they switch by themselves when it appears or changes (re-read within 2 seconds)."
   },
   "data_dir": "crowd-analysis/app_export",
-  "counts_file": "anomaly-detection/wrapped/main_stage_audience.json",
+  "counts_file": "schedule/contracts/arena_audience.json",
   "sets": [
     {
       "set_dir": "hackstage-fest-2026/nusha",

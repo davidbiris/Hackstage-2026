@@ -1,6 +1,6 @@
 // "Prezența serii" inside Creators > În cifre: the night's attendance as GET /api/admin/attendance
-// aggregates it. The day, the sets and the visits come from David's simulated day; the
-// main stage counted by Marius's cameras is shown apart, because his day is a bigger one.
+// aggregates it. The day, the sets and the visits come from David's simulated day; Nibiru Arena as
+// Live ops' cameras counted it is shown apart, every set of it, because that day is a bigger one.
 import { attendanceWrap } from '../api'
 import { Notice, Panel, usePoll } from '../overview/common'
 import { HBars, Tile, shortDate } from '../public/Bars'
@@ -87,8 +87,8 @@ export default function Attendance() {
 
       <div className="grid gap-5 grid-cols-1 min-[1200px]:grid-cols-2 items-start">
         {a.camera && (
-          <Panel title="Scena principală, numărată de camere"
-            note={<>Oamenii numărați de camerele Live ops la scena principală în timpul fiecărui set{a.camera.attendees !== null && <>, într-o zi cu {fmtNum(a.camera.attendees)} de participanți</>}. E altă zi decât ziua simulată, deci cifrele nu se compară cu cele de mai sus.</>}>
+          <Panel title="Nibiru Arena, numărată de Live ops"
+            note={<>Cei mai mulți oameni numărați de camere în timpul fiecărui set{a.camera.attendees !== null && <>, într-o zi cu {fmtNum(a.camera.attendees)} de participanți</>}. E altă zi decât ziua simulată, deci cifrele nu se compară cu cele de mai sus.{a.camera.counting_since && <> Camerele numără de la {hhmm(a.camera.counting_since)}.</>}</>}>
             <table className="w-full text-[14px]" style={{ borderCollapse: 'collapse' }}>
               <thead><tr className="text-left text-[13px]" style={{ color: 'var(--text-2)' }}>
                 <th className="font-semibold py-1.5 pr-3">Artist</th>
@@ -99,9 +99,13 @@ export default function Attendance() {
               <tbody>{a.camera.sets.map((s) => (
                 <tr key={`${s.artist}-${s.start}`} style={{ borderTop: '1px solid var(--border)' }}>
                   <td className="py-2 pr-3 font-semibold">{s.artist}</td>
-                  <td className="py-2 pr-3 tabular-nums">{hhmm(s.start)}–{hhmm(s.end)}</td>
-                  <td className="py-2 pr-3 text-right tabular-nums font-semibold">{fmtNum(s.people)}</td>
-                  <td className="py-2 text-right tabular-nums">{s.average !== null ? fmtNum(s.average) : '–'}</td>
+                  <td className="py-2 pr-3 tabular-nums">
+                    {hhmm(s.start)}–{hhmm(s.end)}
+                    {s.from && <span className="block text-[13px]" style={{ color: 'var(--text-2)' }}>numărat de la {hhmm(s.from)}</span>}
+                    {s.people === null && <span className="block text-[13px]" style={{ color: 'var(--text-2)' }}>înainte să pornească camerele</span>}
+                  </td>
+                  <td className="py-2 pr-3 text-right tabular-nums font-semibold">{s.people !== null ? fmtNum(s.people) : dash}</td>
+                  <td className="py-2 text-right tabular-nums">{s.average !== null ? fmtNum(s.average) : dash}</td>
                 </tr>
               ))}</tbody>
             </table>

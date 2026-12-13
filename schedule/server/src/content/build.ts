@@ -123,7 +123,10 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
 
   // The user's confirmed moment with the highest count (moments without a figure come last).
   const confirmedSlots = new Set(confirmed.map((r) => r.slot_id))
-  const moments = cd.moments()
+  // Crowd figures and moments only from the counted stage (Nibiru Arena, where the clips were filmed and Live ops
+  // counts): a moment on another stage has no measured crowd behind it. Without a clip map, all of them.
+  const counted = cd.countedStages()
+  const moments = cd.moments().filter((m) => !counted.size || counted.has(m.poi_id))
   const items = contentItems(db, cd)
   const byCrowd = (a: Moment, b: Moment) => crowdOf(b) - crowdOf(a) || a.night - b.night || clock(a.ts) - clock(b.ts)
   const biggest = moments.filter((m) => confirmedSlots.has(m.slot_id)).sort(byCrowd)[0] as Moment | undefined

@@ -184,6 +184,11 @@ export class ContentData {
   /** True when the content item is one of David's clips marked blocked_rights (internal testing only). */
   rightsBlocked(contentId: string) { return this.crowdAnalysis().rightsBlocked.has(contentId) }
 
+  /** The stages whose crowd is counted: where the clip map's sets were filmed (Nibiru Arena, Live ops' camera stage). Empty without a map. */
+  countedStages(): Set<string> {
+    const sets = Array.isArray(this.caMap().sets) ? this.caMap().sets! : []
+    return new Set(sets.map((s) => s.poi_id).filter(Boolean))
+  }
   /** Fixture moments, except those of slots that have real moments, plus the real ones. */
   moments(): Moment[] {
     const ca = this.crowdAnalysis()

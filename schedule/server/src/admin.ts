@@ -230,8 +230,10 @@ export function forecastTotals(cd: ContentData) {
 // ---------- attendance wrap (the night's attendance, aggregated) ----------
 
 type RawForecastDay = { people_through_gates?: number; bin_minutes?: number }
-type CameraAudience = { sets?: { artist?: string; artist_id?: string; start?: string; end?: string; people?: number | null; average?: number | null }[] }
-type CamerasFile = { start?: { time?: string; attendees?: number } }
+type CameraAudience = {
+  counting_since?: string; attendees?: number
+  sets?: { artist?: string; artist_id?: string; start?: string; end?: string; set_start?: string; set_end?: string; people?: number | null; average?: number | null }[]
+}
 
 /** Place types counted as "visits" in the wrap, with their Romanian names. */
 const VISIT_TYPES: [string, string][] = [['bar', 'Baruri'], ['food', 'Mâncare'], ['toilet', 'Toalete'], ['experience', 'Experiențe']]
@@ -241,9 +243,10 @@ const VISIT_TYPES: [string, string][] = [['bar', 'Baruri'], ['food', 'Mâncare']
  * - `day`, `stages`, `sets`, `places`: David's forecast of the simulated day (people per place every few
  *   minutes). A set's audience is the people at its stage while it plays; visits are the people who arrived
  *   at a place, summed over the day.
- * - `camera`: Marius's camera-counted main stage (anomaly-detection/wrapped/main_stage_audience.json, the
- *   clip map's counts_file) and the size of his camera day (anomaly-detection/cameras.json). His day is a
- *   bigger day than the forecast's, so those numbers stand on their own.
+ * - `camera`: Nibiru Arena as Live ops' cameras counted it, every set of it (schedule/contracts/arena_audience.json,
+ *   the clip map's counts_file), with the size of the camera day. That day is a bigger one than the
+ *   forecast's, so those numbers stand on their own. A set before the cameras start has `people: null`;
+ *   `from` is when measuring began for a set that started before then.
  * `post_ro` is a short Romanian post from the forecast day, from a fixed template.
  */
 export function attendanceWrap(cd: ContentData) {
@@ -289,17 +292,22 @@ export function attendanceWrap(cd: ContentData) {
     return { type, label, places: rows.length, visits: total, busiest: rows[0] && rows[0][1] > 0 ? { poi_id: rows[0][0], name: poi.get(rows[0][0])!.name, visits: rows[0][1] } : null }
   }).filter((x) => x.places > 0)
 
-  // Marius's cameras: the counted sets, and the size of the day they were counted on.
-  let camera: { attendees: number | null; counting_since: string | null; sets: { artist: string; start: string; end: string; people: number; average: number | null }[] } | null = null
+  // Live ops' cameras at Nibiru Arena: every set there, measured or not, and the size of the day they counted.
+  type CameraSet = { artist: string; start: string; end: string; from: string | null; people: number | null; average: number | null }
+  let camera: { attendees: number | null; counting_since: string | null; sets: CameraSet[] } | null = null
   const countsFile = cd.caCountsFile()
   if (countsFile) {
-    let aud: CameraAudience | null = null, cams: CamerasFile | null = null
+    let aud: CameraAudience | null = null
     try { aud = cd.json<CameraAudience | null>(countsFile, null) } catch { aud = null }
-    try { cams = cd.json<CamerasFile | null>(path.resolve(path.dirname(countsFile), '..', 'cameras.json'), null) } catch { cams = null }
-    const rows = (aud?.sets ?? []).filter((s) => typeof s.people === 'number' && s.start && s.end).map((s) => ({
-      artist: s.artist ?? (s.artist_id ? cd.artist(s.artist_id).name : ''), start: s.start!, end: s.end!, people: s.people!, average: typeof s.average === 'number' ? s.average : null,
-    }))
-    if (rows.length) camera = { attendees: typeof cams?.start?.attendees === 'number' ? cams.start.attendees : null, counting_since: cams?.start?.time ?? null, sets: rows }
+    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+    const rows: CameraSet[] = (aud?.sets ?? []).filter((s) => (s.set_start ?? s.start) && (s.set_end ?? s.end)).map((s) => {
+      const start = (s.set_start ?? s.start)!, people = num(s.people)
+      return {
+        artist: s.artist ?? (s.artist_id ? cd.artist(s.artist_id).name : ''), start, end: (s.set_end ?? s.end)!,
+        from: people !== null && s.start && s.start !== start ? s.start : null, people, average: num(s.average),
+      }
+    })
+    if (rows.some((r) => r.people !== null)) camera = { attendees: num(aud?.attendees), counting_since: aud?.counting_since ?? null, sets: rows }
   }
 
   const gates = typeof raw?.people_through_gates === 'number' ? raw.people_through_gates : null

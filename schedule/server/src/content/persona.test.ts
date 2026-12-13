@@ -389,16 +389,18 @@ describe('Wrapped reveal messages', () => {
       const slots = cd.slotIndex()
       const stages = new Set(mine.map((r) => slots.get(r.slot_id)!.stage_id)).size
       const mySlots = new Set(mine.map((r) => r.slot_id))
-      const momentsMine = cd.moments().filter((m) => mySlots.has(m.slot_id)).length
+      // The Wrapped counts only the moments at the counted stage (Nibiru Arena).
+      const arena = cd.moments().filter((m) => cd.countedStages().has(m.poi_id))
+      const momentsMine = arena.filter((m) => mySlots.has(m.slot_id)).length
       for (const c of reveals) {
         const text = (c.props.lines as string[]).join(' ')
         const id = c.props.template_id as string
         if (id.startsWith('b_stages')) assert.ok(text.includes(`${stages} din ${cd.stageIds().length} scene`), `${uid} ${id}: ${text}`)
-        const total = roCountN(cd.moments().length, 'moment', 'momente')
+        const total = roCountN(arena.length, 'moment', 'momente')
         if (id === 'c_overview_1' || id === 'c_overview_2') assert.ok(text.startsWith(total) || text.includes(`a avut ${total}`), `${uid} ${id}: ${text}`)
         if (id.startsWith('c_overview_')) assert.ok(text.includes(total) && new RegExp(`la ${momentsMine}( dintre ele)?\\.$`).test(text), `${uid} ${id}: ${text}`)
         for (const num of text.match(/\d+(?:[.,]\d+)*/g) ?? []) {
-          const allowed = [mine.length, stages, cd.stageIds().length, momentsMine, cd.moments().length, ...cd.moments().map((m) => m.count ?? -1), 2026]
+          const allowed = [mine.length, stages, cd.stageIds().length, momentsMine, arena.length, ...arena.map((m) => m.count ?? -1), 2026]
           const val = Number(num.replace(/\./g, '').replace(',', '.'))
           const hours = w.cards.find((x) => x.type === 'big_number')?.props.value as number | undefined
           assert.ok(allowed.includes(val) || val === hours || mine.length >= val, `${uid} ${id}: ${num} not from the data (${text})`)

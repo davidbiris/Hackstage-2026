@@ -121,19 +121,23 @@ describe('measured counts per artist over time (counts_file)', () => {
     assert.equal(pts.some((p) => p.artist === 'Nobody'), false)
   })
 
-  test("the repo's map reads Marius's main_stage_audience.json for the sets his cameras counted; the others have no crowd figure", () => {
+  test("the repo's map reads Live ops' Nibiru Arena counts (arena_audience.json); clips the cameras did not see have no crowd figure", () => {
     const real = new ContentData(ds)
     const file = real.caCountsFile()
     assert.ok(file && fs.existsSync(file), 'counts_file exists')
-    const audience = JSON.parse(fs.readFileSync(file!, 'utf8')) as { sets: { artist_id: string; at_start: number; at_end: number }[] }
+    type Row = { artist_id: string; start: string; end: string; people: number | null; at_start: number | null; at_end: number | null }
+    const audience = JSON.parse(fs.readFileSync(file!, 'utf8')) as { sets: Row[] }
     const camera = real.moments().filter((m) => m.source === 'camera')
     assert.ok(camera.length > 0)
-    assert.ok(camera.some((m) => audience.sets.some((x) => x.artist_id === m.artist_id)), 'at least one counted set has clips')
+    assert.ok(camera.some((m) => audience.sets.some((x) => x.artist_id === m.artist_id && x.people !== null)), 'at least one counted set has clips')
+    // Measured window in festival minutes: a clip more than MAX_COUNT_GAP_MIN outside it has no figure.
+    const fm = (ts: string) => { const [h, mi] = ts.split(':').map(Number); const x = h * 60 + mi; return x < 12 * 60 ? x + 1440 : x }
     for (const m of camera) {
-      const s = audience.sets.find((x) => x.artist_id === m.artist_id)
-      if (!s) { assert.deepEqual([m.count, m.count_source], [null, undefined], `${m.id}: not counted by the cameras`); continue }
+      const s = audience.sets.find((x) => x.artist_id === m.artist_id && x.people !== null)
+      const outside = s && (fm(m.ts) < fm(s.start) - 10 || fm(m.ts) > fm(s.end) + 10)
+      if (!s || outside) { assert.deepEqual([m.count, m.count_source], [null, undefined], `${m.id}: not counted by the cameras`); continue }
       assert.equal(m.count_source, 'measured')
-      assert.ok(m.count !== null && m.count >= Math.min(s.at_start, s.at_end) && m.count <= Math.max(s.at_start, s.at_end), `${m.id}: ${m.count}`)
+      assert.ok(m.count !== null && m.count >= Math.min(s.at_start!, s.at_end!) && m.count <= Math.max(s.at_start!, s.at_end!), `${m.id}: ${m.count}`)
     }
   })
 

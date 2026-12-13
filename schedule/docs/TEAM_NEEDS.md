@@ -51,6 +51,8 @@ Code that reads names still works: `"VIP" in name` matches the same five places,
 - The NUSHA clip shows a real festival logo.
 - Captions from David's clipper contain emoji.
 - All 12 simulated attendees get the persona "Front-Row Fan".
+- Marius and David: with lineup v3 Live ops counts up to 36,163 people at Nibiru Arena (Playboi Carti), above the 30,000 that Nibiru publishes as its capacity. The starting crowd at 22:45 comes from David's forecast on a 155,000-person day. The app shows the counts as they are (`schedule/contracts/arena_audience.json`, rewritten by `schedule/server/scripts/arena_audience.py`).
+- Marius: `anomaly-detection/wrapped/main_stage_audience.json` is from before lineup v3 and covers three sets; the app now reads all seven Arena sets through the script above. The running Live ops server shows the new numbers only after a restart.
 
 ## For the whole team
 

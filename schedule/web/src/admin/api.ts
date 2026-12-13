@@ -121,7 +121,8 @@ export interface AttendanceWrap {
   sets: { slot_id: string; artist: string; stage_id: string; stage_name: string; start: string; end: string; peak: number; peak_ts: string; average: number }[]
   /** people arriving at each kind of place, summed over the day */
   places: { type: string; label: string; places: number; visits: number; busiest: { poi_id: string; name: string; visits: number } | null }[]
-  camera: { attendees: number | null; counting_since: string | null; sets: { artist: string; start: string; end: string; people: number; average: number | null }[] } | null
+  /** Every set at Nibiru Arena; `people` null = before the cameras started, `from` = measured from then on. */
+  camera: { attendees: number | null; counting_since: string | null; sets: { artist: string; start: string; end: string; from: string | null; people: number | null; average: number | null }[] } | null
   /** short Romanian post from the simulated day, fixed template */
   post_ro: string
 }
