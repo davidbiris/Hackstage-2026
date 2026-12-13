@@ -6,13 +6,29 @@
 | `spotify_raw.json` | Spotify artist pages as read in a browser on the date in its header: matched artist, monthly listeners, followers, top 5 cities. |
 | `build_lineup.py` | Builds the two files below from the two above. |
 | `artists.json` | One row per artist: genre, venue, Spotify numbers, Romanian listeners. |
-| `nibiru_day.json` | The demo day: a GALAXIA night with real artists at real venues. **Set times are invented**, since no per-day running order was published. |
+| `nibiru_day.json` | The demo day: a GALAXIA night with real artists. **Set times are invented**, since no per-day running order was published, and some acts play a different stage than announced (see "Nibiru Arena" below). |
 
 ## Demo additions
 
-NUSHA, A$AP Rocky and Playboi Carti are **not** in the announced 2026 lineup. They were added (`DEMO_ARTISTS` and `DEMO_SLOTS` in `build_lineup.py`) because the highlight clipper (`crowd-analysis/`) has footage of their sets for the attendee-app demo. They carry `demo_addition: true` in both outputs, and their night-3 slots (slot-18 to slot-20) have `lineup_version: 2`. Existing slots are unchanged.
+NUSHA, A$AP Rocky, Playboi Carti, Future and Ian & Azteca are **not** in the announced 2026 lineup. They were added (`DEMO_ARTISTS` and `DEMO_SLOTS` in `build_lineup.py`) because the highlight clipper (`crowd-analysis/`) has footage of their sets for the attendee-app demo. They carry `demo_addition: true` in both outputs and take slot-18 to slot-22, after the existing ones, so existing slot ids never change.
 
-Future (slot-21, 00:45 to 01:45) and Ian & Azteca (slot-22, 02:30 to 03:30) were added the same way, both at The Fool (stage-D). Ian & Azteca is one joint set and one row in `artists.json`. Spotify has no page for the duo, so its numbers are Ian's page, the larger of the two; Azteca's page is kept next to it in `spotify_raw.json` for reference.
+Ian & Azteca is one joint set and one row in `artists.json`. Spotify has no page for the duo, so its numbers are Ian's page, the larger of the two; Azteca's page is kept next to it in `spotify_raw.json` for reference.
+
+## Nibiru Arena (lineup_version 3)
+
+Nibiru Arena (stage-A) is the stage Live ops counts with cameras, so it holds the seven acts with clipper footage:
+
+| Slot | Artist | Time |
+| --- | --- | --- |
+| slot-12 | Babasha | 19:00–19:45 |
+| slot-22 | Ian & Azteca | 20:00–20:50 |
+| slot-04 | INNA | 21:05–22:00 |
+| slot-21 | Future | 22:15–23:15 |
+| slot-20 | NUSHA | 23:30–00:30 |
+| slot-18 | A$AP Rocky | 00:45–01:45 |
+| slot-19 | Playboi Carti | 02:00–03:00 |
+
+NUSHA, A$AP Rocky and Playboi Carti keep the times of the camera-counted sets (`anomaly-detection/cameras.json`). The acts announced for the Arena that night (DJ Faby, DJ Asto, Clean Bandit, Ozuna, HUGEL) play the other stages, in the gaps of their running orders. Every slot that moved carries `lineup_version: 3`; the rest keep 1 (first running order) or 2 (demo additions).
 
 ## Romanian listeners
 
