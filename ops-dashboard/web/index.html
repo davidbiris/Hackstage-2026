@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ops.css">
-  <link rel="stylesheet" href="css/zones.css?v=2">
+  <link rel="stylesheet" href="css/ops.css?v=2">
+  <link rel="stylesheet" href="css/zones.css?v=3">
   <link rel="stylesheet" href="theme.css">
   <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 </head>
@@ -103,7 +103,6 @@
             </div>
             <div id="cam-bar">
               <select id="cam-pick" aria-label="Cameră"></select>
-              <span id="cam-route"></span>
             </div>
             <div id="cam-numbers" class="tiles"></div>
             <p id="cam-note" class="hint" hidden></p>
@@ -129,7 +128,7 @@
         <section id="feed">
           <h2>Alerte active</h2>
           <ul id="alerts" class="alerts"></ul>
-          <p id="no-alerts" class="hint">Nicio alertă activă. Toate locurile monitorizate sunt în limitele normale.</p>
+          <p id="no-alerts" class="hint">Nicio alertă activă.</p>
           <details id="earlier">
             <summary>Rezolvate azi</summary>
             <ul id="resolved" class="alerts"></ul>
@@ -142,8 +141,8 @@
   <script src="/data/map/nibiru_map.js"></script>
   <script src="/map/map.js"></script>
   <script src="js/mapbridge.js"></script>
-  <script type="module" src="js/ops.js"></script>
-  <script type="module" src="js/zones.js"></script>
+  <script type="module" src="js/ops.js?v=2"></script>
+  <script type="module" src="js/zones.js?v=2"></script>
   <script type="module" src="js/people.js"></script>
 </body>
 </html>

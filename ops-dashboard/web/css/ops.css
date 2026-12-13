@@ -58,6 +58,8 @@ select { padding: 0 8px; background: var(--bg); color: var(--text); }
 .sev-icon { width: 14px; height: 14px; flex: none; }
 /* shown inside the organizer dashboard, the page needs no title of its own */
 .embedded #panel > header { display: none; }
+/* In the organizer dashboard its header already shows the festival clock right above this page. */
+.embedded #topbar .clock { display: none; }
 
 /* ---------- the map, in the theme's dark map colours ---------- */
 .a-field { fill: var(--map-bg); }

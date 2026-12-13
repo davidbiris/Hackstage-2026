@@ -34,7 +34,7 @@ const hhmm = (minute) => {
   const m = (day.start + minute) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 };
-const num = (v, digits = 0) => (v == null ? '–' : Number(v).toLocaleString('en', { maximumFractionDigits: digits }));
+const num = (v, digits = 0) => (v == null ? '–' : Number(v).toLocaleString('ro-RO', { maximumFractionDigits: digits }));
 
 async function api(path, options) {
   const res = await fetch(API + path, options);

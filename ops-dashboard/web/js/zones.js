@@ -13,7 +13,7 @@ const el = (tag, props = {}, ...children) => {
   node.append(...children);
   return node;
 };
-const num = (v, digits = 0) => Number(v).toLocaleString('en', { maximumFractionDigits: digits });
+const num = (v, digits = 0) => Number(v).toLocaleString('ro-RO', { maximumFractionDigits: digits });
 const MAX_RATE = 16;          // the fastest a browser plays a video
 
 const view = { zones: new Map(), cameras: [], picked: null, src: null, signature: '', pickSignature: '' };
@@ -106,7 +106,6 @@ function renderCamera(data) {
   badge.textContent = !c.clip.playing ? 'Liniște' : playing && rate <= MAX_RATE ? 'Live' : rate > MAX_RATE ? 'Derulare rapidă' : 'Pauză';
   badge.className = playing && rate <= MAX_RATE ? 'on' : '';
 
-  $('cam-route').textContent = `${side(c.from_zone)} spre ${side(c.to_zone)}`;
   const zone = (id) => (id ? view.zones.get(id) : null);
   const tile = (label, value, note = '') => el('div', { className: 'tile' }, el('div', { className: 'label' }, label),
     el('div', { className: 'value' }, value), el('div', { className: 'note' }, note));
@@ -118,7 +117,7 @@ function renderCamera(data) {
   // Under the picture only when it matters; what the clip and the dots are lives in "Ce arată punctele".
   $('cam-note').hidden = rate <= MAX_RATE;
   $('cam-note').textContent = rate > MAX_RATE
-    ? 'Ceasul merge mai repede decât poate rula un video. Setează viteza la Timp real ca să vezi oamenii trecând pe măsură ce sunt numărați.'
+    ? 'Ceasul merge prea repede pentru video. Pune viteza pe Timp real.'
     : '';
 }
 
@@ -134,10 +133,7 @@ function render(data) {
   const now = JSON.stringify([data.zones, data.cameras.map((c) => [c.entered_total, c.entered_per_min, c.left_per_min, c.clip?.video])]);
   if (now === view.signature) return;
   view.signature = now;
-  const started = data.zones.reduce((sum, z) => sum + z.start, 0);
-  $('zones-total').textContent = started
-    ? `Oameni în incintă: ${num(data.people)}. Erau ${num(started)} la ${data.counting_since}, când au pornit camerele.`
-    : `Oameni numărați în incintă: ${num(data.people)}`;
+  $('zones-total').textContent = `Oameni în incintă: ${num(data.people)}`;
   $('zones-tiles').replaceChildren(...data.zones.map(zoneTile));
   $('zones-cameras').replaceChildren(...data.cameras.map(cameraRow));
   $('zones-detail').querySelector('summary').textContent = `Camere (${data.cameras.length})`;
