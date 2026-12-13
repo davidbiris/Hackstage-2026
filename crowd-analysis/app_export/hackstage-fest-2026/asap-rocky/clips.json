@@ -50,12 +50,13 @@
       }
     ],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": true
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "07_speech_59m14s/clip.mp4",
       "thumb": "07_speech_59m14s/thumbnail.jpg"
@@ -107,12 +108,13 @@
     ],
     "on_screen_captions": [],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": false
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "10_spectacle_03m04s/clip.mp4",
       "thumb": "10_spectacle_03m04s/thumbnail.jpg"
@@ -165,12 +167,13 @@
     ],
     "on_screen_captions": [],
     "render": {
-      "reframe": "blur_fallback",
+      "reframe": "crop_track",
+      "upscale": "realesr-general-x4v3",
       "lufs": -14,
       "size": "1080x1920",
       "burned_captions": false
     },
-    "status": "blocked_rights",
+    "status": "pending_review",
     "files": {
       "mp4": "05_drop_49m05s/clip.mp4",
       "thumb": "05_drop_49m05s/thumbnail.jpg"

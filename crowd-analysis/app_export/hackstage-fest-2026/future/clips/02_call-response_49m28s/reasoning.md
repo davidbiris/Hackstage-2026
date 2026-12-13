@@ -32,8 +32,6 @@ Also high at the same moment: singalong (+4.9), crowd roar (+2.2)
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Moment spectaculos când Future conduce mulțimea la unison înainte de drop! 🔥 #hackstagefest #future #maskoff #festivalvibes

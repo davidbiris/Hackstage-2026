@@ -1,0 +1,137 @@
+[
+  {
+    "clip_id": "hackstage-fest-2026-stage-ian-azteca-00706",
+    "rank": 5,
+    "folder": "05_singalong_11m46s",
+    "source": {
+      "file": "source.mp4",
+      "in_s": 706.08,
+      "out_s": 723.92
+    },
+    "set": {
+      "festival": "Hackstage Fest 2026",
+      "stage": "",
+      "artist": "Ian & Azteca",
+      "song": null
+    },
+    "category": "singalong",
+    "scores": {
+      "detector": 0.622,
+      "judge": 0.88,
+      "final": 0.95,
+      "final_before_rank": 0.751
+    },
+    "why": "singalong: tag_crowd z=+10.0, tag_singing z=+0.1",
+    "judge_reason": "The entire crowd chants the lyrics word for word alongside Ian & Azteca in an electric acapella moment filled with festival lights.",
+    "detector_signals": {
+      "tag_singing": 0.1,
+      "tag_crowd": 10.0
+    },
+    "quality_flags": [],
+    "captions": {
+      "social_ro": "Toată lumea cântă cu Ian & Azteca la unison 🔥",
+      "ro": "Mulțimea cântă la unison alături de Ian & Azteca pe scena festivalului. #HackstageFest #IanSiAzteca #ConcertLive #Singalong",
+      "en": "The entire festival crowd sings in unison with Ian & Azteca on the main stage. #HackstageFest #LiveMusic #CrowdEnergy #FestivalMoments"
+    },
+    "hashtags": [
+      "#HackstageFest",
+      "#IanSiAzteca",
+      "#ConcertLive",
+      "#Singalong"
+    ],
+    "on_screen_captions": [
+      {
+        "kind": "crowd_singalong",
+        "text": "MII DE VOCI ÎMPREUNĂ",
+        "at_s": 5.0,
+        "synced_to_audio": false
+      }
+    ],
+    "render": {
+      "reframe": "crop_track",
+      "upscale": "lanczos",
+      "lufs": -14,
+      "size": "1080x1920",
+      "burned_captions": true
+    },
+    "status": "pending_review",
+    "files": {
+      "mp4": "05_singalong_11m46s/clip.mp4",
+      "thumb": "05_singalong_11m46s/thumbnail.jpg"
+    },
+    "craziness": 9.5,
+    "craziness_why": "Massive pyro sparks as the entire field passionately roars the lyrics back word-for-word.",
+    "wrapped_pick": true
+  },
+  {
+    "clip_id": "hackstage-fest-2026-stage-ian-azteca-00485",
+    "rank": 2,
+    "folder": "02_drop_08m05s",
+    "source": {
+      "file": "source.mp4",
+      "in_s": 485.62,
+      "out_s": 506.3
+    },
+    "set": {
+      "festival": "Hackstage Fest 2026",
+      "stage": "",
+      "artist": "Ian & Azteca",
+      "song": null
+    },
+    "category": "drop",
+    "scores": {
+      "detector": 0.677,
+      "judge": 0.92,
+      "final": 0.85,
+      "final_before_rank": 0.798
+    },
+    "why": "drop: drop_raw z=+10.0, onset_density z=+0.7, low_db z=+0.6",
+    "judge_reason": "The intense beat buildup erupts into a massive drop with CO2 blasts as Ian and Azteca send the massive crowd into a synchronized jumping frenzy.",
+    "detector_signals": {
+      "drop_raw": 10.0,
+      "low_db": 0.6,
+      "onset_density": 0.67
+    },
+    "quality_flags": [],
+    "captions": {
+      "social_ro": "Nebunie totală la drop cu Ian & Azteca! 🔥",
+      "ro": "Drop-ul a declanșat nebunia pe scenă și în public la show-ul exploziv Ian & Azteca! 🔥 #HackstageFest #IanSiAzteca #FestivalVibes #ConcertLive",
+      "en": "The heavy drop unleashes absolute madness in the crowd during Ian & Azteca's energetic set! 🔥 #HackstageFest #LiveMusic #FestivalDrop"
+    },
+    "hashtags": [
+      "#HackstageFest",
+      "#IanSiAzteca",
+      "#FestivalDrop",
+      "#ConcertLive"
+    ],
+    "on_screen_captions": [
+      {
+        "kind": "crowd_singalong",
+        "text": "TOATĂ LUMEA STRIGĂ",
+        "at_s": 3.5,
+        "synced_to_audio": false
+      },
+      {
+        "kind": "crowd_singalong",
+        "text": "MII DE VOCI ÎMPREUNĂ",
+        "at_s": 15.5,
+        "synced_to_audio": false
+      }
+    ],
+    "render": {
+      "reframe": "crop_track",
+      "upscale": "lanczos",
+      "lufs": -14,
+      "size": "1080x1920",
+      "burned_captions": true
+    },
+    "status": "pending_review",
+    "files": {
+      "mp4": "02_drop_08m05s/clip.mp4",
+      "thumb": "02_drop_08m05s/thumbnail.jpg"
+    },
+    "craziness": 8.5,
+    "craziness_why": "An explosive beat drop triggers crazy bouncing across both the performers and a packed sea of fans.",
+    "wrapped_pick": true
+  }
+]

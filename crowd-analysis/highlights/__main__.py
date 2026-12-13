@@ -37,6 +37,16 @@ def main() -> None:
     e.add_argument("--min-craziness", type=float, default=8.0,
                    help="only clips at or above this side-by-side craziness score (0-10)")
     e.add_argument("--force", action="store_true", help="re-encode and replace existing exports")
+    f = sub.add_parser("reframe", help="re-render existing clips as true 9:16: a crop that follows the subject")
+    f.add_argument("--sets", required=True, help="comma-separated set dirs, e.g. hackstage-fest-2026/nusha")
+    f.add_argument("--data", type=Path, default=ROOT / "data")
+    f.add_argument("--out", type=Path, default=ROOT / "app_export")
+    f.add_argument("--steps", default="track,crop,upscale,finish",
+                   help="any of track,crop,upscale,finish (run 'upscale' elsewhere by copying reframe/*.crop.mkv "
+                        "to a GPU machine, running highlights/upscale.py there and copying the *.up.mkv back)")
+    f.add_argument("--exported", action="store_true",
+                   help="only the clips already in app_export, and refresh those app copies afterwards")
+    f.add_argument("--force", action="store_true", help="recompute tracks and crops that already exist")
     s = sub.add_parser("serve", help="upload service for the organizer dashboard (Creators > Surse video)")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8790)
@@ -45,6 +55,21 @@ def main() -> None:
     if a.cmd == "serve":
         from .service import serve
         serve(a.host, a.port)
+        return
+    if a.cmd == "reframe":
+        from .common import read_json
+        from .export import refresh
+        from .reframe import reframe_set
+        steps = tuple(x.strip() for x in a.steps.split(",") if x.strip())
+        sets = [x.strip() for x in a.sets.split(",") if x.strip()]
+        w = load_config()["weights"]
+        for sd in sets:
+            only = None
+            if a.exported:
+                only = {c["folder"] for c in read_json(a.out / sd / "clips.json")}
+            reframe_set(a.data / sd, w, steps, force=a.force, only=only)
+        if a.exported and "finish" in steps:
+            refresh(a.data, sets, a.out)
         return
     if a.cmd == "export":
         from .export import export

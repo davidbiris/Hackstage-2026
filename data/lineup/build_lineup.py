@@ -40,20 +40,28 @@ GENRE_OVERRIDE = {
     "Irina Rimes": "ro_pop", "The Motans": "ro_pop", "Killa Fonic": "ro_urban", "Byron": "ro_rock",
 }
 
-# Demo day: a GALAXIA night (real artists and venues, invented times). Times after midnight run into the next day.
+# Demo day: a GALAXIA night (real artists, invented times). Times after midnight run into the next day.
+#
+# Nibiru Arena (stage-A) holds the seven acts the highlight clipper (crowd-analysis/) has footage of, because
+# that is the stage Live ops counts with cameras. Order: the Romanian acts first, smallest to biggest
+# (Babasha, Ian & Azteca, INNA), then the international ones, with NUSHA's DJ set as the bridge at midnight.
+# NUSHA, A$AP Rocky and Playboi Carti keep the times of Live ops' camera-counted sets
+# (anomaly-detection/cameras.json). The acts announced for the Arena that night (DJ Faby, DJ Asto,
+# Clean Bandit, Ozuna, HUGEL) play the other stages, in the gaps of their existing running orders.
 DEMO_DAY = {
     "label": "GALAXIA night, Saturday 18 July 2026 (constructed running order)",
     "date": "2026-07-18",
     "gates_open": "16:00",
     # (stage, artist, start, end, billing) — billing 3 = headliner, 2 = main support, 1 = opener
+    # The ORDER of this list gives the slot ids (slot-01...), so move a set by editing its row in place.
     "slots": [
-        ("stage-A", "DJ Faby", "18:00", "19:00", 1), ("stage-A", "DJ Asto", "19:15", "20:15", 1),
-        ("stage-A", "Clean Bandit", "20:30", "21:40", 2), ("stage-A", "INNA", "21:55", "23:05", 2),
-        ("stage-A", "Ozuna", "23:20", "00:50", 3), ("stage-A", "HUGEL", "01:05", "03:00", 2),
+        ("stage-B", "DJ Faby", "18:00", "18:45", 1), ("stage-C", "DJ Asto", "20:00", "21:00", 1),
+        ("stage-B", "Clean Bandit", "00:45", "01:45", 2), ("stage-A", "INNA", "21:05", "22:00", 2),
+        ("stage-B", "Ozuna", "02:00", "03:30", 3), ("stage-D", "HUGEL", "23:30", "01:25", 2),
         ("stage-B", "Emaa", "19:00", "19:45", 1), ("stage-B", "Andrei Bănuță", "20:00", "20:45", 1),
         ("stage-B", "Theo Rose", "21:00", "22:00", 2), ("stage-B", "Carla's Dreams", "22:15", "23:15", 2),
         ("stage-B", "Puya", "23:30", "00:30", 2),
-        ("stage-C", "Babasha", "20:00", "21:00", 2), ("stage-C", "Jador", "21:15", "22:15", 1),
+        ("stage-A", "Babasha", "19:00", "19:45", 2), ("stage-C", "Jador", "21:15", "22:15", 1),
         ("stage-C", "Tzancă Uraganu", "22:30", "23:45", 3), ("stage-C", "Luis Gabriel", "00:00", "01:30", 2),
         ("stage-D", "Micuțu", "20:00", "21:15", 2), ("stage-D", "Bordea", "22:00", "23:15", 2),
     ],
@@ -63,20 +71,28 @@ DEMO_DAY = {
 # (crowd-analysis/) has footage of their sets for the attendee-app demo. Flagged demo_addition: true.
 DEMO_ARTISTS = [
     # (name, venue, genre, why) - venue = the stage of their demo slot
-    ("NUSHA", "stage-D", "techno_house", "clipper demo footage: NUSHA live at a NEBULA X night"),
-    ("A$AP Rocky", "stage-B", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
-    ("Playboi Carti", "stage-B", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
-    ("Future", "stage-D", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
+    ("NUSHA", "stage-A", "techno_house", "clipper demo footage: NUSHA live at a NEBULA X night"),
+    ("A$AP Rocky", "stage-A", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
+    ("Playboi Carti", "stage-A", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
+    ("Future", "stage-A", "hiphop_rnb_2000s", "clipper demo footage; not announced for 2026"),
+    # A joint set. Spotify has no page for the duo, so spotify_raw.json holds Ian's page (the larger of the two).
+    ("Ian & Azteca", "stage-A", "ro_urban", "joint set added for the clipper upload demo; not announced for 2026"),
 ]
 # Their demo-day slots go after the existing ones (slot-18...), so existing slot ids never change.
-# lineup_version 2 marks them as a lineup change for the attendee app.
 DEMO_SLOTS = [
-    ("stage-B", "A$AP Rocky", "00:45", "01:45", 3),
-    ("stage-B", "Playboi Carti", "02:00", "03:00", 3),
-    ("stage-D", "NUSHA", "23:30", "00:30", 2),  # after the comedy; a 01:45 slot drew ~100 people in the sim
-    ("stage-D", "Future", "00:45", "01:45", 3),
+    ("stage-A", "A$AP Rocky", "00:45", "01:45", 3),
+    ("stage-A", "Playboi Carti", "02:00", "03:00", 3),
+    ("stage-A", "NUSHA", "23:30", "00:30", 2),
+    ("stage-A", "Future", "22:15", "23:15", 3),
+    ("stage-A", "Ian & Azteca", "20:00", "20:50", 2),
 ]
+# lineup_version marks a lineup change for the attendee app, Live ops and the forecast: 1 = the first
+# running order, 2 = the demo additions, 3 = the move of the filmed acts to Nibiru Arena. A slot carries
+# the version of its last change.
 DEMO_SLOTS_VERSION = 2
+ARENA_MOVE_VERSION = 3
+MOVED_IN_V3 = {"DJ Faby", "DJ Asto", "Clean Bandit", "INNA", "Ozuna", "HUGEL", "Babasha",
+               "A$AP Rocky", "Playboi Carti", "NUSHA", "Future", "Ian & Azteca"}
 
 # Stand-up comedians are not on Spotify. These are guesses on the same scale as ro_listeners, kept
 # modest because a comedy set draws a seated room, not a festival crowd.
@@ -141,13 +157,17 @@ def main():
     slots = []
     for i, (stage, name, a, b, billing) in enumerate(DEMO_DAY["slots"], 1):
         slots.append({"id": f"slot-{i:02d}", "stage_id": stage, "artist_id": by_name[name]["id"], "artist": name,
-                      "start": a, "end": b, "billing": billing, "lineup_version": 1})
+                      "start": a, "end": b, "billing": billing,
+                      "lineup_version": ARENA_MOVE_VERSION if name in MOVED_IN_V3 else 1})
     for stage, name, a, b, billing in DEMO_SLOTS:
         slots.append({"id": f"slot-{len(slots) + 1:02d}", "stage_id": stage, "artist_id": by_name[name]["id"],
                       "artist": name, "start": a, "end": b, "billing": billing,
-                      "lineup_version": DEMO_SLOTS_VERSION, "demo_addition": True})
+                      "lineup_version": ARENA_MOVE_VERSION if name in MOVED_IN_V3 else DEMO_SLOTS_VERSION,
+                      "demo_addition": True})
     day = {k: v for k, v in DEMO_DAY.items() if k != "slots"}
-    day["note"] = "Artists and venues are from the real 2026 lineup; set times are invented for the simulation."
+    day["note"] = ("Artists are from the real 2026 lineup plus five demo additions; set times are invented for the "
+                   "simulation. Nibiru Arena holds the seven acts with clipper footage, the stage Live ops counts; "
+                   "the acts announced for the Arena that night play the other stages.")
     day["slots"] = slots
     (HERE / "nibiru_day.json").write_text(json.dumps(day, ensure_ascii=False, indent=1), encoding="utf-8")
     srcs = {}

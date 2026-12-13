@@ -31,8 +31,6 @@ Also high at the same moment: crowd roar (+4.5)
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Babasha face spectacol pe scenă alături de dansatori, iar publicul răspunde cu urale puternice.

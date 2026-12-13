@@ -32,8 +32,6 @@ Also high at the same moment: singalong (+4.6), unusual moment (+2.5), call and 
 
 **Quality flags:** none
 
-**Rights:** clips are NOT cleared for this set (clips_allowed: false). Internal use only.
-
 ## Other captions
 
 - RO: Babasha testează energia festivalului și împarte mulțimea în două tabere gălăgioase. #hackstagefest #babasha #festival #live

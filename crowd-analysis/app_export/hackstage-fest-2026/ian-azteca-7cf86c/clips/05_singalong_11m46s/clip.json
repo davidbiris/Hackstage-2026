@@ -1,0 +1,64 @@
+{
+  "clip_id": "hackstage-fest-2026-stage-ian-azteca-00706",
+  "rank": 5,
+  "folder": "05_singalong_11m46s",
+  "source": {
+    "file": "source.mp4",
+    "in_s": 706.08,
+    "out_s": 723.92
+  },
+  "set": {
+    "festival": "Hackstage Fest 2026",
+    "stage": "",
+    "artist": "Ian & Azteca",
+    "song": null
+  },
+  "category": "singalong",
+  "scores": {
+    "detector": 0.622,
+    "judge": 0.88,
+    "final": 0.95,
+    "final_before_rank": 0.751
+  },
+  "why": "singalong: tag_crowd z=+10.0, tag_singing z=+0.1",
+  "judge_reason": "The entire crowd chants the lyrics word for word alongside Ian & Azteca in an electric acapella moment filled with festival lights.",
+  "detector_signals": {
+    "tag_singing": 0.1,
+    "tag_crowd": 10.0
+  },
+  "quality_flags": [],
+  "captions": {
+    "social_ro": "Toată lumea cântă cu Ian & Azteca la unison 🔥",
+    "ro": "Mulțimea cântă la unison alături de Ian & Azteca pe scena festivalului. #HackstageFest #IanSiAzteca #ConcertLive #Singalong",
+    "en": "The entire festival crowd sings in unison with Ian & Azteca on the main stage. #HackstageFest #LiveMusic #CrowdEnergy #FestivalMoments"
+  },
+  "hashtags": [
+    "#HackstageFest",
+    "#IanSiAzteca",
+    "#ConcertLive",
+    "#Singalong"
+  ],
+  "on_screen_captions": [
+    {
+      "kind": "crowd_singalong",
+      "text": "MII DE VOCI ÎMPREUNĂ",
+      "at_s": 5.0,
+      "synced_to_audio": false
+    }
+  ],
+  "render": {
+    "reframe": "crop_track",
+    "upscale": "lanczos",
+    "lufs": -14,
+    "size": "1080x1920",
+    "burned_captions": true
+  },
+  "status": "pending_review",
+  "files": {
+    "mp4": "05_singalong_11m46s/clip.mp4",
+    "thumb": "05_singalong_11m46s/thumbnail.jpg"
+  },
+  "craziness": 9.5,
+  "craziness_why": "Massive pyro sparks as the entire field passionately roars the lyrics back word-for-word.",
+  "wrapped_pick": true
+}

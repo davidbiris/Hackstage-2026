@@ -2,67 +2,67 @@
  "label": "GALAXIA night, Saturday 18 July 2026 (constructed running order)",
  "date": "2026-07-18",
  "gates_open": "16:00",
- "note": "Artists and venues are from the real 2026 lineup; set times are invented for the simulation.",
+ "note": "Artists are from the real 2026 lineup plus five demo additions; set times are invented for the simulation. Nibiru Arena holds the seven acts with clipper footage, the stage Live ops counts; the acts announced for the Arena that night play the other stages.",
  "slots": [
   {
    "id": "slot-01",
-   "stage_id": "stage-A",
+   "stage_id": "stage-B",
    "artist_id": "artist-dj-faby",
    "artist": "DJ Faby",
    "start": "18:00",
-   "end": "19:00",
+   "end": "18:45",
    "billing": 1,
-   "lineup_version": 1
+   "lineup_version": 3
   },
   {
    "id": "slot-02",
-   "stage_id": "stage-A",
+   "stage_id": "stage-C",
    "artist_id": "artist-dj-asto",
    "artist": "DJ Asto",
-   "start": "19:15",
-   "end": "20:15",
+   "start": "20:00",
+   "end": "21:00",
    "billing": 1,
-   "lineup_version": 1
+   "lineup_version": 3
   },
   {
    "id": "slot-03",
-   "stage_id": "stage-A",
+   "stage_id": "stage-B",
    "artist_id": "artist-clean-bandit",
    "artist": "Clean Bandit",
-   "start": "20:30",
-   "end": "21:40",
+   "start": "00:45",
+   "end": "01:45",
    "billing": 2,
-   "lineup_version": 1
+   "lineup_version": 3
   },
   {
    "id": "slot-04",
    "stage_id": "stage-A",
    "artist_id": "artist-inna",
    "artist": "INNA",
-   "start": "21:55",
-   "end": "23:05",
+   "start": "21:05",
+   "end": "22:00",
    "billing": 2,
-   "lineup_version": 1
+   "lineup_version": 3
   },
   {
    "id": "slot-05",
-   "stage_id": "stage-A",
+   "stage_id": "stage-B",
    "artist_id": "artist-ozuna",
    "artist": "Ozuna",
-   "start": "23:20",
-   "end": "00:50",
+   "start": "02:00",
+   "end": "03:30",
    "billing": 3,
-   "lineup_version": 1
+   "lineup_version": 3
   },
   {
    "id": "slot-06",
-   "stage_id": "stage-A",
+   "stage_id": "stage-D",
    "artist_id": "artist-hugel",
    "artist": "HUGEL",
-   "start": "01:05",
-   "end": "03:00",
+   "start": "23:30",
+   "end": "01:25",
    "billing": 2,
-   "lineup_version": 1
+   "lineup_version": 3
   },
   {
    "id": "slot-07",
@@ -116,13 +116,13 @@
   },
   {
    "id": "slot-12",
-   "stage_id": "stage-C",
+   "stage_id": "stage-A",
    "artist_id": "artist-babasha",
    "artist": "Babasha",
-   "start": "20:00",
-   "end": "21:00",
+   "start": "19:00",
+   "end": "19:45",
    "billing": 2,
-   "lineup_version": 1
+   "lineup_version": 3
   },
   {
    "id": "slot-13",
@@ -176,46 +176,57 @@
   },
   {
    "id": "slot-18",
-   "stage_id": "stage-B",
+   "stage_id": "stage-A",
    "artist_id": "artist-a-ap-rocky",
    "artist": "A$AP Rocky",
    "start": "00:45",
    "end": "01:45",
    "billing": 3,
-   "lineup_version": 2,
+   "lineup_version": 3,
    "demo_addition": true
   },
   {
    "id": "slot-19",
-   "stage_id": "stage-B",
+   "stage_id": "stage-A",
    "artist_id": "artist-playboi-carti",
    "artist": "Playboi Carti",
    "start": "02:00",
    "end": "03:00",
    "billing": 3,
-   "lineup_version": 2,
+   "lineup_version": 3,
    "demo_addition": true
   },
   {
    "id": "slot-20",
-   "stage_id": "stage-D",
+   "stage_id": "stage-A",
    "artist_id": "artist-nusha",
    "artist": "NUSHA",
    "start": "23:30",
    "end": "00:30",
    "billing": 2,
-   "lineup_version": 2,
+   "lineup_version": 3,
    "demo_addition": true
   },
   {
    "id": "slot-21",
-   "stage_id": "stage-D",
+   "stage_id": "stage-A",
    "artist_id": "artist-future",
    "artist": "Future",
-   "start": "00:45",
-   "end": "01:45",
+   "start": "22:15",
+   "end": "23:15",
    "billing": 3,
-   "lineup_version": 2,
+   "lineup_version": 3,
+   "demo_addition": true
+  },
+  {
+   "id": "slot-22",
+   "stage_id": "stage-A",
+   "artist_id": "artist-ian-azteca",
+   "artist": "Ian & Azteca",
+   "start": "20:00",
+   "end": "20:50",
+   "billing": 2,
+   "lineup_version": 3,
    "demo_addition": true
   }
  ]

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "clipper-service",
+      "runtimeExecutable": "D:\\BirdYard\\Projects\\Hackstage\\Hackstage-2026\\crowd-analysis\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-u", "-m", "highlights", "serve"],
+      "port": 8790
+    },
+    {
+      "name": "attendee-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../schedule/web", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "port": 5173
+    }
+  ]
+}

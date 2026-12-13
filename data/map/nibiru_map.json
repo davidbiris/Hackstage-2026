@@ -124,6 +124,7 @@
    "lat": 43.963464,
    "code": "A",
    "area_m2": 5596,
+   "capacity_source": "https://nibiru.net/article/everything-you-need-to-know-about-nibiru",
    "footprint": [
     [
      613.8,
@@ -142,8 +143,8 @@
      412.5
     ]
    ],
-   "capacity": 11200,
-   "capacity_basis": "suprafața publicului x 2 persoane/m²",
+   "capacity": 30000,
+   "capacity_basis": "publicat de Nibiru: capacitate de 30.000 de persoane",
    "description": "Scena principală, în sudul incintei.",
    "node": "a_c",
    "node_dist_m": 0.0
@@ -186,7 +187,7 @@
     ]
    ],
    "capacity": 9400,
-   "capacity_basis": "suprafața publicului x 2 persoane/m²",
+   "capacity_basis": "estimare: suprafața publicului x 2 persoane/m² (fără cifră publicată)",
    "description": "A doua scenă, în nord-est, cu fața spre piața radială.",
    "node": "b_c",
    "node_dist_m": 0.0
@@ -202,6 +203,7 @@
    "lat": 43.965566,
    "code": "C",
    "area_m2": 2064,
+   "capacity_source": "https://nibiru.net/article/everything-you-need-to-know-about-nibiru",
    "footprint": [
     [
      423.8,
@@ -220,8 +222,8 @@
      224.5
     ]
    ],
-   "capacity": 4100,
-   "capacity_basis": "suprafața publicului x 2 persoane/m²",
+   "capacity": 1000,
+   "capacity_basis": "publicat de Nibiru: 1.000 de locuri",
    "description": "Scena din grădina de bere, lângă poarta nord-vest.",
    "node": "c_s",
    "node_dist_m": 28.4
@@ -256,7 +258,7 @@
     ]
    ],
    "capacity": 1300,
-   "capacity_basis": "suprafața publicului x 2 persoane/m²",
+   "capacity_basis": "estimare: suprafața publicului x 2 persoane/m² (fără cifră publicată)",
    "description": "Amfiteatru pentru stand-up comedy.",
    "node": "d_s",
    "node_dist_m": 20.0

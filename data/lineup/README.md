@@ -12,6 +12,8 @@
 
 NUSHA, A$AP Rocky and Playboi Carti are **not** in the announced 2026 lineup. They were added (`DEMO_ARTISTS` and `DEMO_SLOTS` in `build_lineup.py`) because the highlight clipper (`crowd-analysis/`) has footage of their sets for the attendee-app demo. They carry `demo_addition: true` in both outputs, and their night-3 slots (slot-18 to slot-20) have `lineup_version: 2`. Existing slots are unchanged.
 
+Future (slot-21, 00:45 to 01:45) and Ian & Azteca (slot-22, 02:30 to 03:30) were added the same way, both at The Fool (stage-D). Ian & Azteca is one joint set and one row in `artists.json`. Spotify has no page for the duo, so its numbers are Ian's page, the larger of the two; Azteca's page is kept next to it in `spotify_raw.json` for reference.
+
 ## Romanian listeners
 
 Spotify does not publish listeners by country. It only shows an artist's top 5 cities.

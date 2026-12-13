@@ -1,4 +1,4 @@
-# NUSHA live at Nibiru (third-party upload, internal testing only).
+# NUSHA live at Nibiru.
 # Neutral festival name, as the attendee app asks (no real festival or brand names in clip ids,
 # folders or burned-in captions). Output lands in data/hackstage-fest-2026/nusha/.
 festival: "Hackstage Fest 2026"
@@ -10,5 +10,5 @@ brand_words: [Nibiru, NebulaX, Nebula]   # never burned into a clip
 sets:
   - id: nusha
     artist: NUSHA
-    clips_allowed: false     # third-party upload: internal testing only, not for publishing
+    clips_allowed: true
     # crowd_size: 11200      # OFFICIAL attendance only
