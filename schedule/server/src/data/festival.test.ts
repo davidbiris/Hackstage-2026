@@ -66,7 +66,7 @@ describe('runtime data: simulations only', () => {
   test('the Wrapped and the night card work for a simulated attendee', () => {
     // No clip is approved in a fresh database, so a moment card needs a crowd figure to have something to show.
     const counted = new Set(cd.moments().filter((m) => m.count !== null).map((m) => m.slot_id))
-    const types = (x: { id: string; name: string }) => buildFestivalWrapped(db, cd, x).cards.map((c) => c.type).filter((t) => t !== 'persona')
+    const types = (x: { id: string; name: string }) => buildFestivalWrapped(db, cd, x).cards.map((c) => c.type).filter((t) => t !== 'persona' && t !== 'reveal')
     const u = ds.getSeedUsers().find((x) => x.sim!.chosen_slots.some((s) => counted.has(s)))!
     assert.ok(u, 'someone chose a set the cameras counted')
     const w = buildFestivalWrapped(db, cd, { id: u.id, name: u.name })

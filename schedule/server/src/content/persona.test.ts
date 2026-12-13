@@ -8,7 +8,8 @@ import { openDb } from '../db.ts'
 import { seed } from '../seed.ts'
 import { confirmAttendance, confirmedSets, inferAttendance, nightAnswers, setSetAttendance } from './attendance.ts'
 import { buildFestivalWrapped, personaFor, personaInputFor } from './build.ts'
-import { nopti, oameni, ore, roNum, seturi } from './copy.ts'
+import { festivalFacts, fillTemplate, generateReveals, nopti, oameni, ore, personalFacts, placeholders, REVEAL_TEMPLATES, revealTokens, roCountN, roNum, seturi, stableHash } from './copy.ts'
+import type { RevealInput } from './copy.ts'
 import { patchContent } from './creators.ts'
 import { ContentData, DEFAULT_ROOT } from './data.ts'
 import { computePersona, topGenre } from './persona.ts'
@@ -101,7 +102,7 @@ describe('Wrapped builder', () => {
   test("u_mihai's Wrapped: persona twist and the Nicky Jam moment, no placeholders left", () => {
     const db = fresh()
     const w = buildFestivalWrapped(db, cd, { id: 'u_mihai', name: 'Mihai Dumitru' })
-    assert.deepEqual(w.cards.map((c) => c.type), ['intro', 'big_number', 'moment', 'persona', 'summary', 'outro'])
+    assert.deepEqual(w.cards.map((c) => c.type).filter((t) => t !== 'reveal'), ['intro', 'big_number', 'moment', 'persona', 'summary', 'outro'])
     const persona = w.cards.find((c) => c.type === 'persona')!
     assert.equal(persona.props.twist, true)
     assert.equal(persona.palette, 'persona:front_row_fan')
@@ -271,5 +272,165 @@ describe('one set answered on its own (Lineup-ul meu)', () => {
     assert.deepEqual([now1?.between_sets, now1?.stayed_after_last_set], [ans1?.between_sets ?? null, ans1?.stayed_after_last_set ?? null])
     assert.throws(() => setSetAttendance(db, cd, 'u_ana', 3, 'nope', true), /nu este în noaptea/)
     assert.throws(() => setSetAttendance(db, cd, 'u_ana', 9, before[0], true), /Noaptea nu există/)
+  })
+})
+
+describe('Wrapped reveal messages', () => {
+  const full = (o: Partial<RevealInput> = {}): RevealInput => ({
+    user_id: 'u_x', festival_name: 'Hackstage Fest 2026', nights: 3, is_minor: false, persona_label: 'partymaker',
+    sets: 5, hours: 6, stages_seen: 3, stages_total: 4, artists: 5,
+    top_artist: 'Nicky Jam', first_artist: 'INNA', last_artist: 'Delia',
+    top_stage: { name: 'Nibiru Arena', sets: 3 }, top_genre: { label: 'Latin', sets: 4 },
+    moments_total: 16, moments_mine: 3,
+    biggest: { artist: 'Playboi Carti', count: 28481, mine: true },
+    type_moment: { type: 'singalong', artist: 'Theo Rose' },
+    ...o,
+  })
+  const words = (s: string) => s.split(/\s+/).filter(Boolean).length
+  const ids = REVEAL_TEMPLATES.map((t) => t.id)
+
+  test('catalog: about 30 templates, unique ids, the strongest with three variants', () => {
+    assert.ok(ids.length >= 28 && ids.length <= 40, `${ids.length} templates`)
+    assert.equal(new Set(ids).size, ids.length)
+    for (const kind of ['general', 'personal', 'festival', 'closing']) assert.ok(REVEAL_TEMPLATES.some((t) => t.kind === kind), kind)
+    for (const f of ['a_tally', 'b_top_stage', 'b_top_artist', 'b_stages', 'c_overview', 'c_biggest', 'd_numbers']) {
+      assert.equal(REVEAL_TEMPLATES.filter((t) => t.fact === f).length, 3, f)
+    }
+  })
+
+  test('every template, filled at 1, 2 and 20: 5 to 18 words, nothing left unfilled, house rules', () => {
+    for (const n of [1, 2, 20]) {
+      const tokens = revealTokens(full({ sets: n, hours: n, stages_total: n, artists: n, moments_total: n, nights: n, top_stage: { name: 'Nibiru Central Stage', sets: n }, top_genre: { label: 'Hip-hop & R&B', sets: n } }))
+      for (const t of REVEAL_TEMPLATES) {
+        const text = fillTemplate(t.lines, tokens).join(' ')
+        assert.ok(!/[{}]/.test(text), `${t.id}: ${text}`)
+        assert.ok(words(text) >= 5 && words(text) <= 18, `${t.id} has ${words(text)} words: ${text}`)
+        assert.ok(!/\p{Extended_Pictographic}/u.test(text), `${t.id}: emoji`)
+        assert.ok(!/[—–→]/.test(text), `${t.id}: dash or arrow`)
+        assert.ok(!/\bai sărit\b/i.test(text), `${t.id}: says the person jumped`)
+        assert.ok(t.lines.length >= 1 && t.lines.length <= 2, t.id)
+      }
+    }
+  })
+
+  test('a missing value throws instead of leaving a placeholder', () => {
+    assert.throws(() => fillTemplate(['Scena ta a fost {stage}.'], {}), /\{stage\}/)
+    assert.deepEqual(placeholders('{sets} și {hours} de muzică.'), ['sets', 'hours'])
+  })
+
+  test('Romanian grammar for 1, 2 and 20', () => {
+    const at = (n: number) => revealTokens(full({ sets: n, hours: n, stages_total: n, artists: n, moments_total: n, nights: n }))
+    assert.deepEqual([at(1).sets, at(2).sets, at(20).sets], ['1 set', '2 seturi', '20 de seturi'])
+    assert.deepEqual([at(1).hours, at(2).hours, at(20).hours], ['1 oră', '2 ore', '20 de ore'])
+    assert.deepEqual([at(1).stages_total, at(2).stages_total, at(20).stages_total], ['1 scenă', '2 scene', '20 de scene'])
+    assert.deepEqual([at(1).artists_diff, at(2).artists_diff, at(20).artists_diff], ['1 artist diferit', '2 artiști diferiți', '20 de artiști diferiți'])
+    assert.deepEqual([at(1).moments_total, at(2).moments_total, at(20).moments_total], ['1 moment', '2 momente', '20 de momente'])
+    assert.deepEqual([at(1).span, at(2).span, at(20).span], ['în toată noaptea', 'în cele 2 nopți', 'în cele 20 de nopți'])
+    assert.equal(revealTokens(full({ hours: 5.5 })).hours, '5,5 ore')
+    assert.equal(revealTokens(full({ sets: 5, top_stage: { name: 'X', sets: 3 } })).stage_share, '3 din cele 5 seturi')
+    assert.equal(revealTokens(full({ sets: 2, top_stage: { name: 'X', sets: 2 } })).stage_share, 'ambele seturi')
+    assert.equal(revealTokens(full({ sets: 20, top_stage: { name: 'X', sets: 20 } })).stage_share, 'toate cele 20 de seturi')
+    assert.equal(revealTokens(full({ top_stage: { name: 'X', sets: 20 } })).stage_times, '20 de ori')
+    assert.equal(fillTemplate(['{sets} și {hours} de muzică.'], revealTokens(full({ sets: 20, hours: 1 })))[0], '20 de seturi și 1 oră de muzică.')
+  })
+
+  test('stable pick: same person, same lines; the hash is not random', () => {
+    assert.equal(stableHash('u_mihai:intro'), stableHash('u_mihai:intro'))
+    assert.notEqual(stableHash('u_mihai:intro'), stableHash('u_ana:intro'))
+    assert.deepEqual(generateReveals(full({ user_id: 'u_mihai' })), generateReveals(full({ user_id: 'u_mihai' })))
+  })
+
+  test('every template can appear for some person', () => {
+    const seen = new Set<string>()
+    const scenarios: Partial<RevealInput>[] = [
+      {},
+      { biggest: { artist: 'A', count: 100, mine: false } },
+      { biggest: null, type_moment: { type: 'surge', artist: 'B' } },
+      { biggest: null, type_moment: { type: 'jump', artist: 'C' } },
+      { stages_seen: 4, top_stage: null },
+      { is_minor: true, persona_label: 'front_row_fan' },
+      { sets: 0, hours: 0, stages_seen: 0, artists: 0, top_artist: null, first_artist: null, last_artist: null, top_stage: null, top_genre: null, moments_mine: 0 },
+    ]
+    for (let k = 0; k < 200; k++) {
+      for (const sc of scenarios) {
+        const r = generateReveals(full({ user_id: `u_${k}`, ...sc }))
+        for (const l of [r.intro, ...r.personal, ...r.festival, r.closing]) if (l) seen.add(l.template_id)
+      }
+    }
+    assert.deepEqual(ids.filter((id) => !seen.has(id)), [])
+  })
+
+  test('limits: two personal, two festival; none festival-wide without a moment of theirs', () => {
+    assert.ok(personalFacts(full()).length <= 2)
+    assert.ok(festivalFacts(full()).length <= 2)
+    assert.deepEqual(festivalFacts(full({ moments_mine: 0 })), [])
+    assert.deepEqual(personalFacts(full({ sets: 0 })), [])
+    // A minor's lines name no stage.
+    for (let k = 0; k < 50; k++) assert.ok(!personalFacts(full({ user_id: `u_${k}`, is_minor: true })).includes('b_top_stage'))
+  })
+
+  test('in the Wrapped: lines filled, at most two of each, numbers equal the data', () => {
+    const db = fresh()
+    for (const uid of ['u_mihai', 'u_ana', 'u_teo', 'u_ioana']) {
+      const w = buildFestivalWrapped(db, cd, { id: uid, name: uid })
+      const json = JSON.stringify(w)
+      assert.ok(!/\{\w+\}/.test(json), `${uid}: placeholder left`)
+      const reveals = w.cards.filter((c) => c.type === 'reveal')
+      assert.ok(reveals.filter((c) => c.props.category === 'personal').length <= 2, uid)
+      assert.ok(reveals.filter((c) => c.props.category === 'festival').length <= 2, uid)
+      assert.equal(typeof w.cards[0].props.line, 'string')
+      assert.equal(typeof w.cards.at(-1)!.props.line, 'string')
+      assert.deepEqual(w.cards.at(-1)!.props.buttons, ['Vezi clipurile tale', 'Ne vedem data viitoare'])
+
+      // Numbers recomputed here from the confirmed sets and the moments.
+      const mine = confirmedSets(db, cd, uid)
+      const slots = cd.slotIndex()
+      const stages = new Set(mine.map((r) => slots.get(r.slot_id)!.stage_id)).size
+      const mySlots = new Set(mine.map((r) => r.slot_id))
+      const momentsMine = cd.moments().filter((m) => mySlots.has(m.slot_id)).length
+      for (const c of reveals) {
+        const text = (c.props.lines as string[]).join(' ')
+        const id = c.props.template_id as string
+        if (id.startsWith('b_stages')) assert.ok(text.includes(`${stages} din ${cd.stageIds().length} scene`), `${uid} ${id}: ${text}`)
+        const total = roCountN(cd.moments().length, 'moment', 'momente')
+        if (id === 'c_overview_1' || id === 'c_overview_2') assert.ok(text.startsWith(total) || text.includes(`a avut ${total}`), `${uid} ${id}: ${text}`)
+        if (id.startsWith('c_overview_')) assert.ok(text.includes(total) && new RegExp(`la ${momentsMine}( dintre ele)?\\.$`).test(text), `${uid} ${id}: ${text}`)
+        for (const num of text.match(/\d+(?:[.,]\d+)*/g) ?? []) {
+          const allowed = [mine.length, stages, cd.stageIds().length, momentsMine, cd.moments().length, ...cd.moments().map((m) => m.count ?? -1), 2026]
+          const val = Number(num.replace(/\./g, '').replace(',', '.'))
+          const hours = w.cards.find((x) => x.type === 'big_number')?.props.value as number | undefined
+          assert.ok(allowed.includes(val) || val === hours || mine.length >= val, `${uid} ${id}: ${num} not from the data (${text})`)
+        }
+      }
+    }
+  })
+
+  test('no festival-wide card when the person was at none of the moments', () => {
+    const db = fresh()
+    db.prepare('INSERT INTO users (id, name, avatar_seed, created_at) VALUES (?,?,?,?)').run('u_quiet', 'Liniștit', 'u_quiet', '')
+    const withMoment = new Set(cd.moments().map((m) => m.slot_id))
+    const night = cd.demoNight()
+    const quiet = cd.slots(night).filter((s) => !withMoment.has(s.slot_id)).slice(0, 3)
+    assert.ok(quiet.length >= 1)
+    for (const s of quiet) setSetAttendance(db, cd, 'u_quiet', night, s.slot_id, true)
+    const w = buildFestivalWrapped(db, cd, { id: 'u_quiet', name: 'Liniștit' })
+    assert.ok(w.cards.some((c) => c.type === 'big_number'))
+    assert.deepEqual(w.cards.filter((c) => c.type === 'reveal' && c.props.category === 'festival'), [])
+  })
+
+  test("minor: no stage name and no set time anywhere in the summary or the reveal lines", () => {
+    const db = fresh()
+    const w = buildFestivalWrapped(db, cd, { id: 'u_ioana', name: 'Ioana Barbu' })
+    const names = cd.festival().stages.map((s) => s.name)
+    for (const c of w.cards.filter((x) => x.type === 'summary' || x.type === 'reveal')) {
+      const json = JSON.stringify(c.props)
+      for (const n of names) assert.ok(!json.includes(`"${n}"`) && !json.includes(` ${n}`), `${c.type}: ${n}`)
+      assert.ok(!/\b\d{2}:\d{2}\b/.test(json), `${c.type}: time`)
+    }
+  })
+
+  test('the same person gets the same Wrapped twice', () => {
+    const db = fresh()
+    assert.deepEqual(buildFestivalWrapped(db, cd, { id: 'u_ana', name: 'Ana' }), buildFestivalWrapped(db, cd, { id: 'u_ana', name: 'Ana' }))
   })
 })

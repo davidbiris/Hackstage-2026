@@ -4,7 +4,8 @@ import type { DatabaseSync } from 'node:sqlite'
 import {
   allUserIds, betweenSetsTypes, confirmedSets, dbFavorites, friendIds, getProfile, nightAnswered, nightAnswers, nightAttendance, slotFields,
 } from './attendance.ts'
-import { BETWEEN_SETS_LABELS, generateWrappedCopy, inNopti, momentVerb, nopti, oameni, seturi } from './copy.ts'
+import { BETWEEN_SETS_LABELS, generateReveals, generateWrappedCopy, inNopti, momentVerb, nopti, oameni, REVEAL_MOMENT_TYPES, seturi } from './copy.ts'
+import type { RevealLine } from './copy.ts'
 import { approvedClipVideo, contentItems, isLive, withMoments } from './creators.ts'
 import { clock, slotMinutes } from './data.ts'
 import type { AttendanceRow, ContentData, Moment, NightSlot, Profile } from './data.ts'
@@ -20,6 +21,7 @@ const CHILL = new Set(['bar', 'food', 'experience'])
 const DATA_MS = 6000
 const PERSONA_MS = 7000
 const VIDEO_MAX_MS = 12000
+const REVEAL_MS = 5000
 /** Moment cards after the main one: clips from other sets the person was at. */
 const MORE_CLIPS = 2
 /** Sort key by crowd: a moment without a figure (`count: null`) ranks below every counted one. */
@@ -93,6 +95,12 @@ export function personaLabels(db: DatabaseSync, cd: ContentData): Map<string, st
 export type Card = { type: string; duration_ms: number; palette?: string; props: Record<string, unknown> }
 export type Wrapped = { user_id: string; scope: 'festival'; locale: 'ro'; cards: Card[]; share: { summary_png: string | null } }
 
+/** A reveal message card (copy.ts): one or two short lines. Personal ones use the lists palette, festival-wide ones the moment palette. */
+const revealCard = (r: RevealLine, category: 'personal' | 'festival'): Card => ({
+  type: 'reveal', duration_ms: REVEAL_MS, palette: category === 'personal' ? 'lists' : 'moment',
+  props: { category, template_id: r.template_id, lines: r.lines },
+})
+
 export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: User): Wrapped {
   const c = ctx(db, cd)
   const profile = getProfile(db, user.id)
@@ -151,8 +159,55 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
   }
   const topArtists = [...byArtist.values()].sort((a, b) => b.mins - a.mins || b.moments - a.moments || a.order - b.order).slice(0, 3).map((a) => a.name)
 
+  // Moment cards: the main moment and the extra clips, minus any with neither a crowd figure nor a clip.
+  const momentCards = (top ? [top, ...moreClips] : []).filter((m) => m.count !== null || approvedClipVideo(items, m.id))
+
+  // Reveal messages (copy.ts): only numbers and names from the data above.
+  const tg = topGenre(input.sets, cd.genreMap().labels)
+  const inOrder = [...confirmed].sort((a, b) => a.night - b.night || clock(slotOf(a).start) - clock(slotOf(b).start))
+  const byStage = new Map<string, { name: string; sets: number; mins: number }>()
+  for (const r of confirmed) {
+    const s = slotOf(r)
+    const st = byStage.get(s.stage_id) ?? { name: s.stage_name, sets: 0, mins: 0 }
+    st.sets++
+    st.mins += slotMinutes(s) * weight(r)
+    byStage.set(s.stage_id, st)
+  }
+  const topStage = [...byStage].sort((a, b) => b[1].sets - a[1].sets || b[1].mins - a[1].mins || a[0].localeCompare(b[0]))[0]?.[1]
+  const festBiggest = moments.filter((m) => m.count !== null).sort(byCrowd)[0] as Moment | undefined
+  const shownSlots = new Set(momentCards.map((m) => m.slot_id))
+  const typeRank = (t: string) => (REVEAL_MOMENT_TYPES as readonly string[]).indexOf(t)
+  const typeMoment = moments
+    .filter((m) => confirmedSlots.has(m.slot_id) && !shownSlots.has(m.slot_id) && typeRank(m.type) >= 0)
+    .sort((a, b) => typeRank(a.type) - typeRank(b.type) || byCrowd(a, b))[0]
+  const reveals = generateReveals({
+    user_id: user.id,
+    festival_name: festival.name,
+    nights: nNights,
+    is_minor: isMinor,
+    persona_label: persona.label,
+    sets: setsN,
+    hours,
+    stages_seen: stagesSeen,
+    stages_total: cd.stageIds().length,
+    artists: byArtist.size,
+    top_artist: topArtists[0] ?? null,
+    first_artist: inOrder.length ? slotOf(inOrder[0]).artist : null,
+    last_artist: inOrder.length ? slotOf(inOrder[inOrder.length - 1]).artist : null,
+    top_stage: topStage ? { name: topStage.name, sets: topStage.sets } : null,
+    top_genre: tg ? { label: tg.label, sets: tg.sets } : null,
+    moments_total: moments.length,
+    moments_mine: moments.filter((m) => confirmedSlots.has(m.slot_id)).length,
+    biggest: festBiggest ? { artist: cd.artist(festBiggest.artist_id).name, count: festBiggest.count!, mine: confirmedSlots.has(festBiggest.slot_id) } : null,
+    type_moment: typeMoment ? { type: typeMoment.type, artist: cd.artist(typeMoment.artist_id).name } : null,
+  })
+  const [personal1, personal2] = reveals.personal
+
   const cards: Card[] = []
-  cards.push({ type: 'intro', duration_ms: 0, palette: 'intro', props: { title: festival.name, subtitle: nopti(nNights), name, cta: 'Hai!' } })
+  cards.push({
+    type: 'intro', duration_ms: 0, palette: 'intro',
+    props: { title: festival.name, subtitle: nopti(nNights), name, cta: 'Hai!', line: reveals.intro?.lines.join(' ') ?? null, line_id: reveals.intro?.template_id ?? null },
+  })
 
   if (setsN > 0) {
     cards.push({
@@ -160,10 +215,10 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
       props: { value: hours, unit: `${unit(hours, 'oră', 'ore')} de muzică live`, sub: `${seturi(setsN)} ${inNopti(nightsWithSets)}` },
     })
   }
+  if (personal1) cards.push(revealCard(personal1, 'personal'))
 
-  for (const m of top ? [top, ...moreClips] : []) {
+  for (const m of momentCards) {
     const video = approvedClipVideo(items, m.id)
-    if (m.count === null && !video) continue // neither a crowd figure nor a clip: the card would be empty
     const clipMs = m.clip_end !== null ? (m.clip_end - (m.clip_start ?? 0)) * 1000 : VIDEO_MAX_MS
     cards.push({
       type: 'moment', duration_ms: video ? Math.min(VIDEO_MAX_MS, clipMs || VIDEO_MAX_MS) : DATA_MS, palette: 'moment',
@@ -175,8 +230,10 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
     })
   }
 
+  for (const r of reveals.festival) cards.push(revealCard(r, 'festival'))
+  if (personal2) cards.push(revealCard(personal2, 'personal'))
+
   if (persona.label) {
-    const tg = topGenre(input.sets, cd.genreMap().labels)
     const revealed = setsN >= MIN_SETS_FOR_REVEALED && persona.label === persona.revealed
     // Friends who were at the sets shared with ≥ 2 friends (first names only: minor rule).
     const sharedSlots = new Set(input.sets.filter((s) => s.friends_confirmed >= 2).map((s) => s.slot_id))
@@ -228,13 +285,17 @@ export function buildFestivalWrapped(db: DatabaseSync, cd: ContentData, user: Us
           { value: nightsWithSets, label: unit(nightsWithSets, 'noapte', 'nopți') },
         ],
         top_artists: topArtists,
-        // Minor rule: the share card leaves out set times and stage names.
+        // Minor rule: the share card leaves out set times and stage names (it never names a stage at all).
         moment: top ? { artist: cd.artist(top.artist_id).name, when: isMinor ? null : when(top) } : null,
       },
     })
   }
 
-  cards.push({ type: 'outro', duration_ms: 0, palette: 'outro', props: { title: `Asta a fost ${festival.name}`, buttons: ['Vezi highlights', 'Ne vedem data viitoare'] } })
+  // The web matches the outro buttons by position: the first opens the clips feed, the second closes.
+  cards.push({
+    type: 'outro', duration_ms: 0, palette: 'outro',
+    props: { title: `Asta a fost ${festival.name}`, line: reveals.closing?.lines.join(' ') ?? null, line_id: reveals.closing?.template_id ?? null, buttons: ['Vezi clipurile tale', 'Ne vedem data viitoare'] },
+  })
   return { user_id: user.id, scope: 'festival', locale: 'ro', cards, share: { summary_png: null } }
 }
 

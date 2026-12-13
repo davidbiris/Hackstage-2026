@@ -1,6 +1,6 @@
 // Wrapped card components (spec sections 3 and 5). Each renders only what its payload props give.
 import type { ComponentType, ReactNode } from 'react'
-import { motion } from 'motion/react'
+import { MotionConfig, motion } from 'motion/react'
 import { Button } from '../components/ui'
 import type { WrappedCard } from '../api/types'
 import { count, fmtNum } from '../lib/ro'
@@ -16,28 +16,41 @@ export interface CardProps {
   onClose: () => void
 }
 
-/** Background + content area below the player's top bar. */
+/** Background + content area below the player's top bar. With prefers-reduced-motion, slides, scales and drifts are left out (fades stay). */
 function Frame({ card, bg = true, children, className = 'justify-center' }: { card: WrappedCard; bg?: boolean; children: ReactNode; className?: string }) {
   return (
-    <div className="absolute inset-0">
-      {bg && <Blobs colors={cardPalette(card)} />}
-      {bg && <Grain />}
-      <div className={`absolute inset-0 flex flex-col ${className}`} style={{ padding: '96px 28px 40px' }}>{children}</div>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="absolute inset-0">
+        {bg && <Blobs colors={cardPalette(card)} />}
+        {bg && <Grain />}
+        <div className={`absolute inset-0 flex flex-col ${className}`} style={{ padding: '96px 28px 40px' }}>{children}</div>
+      </div>
+    </MotionConfig>
   )
 }
 
 const display = { fontFamily: 'var(--font-head)', fontWeight: 900, textTransform: 'uppercase', lineHeight: 0.95, letterSpacing: '-.01em' } as const
 
+/**
+ * Title size that keeps the longest word on one line: at most `max` px, otherwise a share of the box width
+ * (about 0.8 em per capital plus the 0.28 em gap Words puts after each word). "HACKSTAGE" in a 334 px box: about 44 px.
+ */
+const fitTitle = (title: string, max: number) => {
+  const longest = Math.max(1, ...title.split(/\s+/).map((w) => w.length))
+  return `min(${max}px, ${(100 / (longest * 0.8 + 0.3)).toFixed(2)}cqw)`
+}
+
 function IntroCard({ card, onStart }: CardProps) {
   const p = card.props
   return (
     <Frame card={card} className="justify-between">
-      <div className="mt-16">
+      <div className="mt-16" style={{ containerType: 'inline-size' }}>
         {p.name && <div className="sub mb-4">{p.name}</div>}
-        <Words text={p.title ?? ''} style={{ ...display, fontSize: 54, display: 'block' }} step={0.12} />
+        <Words text={p.title ?? ''} style={{ ...display, fontSize: fitTitle(p.title ?? '', 54), display: 'block' }} step={0.12} />
         {p.subtitle && <motion.div className="font-head mt-5" style={{ fontSize: 26, color: 'var(--accent-text)' }}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>{p.subtitle}</motion.div>}
+        {p.line && <motion.p className="m-0 mt-6 text-[17px] leading-snug" style={{ color: 'var(--text-sub)', maxWidth: '30ch' }}
+          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.25 }}>{p.line}</motion.p>}
       </div>
       {p.cta && <Button onClick={onStart}>{p.cta}</Button>}
     </Frame>
@@ -98,6 +111,21 @@ function PersonaCard({ card }: CardProps) {
   )
 }
 
+/** A reveal message: a headline and at most one follow-up line (server copy.ts, personal or festival-wide). */
+function RevealCard({ card }: CardProps) {
+  const [head, follow] = ((card.props.lines ?? []) as string[]).filter(Boolean)
+  const step = 0.07
+  return (
+    <Frame card={card}>
+      <div style={{ containerType: 'inline-size' }}>
+        {head && <Words text={head} step={step} style={{ ...display, fontSize: fitTitle(head, 34), lineHeight: 1.02, display: 'block' }} />}
+        {follow && <motion.p className="m-0 mt-5 text-[19px] leading-snug" style={{ color: 'var(--text-sub)' }}
+          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + head.split(/\s+/).length * step, duration: 0.25 }}>{follow}</motion.p>}
+      </div>
+    </Frame>
+  )
+}
+
 /** The 9:16 share layout: name, persona, 4 numbers, top artists, my moment. */
 function SummaryCard({ card }: CardProps) {
   const p = card.props
@@ -144,12 +172,17 @@ function SummaryCard({ card }: CardProps) {
   )
 }
 
+/** Buttons by position: the first opens the clips feed ("Vezi clipurile tale"), the second closes. */
 function OutroCard({ card, onHighlights, onClose }: CardProps) {
   const p = card.props
   const [first, second] = (p.buttons ?? []) as string[]
   return (
     <Frame card={card} className="justify-between">
-      <Words text={p.title ?? ''} step={0.1} className="mt-16" style={{ ...display, fontSize: 50, display: 'block' }} />
+      <div className="mt-16" style={{ containerType: 'inline-size' }}>
+        <Words text={p.title ?? ''} step={0.1} style={{ ...display, fontSize: fitTitle(p.title ?? '', 50), display: 'block' }} />
+        {p.line && <motion.p className="m-0 mt-6 text-[17px] leading-snug" style={{ color: 'var(--text-sub)' }}
+          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.25 }}>{p.line}</motion.p>}
+      </div>
       <div className="flex flex-col gap-3">
         {first && <Button onClick={onHighlights}>{first}</Button>}
         {second && <Button variant="outline" onClick={onClose}>{second}</Button>}
@@ -160,5 +193,5 @@ function OutroCard({ card, onHighlights, onClose }: CardProps) {
 
 /** Card registry: payload `type` → component. Unknown types are skipped by the player. */
 export const CARDS: Record<string, ComponentType<CardProps>> = {
-  intro: IntroCard, tease: TeaseCard, big_number: BigNumberCard, moment: MomentCard, persona: PersonaCard, summary: SummaryCard, outro: OutroCard,
+  intro: IntroCard, tease: TeaseCard, big_number: BigNumberCard, moment: MomentCard, persona: PersonaCard, reveal: RevealCard, summary: SummaryCard, outro: OutroCard,
 }
