@@ -57,7 +57,7 @@ export interface Moment {
 }
 export type CaptionKey = 'tiktok_ro' | 'instagram_ro' | 'instagram_en' | 'story_ro'
 export type Captions = Record<CaptionKey, string>
-export type ContentStatus = 'draft' | 'approved' | 'rejected'
+export type ContentStatus = 'draft' | 'approved' | 'published'
 export interface ContentItem {
   id: string; night: number; kind: string; moment_ids: string[]; video_path: string | null; thumbnail_path: string | null
   captions: Captions; status: ContentStatus; moments: Moment[]
