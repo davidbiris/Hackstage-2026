@@ -85,9 +85,9 @@ export default function MyLineup() {
   const rows = entries.map((e, i) => {
     const a = firstSlot(e)
     const p = i > 0 ? lastSlot(entries[i - 1]) : null
-    // The walk between two sets is drawn for the sets further ahead. The next set says it in its advice,
-    // from where the person is now; for a set that is on or over it no longer helps.
-    const w = p && ph[i] === 'later' ? W.walk(p.stage_id, a.stage_id) : null
+    // The route of the night: the walk between every two sets on different stages, past ones included,
+    // so the whole plan reads as one path (Iarina liked it that way).
+    const w = p ? W.walk(p.stage_id, a.stage_id) : null
     return (
       <Fragment key={i}>
         {w && <div style={{ paddingLeft: 56 }}><WalkSegment minutes={w.minutes} meters={w.meters} to={W.poiById(a.stage_id).name} /></div>}
