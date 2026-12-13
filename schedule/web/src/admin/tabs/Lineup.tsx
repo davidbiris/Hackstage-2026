@@ -7,7 +7,7 @@ import { useAdminClock } from '../clock'
 import { StateBox } from '../../components/ui'
 import { makeDay } from '../../lib/time'
 import LineupGrid from '../lineup/LineupGrid'
-import { Clashes, SwapPlaceholder, TopArtists } from '../lineup/Demand'
+import { Clashes, TopArtists } from '../lineup/Demand'
 import { CHART_VARS, useLoad, type NightSlot } from '../lineup/shared'
 
 const SECTIONS = [
@@ -96,7 +96,7 @@ export default function Lineup() {
           <p className="m-0 text-[14px]" style={{ color: 'var(--text-2)' }}>
             {day ? `${day.long}. ` : ''}
             {isDemo
-              ? 'Lineup-ul lui David pentru noaptea demo; orele seturilor sunt inventate. Inima arată câți utilizatori au artistul la favorite.'
+              ? 'Inima arată câți utilizatori au artistul la favorite.'
               : 'Noapte de test: artiști și scene reale, ordinea seturilor e inventată. Favoritele există doar pentru noaptea demo, așa că aici nu apar.'}
           </p>
           {!nightSlots
@@ -108,14 +108,11 @@ export default function Lineup() {
       )}
 
       {section === 'cerere' && (
-        <div className="flex flex-col gap-4">
-          <div className="grid gap-4 grid-cols-[minmax(0,4fr)_minmax(0,7fr)] max-[1180px]:grid-cols-1 items-start">
-            <TopArtists world={world} agg={agg} slots={demoSlots} stageName={stageName} />
-            {!nightSlots
-              ? <StateBox loading={other.loading} error={other.error} onRetry={other.reload} />
-              : <Clashes night={night} slots={nightSlots} world={world} stageName={stageName} />}
-          </div>
-          <SwapPlaceholder />
+        <div className="grid gap-4 grid-cols-[minmax(0,4fr)_minmax(0,7fr)] max-[1180px]:grid-cols-1 items-start">
+          <TopArtists world={world} agg={agg} slots={demoSlots} stageName={stageName} />
+          {!nightSlots
+            ? <StateBox loading={other.loading} error={other.error} onRetry={other.reload} />
+            : <Clashes night={night} slots={nightSlots} world={world} stageName={stageName} />}
         </div>
       )}
     </section>

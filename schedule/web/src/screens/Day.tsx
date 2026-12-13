@@ -100,7 +100,7 @@ export default function MyLineup() {
     <>
       <div className="mb-2 text-[15px]" style={{ color: 'var(--text-2)' }}>{W.days[0].long}, {count} {count === 1 ? 'concert' : 'concerte'}</div>
       <p className="m-0 mb-4 text-[14px]" style={{ color: 'var(--text-2)' }}>
-        Alege „Am fost” la seturile la care ai ajuns: din ele se face Wrapped-ul tău. <button onClick={() => go('tonight')} className="font-semibold" style={{ color: 'var(--accent-text)' }}>Deschide Confirmă seara</button>
+        Alege „Am fost” la seturile la care ai ajuns: din ele se face Wrapped-ul tău. <button onClick={() => go('tonight')} className="tap font-semibold" style={{ color: 'var(--accent-text)' }}>Deschide Confirmă seara</button>
       </p>
       <div className="flex flex-col gap-2">{rows}</div>
       {extraCards}
@@ -210,7 +210,7 @@ function EntryCard({ e, phase, at, sw, advice, stops }: { e: Entry; phase: Phase
           <div className="mt-3 pt-3 flex flex-col gap-2" style={{ borderTop: '1px solid var(--border)' }}>
             {[a, b].map((s) => (
               <div key={s.id} className="flex items-center justify-between gap-3">
-                <span className="min-w-0 truncate text-[14px] font-semibold">{W.artistById(s.artist_id).name}</span>
+                <span className="min-w-0 text-[14px] leading-tight font-semibold">{W.artistById(s.artist_id).name}</span>
                 <AttendedChoice slotId={s.id} at={at} />
               </div>
             ))}

@@ -1,7 +1,7 @@
 // Organizer dashboard shell (/admin): desktop layout outside the phone frame, a sidebar with the tabs,
 // and a header with the festival name and the Live ops festival clock (play, pause, speed).
-import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Activity, CalendarRange, Clapperboard, House, Pause, Play, Settings, Users, type LucideIcon } from 'lucide-react'
 import { errMsg } from '../api/client'
 import { Toasts } from '../components/ui'
@@ -23,13 +23,18 @@ const SPEEDS = [1, 5, 15]
 
 export default function AdminLayout() {
   const { toasts } = useApp()
+  // A tab opens at its top: <main> outlives the tab, so it would keep the previous tab's scroll position.
+  // Only the path counts; a query change (a sub-tab, the night) stays where the organizer was.
+  const { pathname } = useLocation()
+  const main = useRef<HTMLElement>(null)
+  useEffect(() => { main.current?.scrollTo(0, 0) }, [pathname])
   // The festival clock provider is mounted once for the whole app, in App.tsx.
   return (
     <div className="flex w-full" style={{ height: '100dvh', background: 'var(--page)', color: 'var(--text)' }}>
       <Sidebar />
       <div className="flex-1 min-w-0 flex flex-col">
         <Header />
-        <main className="flex-1 min-h-0 overflow-y-auto">
+        <main ref={main} className="flex-1 min-h-0 overflow-y-auto">
           <div className="mx-auto px-8 py-8 max-[1000px]:px-5" style={{ maxWidth: 1400 }}>
             <Outlet />
           </div>

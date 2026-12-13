@@ -6,7 +6,7 @@ export default function Sources({ stageName }: { stageName: (id: string | null) 
   const src = usePoll(admin.sources, 0)
   const rows = src.data ?? []
   return (
-    <Panel title="Surse video" note="Seturile filmate pentru Creators, din schedule/contracts/crowd_analysis_map.json."
+    <Panel title="Surse video" note="Seturile filmate din care se taie clipurile pentru Creators."
       right={<button className="text-[13px] font-semibold hover:underline" style={{ color: 'var(--text-2)' }} onClick={() => void src.reload()}>Reîncarcă</button>}>
       {src.error ? (
         <div className="text-[14px]" style={{ color: 'var(--text-2)' }}>{src.error}</div>
@@ -14,7 +14,7 @@ export default function Sources({ stageName }: { stageName: (id: string | null) 
         <div className="text-[14px]" style={{ color: 'var(--text-2)' }}>Se încarcă</div>
       ) : !rows.length ? (
         <div className="text-[14px]" style={{ color: 'var(--text-2)' }}>
-          Nicio sursă încă: intrările se adaugă în <code>schedule/contracts/crowd_analysis_map.json</code> după ce clipurile lui David sunt pe acest laptop.
+          Nicio sursă încă. Un set apare aici după ce e încărcat și procesat în Creators.
         </div>
       ) : (
         <div className="overflow-x-auto">

@@ -64,11 +64,11 @@ function AllArtists() {
                   </div>
                   <div className="text-right text-[14px] font-semibold mt-1" style={{ color: 'var(--accent-2)' }}>{W.poiById(s.stage_id).name}</div>
                   <div className="flex gap-2 mt-2">
-                    <button onClick={() => toggleFav(s.id)} className="flex-1 h-10 text-[13px] font-head"
+                    <button onClick={() => toggleFav(s.id)} className="tap flex-1 h-10 text-[13px] font-head"
                       style={{ borderRadius: 999, background: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--text)', border: `1px solid ${on ? 'var(--accent)' : 'color-mix(in srgb, var(--text) 40%, transparent)'}` }}>
                       {on ? 'În lineup' : 'Adaugă în lineup +'}
                     </button>
-                    <button aria-label="Vezi pe hartă" onClick={() => go('map', `focus=${s.stage_id}`)} className="grid place-items-center shrink-0" style={{ width: 40, height: 40, borderRadius: 12, border: '1px solid var(--border)' }}>
+                    <button aria-label="Vezi pe hartă" onClick={() => go('map', `focus=${s.stage_id}`)} className="tap grid place-items-center shrink-0" style={{ width: 40, height: 40, borderRadius: 12, border: '1px solid var(--border)' }}>
                       <MapPin size={18} strokeWidth={1.75} />
                     </button>
                   </div>

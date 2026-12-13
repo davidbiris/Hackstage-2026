@@ -9,7 +9,7 @@ import Sheet from '../components/Sheet'
 import { Button, Card, Chip, Choice, Heading, StateBox } from '../components/ui'
 import { count, mediaUrl } from '../lib/ro'
 import { byTime, hhmm, makeDay } from '../lib/time'
-import { useApp, useEmbed, useGo } from '../state/AppContext'
+import { useApp, useBack, useEmbed, useGo } from '../state/AppContext'
 import { FESTIVAL } from '../theme'
 
 export default function Tonight() {
@@ -17,11 +17,11 @@ export default function Tonight() {
   const [params] = useSearchParams()
   const night = Number(params.get('night')) || FESTIVAL.demoNight
   const q = useQuery(`tonight:${userId}:${night}`, () => api.tonight(night))
-  const go = useGo()
+  const back = useBack()
   const embed = useEmbed()
   return (
     <div className="scroll" style={{ padding: `${embed ? 16 : 48}px var(--page-x) 120px` }}>
-      {!embed && <button aria-label="Înapoi" onClick={() => go('home')} className="grid place-items-center -ml-2 mb-2" style={{ width: 44, height: 44 }}><ChevronLeft size={28} /></button>}
+      {!embed && <button aria-label="Înapoi" onClick={back} className="grid place-items-center -ml-2 mb-2" style={{ width: 44, height: 44 }}><ChevronLeft size={28} /></button>}
       {q.data ? <Form key={night} data={q.data} /> : <StateBox loading={q.loading} error={q.error} onRetry={q.refetch} />}
     </div>
   )

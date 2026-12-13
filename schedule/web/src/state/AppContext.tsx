@@ -229,6 +229,15 @@ export function useGo() {
   return (screen: string, query = '') => nav(embed ? `/embed/${screen}?user=${userId}${query ? '&' + query : ''}` : `/${screen}${query ? '?' + query : ''}`)
 }
 
+/** Back button of a full-screen page: the screen the person came from, or Home when the page was opened
+ *  directly (the router gives the first location of a visit the key "default", so there is nothing to go back to). */
+export function useBack() {
+  const nav = useNavigate()
+  const { key } = useLocation()
+  const go = useGo()
+  return () => (key === 'default' ? go('home') : nav(-1))
+}
+
 export function useEmbed() {
   return useLocation().pathname.startsWith('/embed')
 }

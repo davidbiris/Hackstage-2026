@@ -67,6 +67,4 @@ export interface ContentItem {
 }
 export interface HighlightItem extends ContentItem {
   been_here: boolean; video?: string | null; caption?: string; artists?: string[]
-  /** a clip without cleared rights, shown only while the organizer's "test clips" demo switch is on */
-  test_only?: boolean
 }

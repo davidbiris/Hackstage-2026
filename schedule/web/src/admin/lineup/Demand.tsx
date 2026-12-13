@@ -5,9 +5,8 @@ import { admin, type AggregateRow, type ClashPair } from '../api'
 import type { WorldData } from '../../api/types'
 import { StateBox } from '../../components/ui'
 import { toMin } from '../../lib/time'
+import { Panel } from '../overview/common'
 import { fans, fmtNum, useLoad, type NightSlot } from './shared'
-
-const card = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-card)' }
 
 export function TopArtists({ world, agg, slots, stageName }: { world: WorldData; agg: AggregateRow[]; slots: NightSlot[]; stageName: (id: string) => string }) {
   const [hover, setHover] = useState<string | null>(null)
@@ -16,11 +15,8 @@ export function TopArtists({ world, agg, slots, stageName }: { world: WorldData;
   const max = Math.max(1, ...rows.map((r) => r.count))
   const total = agg.reduce((a, r) => a + r.count, 0)
   return (
-    <section className="p-5 min-w-0" style={card}>
-      <h3 className="m-0 text-[16px] font-semibold">Cei mai doriți artiști</h3>
-      <p className="m-0 mt-1 mb-4 text-[13px]" style={{ color: 'var(--text-2)' }}>
-        Câți utilizatori au pus fiecare artist la favorite în noaptea 3 ({fmtNum(agg.length)} artiști, {fmtNum(total)} favorite).
-      </p>
+    <Panel title="Cei mai doriți artiști" className="min-w-0"
+      note={`Câți utilizatori au pus fiecare artist la favorite în noaptea 3 (${fmtNum(agg.length)} artiști, ${fmtNum(total)} favorite).`}>
       {!rows.length && <p className="m-0 text-[14px]" style={{ color: 'var(--text-2)' }}>Nimeni nu are încă favorite.</p>}
       <ul className="m-0 p-0 list-none flex flex-col gap-1">
         {rows.map((r) => {
@@ -49,7 +45,7 @@ export function TopArtists({ world, agg, slots, stageName }: { world: WorldData;
           )
         })}
       </ul>
-    </section>
+    </Panel>
   )
 }
 
@@ -77,9 +73,8 @@ export function Clashes({ night, slots, world, stageName }: { night: number; slo
   }
   const one = c.fans_with_clash === 1
   return (
-    <section className="p-5 min-w-0" style={{ ...card, opacity: clashes.loading ? 0.6 : 1 }}>
-      <h3 className="m-0 text-[16px] font-semibold">Conflicte între favorite, noaptea {c.night}</h3>
-      <div className="mt-3 flex items-baseline gap-3 flex-wrap">
+    <Panel title={`Conflicte între favorite, noaptea ${c.night}`} className="min-w-0" style={{ opacity: clashes.loading ? 0.6 : 1 }}>
+      <div className="flex items-baseline gap-3 flex-wrap">
         <span style={{ fontSize: 56, fontWeight: 800, lineHeight: 1 }}>{fmtNum(c.fans_with_clash)}</span>
         <span className="text-[18px] font-semibold">{one ? 'fan își pierde' : 'fani își pierd'} un favorit</span>
       </div>
@@ -114,7 +109,7 @@ export function Clashes({ night, slots, world, stageName }: { night: number; slo
           {c.pairs.length > 15 && <p className="m-0 px-3 py-2 text-[13px]" style={{ color: 'var(--text-2)', borderTop: '1px solid var(--border)' }}>Încă {c.pairs.length - 15} perechi cu mai puțini fani.</p>}
         </div>
       )}
-    </section>
+    </Panel>
   )
 }
 
@@ -124,17 +119,5 @@ function SetCell({ artist, stage, slot }: { artist: string; stage: string; slot?
       <div className="text-[14px] font-semibold">{artist}</div>
       <div className="text-[13px] tabular-nums" style={{ color: 'var(--text-2)' }}>{stage}{slot ? `, ${slot.start}–${slot.end}` : ''}</div>
     </div>
-  )
-}
-
-export function SwapPlaceholder() {
-  return (
-    <section className="p-5" style={{ ...card, background: 'transparent', borderStyle: 'dashed' }}>
-      <h3 className="m-0 text-[16px] font-semibold">Rocadă și sugestii AI</h3>
-      <p className="m-0 mt-1 text-[14px] max-w-[680px]" style={{ color: 'var(--text-2)' }}>
-        În lucru la David. Aici vor apărea vederea de rocadă (alegi două seturi, le schimbi scena sau ora și compari înainte și după),
-        scorul lineup-ului (aglomerare plus conflicte între favorite) și primele trei rocade sugerate de AI, fiecare cu motivul ei.
-      </p>
-    </section>
   )
 }

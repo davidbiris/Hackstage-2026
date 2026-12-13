@@ -41,7 +41,7 @@ export default function Home() {
         <Heading lead="Ziua ta" rest="azi" size={28} />
         {!embed && (
           <div className="flex gap-2 shrink-0">
-            <IconButton label="Notificări" onClick={() => setNudgeOpen(true)}><Bell size={20} strokeWidth={1.75} /></IconButton>
+            <IconButton label="Alerte" onClick={() => setNudgeOpen(true)}><Bell size={20} strokeWidth={1.75} /></IconButton>
             <IconButton label="Profil" onClick={() => go('profile')}><User size={20} strokeWidth={1.75} /></IconButton>
           </div>
         )}

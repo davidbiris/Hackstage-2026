@@ -95,8 +95,8 @@ export function Segmented<T extends string>({ options, value, onChange }: { opti
   return (
     <div className="flex p-1 mb-5" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-pill)' }}>
       {options.map((o) => (
-        <button key={o.id} onClick={() => onChange(o.id)} className="flex-1 h-10 text-[13px] font-head"
-          style={{ borderRadius: 'var(--r-pill)', background: value === o.id ? 'var(--accent)' : 'transparent', color: value === o.id ? 'var(--on-accent)' : 'var(--text-2)', fontWeight: 800, letterSpacing: '.02em', fontSize: 11.5, whiteSpace: 'nowrap' }}>
+        <button key={o.id} onClick={() => onChange(o.id)} className="tap flex-1 h-10 text-[12px] font-head"
+          style={{ borderRadius: 'var(--r-pill)', background: value === o.id ? 'var(--accent)' : 'transparent', color: value === o.id ? 'var(--on-accent)' : 'var(--text-2)', fontWeight: 800, letterSpacing: '.02em', whiteSpace: 'nowrap' }}>
           {o.label}
         </button>
       ))}
@@ -185,7 +185,7 @@ export function Choice<T extends string | boolean>({ options, value, onChange, s
       {options.map((o) => {
         const on = o.id === value
         return (
-          <button key={String(o.id)} role="radio" aria-checked={on} onClick={() => onChange(o.id)} className="px-3 font-semibold whitespace-nowrap"
+          <button key={String(o.id)} role="radio" aria-checked={on} onClick={() => onChange(o.id)} className="tap px-3 font-semibold whitespace-nowrap"
             style={{ height: h, fontSize: size === 'sm' ? 13 : 14, borderRadius: 'var(--r-pill)', background: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--text-2)' }}>
             {o.label}
           </button>

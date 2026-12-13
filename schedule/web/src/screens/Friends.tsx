@@ -31,7 +31,7 @@ const filled = { borderRadius: 999, background: 'var(--accent)', color: 'var(--o
 const redOutline = { borderRadius: 999, border: '1px solid var(--red)', color: 'var(--red)' }
 
 function Btn({ children, onClick, style = outline, className = '' }: { children: React.ReactNode; onClick: () => void; style?: React.CSSProperties; className?: string }) {
-  return <button onClick={(e) => { e.stopPropagation(); onClick() }} className={`h-9 px-4 text-[13px] font-head shrink-0 ${className}`} style={style}>{children}</button>
+  return <button onClick={(e) => { e.stopPropagation(); onClick() }} className={`tap h-9 px-4 text-[13px] font-head shrink-0 ${className}`} style={style}>{children}</button>
 }
 const Label = ({ children }: { children: React.ReactNode }) => <span className="text-[13px] shrink-0" style={{ color: 'var(--text-2)' }}>{children}</span>
 
@@ -116,10 +116,16 @@ export function GroupButton({ friendId }: { friendId: string }) {
   )
 }
 
-function UserRow({ u, size = 44, children }: { u: User; size?: number; children?: React.ReactNode }) {
+/** `status` goes under the name, not beside it: next to a button it left the name a few letters wide. */
+function UserRow({ u, size = 44, status, children }: { u: User; size?: number; status?: string; children?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3 py-3">
-      <Avatar id={u.id} size={size} /><span className="flex-1 min-w-0 truncate text-[16px]">{u.name}</span>{children}
+      <Avatar id={u.id} size={size} />
+      <div className="flex-1 min-w-0">
+        <div className="truncate text-[16px]">{u.name}</div>
+        {status && <div className="text-[13px]" style={{ color: 'var(--text-2)' }}>{status}</div>}
+      </div>
+      {children}
     </div>
   )
 }
@@ -142,8 +148,7 @@ function Requests() {
         ))}
         {d.outgoing.map((r, i) => (
           <div key={r.id} style={{ borderTop: i || d.incoming.length ? '1px solid var(--border)' : undefined }}>
-            <UserRow u={r.to}>
-              <Label>Cerere trimisă</Label>
+            <UserRow u={r.to} status="Cerere trimisă">
               <Btn onClick={() => cancelRequest(r.id)}>Anulează</Btn>
             </UserRow>
           </div>
@@ -173,9 +178,9 @@ function AddFriendSheet({ open, onClose }: { open: boolean; onClose: () => void 
         const inc = d.incoming.find((r) => r.from_user_id === u.id)
         return (
           <div key={u.id} style={{ borderTop: '1px solid var(--border)' }}>
-            <UserRow u={u} size={40}>
+            <UserRow u={u} size={40} status={out && !isFriend ? 'Cerere trimisă' : undefined}>
               {isFriend ? <Label>Prieten</Label>
-                : out ? <><Label>Cerere trimisă</Label><Btn onClick={() => cancelRequest(out.id)}>Anulează</Btn></>
+                : out ? <Btn onClick={() => cancelRequest(out.id)}>Anulează</Btn>
                 : inc ? <Btn onClick={() => acceptRequest(inc.id)} style={filled}>Acceptă</Btn>
                 : <Btn onClick={() => sendRequest(u.id)}>Adaugă</Btn>}
             </UserRow>
@@ -218,7 +223,7 @@ function FriendList() {
               </div>
               <SharedGroups friendId={f.id} className="mt-2" />
               <div className="flex gap-2 mt-3">
-                <button onClick={() => go(`friends/${f.id}`)} className="h-9 px-4 text-[13px] font-head flex items-center gap-1" style={outline}>Lineup <ChevronRight size={14} /></button>
+                <button onClick={() => go(`friends/${f.id}`)} className="tap h-9 px-4 text-[13px] font-head flex items-center gap-1" style={outline}>Lineup <ChevronRight size={14} /></button>
                 <GroupButton friendId={f.id} />
               </div>
             </Card>
@@ -278,7 +283,7 @@ export function GroupDetail() {
       <Avatar id={id} size={40} /><span className="flex-1 min-w-0 truncate text-[16px]">{users[id]?.name ?? '…'}</span>
       {g?.owner_id === id && <Label>Admin</Label>}
       {you ? <Label>Tu</Label>
-        : isOwner && <button onClick={() => removeMember(gid, id)} className="h-9 px-3 text-[13px] flex items-center gap-1 font-semibold" style={{ borderRadius: 999, border: '1px solid var(--border)' }}><X size={14} /> Scoate</button>}
+        : isOwner && <button onClick={() => removeMember(gid, id)} className="tap h-9 px-3 text-[13px] flex items-center gap-1 font-semibold" style={{ borderRadius: 999, border: '1px solid var(--border)' }}><X size={14} /> Scoate</button>}
     </div>
   )
   const cand = (friendsQ.data?.friends ?? []).filter((f) => !g?.member_ids.includes(f.id))
@@ -367,7 +372,7 @@ function HourGrid({ range, children }: { range: { start: number; hours: number }
     <div className="relative" style={{ height: range.hours * PX }}>
       {Array.from({ length: range.hours + 1 }, (_, i) => (
         <div key={i} className="absolute left-0 right-0 flex items-start" style={{ top: i * PX }}>
-          <span className="text-[11px] -mt-2 w-10" style={{ color: 'var(--text-2)' }}>{hourLabel(range.start, i)}</span>
+          <span className="text-[12px] -mt-2 w-10" style={{ color: 'var(--text-2)' }}>{hourLabel(range.start, i)}</span>
           <span className="flex-1" style={{ borderTop: '1px solid var(--border)' }} />
         </div>
       ))}
@@ -410,10 +415,10 @@ export function Compare() {
   const col = (list: Span[]) => list.map((s) => {
     const c = common.has(s.slot_id)
     return (
-      <div key={s.slot_id} className="absolute left-[2px] right-[2px] px-1.5 py-0.5 overflow-hidden text-[11px] leading-tight"
+      <div key={s.slot_id} className="absolute left-[2px] right-[2px] px-1.5 py-0.5 overflow-hidden text-[12px] leading-tight"
         style={{ top: y(s.start), height: Math.max(30, y(s.end) - y(s.start) - 2), borderRadius: 8, background: c ? 'var(--accent)' : 'var(--surface-2)', color: c ? 'var(--on-accent)' : 'var(--text)', fontWeight: c ? 700 : 500 }}>
         <span style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{s.label}</span>
-        <div style={{ opacity: .7, fontSize: 9.5 }} className="truncate">{s.start}, {W.poiById(s.poi_id).name}</div>
+        <div style={{ opacity: .7 }} className="truncate">{s.start}, {W.poiById(s.poi_id).name}</div>
       </div>
     )
   })
@@ -490,7 +495,7 @@ export function Group({ gid }: { gid: string }) {
       )}
       <div className="flex mb-2" style={{ paddingLeft: 40 }}>
         {per.map((m) => (
-          <div key={m.id} className="flex-1 flex flex-col items-center gap-1"><Avatar id={m.id} size={28} /><span className="text-[11px]" style={{ color: 'var(--text-2)' }}>{firstName(m.name)}</span></div>
+          <div key={m.id} className="flex-1 flex flex-col items-center gap-1"><Avatar id={m.id} size={28} /><span className="text-[12px]" style={{ color: 'var(--text-2)' }}>{firstName(m.name)}</span></div>
         ))}
       </div>
       <HourGrid range={range}>
@@ -500,7 +505,7 @@ export function Group({ gid }: { gid: string }) {
               {m.spans.map((s) => {
                 const tg = together.some((t) => t.poi_id === s.poi_id && t.people.includes(m.id) && toMin(t.start) < toMin(s.end) && toMin(s.start) < toMin(t.end))
                 return (
-                  <div key={s.slot_id} className="absolute left-[2px] right-[2px] px-1 py-0.5 overflow-hidden text-[10.5px] leading-tight break-words"
+                  <div key={s.slot_id} className="absolute left-[2px] right-[2px] px-1 py-0.5 overflow-hidden text-[12px] leading-tight break-words"
                     style={{ top: y(s.start), height: Math.max(30, y(s.end) - y(s.start) - 2), borderRadius: 8, background: tg ? 'var(--accent)' : 'var(--surface-2)', color: tg ? 'var(--on-accent)' : 'var(--text)', fontWeight: tg ? 700 : 500 }}>
                     <span style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{s.label}</span>
                   </div>

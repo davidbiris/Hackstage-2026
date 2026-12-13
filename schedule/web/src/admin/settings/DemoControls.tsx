@@ -10,6 +10,13 @@ import { Btn, Notice, Panel, usePoll } from '../overview/common'
 import Confirm from './Confirm'
 
 const SPEEDS = [1, 5, 15]
+/** The speed is festival minutes per real second, so the clock Live ops starts with (one festival minute
+ *  per real minute) is 1/60: a long fraction that says nothing as a number. */
+const speedText = (speed: number) => {
+  if (Math.abs(speed * 60 - 1) < 0.01) return 'timp real'
+  const n = speed.toLocaleString('ro-RO', { maximumFractionDigits: 1 })
+  return `${n}× (${n} min de festival pe secundă)`
+}
 /** The last minute of the Live ops day: one before `day_end` ("HH:MM" or ISO), where the night's last sets have ended. */
 const lastMinute = (dayEnd: string) => fmtMin(toMin(dayEnd) - 1)
 
@@ -33,7 +40,7 @@ export function ClockControls() {
           <div className="flex items-baseline gap-3">
             <span className="text-[32px] leading-none font-semibold tabular-nums" style={{ fontFamily: 'var(--font-head)' }}>{now}</span>
             <span className="text-[14px]" style={{ color: 'var(--text-2)' }}>
-              {clock.running ? `merge, ${clock.speed}× (${clock.speed} min de festival pe secundă)` : 'oprit'}. Ziua Live ops: {hhmm(clock.day_start)}–{hhmm(clock.day_end)}
+              {clock.running ? `merge, ${speedText(clock.speed)}` : 'oprit'}. Ziua Live ops: {hhmm(clock.day_start)}–{hhmm(clock.day_end)}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">

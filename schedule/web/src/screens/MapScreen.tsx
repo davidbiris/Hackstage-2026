@@ -21,7 +21,7 @@ const AREA_FILL: Record<string, string> = {
   site: 'var(--map-site)', lawn: 'var(--map-lawn)', plaza: 'var(--map-venue)', venue: 'var(--map-venue)', stalls: 'var(--map-venue)',
   stage: 'color-mix(in srgb, var(--accent) 18%, transparent)', audience: 'color-mix(in srgb, var(--accent) 8%, transparent)',
 }
-const PAD = 28 // metres around the shown places
+const PAD = 33 // metres around the shown places: on a 390 px phone the gates in the corners keep a whole 44 px tap area
 
 export default function MapScreen() {
   const embed = useEmbed()
@@ -77,6 +77,11 @@ export default function MapScreen() {
           </g>
           {faint.map((p) => <circle key={p.id} cx={p.x} cy={p.y} r="2" style={{ fill: 'var(--map-faint)' }} opacity=".45" />)}
         </svg>
+        {/* A 44 px tap area around each stage and gate. It lies under every marker, so it never takes a tap
+            from a bar, food or toilet dot beside it; the marker button above stays the one for keyboard and screen reader. */}
+        {shown.filter((p) => p.type === 'stage' || p.type === 'gate').map((p) => (
+          <div key={p.id} aria-hidden onClick={() => setSel(p.id)} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...pct(p.x, p.y), width: 44, height: 44 }} />
+        ))}
         {[...shown].sort((a, b) => rank(a.type) - rank(b.type)).map((p) => (
           <button key={p.id} onClick={() => setSel(p.id)} aria-label={p.name} className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center active:scale-95"
             style={{ ...pct(p.x, p.y), minWidth: 18, minHeight: 18, justifyContent: 'center' }}>
@@ -84,7 +89,9 @@ export default function MapScreen() {
               {(p.type === 'stage' || p.type === 'gate') && poiIcon(p.type, p.type === 'stage' ? 15 : 12)}
             </span>
             {p.type === 'stage' && (
-              <span className="absolute top-full mt-0.5 text-[9px] leading-tight text-center font-semibold" style={{ width: 72, color: 'var(--text)', textShadow: '0 0 4px var(--shadow)' }}>{p.name}</span>
+              // Wide enough for the longest stage name on two lines. It lets taps through: the name lies over
+              // the dots below the stage, and those have to stay tappable.
+              <span className="absolute top-full mt-0.5 text-[12px] leading-tight text-center font-semibold pointer-events-none" style={{ width: 108, color: 'var(--text)', textShadow: '0 0 4px var(--shadow)' }}>{p.name}</span>
             )}
           </button>
         ))}

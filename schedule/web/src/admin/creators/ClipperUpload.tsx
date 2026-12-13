@@ -87,7 +87,7 @@ export default function ClipperUpload({ stageName }: { stageName: (id: string | 
     <Panel title="Încarcă un set"
       note="Un video lung de la un concert devine cele mai tari momente, ca clipuri verticale cu subtitrări. Clipurile apar la Momente, în așteptarea aprobării.">
       {offline ? (
-        <Notice>Serviciul de clipuri nu rulează. Pornește-l din folderul crowd-analysis cu <code>python -m highlights serve</code>.</Notice>
+        <Notice>Serviciul de clipuri nu rulează, așa că încărcarea nu e disponibilă acum.</Notice>
       ) : (
         <div className="grid gap-4">
           {health.data && !health.data.judge_key && (
